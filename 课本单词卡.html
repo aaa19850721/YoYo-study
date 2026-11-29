@@ -296,6 +296,7 @@
       <button class="mf" id="mfHalf" data-f="half" title="只显示标记为「半熟」的单词；再点一次取消">🟡 半熟</button>
       <button class="mf" id="mfForget" data-f="forget" title="只显示标记为「忘了」的单词；再点一次取消">🔴 忘了</button>
       <button class="mf" id="btnExportMemo" title="把当前的记忆标记（会/半熟/忘了）导出，用于更新单词表">📤 导出记忆</button>
+      <button class="mf" id="btnImportMemo" title="读取本地「三年级上册英语单词表.xlsx」中的熟悉程度列，更新本页记忆标记（首次需选择一次该文件）">📥 读出记忆</button>
     </div>
     <div class="count" id="count"></div>
   </div>
@@ -681,23 +682,252 @@ btnKey.addEventListener("click",()=>{
   });
 });
 
-/* 导出记忆标记：优先回传给本地助手(127.0.0.1:62099)，失败则下载 JSON 文件 */
-document.getElementById("btnExportMemo").addEventListener("click",()=>{
-  const payload=JSON.stringify({exportedAt:new Date().toISOString(),words:WORDS.map(w=>w.w),memo:memo});
-  const btn=document.getElementById("btnExportMemo");
-  const done=()=>{ btn.textContent="✅ 已导出"; setTimeout(()=>btn.textContent="📤 导出记忆",2500); };
-  const dl=()=>{
-    const blob=new Blob([payload],{type:"application/json"});
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="textbook_memo_export.json";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-    done();
-  };
-  fetch("http://127.0.0.1:62099/memo",{method:"POST",body:payload,headers:{"Content-Type":"text/plain"}})
-    .then(r=>{ if(r.ok){ done(); } else { dl(); } })
-    .catch(dl);
+/* ===== 记忆标记与 Excel 双向同步 =====
+   导出记忆：用页面上「会/半熟/忘了」改写 Excel 的「熟悉程度」列
+   读出记忆：用 Excel 的「熟悉程度」列更新页面的记忆标记 */
+const MEMO_CN={know:"会",half:"半熟",forget:"忘了"};
+const ST_KNOW={"会":"know","半熟":"half","忘了":"forget"};
+
+/* 文件句柄：首次选择一次文件，之后记住句柄，点按钮只需授权 */
+const XLSX_IDB="textbook_xlsx_handle";
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open("wb_textbook",1);r.onupgradeneeded=()=>{r.result.createObjectStore("f");};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbGet(){try{const db=await idbOpen();return await new Promise((res,rej)=>{const q=db.transaction("f").objectStore("f").get(XLSX_IDB);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}catch(_){return null;}}
+async function idbPut(h){try{const db=await idbOpen();db.transaction("f","readwrite").objectStore("f").put(h,XLSX_IDB);}catch(_){}}
+async function getXlsxHandle(){
+  let h=await idbGet();
+  if(h){
+    let p="denied";
+    try{p=await h.queryPermission({mode:"readwrite"});}catch(_){p="denied";}
+    if(p!=="granted"){try{p=await h.requestPermission({mode:"readwrite"});}catch(_){p="denied";}}
+    if(p==="granted") return h;
+  }
+  if(window.showOpenFilePicker){
+    let picked;
+    try{
+      [picked]=await window.showOpenFilePicker({types:[{description:"Excel 单词表",accept:{"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":[".xlsx"]}}]});
+    }catch(_){ return null; }   /* 用户取消选择 */
+    try{ if(await picked.queryPermission({mode:"readwrite"})!=="granted") await picked.requestPermission({mode:"readwrite"}); }catch(_){}
+    await idbPut(picked);
+    return picked;
+  }
+  return null;
+}
+
+/* zip 读取（xlsx = zip）：借助 DecompressionStream 解压，无需任何外部库 */
+const textDec=new TextDecoder();
+async function unzipTexts(file){
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const dv=new DataView(buf.buffer);
+  let eocd=-1;
+  for(let i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){
+    if(buf[i]===0x50&&buf[i+1]===0x4b&&buf[i+2]===0x05&&buf[i+3]===0x06){eocd=i;break;}
+  }
+  if(eocd<0) throw new Error("不是有效的 xlsx 文件");
+  const cnt=dv.getUint16(eocd+10,true);
+  let p=dv.getUint32(eocd+16,true);
+  const ents=[];
+  for(let i=0;i<cnt;i++){
+    if(dv.getUint32(p,true)!==0x02014b50) break;
+    const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true);
+    const nlen=dv.getUint16(p+28,true), elen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true);
+    const lho=dv.getUint32(p+42,true);
+    const name=textDec.decode(buf.subarray(p+46,p+46+nlen));
+    p+=46+nlen+elen+clen;
+    ents.push({name,method,csize,lho});
+  }
+  const out={};
+  for(const e of ents){
+    const nlen=dv.getUint16(e.lho+26,true), elen=dv.getUint16(e.lho+28,true);
+    const s=e.lho+30+nlen+elen;
+    const raw=buf.subarray(s,s+e.csize);
+    let bytes;
+    if(e.method===0){ bytes=raw; }
+    else{
+      const ds=new DecompressionStream("deflate-raw");
+      bytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer());
+    }
+    out[e.name]=bytes;
+  }
+  return out;
+}
+
+/* sheet 文件路径与共享字符串 */
+function sheetPaths(workbookXml,relsXml){
+  const relmap={};
+  const rd=new DOMParser().parseFromString(relsXml,"application/xml");
+  [...rd.getElementsByTagName("Relationship")].forEach(r=>{relmap[r.getAttribute("Id")]=r.getAttribute("Target");});
+  const wd=new DOMParser().parseFromString(workbookXml,"application/xml");
+  return [...wd.getElementsByTagName("sheet")].map(s=>{
+    const rid=s.getAttribute("r:id")||s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id")||"";
+    let t=relmap[rid]||"";
+    t=t.replace(/^\//,""); if(t&&!t.startsWith("xl/")) t="xl/"+t;
+    return t;
+  }).filter(Boolean);
+}
+function parseSst(xml){
+  if(!xml) return [];
+  const doc=new DOMParser().parseFromString(xml,"application/xml");
+  return [...doc.getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].map(t=>t.textContent).join(""));
+}
+function cellTextEl(el,sst){
+  const t=el.getAttribute("t");
+  if(t==="inlineStr"){ return [...el.getElementsByTagName("t")].map(x=>x.textContent).join(""); }
+  const v=el.getElementsByTagName("v")[0];
+  if(!v) return "";
+  return t==="s" ? (sst[+v.textContent]||"") : (v.textContent||"");
+}
+function aCellWord(body,sst){
+  const m=body.match(/<c r="A\d+"([^>]*)>([\s\S]*?)<\/c>/);
+  if(!m) return null;
+  const attrs=m[1], inner=m[2];
+  if(/t="inlineStr"/.test(attrs)){ const t=inner.match(/<t[^>]*>([\s\S]*?)<\/t>/); return t?t[1]:null; }
+  const v=inner.match(/<v>([\s\S]*?)<\/v>/);
+  if(!v) return null;
+  return /t="s"/.test(attrs) ? (sst[+v[1]]||null) : v[1];
+}
+
+/* 改写 sheet XML：先清掉 D 列旧值，再按 word2st 写入（表头 D1=熟悉程度） */
+function rewriteSheets(texts,sst,word2st){
+  const res={};
+  for(const [path,xml] of Object.entries(texts)){
+    if(!/^xl\/worksheets\/sheet\d+\.xml$/.test(path)){ res[path]=xml; continue; }
+    const out=[]; let pos=0;
+    const re=/(<row[^>]*\br="(\d+)"[^>]*>)([\s\S]*?)(<\/row>)/g; let m;
+    while((m=re.exec(xml))){
+      out.push(xml.slice(pos,m.index));
+      const head=m[1], rn=+m[2]; let body=m[3];
+      body=body.replace(/<c r="D\d+"[^>]*\/>/g,"").replace(/<c r="D\d+"[^>]*>[\s\S]*?<\/c>/g,"");
+      if(rn===1){
+        body+='<c r="D1" t="inlineStr"><is><t>熟悉程度</t></is></c>';
+      }else{
+        const w=aCellWord(body,sst);
+        if(w&&word2st[w]) body+='<c r="D'+rn+'" t="inlineStr"><is><t>'+word2st[w]+"</t></is></c>";
+      }
+      out.push(head+body+m[4]);
+      pos=m.index+m[0].length;
+    }
+    out.push(xml.slice(pos));
+    res[path]=out.join("");
+  }
+  return res;
+}
+
+/* zip 写入（store 方式，无需压缩库） */
+function crc32(u8){
+  if(!crc32.t){ crc32.t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; crc32.t[n]=c>>>0; } }
+  let crc=0xFFFFFFFF;
+  for(let i=0;i<u8.length;i++) crc=crc32.t[(crc^u8[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function buildZip(entries){
+  const enc=new TextEncoder(), parts=[], central=[];
+  let offset=0;
+  for(const e of entries){
+    const name=enc.encode(e.name), data=e.bytes, crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true);
+    lh.setUint16(26,name.length,true);
+    parts.push(new Uint8Array(lh.buffer),name,data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true);
+    ch.setUint32(16,crc,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true);
+    ch.setUint16(28,name.length,true); ch.setUint32(42,offset,true);
+    central.push(new Uint8Array(ch.buffer),name);
+    offset+=30+name.length+data.length;
+  }
+  let cdSize=0; central.forEach(u=>{cdSize+=u.length;});
+  const eo=new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true);
+  eo.setUint16(8,entries.length,true); eo.setUint16(10,entries.length,true);
+  eo.setUint32(12,cdSize,true); eo.setUint32(16,offset,true);
+  return [...parts,...central,new Uint8Array(eo.buffer)];
+}
+function flashBtn(btn,txt,label){
+  btn.textContent=txt;
+  setTimeout(()=>{btn.textContent=label;},2500);
+}
+
+/* 读出记忆：Excel 熟悉程度 → 页面记忆标记（Excel 为准，未标记的会清掉页面标记） */
+async function importMemoFromXlsx(file,btn,label){
+  btn.textContent="⏳ 读取中…";
+  try{
+    const files=await unzipTexts(file);
+    const texts={}; for(const [n,b] of Object.entries(files)) texts[n]=textDec.decode(b);
+    const sst=parseSst(texts["xl/sharedStrings.xml"]);
+    const sheets=sheetPaths(texts["xl/workbook.xml"],texts["xl/_rels/workbook.xml.rels"]);
+    const idxByWord={}; WORDS.forEach((x,i)=>{idxByWord[x.w]=i;});
+    const found={};
+    for(const t of sheets){
+      if(!texts[t]) continue;
+      const doc=new DOMParser().parseFromString(texts[t],"application/xml");
+      [...doc.getElementsByTagName("row")].forEach(row=>{
+        let a=null,d=null;
+        [...row.getElementsByTagName("c")].forEach(c=>{
+          const col=(c.getAttribute("r")||"").replace(/\d+$/,"");
+          if(col==="A")a=c; else if(col==="D")d=c;
+        });
+        if(!a) return;
+        const w=cellTextEl(a,sst); if(!w) return;
+        const st=d?cellTextEl(d,sst):"";
+        if(ST_KNOW[st]&&idxByWord[w]!==undefined) found[w]=ST_KNOW[st];
+      });
+    }
+    memo={};
+    for(const [w,st] of Object.entries(found)){ memo[idxByWord[w]]=st; }
+    try{ localStorage.setItem(MEMO_KEY,JSON.stringify(memo)); }catch(_){}
+    scenes.forEach((s,i)=>applyMemo(i,s));
+    refreshView();
+    flashBtn(btn,"✅ 已读入 "+Object.keys(found).length+" 条",label);
+  }catch(err){
+    flashBtn(btn,"❌ 读取失败",label);
+  }
+}
+/* 导出记忆：页面记忆标记 → 改写 Excel 熟悉程度列（整列以页面为准） */
+async function exportMemoToXlsx(btn,label){
+  btn.textContent="⏳ 写入中…";
+  try{
+    const h=await getXlsxHandle();
+    if(!h){   /* 浏览器不支持文件写入 → 下载 JSON 兜底 */
+      const payload=JSON.stringify({exportedAt:new Date().toISOString(),words:WORDS.map(w=>w.w),memo:memo});
+      const blob=new Blob([payload],{type:"application/json"});
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(blob); a.download="textbook_memo_export.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      flashBtn(btn,"⬇️ 已下载 JSON",label);
+      return;
+    }
+    const word2st={};
+    for(const k in memo){ const w=WORDS[+k]; if(w&&MEMO_CN[memo[k]]) word2st[w.w]=MEMO_CN[memo[k]]; }
+    const file=await h.getFile();
+    const files=await unzipTexts(file);
+    const texts={}; for(const [n,b] of Object.entries(files)) texts[n]=textDec.decode(b);
+    const sst=parseSst(texts["xl/sharedStrings.xml"]);
+    const mod=rewriteSheets(texts,sst,word2st);
+    const entries=Object.entries(mod).map(([n,txt])=>({name:n,bytes:new TextEncoder().encode(txt)}));
+    const zipParts=buildZip(entries);
+    let total=0; zipParts.forEach(u=>{total+=u.length;});
+    const outBuf=new Uint8Array(total); let o=0;
+    zipParts.forEach(u=>{outBuf.set(u,o);o+=u.length;});
+    const w=await h.createWritable();
+    await w.write(outBuf); await w.close();
+    flashBtn(btn,"✅ 已写入 Excel（"+Object.keys(word2st).length+" 条）",label);
+  }catch(err){
+    flashBtn(btn,"❌ 写入失败（Excel 被占用？）",label);
+  }
+}
+document.getElementById("btnExportMemo").addEventListener("click",function(){ exportMemoToXlsx(this,"📤 导出记忆"); });
+document.getElementById("btnImportMemo").addEventListener("click",async function(){
+  const h=await getXlsxHandle();
+  if(h){ importMemoFromXlsx(await h.getFile(),this,"📥 读出记忆"); }
+  else if(!window.showOpenFilePicker){
+    /* 老浏览器：用文件选择框读取 */
+    const inp=document.createElement("input");
+    inp.type="file"; inp.accept=".xlsx"; inp.style.display="none";
+    inp.addEventListener("change",()=>{ if(inp.files[0]) importMemoFromXlsx(inp.files[0],this,"📥 读出记忆"); inp.remove(); });
+    document.body.appendChild(inp); inp.click();
+  }
 });
 /* 单元多选下拉：点击按钮开合；点面板外部自动收起 */
 unitSel.addEventListener("click",e=>{
