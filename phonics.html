@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>红火箭分级阅读自然拼读 · 拼读卡片</title>
+<style>
+  :root{
+    --bg:#fdeeea;
+    --ink:#3d2f2c; --sub:#96827d;
+    --accent:#d9534f; --accent2:#a83a35;
+    --card-face:#ffffff;
+    --shadow:0 2px 6px rgba(168,58,53,.10),0 8px 24px rgba(168,58,53,.12);
+    --shadow-lift:0 4px 10px rgba(168,58,53,.14),0 18px 40px rgba(168,58,53,.20);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    min-height:100vh;
+    padding:32px 24px 60px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+
+  /* ===== 顶部固定栏 ===== */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--bg);
+    padding:8px 0 14px;
+    margin-bottom:10px;
+    box-shadow:0 2px 8px rgba(168,58,53,.08);
+  }
+  header{text-align:center;margin-bottom:26px}
+  header h1{margin-top:6px}
+  h1{font-size:34px;font-weight:800;letter-spacing:1px;color:var(--accent2)}
+  .subtitle{margin-top:6px;color:var(--sub);font-size:13px;letter-spacing:2px}
+
+  /* ===== 搜索框与排序 ===== */
+  .searchbar{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px}
+  .searchbox{position:relative;width:420px;max-width:100%}
+  .sortbtns{display:flex;gap:8px;flex-shrink:0}
+  .sbtn{
+    height:40px;padding:0 16px;border-radius:20px;cursor:pointer;
+    border:1px solid #edd5d0;background:rgba(255,255,255,.85);
+    color:#75605b;font-size:13.5px;font-weight:600;letter-spacing:.5px;
+    transition:all .15s;user-select:none;
+  }
+  .sbtn:hover{transform:translateY(-1px);border-color:#d99a90;color:var(--accent2)}
+  .sbtn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 8px rgba(168,58,53,.30)}
+  .searchbox input{
+    width:100%;height:46px;border:none;outline:none;
+    border-radius:23px;padding:0 46px 0 46px;font-size:15px;color:var(--ink);
+    background:var(--card-face);
+    box-shadow:var(--shadow), inset 0 -2px 0 rgba(43,58,85,.06);
+    transition:box-shadow .2s, transform .2s;
+  }
+  .searchbox input:focus{
+    box-shadow:var(--shadow-lift), inset 0 -2px 0 rgba(217,83,79,.25);
+    transform:translateY(-1px);
+  }
+  .searchbox .icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--sub);pointer-events:none}
+  .searchbox .clear{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;border:none;cursor:pointer;
+    background:#f4ded9;color:var(--sub);font-size:12px;line-height:1;display:none;
+  }
+  .searchbox .clear:hover{background:#ecd0c9}
+  .count{text-align:center;color:var(--sub);font-size:12.5px;margin:8px 0 22px}
+
+  /* ===== 瀑布流 ===== */
+  .grid{display:flex;gap:22px;align-items:flex-start}
+  .col{flex:1;min-width:0;display:flex;flex-direction:column}
+  @media (max-width:980px){.grid{gap:16px}}
+  @media (max-width:640px){.grid{gap:14px}}
+  .scene{margin-bottom:22px;perspective:1400px;height:390px}
+
+  /* ===== 卡片本体 ===== */
+  .card{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;
+    transition:transform .65s cubic-bezier(.2,.75,.3,1.1);
+    cursor:pointer;
+  }
+  .card.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;border-radius:18px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    background:rgba(239,83,80,.15);
+    backdrop-filter:blur(20px) saturate(1.3);
+    -webkit-backdrop-filter:blur(20px) saturate(1.3);
+    border:1px solid rgba(239,83,80,.5);
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .face{background:rgba(255,255,255,.88)}
+  }
+  .scene:hover .card:not(.flipped){transform:translateY(-8px) rotateX(4deg)}
+  .scene:hover .card{box-shadow:var(--shadow-lift)}
+
+  /* ---- 正面 ---- */
+  .front{display:flex;flex-direction:column;align-items:center;justify-content:center;background:transparent}
+  .ring{
+    width:150px;height:150px;border-radius:50%;
+    border:2px dashed rgba(217,83,79,.45);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    margin-bottom:18px;background:#ffffff;
+    box-shadow:0 6px 16px rgba(168,58,53,.16), inset 0 2px 6px rgba(255,255,255,.9);
+  }
+  .letter{font-size:40px;font-weight:800;color:var(--accent2);letter-spacing:2px;line-height:1.1;text-align:center;max-width:170px;word-break:break-word}
+  .letter.long{font-size:19px;letter-spacing:.5px}
+  .letter.mid{font-size:28px;letter-spacing:1px}
+  .ipa-in{margin-top:4px;font-size:17px;color:var(--accent);font-family:"Segoe UI",Consolas,serif;font-weight:600}
+  .kind{
+    margin-top:14px;padding:3px 14px;border-radius:12px;
+    background:var(--accent);color:#fff;font-size:13px;font-weight:600;letter-spacing:1px;
+    box-shadow:0 4px 10px rgba(168,58,53,.30);
+  }
+  .hint{position:absolute;bottom:16px;color:#b39d97;font-size:11.5px;letter-spacing:1px}
+
+  /* ---- 播放按钮 ---- */
+  .play{
+    margin-top:18px;
+    display:flex;align-items:center;gap:8px;
+    padding:9px 22px;border-radius:24px;cursor:pointer;
+    border:1px solid rgba(239,83,80,.55);
+    background:rgba(239,83,80,.15);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#a83a35;font-size:13.5px;font-weight:700;letter-spacing:1px;
+    box-shadow:0 4px 12px rgba(239,83,80,.22), inset 0 1px 3px rgba(255,255,255,.55);
+    transition:transform .18s, box-shadow .18s, background .18s;
+    user-select:none;
+  }
+  .play:hover{
+    transform:translateY(-2px) scale(1.03);
+    background:rgba(239,83,80,.28);
+    box-shadow:0 8px 20px rgba(239,83,80,.35), inset 0 1px 3px rgba(255,255,255,.7);
+  }
+  .play:active{transform:scale(.96)}
+  .play .spk{font-size:16px;line-height:1}
+  .play.speaking{animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 4px 12px rgba(239,83,80,.22), inset 0 1px 3px rgba(255,255,255,.55)}
+    50%{box-shadow:0 4px 20px rgba(239,83,80,.6), inset 0 1px 3px rgba(255,255,255,.7)}
+  }
+
+  /* ---- 记忆度按钮 ---- */
+  .memo{margin-top:14px;display:flex;gap:10px;user-select:none}
+  .m{
+    padding:6px 14px;border-radius:16px;cursor:pointer;
+    font-size:13px;font-weight:600;letter-spacing:.5px;
+    border:1px solid #edd5d0;background:rgba(255,255,255,.75);
+    color:#75605b;transition:all .15s;
+  }
+  .m:hover{transform:translateY(-1px);border-color:#d99a90}
+  .m.on-know{background:#3f9d6b;border-color:#3f9d6b;color:#fff;box-shadow:0 3px 8px rgba(47,125,85,.30)}
+  .m.on-half{background:#d19a3d;border-color:#d19a3d;color:#fff;box-shadow:0 3px 8px rgba(160,110,30,.30)}
+  .m.on-forget{background:#c2685c;border-color:#c2685c;color:#fff;box-shadow:0 3px 8px rgba(150,70,60,.30)}
+
+  /* ---- 背面 ---- */
+  .back{transform:rotateY(180deg);display:flex;flex-direction:column}
+  .back::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--accent)}
+  .back-inner{flex:1;overflow-y:scroll;padding:18px 18px 14px}
+  .back-inner::-webkit-scrollbar{width:8px}
+  .back-inner::-webkit-scrollbar-track{background:#f7ece9;border-radius:4px}
+  .back-inner::-webkit-scrollbar-thumb{background:#d9aca6;border-radius:4px}
+  .back-inner::-webkit-scrollbar-thumb:hover{background:#d99a90}
+  .bhead{text-align:center;padding-bottom:10px;border-bottom:1px dashed #ecd7d2;margin-bottom:10px}
+  .bword{font-size:26px;font-weight:800;color:var(--accent2)}
+  .bipa{color:var(--accent);font-size:16px;margin-top:3px;font-family:"Segoe UI",Consolas,serif}
+  .row{margin:8px 0;font-size:15px;line-height:1.7}
+  .lab{
+    display:inline-block;min-width:48px;margin-right:8px;
+    font-size:13px;font-weight:700;color:#fff;text-align:center;
+    padding:1.5px 9px;border-radius:10px;vertical-align:2px;
+    background:var(--accent);
+  }
+  .lab.lab-note{background:#d19a3d}
+  .lab.lab-kind{background:#b98a80}
+  .lab.lab-cnt{background:#a08b85}
+  .val{color:var(--ink)}
+  .ph-word{
+    display:inline-block;margin:2px 6px 2px 0;padding:1px 9px;border-radius:10px;
+    background:rgba(239,83,80,.10);border:1px solid rgba(239,83,80,.35);
+    color:#a83a35;font-size:14.5px;font-weight:600;cursor:pointer;
+    transition:background .15s,transform .15s;user-select:none;
+  }
+  .ph-word:hover{background:rgba(239,83,80,.25);transform:translateY(-1px)}
+  .flipback{text-align:center;color:#b3a29d;font-size:12px;padding:7px 0 9px;border-top:1px dashed #ecd7d2;letter-spacing:1px}
+  .noresult{text-align:center;color:var(--sub);font-size:15px;padding:60px 0;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <header>
+      <h1>红火箭分级阅读自然拼读</h1>
+      <div class="subtitle">RED ROCKET READERS · 拼读卡片</div>
+    </header>
+    <div class="searchbar">
+      <div class="searchbox">
+        <span class="icon">🔍</span>
+        <input id="q" type="text" placeholder="模糊搜索拼读，如 oo / moon / /æ/ …" autocomplete="off">
+        <button class="clear" id="clear" title="清空">×</button>
+      </div>
+      <div class="sortbtns">
+        <button id="btnRandom" class="sbtn" title="点击随机打乱卡片顺序">🔀 随机排序</button>
+        <button id="btnAlpha" class="sbtn" title="按字母 A→Z 排序；再点一次恢复原始顺序">🔤 字母排序</button>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="noresult" id="noresult">没有找到匹配的拼读卡片 🐾</div>
+</div>
+
+<script>
+const WORDS = [{"name":"Pp /p/","letter":"Pp","ipa":"/p/","kind":"字母","examples":["pirate","pen","pig","pineapples","pants","hippos","happy"],"notes":["部分为常见词"],"count":7},{"name":"Qq /kw/","letter":"Qq","ipa":"/kw/","kind":"字母","examples":["queen","quick","quiz","quack"],"notes":["部分为常见词"],"count":4},{"name":"Ss /s/","letter":"Ss","ipa":"/s/","kind":"字母","examples":["sailor","sun","sock","strawberries","socks","sad"],"notes":["部分为常见词"],"count":6},{"name":"Ll /l/","letter":"Ll","ipa":"/l/","kind":"字母","examples":["lion","leg","leaf","little","lizard","hill","wall","bell","windmill","ball","small","tall"],"notes":["部分为常见词"],"count":12},{"name":"Ff /f/","letter":"Ff","ipa":"/f/","kind":"字母","examples":["farmer","fish","five","fence","giraffe","cliff","off","buffalo"],"notes":["部分为常见词"],"count":8},{"name":"Kk /k/","letter":"Kk","ipa":"/k/","kind":"字母","examples":["king","kite","kid","kangaroo","key","kites"],"notes":["部分为常见词"],"count":6},{"name":"Jj /dʒ/","letter":"Jj","ipa":"/dʒ/","kind":"字母","examples":["juggler","jam","jet","jacket","jungle"],"notes":["部分为常见词"],"count":5},{"name":"Dd /d/","letter":"Dd","ipa":"/d/","kind":"字母","examples":["dinosaur","dog","duck","drum","door"],"notes":["部分为常见词"],"count":5},{"name":"Aa /æ/","letter":"Aa","ipa":"/æ/","kind":"字母","examples":["apples","ant","bag","alligators","cat","apple"],"notes":["部分为常见词"],"count":6},{"name":"Oo /ɒ/","letter":"Oo","ipa":"/ɒ/","kind":"字母","examples":["oranges","box","dog","doll","pot"],"notes":["部分为常见词"],"count":5},{"name":"Bb /b/","letter":"Bb","ipa":"/b/","kind":"字母","examples":["bananas","bed","book","bath","bag","bears"],"notes":["部分为常见词"],"count":6},{"name":"Gg /g/","letter":"Gg","ipa":"/g/","kind":"字母","examples":["grapes","gate","goat","garden","guitar"],"notes":["部分为常见词"],"count":5},{"name":"Ww /w/","letter":"Ww","ipa":"/w/","kind":"字母","examples":["watermelons","window","water","walk","wing"],"notes":["部分为常见词"],"count":5},{"name":"Uu /ʌ/","letter":"Uu","ipa":"/ʌ/","kind":"字母","examples":["umbrella","up","under"],"notes":["部分为常见词"],"count":3},{"name":"oo /uː/","letter":"oo","ipa":"/uː/","kind":"字母","examples":["boots","moon","food","goose","roof"],"notes":["部分为常见词"],"count":5},{"name":"Zz /z/","letter":"Zz","ipa":"/z/","kind":"字母","examples":["zip","zoo","zero","zebra"],"notes":["部分为常见词"],"count":4},{"name":"Hh /h/","letter":"Hh","ipa":"/h/","kind":"字母","examples":["hat","hand","hot","hole","horns"],"notes":["部分为常见词"],"count":5},{"name":"Nn /n/","letter":"Nn","ipa":"/n/","kind":"字母","examples":["nest","net","nine","neck","no"],"notes":["部分为常见词"],"count":5},{"name":"Rr /r/","letter":"Rr","ipa":"/r/","kind":"字母","examples":["river","red","run","rabbit","rooster"],"notes":["部分为常见词"],"count":5},{"name":"Cc /k/","letter":"Cc","ipa":"/k/","kind":"字母","examples":["cave","cat","cup","crash","cow","calf"],"notes":["部分为常见词"],"count":6},{"name":"Ii /ɪ/","letter":"Ii","ipa":"/ɪ/","kind":"字母","examples":["singing","sit","big","insect","ink","pig"],"notes":["部分为常见词"],"count":6},{"name":"Tt /t/","letter":"Tt","ipa":"/t/","kind":"字母","examples":["trumpet","ten","top","troll","tiger","turtle","kitten","little","letter","lettuce"],"notes":["部分为常见词"],"count":10},{"name":"Vv /v/","letter":"Vv","ipa":"/v/","kind":"字母","examples":["violin","van","vest","vet","very","vegetables"],"notes":["部分为常见词"],"count":6},{"name":"Mm /m/","letter":"Mm","ipa":"/m/","kind":"字母","examples":["music","mum","map","middle","mouse","moon"],"notes":["部分为常见词"],"count":6},{"name":"wh /w/","letter":"wh","ipa":"/w/","kind":"字母","examples":["whistle","white","wheel","whiskers","whale"],"notes":["部分为常见词"],"count":5},{"name":"dge /dʒ/","letter":"dge","ipa":"/dʒ/","kind":"字母组合","examples":["bridge","fridge","edge","hedgehogs"],"notes":["部分为常见词"],"count":4},{"name":"sh /ʃ/","letter":"sh","ipa":"/ʃ/","kind":"字母","examples":["splash","fish","ship","shop","sheep"],"notes":["部分为常见词"],"count":5},{"name":"Aa /ɑː/","letter":"Aa","ipa":"/ɑː/","kind":"字母","examples":["arm","car","star"],"notes":["部分为常见词"],"count":3},{"name":"Ee /e/","letter":"Ee","ipa":"/e/","kind":"字母","examples":["leg","bed","pen","elephant","egg","red","ten"],"notes":["部分为常见词"],"count":7},{"name":"oo /ʊ/","letter":"oo","ipa":"/ʊ/","kind":"字母","examples":["foot","book","good","wolf","books","look"],"notes":["部分为常见词"],"count":6},{"name":"ee /iː/","letter":"ee","ipa":"/iː/","kind":"字母","examples":["teeth","see","green","tree","eel","bee"],"notes":["部分为常见词"],"count":6},{"name":"Xx /ks/","letter":"Xx","ipa":"/ks/","kind":"字母","examples":["x-rays","box","six"],"notes":["部分为常见词"],"count":3},{"name":"ar /ɑː/","letter":"ar","ipa":"/ɑː/","kind":"字母","examples":["farm","car","star","bark","park"],"notes":["部分为常见词"],"count":5},{"name":"Ii /aɪ/","letter":"Ii","ipa":"/aɪ/","kind":"字母","examples":["ice","bike","five","lion","island","iceberg"],"notes":["部分为常见词"],"count":6},{"name":"a_e /eɪ/","letter":"a_e","ipa":"/eɪ/","kind":"字母组合","examples":["cake","name","late","gate","game"],"notes":["部分为常见词"],"count":5},{"name":"ow /əʊ/","letter":"ow","ipa":"/əʊ/","kind":"字母","examples":["blow","snow","grow","throw","bowl"],"notes":["部分为常见词"],"count":5},{"name":"ea /iː/","letter":"ea","ipa":"/iː/","kind":"字母","examples":["eagle","sea","eat","beach","tea","team"],"notes":["部分为常见词"],"count":6},{"name":"i_e /aɪ/","letter":"i_e","ipa":"/aɪ/","kind":"字母组合","examples":["kite","bike","five","fire","nine"],"notes":["部分为常见词"],"count":5},{"name":"oa /əʊ/","letter":"oa","ipa":"/əʊ/","kind":"字母","examples":["boat","coat","goat","road"],"notes":["部分为常见词"],"count":4},{"name":"Yy /j/","letter":"Yy","ipa":"/j/","kind":"字母","examples":["yo-yo","yes","yellow"],"notes":["部分为常见词"],"count":3},{"name":"ou /aʊ/","letter":"ou","ipa":"/aʊ/","kind":"字母","examples":["house","mouse","out"],"notes":["部分为常见词"],"count":3},{"name":"th /θ/","letter":"th","ipa":"/θ/","kind":"字母","examples":["three","thin","bath","birthday","thunder"],"notes":["部分为常见词"],"count":5},{"name":"ea /ɪə/","letter":"ea","ipa":"/ɪə/","kind":"字母","examples":["ears","hear","near"],"notes":["部分为常见词"],"count":3},{"name":"短元音 e /e/","letter":"短元音 e","ipa":"/e/","kind":"字母组合","examples":["vet","pen","bed","eggs","nest","hen","elephants","ten"],"notes":["部分为常见词"],"count":8},{"name":"er /ə/","letter":"er","ipa":"/ə/","kind":"字母","examples":["builder","driver","keeper","spider","grasshopper","tiger","feathers","mother"],"notes":["部分为常见词"],"count":8},{"name":"短元音 a /æ/","letter":"短元音 a","ipa":"/æ/","kind":"字母组合","examples":["bat","crab","grass","ladybug","cat","bag","carrots"],"notes":["部分为常见词"],"count":7},{"name":"ow /aʊ/","letter":"ow","ipa":"/aʊ/","kind":"字母","examples":["cow","clown","how","down","town","tower","flower"],"notes":["部分为常见词"],"count":7},{"name":"ir /ɜː/","letter":"ir","ipa":"/ɜː/","kind":"字母","examples":["bird","girl","shirt"],"notes":["部分为常见词"],"count":3},{"name":"cl /kl/","letter":"cl","ipa":"/kl/","kind":"字母","examples":["clown","clock","clean","clapping","clap","claws"],"notes":["部分为常见词"],"count":6},{"name":"短元音 u /ʌ/","letter":"短元音 u","ipa":"/ʌ/","kind":"字母组合","examples":["duck","sun","cup","bus","truck","lunch"],"notes":["部分为常见词"],"count":6},{"name":"短元音 o /ɒ/","letter":"短元音 o","ipa":"/ɒ/","kind":"字母组合","examples":["crocodile","dog","box","frog","hop"],"notes":["部分为常见词"],"count":5},{"name":"or /ɔː/","letter":"or","ipa":"/ɔː/","kind":"字母","examples":["horse","short","sport","morning","fork"],"notes":["部分为常见词"],"count":5},{"name":"词尾 -s","letter":"词尾 -s","ipa":"","kind":"字母组合","examples":["cats /s/","dogs /z/","horses /ɪz/","kites /s/","books /s/","games /z/","boys /z/","girls /z/","ducks /s/"],"notes":["复数的三种读音"],"count":9},{"name":"pl /pl/","letter":"pl","ipa":"/pl/","kind":"字母","examples":["playground","plane","plus","play","please"],"notes":["部分为常见词"],"count":5},{"name":"短元音 i /ɪ/","letter":"短元音 i","ipa":"/ɪ/","kind":"字母组合","examples":["fish","spider","pig","six","big","insect"],"notes":["部分为常见词"],"count":6},{"name":"oi /ɔɪ/","letter":"oi","ipa":"/ɔɪ/","kind":"字母","examples":["noise","boy","coin","noisy","toy","coins","point"],"notes":["部分为常见词"],"count":7},{"name":"tr /tr/","letter":"tr","ipa":"/tr/","kind":"字母","examples":["truck","train","tree","trumpet"],"notes":["部分为常见词"],"count":4},{"name":"sw /sw/","letter":"sw","ipa":"/sw/","kind":"字母","examples":["swan","swim","sweet","swimming","swing","sweater"],"notes":["部分为常见词"],"count":6},{"name":"or /ɜː/","letter":"or","ipa":"/ɜː/","kind":"字母","examples":["work","word","world"],"notes":["部分为常见词","部分为常见词：word、work"],"count":3},{"name":"sp /sp/","letter":"sp","ipa":"/sp/","kind":"字母","examples":["spider","spoon","spot","wasp","spots"],"notes":["部分为常见词"],"count":5},{"name":"fr /fr/","letter":"fr","ipa":"/fr/","kind":"字母","examples":["frog","friend","fruit","frying"],"notes":["部分为常见词"],"count":4},{"name":"sk /sk/","letter":"sk","ipa":"/sk/","kind":"字母","examples":["skip","skate","sky","skateboarding","skiing","skirt","skateboard"],"notes":["部分为常见词"],"count":7},{"name":"ur /ɜː/","letter":"ur","ipa":"/ɜː/","kind":"字母","examples":["purr","nurse","turn","turtle","turtles"],"notes":["部分为常见词"],"count":5},{"name":"fl /fl/","letter":"fl","ipa":"/fl/","kind":"字母","examples":["flower","flag","fly","flying","floor"],"notes":["部分为常见词"],"count":5},{"name":"ph /f/","letter":"ph","ipa":"/f/","kind":"字母","examples":["dolphin","phone","photo","elephant"],"notes":["部分为常见词"],"count":4},{"name":"ng /ŋ/","letter":"ng","ipa":"/ŋ/","kind":"字母","examples":["penguin","sing","long","climbing","sitting","swimming","running","barking"],"notes":["部分为常见词"],"count":8},{"name":"cr 辅音连缀","letter":"cr 辅音连缀","ipa":"","kind":"字母组合","examples":["crab","cry","cream"],"notes":["部分为常见词"],"count":3},{"name":"z /z/","letter":"z","ipa":"/z/","kind":"字母","examples":["zebra","zoo","zip","zero","lizard"],"notes":["部分为常见词"],"count":5},{"name":"w /w/","letter":"w","ipa":"/w/","kind":"字母","examples":["worm","water","wind","wolves"],"notes":["部分为常见词"],"count":4},{"name":"fl 辅音连缀","letter":"fl 辅音连缀","ipa":"","kind":"字母组合","examples":["butterfly","flower","fly","flowers","flag"],"notes":["部分为常见词"],"count":5},{"name":"ai /eɪ/","letter":"ai","ipa":"/eɪ/","kind":"字母","examples":["rain","train","wait","tail"],"notes":["部分为常见词"],"count":4},{"name":"pl 辅音连缀","letter":"pl 辅音连缀","ipa":"","kind":"字母组合","examples":["apples","plane","play","please","planets"],"notes":["部分为常见词"],"count":5},{"name":"y /j/","letter":"y","ipa":"/j/","kind":"字母","examples":["yum","yes","yellow","yak","yoghurt"],"notes":["部分为常见词"],"count":5},{"name":"ck /k/","letter":"ck","ipa":"/k/","kind":"字母","examples":["crack","duck","black","rocket","kick","sock"],"notes":["部分为常见词"],"count":6},{"name":"st 辅音连缀","letter":"st 辅音连缀","ipa":"","kind":"字母组合","examples":["nest","star","stop"],"notes":["部分为常见词"],"count":3},{"name":"k /k/","letter":"k","ipa":"/k/","kind":"字母","examples":["kite","key","kid"],"notes":["部分为常见词"],"count":3},{"name":"j /dʒ/","letter":"j","ipa":"/dʒ/","kind":"字母","examples":["jump","jam","juice","juggle"],"notes":["部分为常见词"],"count":4},{"name":"cl 辅音连缀","letter":"cl 辅音连缀","ipa":"","kind":"字母组合","examples":["climb","clean","clock"],"notes":["部分为常见词"],"count":3},{"name":"sw 辅音连缀","letter":"sw 辅音连缀","ipa":"","kind":"字母组合","examples":["swim","swing","sweet"],"notes":["部分为常见词"],"count":3},{"name":"mp /mp/","letter":"mp","ipa":"/mp/","kind":"字母","examples":["jump","lamp","camp","pumpkins"],"notes":["部分为常见词"],"count":4},{"name":"v /v/","letter":"v","ipa":"/v/","kind":"字母","examples":["van","very","visit","violin"],"notes":["部分为常见词"],"count":4},{"name":"ch /k/","letter":"ch","ipa":"/k/","kind":"字母","examples":["helicopter","school","Christmas"],"notes":["部分为常见词"],"count":3},{"name":"o_e /əʊ/","letter":"o_e","ipa":"/əʊ/","kind":"字母组合","examples":["telescope","nose","home","rope","close"],"notes":["部分为常见词"],"count":5},{"name":"ear /ɜː/","letter":"ear","ipa":"/ɜː/","kind":"字母组合","examples":["earth","learn","early"],"notes":["部分为常见词"],"count":3},{"name":"au /ɔː/","letter":"au","ipa":"/ɔː/","kind":"字母","examples":["astronaut","autumn","August"],"notes":["部分为常见词"],"count":3},{"name":"i /aɪ/","letter":"i","ipa":"/aɪ/","kind":"字母","examples":["tiger","dinosaur","bike","lion","spider"],"notes":["部分为常见词"],"count":5},{"name":"x /ks/","letter":"x","ipa":"/ks/","kind":"字母","examples":["fox","box","six","lunchbox"],"notes":["部分为常见词"],"count":4},{"name":"gr 辅音连缀","letter":"gr 辅音连缀","ipa":"","kind":"字母组合","examples":["gorillas","green","grass","grasshopper"],"notes":["部分为常见词"],"count":4},{"name":"lf /lf/","letter":"lf","ipa":"/lf/","kind":"字母","examples":["wolf","self","shelf"],"notes":["部分为常见词"],"count":3},{"name":"sk 辅音连缀","letter":"sk 辅音连缀","ipa":"","kind":"字母组合","examples":["skateboard","skis","sky"],"notes":["部分为常见词"],"count":3},{"name":"sc 辅音连缀","letter":"sc 辅音连缀","ipa":"","kind":"字母组合","examples":["scooter","school","score"],"notes":["部分为常见词"],"count":3},{"name":"y /aɪ/","letter":"y","ipa":"/aɪ/","kind":"字母","examples":["fly","sky","my","xylophone"],"notes":["部分为常见词"],"count":4},{"name":"dr 辅音连缀","letter":"dr 辅音连缀","ipa":"","kind":"字母组合","examples":["dragonfly","dress","drink","drums"],"notes":["部分为常见词"],"count":4},{"name":"u_e /uː/","letter":"u_e","ipa":"/uː/","kind":"字母组合","examples":["flute","June","rule","use","tube"],"notes":["部分为常见词"],"count":5},{"name":"o /ʌ/","letter":"o","ipa":"/ʌ/","kind":"字母","examples":["one","son","love","some","come","mother","money"],"notes":["部分为常见词"],"count":7},{"name":"eigh /eɪ/","letter":"eigh","ipa":"/eɪ/","kind":"字母组合","examples":["eight","weigh","neighbour"],"notes":["部分为常见词"],"count":3},{"name":"our /ɔː/","letter":"our","ipa":"/ɔː/","kind":"字母组合","examples":["four","your","pour"],"notes":["部分为常见词"],"count":3},{"name":"-ing /ɪŋ/","letter":"-ing","ipa":"/ɪŋ/","kind":"字母组合","examples":["running","biking","surfing","racing","going","singing","swimming"],"notes":["部分为常见词"],"count":7},{"name":"a /æ/","letter":"a","ipa":"/æ/","kind":"字母","examples":["am","cat","bag","can","man"],"notes":["部分为常见词"],"count":5},{"name":"i /ɪ/","letter":"i","ipa":"/ɪ/","kind":"字母","examples":["big","fish","pig","hit","it","sit"],"notes":["部分为常见词"],"count":6},{"name":"ear /eə/","letter":"ear","ipa":"/eə/","kind":"字母组合","examples":["bear","pear","wear"],"notes":["部分为常见词"],"count":3},{"name":"-le /l/","letter":"-le","ipa":"/l/","kind":"字母组合","examples":["crocodile","turtle","apple"],"notes":["部分为常见词"],"count":3},{"name":"st /st/","letter":"st","ipa":"/st/","kind":"字母","examples":["steps","star","stop","stove","sticks"],"notes":["部分为常见词"],"count":5},{"name":"o /ɒ/","letter":"o","ipa":"/ɒ/","kind":"字母","examples":["hop","dog","box","lot","top","dot"],"notes":["部分为常见词"],"count":6},{"name":"ch /tʃ/","letter":"ch","ipa":"/tʃ/","kind":"字母","examples":["children","chair","cheese","lunch"],"notes":["部分为常见词"],"count":4},{"name":"-pp- /p/","letter":"-pp-","ipa":"/p/","kind":"字母组合","examples":["hoppity","happy","apple"],"notes":["部分为常见词"],"count":3},{"name":"-s /s/","letter":"-s","ipa":"/s/","kind":"字母组合","examples":["rabbits","penguins","cats"],"notes":["部分为常见词"],"count":3},{"name":"all /ɔːl/","letter":"all","ipa":"/ɔːl/","kind":"字母组合","examples":["balls","wall","tall","ball","all","always"],"notes":["部分为常见词"],"count":6},{"name":"tch /tʃ/","letter":"tch","ipa":"/tʃ/","kind":"字母组合","examples":["catch","watch","match","scratch"],"notes":["部分为常见词"],"count":4},{"name":"c /s/","letter":"c","ipa":"/s/","kind":"字母","examples":["police","city","ice"],"notes":["部分为常见词"],"count":3},{"name":"-ng /ŋ/","letter":"-ng","ipa":"/ŋ/","kind":"字母组合","examples":["sing","king","ring","sting"],"notes":["部分为常见词"],"count":4},{"name":"dr /dr/","letter":"dr","ipa":"/dr/","kind":"字母","examples":["drink","dress","drum","drums","draw","dry"],"notes":["部分为常见词"],"count":6},{"name":"mb /m/","letter":"mb","ipa":"/m/","kind":"字母","examples":["climb","lamb","comb"],"notes":["部分为常见词"],"count":3},{"name":"alk /ɔːk/","letter":"alk","ipa":"/ɔːk/","kind":"字母组合","examples":["talk","walk","chalk"],"notes":["部分为常见词"],"count":3},{"name":"ay /eɪ/","letter":"ay","ipa":"/eɪ/","kind":"字母","examples":["tray","day","play","say"],"notes":["部分为常见词"],"count":4},{"name":"our /aʊə/","letter":"our","ipa":"/aʊə/","kind":"字母组合","examples":["flour","hour","our"],"notes":["部分为常见词"],"count":3},{"name":"al /ɔːl/","letter":"al","ipa":"/ɔːl/","kind":"字母","examples":["salt","ball","talk"],"notes":["部分为常见词"],"count":3},{"name":"sc /sk/","letter":"sc","ipa":"/sk/","kind":"字母","examples":["scones","school","scarf","scooter"],"notes":["部分为常见词"],"count":4},{"name":"lk /k/","letter":"lk","ipa":"/k/","kind":"字母","examples":["milk","talk","walk"],"notes":["部分为常见词"],"count":3},{"name":"gh（不发音）","letter":"gh（不发音）","ipa":"","kind":"字母组合","examples":["lighthouse","light","night"],"notes":["部分为常见词"],"count":3},{"name":"oy /ɔɪ/","letter":"oy","ipa":"/ɔɪ/","kind":"字母","examples":["joy","boy","toy","pointing"],"notes":["部分为常见词"],"count":4},{"name":"ear /ɪə/","letter":"ear","ipa":"/ɪə/","kind":"字母组合","examples":["hear","ear","near","ears"],"notes":["部分为常见词"],"count":4},{"name":"gr /gr/","letter":"gr","ipa":"/gr/","kind":"字母","examples":["grunt","green","grass","ground","growing"],"notes":["部分为常见词"],"count":5},{"name":"-s /z/","letter":"-s","ipa":"/z/","kind":"字母组合","examples":["dogs","pigs","sirens"],"notes":[],"count":3},{"name":"词尾 y /i/","letter":"词尾 y","ipa":"/i/","kind":"字母组合","examples":["merry","happy","library","sticky","windy"],"notes":["部分为常见词"],"count":5},{"name":"ar /ə/","letter":"ar","ipa":"/ə/","kind":"字母","examples":["caterpillars","sugar"],"notes":["部分为常见词"],"count":2},{"name":"ey /i/","letter":"ey","ipa":"/i/","kind":"字母","examples":["donkeys","monkeys","donkey","monkey"],"notes":["部分为常见词"],"count":4},{"name":"词尾 -s /z/","letter":"词尾 -s","ipa":"/z/","kind":"字母组合","examples":["snails","turtles","helicopters","escalators","dogs","pigs"],"notes":[],"count":6},{"name":"ui /uː/","letter":"ui","ipa":"/uː/","kind":"字母","examples":["juice","fruit","suit"],"notes":["juice、fruit 为正文词"],"count":3},{"name":"cr /kr/","letter":"cr","ipa":"/kr/","kind":"字母","examples":["crabs","crocodile","cry","crocodiles","crab"],"notes":["部分为常见词"],"count":5},{"name":"bl /bl/","letter":"bl","ipa":"/bl/","kind":"字母","examples":["blindfold","blue","blanket","black","blow"],"notes":["部分为常见词"],"count":5},{"name":"词尾 -es /z/","letter":"词尾 -es","ipa":"/z/","kind":"字母组合","examples":["goes"],"notes":[],"count":1},{"name":"oo /ɔː/","letter":"oo","ipa":"/ɔː/","kind":"字母","examples":["door","floor"],"notes":["部分为常见词","部分为常见词：book、look"],"count":2},{"name":"th /ð/","letter":"th","ipa":"/ð/","kind":"字母","examples":["this","that","the","mother","brother"],"notes":["部分为常见词"],"count":5},{"name":"c /k/","letter":"c","ipa":"/k/","kind":"字母","examples":["can","cage","candle","cat","cup","come"],"notes":["部分为常见词"],"count":6},{"name":"nd /nd/","letter":"nd","ipa":"/nd/","kind":"字母","examples":["wind","hand","hands","sand"],"notes":["部分为常见词"],"count":4},{"name":"词尾 -es /ɪz/","letter":"词尾 -es","ipa":"/ɪz/","kind":"字母组合","examples":["tomatoes"],"notes":[],"count":1},{"name":"词尾 -ing","letter":"词尾 -ing","ipa":"","kind":"字母组合","examples":["fishing","ticking","sleeping","jumping","collecting","reading"],"notes":["部分为常见词"],"count":6},{"name":"o /əʊ/","letter":"o","ipa":"/əʊ/","kind":"字母","examples":["cold","old","go","home"],"notes":["部分为常见词"],"count":4},{"name":"sl /sl/","letter":"sl","ipa":"/sl/","kind":"字母","examples":["slow","sleep","sliding","slippers"],"notes":["部分为常见词"],"count":4},{"name":"y /aɪ/ 词尾","letter":"y /aɪ/ 词尾","ipa":"","kind":"字母组合","examples":["dry","my"],"notes":["部分为常见词"],"count":2},{"name":"词尾 s /z/","letter":"词尾 s","ipa":"/z/","kind":"字母组合","examples":["feels","plays","reads","friends","games","flowers","pigs","paints"],"notes":["部分为常见词"],"count":8},{"name":"e /e/","letter":"e","ipa":"/e/","kind":"字母","examples":["web","pen","red","hen","ten","friends"],"notes":["部分为常见词"],"count":6},{"name":"u /ʌ/","letter":"u","ipa":"/ʌ/","kind":"字母","examples":["mud","sun","cup","fun","bus","trumpet","drum","truck"],"notes":["部分为常见词"],"count":8},{"name":"qu /kw/","letter":"qu","ipa":"/kw/","kind":"字母","examples":["quiet","queen","quick","squirrel","quietly"],"notes":["部分为常见词"],"count":5},{"name":"sn /sn/","letter":"sn","ipa":"/sn/","kind":"字母","examples":["snail","snake","snow","snakes","snap"],"notes":["部分为常见词"],"count":5},{"name":"g /dʒ/","letter":"g","ipa":"/dʒ/","kind":"字母","examples":["giraffe","giant","orange","gym"],"notes":["部分为常见词"],"count":4},{"name":"sm /sm/","letter":"sm","ipa":"/sm/","kind":"字母","examples":["smile","small","smell"],"notes":["部分为常见词"],"count":3},{"name":"a /ɔː/","letter":"a","ipa":"/ɔː/","kind":"字母","examples":["ball","tall","wall"],"notes":["部分为常见词"],"count":3},{"name":"词尾 ey /i/","letter":"词尾 ey","ipa":"/i/","kind":"字母组合","examples":["monkey","donkey","honey"],"notes":["部分为常见词"],"count":3},{"name":"词尾 ing /ɪŋ/","letter":"词尾 ing","ipa":"/ɪŋ/","kind":"字母组合","examples":["going","looking","playing"],"notes":["部分为常见词"],"count":3},{"name":"ou /uː/","letter":"ou","ipa":"/uː/","kind":"字母","examples":["soup","group","you"],"notes":["部分为常见词"],"count":3},{"name":"f /f/","letter":"f","ipa":"/f/","kind":"字母","examples":["fire","fish","fan","frog"],"notes":["部分为常见词"],"count":4},{"name":"l /l/","letter":"l","ipa":"/l/","kind":"字母","examples":["little","lizard","lion"],"notes":["部分为常见词"],"count":3},{"name":"scr /skr/","letter":"scr","ipa":"/skr/","kind":"字母组合","examples":["scratching","scream","screen","scratch"],"notes":["部分为常见词"],"count":4},{"name":"ing /ɪŋ/","letter":"ing","ipa":"/ɪŋ/","kind":"字母组合","examples":["lifting","waving","clapping","sailing","going"],"notes":["词尾变化","部分为常见词"],"count":5},{"name":"nt /nt/","letter":"nt","ipa":"/nt/","kind":"字母","examples":["mountains","went","ant"],"notes":["部分为常见词"],"count":3},{"name":"ai /e/","letter":"ai","ipa":"/e/","kind":"字母","examples":["said","says"],"notes":["特殊读音"],"count":2},{"name":"y /i/","letter":"y","ipa":"/i/","kind":"字母","examples":["lady","happy","baby","noisy","prickly"],"notes":["部分为常见词"],"count":5},{"name":"str /str/","letter":"str","ipa":"/str/","kind":"字母组合","examples":["stripes","street","strong","stream","string"],"notes":["部分为常见词"],"count":5},{"name":"igh /aɪ/","letter":"igh","ipa":"/aɪ/","kind":"字母组合","examples":["high","light","night"],"notes":["部分为常见词"],"count":3},{"name":"br /br/","letter":"br","ipa":"/br/","kind":"字母","examples":["brushes","bread","brown","brothers","bridge"],"notes":["部分为常见词"],"count":5},{"name":"u /ʊ/","letter":"u","ipa":"/ʊ/","kind":"字母","examples":["put","push","pull"],"notes":["部分为常见词"],"count":3},{"name":"gl /gl/","letter":"gl","ipa":"/gl/","kind":"字母","examples":["gloves","glue","glass","glacier"],"notes":["部分为常见词"],"count":4},{"name":"ft /ft/","letter":"ft","ipa":"/ft/","kind":"字母","examples":["lift","gift","soft"],"notes":["部分为常见词"],"count":3},{"name":"air /eə/","letter":"air","ipa":"/eə/","kind":"字母组合","examples":["pair","chair","hair"],"notes":["部分为常见词"],"count":3},{"name":"词尾 s","letter":"词尾 s","ipa":"","kind":"字母组合","examples":["cows","dogs","bananas","wheels","trains","rollerblades","books","balls"],"notes":[],"count":8},{"name":"第三人称单数加 s","letter":"第三人称单数加 s","ipa":"","kind":"字母组合","examples":["floats","looks","runs"],"notes":["部分为常见词"],"count":3},{"name":"词尾 es","letter":"词尾 es","ipa":"","kind":"字母组合","examples":["goes","boxes","watches","oranges"],"notes":["部分为常见词"],"count":4},{"name":"双写加 ing","letter":"双写加 ing","ipa":"","kind":"字母组合","examples":["digging","buzzing","running"],"notes":["部分为常见词"],"count":3},{"name":"ie /aɪ/","letter":"ie","ipa":"/aɪ/","kind":"字母","examples":["pie","tie","lie"],"notes":["部分为常见词"],"count":3},{"name":"动词加 ing","letter":"动词加 ing","ipa":"","kind":"字母组合","examples":["painting","racing","eating"],"notes":["部分为常见词"],"count":3},{"name":"词尾 -le","letter":"词尾 -le","ipa":"","kind":"字母组合","examples":["little","apple","jungle"],"notes":["部分为常见词"],"count":3},{"name":"g /g/","letter":"g","ipa":"/g/","kind":"字母","examples":["gorillas","big"],"notes":[],"count":2},{"name":"t /t/","letter":"t","ipa":"/t/","kind":"字母","examples":["turtles","tigers"],"notes":[],"count":2},{"name":"词尾 -er /ə/","letter":"词尾 -er","ipa":"/ə/","kind":"字母组合","examples":["swimmer","worker","higher","faster","slippers","teacher"],"notes":["部分为常见词"],"count":6},{"name":"ea /e/","letter":"ea","ipa":"/e/","kind":"字母","examples":["heavy","feather","bread","head"],"notes":["部分为常见词"],"count":4},{"name":"词尾 -est /ɪst/","letter":"词尾 -est","ipa":"/ɪst/","kind":"字母组合","examples":["highest","fastest"],"notes":[],"count":2},{"name":"oe /uː/","letter":"oe","ipa":"/uː/","kind":"字母","examples":["shoes","canoe"],"notes":["部分为常见词"],"count":2},{"name":"sq /skw/","letter":"sq","ipa":"/skw/","kind":"字母","examples":["squirrels","squid"],"notes":["部分为常见词"],"count":2},{"name":"ue /uː/","letter":"ue","ipa":"/uː/","kind":"字母","examples":["blue","glue"],"notes":["部分为常见词"],"count":2},{"name":"ew /uː/","letter":"ew","ipa":"/uː/","kind":"字母","examples":["blew","new","few","flew","grew"],"notes":["部分为常见词"],"count":5},{"name":"thr /θr/","letter":"thr","ipa":"/θr/","kind":"字母组合","examples":["through","three"],"notes":["部分为常见词"],"count":2},{"name":"tw /tw/","letter":"tw","ipa":"/tw/","kind":"字母","examples":["twins","twelve"],"notes":["部分为常见词"],"count":2},{"name":"oor /ɔː/","letter":"oor","ipa":"/ɔː/","kind":"字母组合","examples":["door","floor"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -s 复数","letter":"词尾 -s 复数","ipa":"","kind":"字母组合","examples":["stripes","horns","spots","homes","houses","machines"],"notes":[],"count":6},{"name":"词尾 -s 三单","letter":"词尾 -s 三单","ipa":"","kind":"字母组合","examples":["makes","runs","swings"],"notes":[],"count":3},{"name":"ou /ʌ/","letter":"ou","ipa":"/ʌ/","kind":"字母","examples":["young","country"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -er 比较级","letter":"词尾 -er 比较级","ipa":"","kind":"字母组合","examples":["older","younger"],"notes":[],"count":2},{"name":"y 结尾 /aɪ/","letter":"y 结尾","ipa":"/aɪ/","kind":"字母组合","examples":["fly"],"notes":["部分为常见词：my、sky"],"count":1},{"name":"短元音 a","letter":"短元音 a","ipa":"","kind":"字母组合","examples":["grass","factory","cat","fast","sand","crab"],"notes":[],"count":6},{"name":"词尾 -es","letter":"词尾 -es","ipa":"","kind":"字母组合","examples":["goes"],"notes":["动词三单形式，go 加 es"],"count":1},{"name":"短元音 e","letter":"短元音 e","ipa":"","kind":"字母组合","examples":["red","eggs","ten","elbow"],"notes":[],"count":4},{"name":"短元音 i","letter":"短元音 i","ipa":"","kind":"字母组合","examples":["six","insect","big","swim"],"notes":["部分为常见词：pig、sit"],"count":4},{"name":"短元音 o","letter":"短元音 o","ipa":"","kind":"字母组合","examples":["hot","top"],"notes":[],"count":2},{"name":"短元音 u","letter":"短元音 u","ipa":"","kind":"字母组合","examples":["fun","run"],"notes":[],"count":2},{"name":"all /ɔː/","letter":"all","ipa":"/ɔː/","kind":"字母组合","examples":["ball","call","all","tall"],"notes":["部分为常见词：small、tall","部分为常见词"],"count":4},{"name":"al /ɔː/","letter":"al","ipa":"/ɔː/","kind":"字母","examples":["walk","small","tall"],"notes":["部分为常见词：talk、chalk","部分为常见词"],"count":3},{"name":"oa /ɔː/","letter":"oa","ipa":"/ɔː/","kind":"字母","examples":["surfboard","skateboard"],"notes":["部分为常见词"],"count":2},{"name":"-ed","letter":"-ed","ipa":"","kind":"字母组合","examples":["jumped","looked","zoomed","sailed","smiled","walked","asked"],"notes":["部分为常见词"],"count":7},{"name":"alk /ɔː/","letter":"alk","ipa":"/ɔː/","kind":"字母组合","examples":["walk","talk"],"notes":["部分为常见词"],"count":2},{"name":"-er /ə/","letter":"-er","ipa":"/ə/","kind":"字母组合","examples":["spider","grasshopper"],"notes":[],"count":2},{"name":"-ing","letter":"-ing","ipa":"","kind":"字母组合","examples":["wearing","looking","feeding","sliding","jumping","flying","swimming"],"notes":[],"count":7},{"name":"-le","letter":"-le","ipa":"","kind":"字母组合","examples":["little","apple"],"notes":["部分为常见词"],"count":2},{"name":"ie /iː/","letter":"ie","ipa":"/iː/","kind":"字母","examples":["piece","thief"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -s（三单）","letter":"词尾 -s（三单）","ipa":"","kind":"字母组合","examples":["likes","plays","goes","comes","gets","grows","takes"],"notes":[],"count":7},{"name":"词尾 -s/-es","letter":"词尾 -s/-es","ipa":"","kind":"字母组合","examples":["grapes","oranges"],"notes":[],"count":2},{"name":"词尾 -ed","letter":"词尾 -ed","ipa":"","kind":"字母组合","examples":["wiggled","showed","shouted","pulled","looked","rained"],"notes":[],"count":6},{"name":"ur /ə/","letter":"ur","ipa":"/ə/","kind":"字母","examples":["turtle","turn"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -s（复数）","letter":"词尾 -s（复数）","ipa":"","kind":"字母组合","examples":["builders","doctors","pilots","lions","tigers","frogs","diggers","trucks","cars"],"notes":[],"count":9},{"name":"词尾 -s（三单与复数）","letter":"词尾 -s（三单与复数）","ipa":"","kind":"字母组合","examples":["reads","puts","copies"],"notes":[],"count":3},{"name":"词尾 -ing（双写末尾辅音）","letter":"词尾 -ing（双写末尾辅音）","ipa":"","kind":"字母组合","examples":["sitting","running"],"notes":[],"count":2},{"name":"ts /ts/","letter":"ts","ipa":"/ts/","kind":"字母","examples":["rabbits","rats","plants"],"notes":[],"count":3},{"name":"nk /ŋk/","letter":"nk","ipa":"/ŋk/","kind":"字母","examples":["drink","donkeys","trunk"],"notes":[],"count":3},{"name":"词尾 -s /s/ /z/","letter":"词尾 -s /s/","ipa":"/z/","kind":"字母组合","examples":["logs","things","messages","ships","stairs","horns","eggs","butterflies","wings"],"notes":[],"count":9},{"name":"gr /ɡr/","letter":"gr","ipa":"/ɡr/","kind":"字母","examples":["grow","green"],"notes":["部分为常见词"],"count":2},{"name":"u_e /juː/","letter":"u_e","ipa":"/juː/","kind":"字母组合","examples":["use","cute"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -y /ɪ/","letter":"词尾 -y","ipa":"/ɪ/","kind":"字母组合","examples":["hungry","dirty","sleepy"],"notes":[],"count":3},{"name":"词尾 -ing /ɪŋ/","letter":"词尾 -ing","ipa":"/ɪŋ/","kind":"字母组合","examples":["hiding","sticking"],"notes":[],"count":2},{"name":"sw 连缀 /sw/","letter":"sw 连缀","ipa":"/sw/","kind":"字母组合","examples":["swing","swim"],"notes":["部分为常见词"],"count":2},{"name":"bl 连缀 /bl/","letter":"bl 连缀","ipa":"/bl/","kind":"字母组合","examples":["blow","blue"],"notes":["部分为常见词"],"count":2},{"name":"-ed /d/","letter":"-ed","ipa":"/d/","kind":"字母组合","examples":["lived","loved","played","danced","pulled","tied"],"notes":["部分为常见词"],"count":6},{"name":"aw /ɔː/","letter":"aw","ipa":"/ɔː/","kind":"字母","examples":["saw","draw"],"notes":["部分为常见词"],"count":2},{"name":"kn /n/","letter":"kn","ipa":"/n/","kind":"字母","examples":["knot","know"],"notes":["部分为常见词"],"count":2},{"name":"dr 连缀 /dr/","letter":"dr 连缀","ipa":"/dr/","kind":"字母组合","examples":["drink","dress"],"notes":["部分为常见词"],"count":2},{"name":"are/air /eə/","letter":"are/air","ipa":"/eə/","kind":"字母组合","examples":["scared","hair"],"notes":[],"count":2},{"name":"-ed /t/","letter":"-ed","ipa":"/t/","kind":"字母组合","examples":["looked","helped","popped"],"notes":[],"count":3},{"name":"-ed /ɪd/","letter":"-ed","ipa":"/ɪd/","kind":"字母组合","examples":["waited","wanted"],"notes":["部分为常见词"],"count":2},{"name":"ight /aɪt/","letter":"ight","ipa":"/aɪt/","kind":"字母组合","examples":["night","light"],"notes":[],"count":2},{"name":"辅音连缀 cr /kr/","letter":"辅音连缀 cr","ipa":"/kr/","kind":"字母组合","examples":["craters","crashed；sp /sp/：space","spaceships"],"notes":[],"count":3}];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+function buildCard(w){
+  const exHtml = w.examples.map(e=>`<span class="ph-word" data-say="${esc(e)}">${esc(e)}</span>`).join("");
+  const noteHtml = w.notes.length ? `<div class="row"><span class="lab lab-note">备注</span><span class="val">${esc(w.notes.join("；"))}</span></div>` : "";
+  const lc = w.letter.length > 4 ? "letter long" : (w.letter.length > 2 ? "letter mid" : "letter");
+  return `
+    <div class="card">
+      <div class="face front">
+        <div class="ring"><div class="${lc}">${esc(w.letter)}</div><div class="ipa-in">${esc(w.ipa)}</div></div>
+        <div class="kind">${esc(w.kind)} · ${w.count} 个例词</div>
+        <div class="play" data-word="${esc(w.examples.slice(0,3).join(", "))}"><span class="spk">🔊</span>例词发音</div>
+        <div class="memo" data-word="${esc(w.name)}">
+          <span class="m" data-m="know">会</span>
+          <span class="m" data-m="half">半熟</span>
+          <span class="m" data-m="forget">忘了</span>
+        </div>
+        <div class="hint">— 点击卡片翻面 —</div>
+      </div>
+      <div class="face back">
+        <div class="back-inner">
+          <div class="bhead">
+            <div class="bword">${esc(w.name)}</div>
+            <div class="bipa">${esc(w.kind)}&nbsp;&nbsp;${esc(w.ipa)}</div>
+          </div>
+          <div class="row"><span class="lab">例词</span><span class="val">${exHtml}</span></div>
+          ${noteHtml}
+          <div class="row"><span class="lab lab-cnt">课文</span><span class="val">在红火箭课文中出现，共 ${w.count} 个例词</span></div>
+        </div>
+        <div class="flipback">— 点击返回 —</div>
+      </div>
+    </div>`;
+}
+
+/* 懒加载 */
+const grid=document.getElementById("grid");
+const scenes=WORDS.map((w,i)=>{
+  const s=document.createElement("div");
+  s.className="scene";
+  s.dataset.idx=i;
+  s.dataset.key=w.name+"|"+w.ipa+"|"+w.examples.join(" ")+"|"+w.notes.join(" ");
+  return s;
+});
+function fillScene(s){
+  if(s.dataset.filled) return;
+  s.dataset.filled="1";
+  s.innerHTML=buildCard(WORDS[+s.dataset.idx]);
+  applyMemo(WORDS[+s.dataset.idx].name,s);
+}
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ fillScene(e.target); io.unobserve(e.target); }
+  });
+},{rootMargin:"900px 0px"});
+scenes.forEach(s=>io.observe(s));
+
+/* JS 瀑布流 */
+let cols=[];
+let order=WORDS.map((_,i)=>i);
+let sortMode="orig";
+function colCount(){
+  const w=window.innerWidth;
+  return w<=640?1:(w<=980?2:3);
+}
+function distribute(){
+  const n=colCount();
+  if(n===cols.length) return;
+  grid.innerHTML="";
+  cols=[];
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div");
+    c.className="col";
+    grid.appendChild(c); cols.push(c);
+  }
+  order.forEach((idx,i)=>cols[i%n].appendChild(scenes[idx]));
+}
+
+/* 排序 */
+const btnRandom=document.getElementById("btnRandom");
+const btnAlpha=document.getElementById("btnAlpha");
+function refreshView(){
+  btnRandom.classList.toggle("active",sortMode==="rand");
+  btnAlpha.classList.toggle("active",sortMode==="alpha");
+  cols.forEach(c=>c.innerHTML="");
+  const n=colCount();
+  order.forEach((idx,i)=>cols[i%n].appendChild(scenes[idx]));
+  update();
+}
+btnRandom.addEventListener("click",()=>{
+  order=WORDS.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  sortMode="rand"; refreshView();
+});
+btnAlpha.addEventListener("click",()=>{
+  if(sortMode==="alpha"){
+    order=WORDS.map((_,i)=>i); sortMode="orig";
+  }else{
+    order=WORDS.map((_,i)=>i)
+      .sort((a,b)=>WORDS[a].letter.localeCompare(WORDS[b].letter,undefined,{sensitivity:"base"}));
+    sortMode="alpha";
+  }
+  refreshView();
+});
+
+/* 翻转 + 发音 + 记忆度 */
+grid.addEventListener("click",e=>{
+  const pw=e.target.closest(".ph-word");
+  if(pw){ speak(pw.dataset.say, null); return; }          /* 背面例词点击发音，不翻面 */
+  const play=e.target.closest(".play");
+  if(play){ speak(play.dataset.word,play); return; }
+  const mb=e.target.closest(".m");
+  if(mb){ setMemo(mb.parentElement.dataset.word, mb.dataset.m); return; }
+  const card=e.target.closest(".card");
+  if(card) card.classList.toggle("flipped");
+});
+
+/* 记忆度 */
+const MEMO_KEY="rocket_phonics_memo";
+let memo={};
+try{ memo=JSON.parse(localStorage.getItem(MEMO_KEY)||"{}"); }catch(_){ memo={}; }
+const ON={know:"on-know",half:"on-half",forget:"on-forget"};
+const WORD_IDX=new Map(WORDS.map((w,i)=>[w.name,i]));
+function applyMemo(name,scene){
+  scene = scene || scenes[WORD_IDX.get(name)];
+  if(!scene || !scene.dataset.filled) return;
+  const cur=memo[name];
+  scene.querySelectorAll(".m").forEach(el=>{
+    el.className="m"+(cur&&ON[cur]===ON[el.dataset.m]?" "+ON[el.dataset.m]:"");
+  });
+}
+function setMemo(name,val){
+  memo[name] = (memo[name]===val) ? undefined : val;
+  if(!memo[name]) delete memo[name];
+  try{ localStorage.setItem(MEMO_KEY,JSON.stringify(memo)); }catch(_){}
+  applyMemo(name);
+  update();
+}
+function memoStats(){
+  let know=0,half=0,forget=0;
+  for(const v of Object.values(memo)){
+    if(v==="know") know++;
+    else if(v==="half") half++;
+    else if(v==="forget") forget++;
+  }
+  return `（其中会了 ${know} 个，半熟 ${half} 个，忘了 ${forget} 个）`;
+}
+
+/* 发音：Web Speech API + 在线兜底（本地无声自动切换） */
+let enVoice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  enVoice = vs.find(v=>/^en(-|_)(GB|US)$/i.test(v.lang) && /female|Google|Samantha|Serena|Zira|Hazel|Libby/i.test(v.name))
+         || vs.find(v=>/^en(-|_)GB$/i.test(v.lang))
+         || vs.find(v=>/^en/i.test(v.lang)) || null;
+}
+if("speechSynthesis" in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged=pickVoice;
+}
+let onlineAudio=null;
+function playOnline(text,btn){
+  try{
+    if(onlineAudio){try{onlineAudio.pause();}catch(e){}}
+    const a=new Audio("https://fanyi.baidu.com/gettts?lan=en&text="+encodeURIComponent(text)+"&spd=3&source=web&t="+Date.now());
+    onlineAudio=a;
+    if(btn){
+      a.onended=()=>btn.classList.remove("speaking");
+      a.onerror=()=>btn.classList.remove("speaking");
+    }
+    const p=a.play();
+    if(p&&p.catch)p.catch(()=>{if(btn)btn.classList.remove("speaking");});
+  }catch(e){ if(btn)btn.classList.remove("speaking"); }
+}
+function speak(word,btn){
+  if(!("speechSynthesis" in window)){ playOnline(word,btn); return; }
+  speechSynthesis.cancel();
+  const vs=speechSynthesis.getVoices();
+  if(!vs.some(v=>/^en/i.test(v.lang||""))){ playOnline(word,btn); return; }
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang=enVoice?enVoice.lang:"en-GB"; if(enVoice) u.voice=enVoice;
+  u.rate=0.75;
+  u.pitch=1.05;
+  let started=false,usedOnline=false;
+  const fallback=()=>{
+    if(usedOnline)return; usedOnline=true;
+    try{speechSynthesis.cancel();}catch(e){}
+    playOnline(word,btn);
+  };
+  u.onstart=()=>{started=true;};
+  u.onend=()=>{ if(!usedOnline&&btn)btn.classList.remove("speaking"); };
+  u.onerror=()=>fallback();
+  if(btn)btn.classList.add("speaking");
+  speechSynthesis.speak(u);
+  /* 看门狗：1.5 秒未发声自动切在线发音 */
+  setTimeout(()=>{ if(!started) fallback(); },1500);
+}
+
+/* 搜索：匹配 拼读名 + 音标 + 例词 + 备注 */
+const q=document.getElementById("q"), clear=document.getElementById("clear");
+const count=document.getElementById("count"), noresult=document.getElementById("noresult");
+function update(){
+  const raw=q.value.trim().toLowerCase();
+  clear.style.display=raw?"block":"none";
+  const visible=[];
+  for(const idx of order){
+    const s=scenes[idx];
+    const key=s.dataset.key.toLowerCase();
+    if(!raw || key.includes(raw)) visible.push(s);
+  }
+  const n=colCount();
+  cols.forEach(c=>c.innerHTML="");
+  visible.forEach((s,i)=>cols[i%n].appendChild(s));
+  count.textContent = (raw ? `匹配到 ${visible.length} 张卡片` : `共 ${WORDS.length} 张卡片`) + memoStats();
+  noresult.style.display=visible.length?"none":"block";
+}
+q.addEventListener("input",update);
+clear.addEventListener("click",()=>{q.value="";update();q.focus()});
+distribute();
+update();
+let lastCols=colCount();
+window.addEventListener("resize",()=>{
+  const n=colCount();
+  if(n!==lastCols){ lastCols=n; distribute(); update(); }
+});
+</script>
+</body>
+</html>
