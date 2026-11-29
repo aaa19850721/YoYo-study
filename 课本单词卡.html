@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课本单词卡</title>
+<style>
+  :root{
+    --bg:#e8f0fa;
+    --ink:#2c3540; --sub:#7b8ba0;
+    --accent:#3d7fd9; --accent2:#2b5fb0;
+    --card-face:#ffffff;
+    --shadow:0 2px 6px rgba(43,95,176,.10),0 8px 24px rgba(43,95,176,.12);
+    --shadow-lift:0 4px 10px rgba(43,95,176,.14),0 18px 40px rgba(43,95,176,.20);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    min-height:100vh;
+    padding:32px 24px 60px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+
+  /* ===== 顶部固定栏：标题+搜索框+按钮组吸顶 ===== */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--bg);
+    padding:8px 0 14px;
+    margin-bottom:10px;
+    box-shadow:0 2px 8px rgba(43,95,176,.08);
+  }
+  header{text-align:center;margin-bottom:26px}
+  header h1{margin-top:6px}
+  h1{
+    font-size:34px;font-weight:800;letter-spacing:1px;
+    color:var(--accent2);
+  }
+  .subtitle{margin-top:6px;color:var(--sub);font-size:13px;letter-spacing:2px}
+
+  /* ===== 搜索框 + 按钮组 ===== */
+  .searchbar{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+  .searchbox{
+    position:relative;width:360px;max-width:100%;
+  }
+  .tools{display:flex;gap:8px;flex-shrink:0;align-items:center;flex-wrap:wrap}
+  .sbtn{
+    height:40px;padding:0 15px;border-radius:20px;cursor:pointer;
+    border:1px solid #c9d9ee;background:rgba(255,255,255,.85);
+    color:#52677e;font-size:13.5px;font-weight:600;letter-spacing:.5px;
+    transition:all .15s;user-select:none;
+  }
+  .sbtn:hover{transform:translateY(-1px);border-color:#8fb0da;color:var(--accent2)}
+  .sbtn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 8px rgba(43,95,176,.30)}
+  #unitSel{
+    height:40px;padding:0 12px;border-radius:20px;cursor:pointer;outline:none;
+    border:1px solid #c9d9ee;background:rgba(255,255,255,.85);
+    color:#52677e;font-size:13.5px;font-weight:600;
+  }
+  #unitSel.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .searchbox input{
+    width:100%;height:46px;border:none;outline:none;
+    border-radius:23px;padding:0 46px;font-size:15px;color:var(--ink);
+    background:var(--card-face);
+    box-shadow:var(--shadow), inset 0 -2px 0 rgba(43,58,85,.06);
+    transition:box-shadow .2s, transform .2s;
+  }
+  .searchbox input:focus{
+    box-shadow:var(--shadow-lift), inset 0 -2px 0 rgba(61,127,217,.25);
+    transform:translateY(-1px);
+  }
+  .searchbox .icon{
+    position:absolute;left:16px;top:50%;transform:translateY(-50%);
+    font-size:17px;color:var(--sub);pointer-events:none;
+  }
+  .searchbox .clear{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;border:none;cursor:pointer;
+    background:#d9e6f5;color:var(--sub);font-size:12px;line-height:1;display:none;
+  }
+  .searchbox .clear:hover{background:#c4d8ef}
+  .count{ text-align:center;color:var(--sub);font-size:12.5px;margin:8px 0 22px }
+
+  /* ===== 瀑布流（3列） ===== */
+  .grid{display:flex;gap:22px;align-items:flex-start}
+  .col{flex:1;min-width:0;display:flex;flex-direction:column}
+  @media (max-width:980px){.grid{gap:16px}}
+  @media (max-width:640px){.grid{gap:14px}}
+  .scene{
+    margin-bottom:22px;
+    perspective:1400px;height:390px;
+  }
+
+  /* ===== 卡片本体 ===== */
+  .card{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;
+    transition:transform .65s cubic-bezier(.2,.75,.3,1.1);
+    cursor:pointer;
+  }
+  .card.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;border-radius:18px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    background:rgba(61,127,217,.13);
+    backdrop-filter:blur(20px) saturate(1.3);
+    -webkit-backdrop-filter:blur(20px) saturate(1.3);
+    border:1px solid rgba(61,127,217,.55);
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .face{background:rgba(255,255,255,.88)}
+  }
+  .scene:hover .card:not(.flipped){transform:translateY(-8px) rotateX(4deg)}
+
+  /* ---- 正面：单词 + 词性 + 例句 + 发音 ---- */
+  .front{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:transparent;
+  }
+  .ring{
+    width:132px;height:132px;border-radius:50%;
+    border:2px dashed rgba(61,127,217,.45);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:12px;
+    background:#ffffff;
+    box-shadow:0 6px 16px rgba(43,95,176,.16), inset 0 2px 6px rgba(255,255,255,.9);
+    flex-shrink:0;
+  }
+  .word{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:.3px;text-align:center;max-width:112px;word-break:break-word;line-height:1.25}
+  .word.long{font-size:17px}
+  .abbr{
+    padding:3px 14px;border-radius:12px;
+    background:var(--accent);
+    color:#fff;font-size:13px;font-weight:600;letter-spacing:1px;
+    box-shadow:0 4px 10px rgba(43,95,176,.30);
+  }
+  .exline{
+    margin-top:12px;padding:0 20px;
+    color:#48586a;font-size:13.5px;line-height:1.55;text-align:center;
+    cursor:pointer;user-select:none;
+  }
+  .exline:hover{color:var(--accent2)}
+  .exline b{color:var(--accent2);font-weight:700}
+  .exline .extip{display:block;margin-top:3px;font-size:10.5px;color:#9fb2c8;letter-spacing:1px}
+  .hint{position:absolute;bottom:14px;color:#9db1c8;font-size:11.5px;letter-spacing:1px}
+
+  /* ---- 播放按钮 ---- */
+  .play{
+    margin-top:12px;
+    display:flex;align-items:center;gap:8px;
+    padding:8px 22px;border-radius:24px;cursor:pointer;
+    border:1px solid rgba(61,127,217,.55);
+    background:rgba(61,127,217,.15);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#1d5c9e;font-size:13.5px;font-weight:700;letter-spacing:1px;
+    box-shadow:0 4px 12px rgba(61,127,217,.22), inset 0 1px 3px rgba(255,255,255,.55);
+    transition:transform .18s, box-shadow .18s, background .18s;
+    user-select:none;
+  }
+  .play:hover{
+    transform:translateY(-2px) scale(1.03);
+    background:rgba(61,127,217,.28);
+    box-shadow:0 8px 20px rgba(61,127,217,.35), inset 0 1px 3px rgba(255,255,255,.7);
+  }
+  .play:active{transform:scale(.96)}
+  .play .spk{font-size:16px;line-height:1}
+  .play.speaking{animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 4px 12px rgba(61,127,217,.22), inset 0 1px 3px rgba(255,255,255,.55)}
+    50%{box-shadow:0 4px 20px rgba(61,127,217,.6), inset 0 1px 3px rgba(255,255,255,.7)}
+  }
+
+  /* ---- 记忆度按钮：会 / 半熟 / 忘了 ---- */
+  .memo{
+    margin-top:10px;display:flex;gap:10px;user-select:none;
+  }
+  .m{
+    padding:5px 13px;border-radius:16px;cursor:pointer;
+    font-size:13px;font-weight:600;letter-spacing:.5px;
+    border:1px solid #c9d9ee;background:rgba(255,255,255,.75);
+    color:#52677e;transition:all .15s;
+  }
+  .m:hover{transform:translateY(-1px);border-color:#8fb0da}
+  .m.on-know{background:#3f9d6b;border-color:#3f9d6b;color:#fff;box-shadow:0 3px 8px rgba(47,125,85,.30)}
+  .m.on-half{background:#d19a3d;border-color:#d19a3d;color:#fff;box-shadow:0 3px 8px rgba(160,110,30,.30)}
+  .m.on-forget{background:#c2685c;border-color:#c2685c;color:#fff;box-shadow:0 3px 8px rgba(150,70,60,.30)}
+
+  /* ---- 背面：中文含义 + 词性缩写（不显示英文，方便看中文说英文） ---- */
+  .back{
+    transform:rotateY(180deg);
+    display:flex;flex-direction:column;
+  }
+  .back::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:6px;
+    background:var(--accent);
+  }
+  .back-inner{flex:1;overflow-y:auto;padding:18px 18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .back-inner::-webkit-scrollbar{width:8px}
+  .back-inner::-webkit-scrollbar-track{background:#edf3fb;border-radius:4px}
+  .back-inner::-webkit-scrollbar-thumb{background:#a9c4e6;border-radius:4px}
+  .back-inner::-webkit-scrollbar-thumb:hover{background:#8fb0da}
+  .bunit{
+    font-size:12px;font-weight:700;letter-spacing:2px;color:#fff;
+    background:#8fb0da;padding:2.5px 14px;border-radius:12px;margin-bottom:16px;
+  }
+  .bcn{font-size:30px;font-weight:800;color:var(--accent2);line-height:1.45;word-break:break-word}
+  .bcn.small{font-size:20px;line-height:1.6}
+  .babbr{margin-top:16px}
+  .flipback{
+    text-align:center;color:#a5b6cc;font-size:12px;padding:7px 0 9px;
+    border-top:1px dashed #cfdcee;letter-spacing:1px;
+  }
+  .noresult{
+    text-align:center;color:var(--sub);font-size:15px;padding:60px 0;display:none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <header>
+      <h1>三年级英语课本单词卡</h1>
+      <div class="subtitle">ENGLISH TEXTBOOK · WORD CARDS（Welcome — Unit 6）</div>
+    </header>
+
+    <div class="searchbar">
+      <div class="searchbox">
+        <span class="icon">🔍</span>
+        <input id="q" type="text" placeholder="搜索单词 / 中文，如 pencil / 书包 …" autocomplete="off">
+        <button class="clear" id="clear" title="清空">×</button>
+      </div>
+      <div class="tools">
+        <select id="unitSel" title="选择要展示的单元">
+          <option value="all">📚 全部单元</option>
+          <option value="Welcome">Welcome</option>
+          <option value="Unit 1">Unit 1</option>
+          <option value="Unit 2">Unit 2</option>
+          <option value="Unit 3">Unit 3</option>
+          <option value="Unit 4">Unit 4</option>
+          <option value="Unit 5">Unit 5</option>
+          <option value="Unit 6">Unit 6</option>
+        </select>
+        <button id="btnBack" class="sbtn" title="点击后所有卡片显示中文一面，方便看中文说英文；再点一次恢复">🙈 展示背面</button>
+        <button id="btnRandom" class="sbtn" title="点击随机打乱卡片顺序">🔀 随机排序</button>
+        <button id="btnOrig" class="sbtn" title="恢复为课本表格中的原始顺序">📋 恢复顺序</button>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="noresult" id="noresult">没有找到匹配的单词卡片 🐾</div>
+</div>
+
+<script>
+/* 数据：u=单元 w=单词 a=词性缩写 m=中文含义 ex=例句；顺序与课本单词表一致 */
+const WORDS = [
+  {u:"Welcome",w:"welcome",a:"interj.",m:"欢迎",ex:"Welcome to our school!"},
+  {u:"Welcome",w:"to",a:"prep.",m:"（用于动词、名词或形容词后，使意思完整）；向，到，往",ex:"I go to school by bus."},
+  {u:"Welcome",w:"school",a:"n.",m:"学校",ex:"My school is big and beautiful."},
+  {u:"Welcome",w:"hi",a:"interj.",m:"嘿，喂，你好",ex:"Hi, I'm Lulu."},
+  {u:"Welcome",w:"I",a:"pron.",m:"我",ex:"I am eight years old."},
+  {u:"Welcome",w:"be (am, is, are)",a:"v.",m:"是",ex:"Be quiet, please."},
+  {u:"Welcome",w:"what",a:"pron.",m:"什么",ex:"What is your name?"},
+  {u:"Welcome",w:"your",a:"det.",m:"你的；你们的",ex:"Open your book, please."},
+  {u:"Welcome",w:"name",a:"n.",m:"名字",ex:"My name is Chen Luyao."},
+  {u:"Welcome",w:"hello",a:"interj.",m:"喂，哈啰，你好",ex:"Hello, Miss Li!"},
+  {u:"Welcome",w:"my",a:"det.",m:"我的",ex:"This is my English book."},
+  {u:"Welcome",w:"goodbye",a:"interj.",m:"再见",ex:"Goodbye, class!"},
+  {u:"Welcome",w:"have",a:"v.",m:"有，拥有",ex:"I have a new schoolbag."},
+  {u:"Welcome",w:"a (an)",a:"art.",m:"一（个）",ex:"I have an apple."},
+  {u:"Welcome",w:"nice",a:"adj.",m:"令人愉快的",ex:"Nice to meet you."},
+  {u:"Welcome",w:"day",a:"n.",m:"一天",ex:"Have a nice day!"},
+  {u:"Welcome",w:"good",a:"adj.",m:"好的",ex:"Good morning, Miss Li."},
+  {u:"Welcome",w:"morning",a:"n.",m:"早晨，上午",ex:"I read English every morning."},
+  {u:"Welcome",w:"Ms",a:"n.",m:"女士",ex:"Ms Li is our English teacher."},
+  {u:"Welcome",w:"stand",a:"v.",m:"站立",ex:"Please stand by the door."},
+  {u:"Welcome",w:"stand up",a:"phr.",m:"站起来",ex:"Stand up, please."},
+  {u:"Welcome",w:"sit",a:"v.",m:"坐",ex:"Sit here, please."},
+  {u:"Welcome",w:"sit down",a:"phr.",m:"坐下",ex:"Sit down, please."},
+  {u:"Welcome",w:"open",a:"v.",m:"打开",ex:"Open the door, please."},
+  {u:"Welcome",w:"book",a:"n.",m:"书",ex:"This is my new book."},
+  {u:"Welcome",w:"close",a:"v.",m:"合上",ex:"Close your book, please."},
+  {u:"Welcome",w:"point",a:"v.",m:"指",ex:"Point to the blackboard."},
+  {u:"Welcome",w:"say",a:"v.",m:"说",ex:"Say hello to your teacher."},
+  {u:"Welcome",w:"read",a:"v.",m:"阅读",ex:"Read the words after me."},
+  {u:"Welcome",w:"listen",a:"v.",m:"听",ex:"Listen to the teacher carefully."},
+  {u:"Welcome",w:"write",a:"v.",m:"写",ex:"Write your name here."},
+  {u:"Welcome",w:"friend",a:"n.",m:"朋友",ex:"Amy is my good friend."},
+  {u:"Welcome",w:"meet",a:"v.",m:"认识，结识",ex:"Nice to meet you."},
+  {u:"Welcome",w:"you",a:"pron.",m:"你；你们",ex:"How are you?"},
+  {u:"Welcome",w:"play",a:"v.",m:"玩，玩耍",ex:"Let's play a game."},
+  {u:"Welcome",w:"happy",a:"adj.",m:"高兴的，快乐的",ex:"I am happy today."},
+  {u:"Welcome",w:"new",a:"adj.",m:"新的",ex:"I have a new pen."},
+  {u:"Welcome",w:"do",a:"v.",m:"（构成疑问句或否定句）；做",ex:"Do you like English?"},
+  {u:"Welcome",w:"they",a:"pron.",m:"他们",ex:"They are my friends."},
+  {u:"Welcome",w:"everyone",a:"pron.",m:"每个人，人人",ex:"Hello, everyone!"},
+  {u:"Welcome",w:"nine",a:"num.",m:"九",ex:"Nine comes after eight."},
+  {u:"Welcome",w:"she",a:"pron.",m:"她",ex:"She is my little sister."},
+  {u:"Welcome",w:"too",a:"adv.",m:"也",ex:"I like English, too."},
+  {u:"Welcome",w:"we",a:"pron.",m:"我们",ex:"We are in the same class."},
+  {u:"Welcome",w:"from",a:"prep.",m:"从",ex:"I come from Beijing."},
+  {u:"Welcome",w:"the",a:"art.",m:"（用于表示正在谈论一个已经提到过、已经知道，或是唯一存在的人或物）",ex:"The sun is in the sky."},
+  {u:"Welcome",w:"twin",a:"n.",m:"双胞胎中的一个",ex:"He is my twin brother."},
+  {u:"Welcome",w:"he",a:"pron.",m:"他",ex:"He is my good friend."},
+  {u:"Welcome",w:"come",a:"v.",m:"来；来到",ex:"Come in, please."},
+  {u:"Welcome",w:"and",a:"conj.",m:"然后，接着；和",ex:"I like apples and bananas."},
+  {u:"Welcome",w:"oh",a:"interj.",m:"噢",ex:"Oh, I see!"},
+  {u:"Welcome",w:"no",a:"interj.",m:"不，不行",ex:"No, it isn't."},
+  {u:"Welcome",w:"help",a:"v.",m:"帮助，帮忙",ex:"Can you help me?"},
+  {u:"Welcome",w:"here",a:"adv.",m:"在这里",ex:"Come here, please."},
+  {u:"Welcome",w:"here you are",a:"phr.",m:"给你",ex:"Here you are."},
+  {u:"Welcome",w:"thank",a:"v.",m:"感谢，向……表示谢意",ex:"Thank you very much."},
+  {u:"Welcome",w:"together",a:"adv.",m:"一起，一块儿",ex:"Let's sing together."},
+  {u:"Welcome",w:"OK",a:"interj.",m:"行，可以",ex:"OK, let's go!"},
+  {u:"Welcome",w:"great",a:"adj.",m:"极棒的，极好的",ex:"Great! Let's play football."},
+  {u:"Welcome",w:"age",a:"n.",m:"年龄",ex:"What's your age? — I'm eight."},
+  {u:"Welcome",w:"song",a:"n.",m:"歌曲",ex:"Let's sing an English song."},
+  {u:"Welcome",w:"dear",a:"adj.",m:"亲爱的",ex:"Dear Miss Li,"},
+  {u:"Welcome",w:"sing",a:"v.",m:"唱，歌唱",ex:"We sing songs in class."},
+  {u:"Welcome",w:"now",a:"adv.",m:"现在",ex:"Now, let's read the book."},
+  {u:"Welcome",w:"know",a:"v.",m:"认识；知道，了解",ex:"I know your name."},
+  {u:"Unit 1",w:"let's = let us",a:"phr.",m:"让我们",ex:"Let's play a game."},
+  {u:"Unit 1",w:"our",a:"det.",m:"我们的",ex:"This is our classroom."},
+  {u:"Unit 1",w:"everybody",a:"pron.",m:"每个人，人人",ex:"Everybody is here today."},
+  {u:"Unit 1",w:"with",a:"prep.",m:"和……一起",ex:"Come and play with me."},
+  {u:"Unit 1",w:"me",a:"pron.",m:"我",ex:"Look at me."},
+  {u:"Unit 2",w:"thing",a:"n.",m:"东西",ex:"What's that thing on the desk?"},
+  {u:"Unit 2",w:"pack",a:"v.",m:"收拾好",ex:"Pack your schoolbag, please."},
+  {u:"Unit 2",w:"pen",a:"n.",m:"钢笔",ex:"This is my new pen."},
+  {u:"Unit 2",w:"pencil",a:"n.",m:"铅笔",ex:"I draw pictures with a pencil."},
+  {u:"Unit 2",w:"pencil case",a:"n.",m:"笔袋；铅笔盒",ex:"My pencil case is blue."},
+  {u:"Unit 2",w:"bag",a:"n.",m:"袋；包",ex:"My school bag is heavy."},
+  {u:"Unit 2",w:"for",a:"prep.",m:"为了",ex:"This gift is for you."},
+  {u:"Unit 2",w:"ruler",a:"n.",m:"尺子，直尺",ex:"I have a long ruler."},
+  {u:"Unit 2",w:"eraser",a:"n.",m:"橡皮",ex:"May I use your eraser?"},
+  {u:"Unit 2",w:"this",a:"pron.",m:"这，这个",ex:"This is my desk."},
+  {u:"Unit 2",w:"in",a:"prep.",m:"在……里",ex:"The pen is in the pencil case."},
+  {u:"Unit 2",w:"schoolbag",a:"n.",m:"书包",ex:"Put the book in your schoolbag."},
+  {u:"Unit 2",w:"it",a:"pron.",m:"它",ex:"It is a lovely cat."},
+  {u:"Unit 2",w:"not",a:"adv.",m:"不，不是",ex:"It is not my bag."},
+  {u:"Unit 2",w:"that",a:"pron.",m:"那，那个",ex:"That is your ruler."},
+  {u:"Unit 2",w:"yes",a:"adv.",m:"是，对",ex:"Yes, it is."},
+  {u:"Unit 2",w:"guess",a:"v.",m:"猜，猜测",ex:"Guess what is in my bag."},
+  {u:"Unit 2",w:"find",a:"v.",m:"发现，找到",ex:"I can find my pen."},
+  {u:"Unit 2",w:"lost and found",a:"phr.",m:"失物招领",ex:"My ruler is in the lost and found box."},
+  {u:"Unit 2",w:"bye",a:"interj.",m:"再见，拜拜",ex:"Bye-bye, see you tomorrow!"},
+  {u:"Unit 2",w:"kid",a:"n.",m:"小孩，儿童",ex:"The kids are playing in the park."},
+  {u:"Unit 2",w:"take care of sb / sth",a:"phr.",m:"照看（照料）某人/某物",ex:"Please take care of your school things."},
+  {u:"Unit 2",w:"there",a:"adv.",m:"在那里",ex:"My bag is over there."},
+  {u:"Unit 2",w:"please",a:"adv.",m:"请",ex:"Please open the window."},
+  {u:"Unit 2",w:"back",a:"adv.",m:"回到原处",ex:"Welcome back to school!"},
+  {u:"Unit 2",w:"come back",a:"phr.",m:"回来",ex:"Please come back soon."},
+  {u:"Unit 2",w:"look",a:"v.",m:"看，瞧，望",ex:"Look at my new pen."},
+  {u:"Unit 2",w:"look at sb / sth",a:"phr.",m:"看某人/某物",ex:"Look at the blackboard, please."},
+  {u:"Unit 3",w:"colourful",a:"adj.",m:"颜色鲜艳的，色彩丰富的",ex:"What a colourful rainbow!"},
+  {u:"Unit 3",w:"world",a:"n.",m:"世界",ex:"The world is big and beautiful."},
+  {u:"Unit 3",w:"umbrella",a:"n.",m:"伞；雨伞",ex:"I have a new umbrella."},
+  {u:"Unit 3",w:"clothes",a:"n.",m:"衣服",ex:"These clothes are new."},
+  {u:"Unit 3",w:"red",a:"adj.",m:"红色（的）",ex:"The apple is red."},
+  {u:"Unit 3",w:"pink",a:"adj.",m:"粉红色（的）",ex:"My schoolbag is pink."},
+  {u:"Unit 3",w:"green",a:"adj.",m:"绿色（的）",ex:"The tree is green in summer."},
+  {u:"Unit 3",w:"yellow",a:"adj.",m:"黄色（的）",ex:"The banana is yellow."},
+  {u:"Unit 3",w:"orange",a:"adj.",m:"橙色（的）",ex:"The orange cat is so cute."},
+  {u:"Unit 3",w:"blue",a:"adj.",m:"蓝色（的）",ex:"The sky is blue today."},
+  {u:"Unit 3",w:"purple",a:"adj.",m:"紫色（的）",ex:"The flower is purple."},
+  {u:"Unit 3",w:"rainbow",a:"n.",m:"彩虹",ex:"Look at the rainbow in the sky."},
+  {u:"Unit 3",w:"want",a:"v.",m:"想要",ex:"I want a red balloon."},
+  {u:"Unit 3",w:"balloon",a:"n.",m:"气球",ex:"The balloon flies up into the sky."},
+  {u:"Unit 3",w:"colour",a:"n.",m:"颜色",ex:"What colour is your bag?"},
+  {u:"Unit 3",w:"can",a:"mod.v.",m:"能，会",ex:"I can sing an English song."},
+  {u:"Unit 3",w:"see",a:"v.",m:"看见，看到",ex:"I can see a little bird."},
+  {u:"Unit 3",w:"right",a:"adj.",m:"正确的，对的",ex:"You are right!"},
+  {u:"Unit 3",w:"first",a:"num.",m:"第一的",ex:"The first colour of the rainbow is red."},
+  {u:"Unit 3",w:"magical",a:"adj.",m:"神奇的；有魔力的",ex:"The rainbow is so magical."},
+  {u:"Unit 3",w:"fun",a:"adj.",m:"有趣的，逗乐的",ex:"It is fun to paint pictures."},
+  {u:"Unit 3",w:"black",a:"adj.",m:"黑色（的）",ex:"The little cat is black."},
+  {u:"Unit 3",w:"so",a:"adv.",m:"这么，如此",ex:"The rainbow is so beautiful."},
+  {u:"Unit 3",w:"many",a:"det.",m:"许多；大量",ex:"There are many balloons in the sky."},
+  {u:"Unit 3",w:"picture",a:"n.",m:"画，图画",ex:"Draw a picture of your family."},
+  {u:"Unit 3",w:"today",a:"adv.",m:"今天",ex:"Today is my birthday."},
+  {u:"Unit 3",w:"paint",a:"v.",m:"画，作画",ex:"Let's paint a big rainbow."},
+  {u:"Unit 4",w:"number",a:"n.",m:"数，数字",ex:"Seven is my lucky number."},
+  {u:"Unit 4",w:"count",a:"v.",m:"数数",ex:"Let's count from one to ten."},
+  {u:"Unit 4",w:"how",a:"adv.",m:"多少；怎样，如何",ex:"How many birds can you see?"},
+  {u:"Unit 4",w:"bird",a:"n.",m:"鸟",ex:"The little bird can fly."},
+  {u:"Unit 4",w:"one",a:"num.",m:"一",ex:"I have one brother."},
+  {u:"Unit 4",w:"two",a:"num.",m:"二",ex:"I have two big eyes."},
+  {u:"Unit 4",w:"three",a:"num.",m:"三",ex:"There are three books on the desk."},
+  {u:"Unit 4",w:"four",a:"num.",m:"四",ex:"A dog has four legs."},
+  {u:"Unit 4",w:"five",a:"num.",m:"五",ex:"Give me five!"},
+  {u:"Unit 4",w:"six",a:"num.",m:"六",ex:"Six plus two is eight."},
+  {u:"Unit 4",w:"seven",a:"num.",m:"七",ex:"There are seven days in a week."},
+  {u:"Unit 4",w:"eight",a:"num.",m:"八",ex:"I am eight years old."},
+  {u:"Unit 4",w:"ten",a:"num.",m:"十",ex:"I can count to ten."},
+  {u:"Unit 4",w:"eleven",a:"num.",m:"十一",ex:"Eleven comes after ten."},
+  {u:"Unit 4",w:"twelve",a:"num.",m:"十二",ex:"There are twelve months in a year."},
+  {u:"Unit 4",w:"rope",a:"n.",m:"绳",ex:"Let's jump with the rope."},
+  {u:"Unit 4",w:"who",a:"pron.",m:"谁，什么人",ex:"Who is that girl?"},
+  {u:"Unit 4",w:"make",a:"v.",m:"制作",ex:"Let's make a paper boat."},
+  {u:"Unit 4",w:"Chinese knot",a:"n.",m:"中国结",ex:"The Chinese knot is red and beautiful."},
+  {u:"Unit 4",w:"beautiful",a:"adj.",m:"美丽的",ex:"What a beautiful Chinese knot!"},
+  {u:"Unit 4",w:"only",a:"adv.",m:"仅仅",ex:"I am only eight years old."},
+  {u:"Unit 4",w:"show",a:"v.",m:"给……看",ex:"Show me your picture, please."},
+  {u:"Unit 4",w:"baby",a:"n.",m:"幼崽；雏鸟",ex:"The baby birds are in the nest."},
+  {u:"Unit 4",w:"cheep",a:"interj.",m:"吱吱（或唧唧）的叫声",ex:"Cheep! Cheep! The baby birds are hungry."},
+  {u:"Unit 4",w:"egg",a:"n.",m:"蛋",ex:"The hen lays an egg every day."},
+  {u:"Unit 4",w:"hungry",a:"adj.",m:"饥饿的",ex:"The little birds are hungry."},
+  {u:"Unit 4",w:"around",a:"prep.",m:"环绕，在……周围",ex:"The birds fly around the tall tree."},
+  {u:"Unit 4",w:"us",a:"pron.",m:"我们",ex:"Come and play with us."},
+  {u:"Unit 4",w:"all",a:"det.",m:"全部，所有",ex:"All the birds can sing."},
+  {u:"Unit 4",w:"all around",a:"phr.",m:"处处，到处",ex:"The birds sing all around the tree."},
+  {u:"Unit 4",w:"big",a:"adj.",m:"大的",ex:"The elephant is very big."},
+  {u:"Unit 4",w:"little",a:"adj.",m:"小的",ex:"The little bird learns to fly."},
+  {u:"Unit 4",w:"everywhere",a:"adv.",m:"在各个地方；处处",ex:"Flowers are everywhere in spring."},
+  {u:"Unit 5",w:"family",a:"n.",m:"家庭；家人",ex:"I love my family."},
+  {u:"Unit 5",w:"dad (father)",a:"n.",m:"爸爸",ex:"My dad is a doctor."},
+  {u:"Unit 5",w:"mum (mother)",a:"n.",m:"妈妈",ex:"My mum cooks nice food."},
+  {u:"Unit 5",w:"brother",a:"n.",m:"哥哥；弟弟",ex:"My brother is ten years old."},
+  {u:"Unit 5",w:"sister",a:"n.",m:"姐姐；妹妹",ex:"My sister likes singing."},
+  {u:"Unit 5",w:"grandpa (grandfather)",a:"n.",m:"祖父；外祖父",ex:"My grandpa tells me stories."},
+  {u:"Unit 5",w:"grandma (grandmother)",a:"n.",m:"祖母；外祖母",ex:"My grandma makes yummy cakes."},
+  {u:"Unit 5",w:"but",a:"conj.",m:"但是，然而",ex:"I like cats, but I don't like dogs."},
+  {u:"Unit 5",w:"people",a:"n.",m:"人；人们",ex:"There are many people in the park."},
+  {u:"Unit 5",w:"story",a:"n.",m:"故事",ex:"Grandma tells us a story."},
+  {u:"Unit 5",w:"cap",a:"n.",m:"帽子",ex:"He wears a red cap."},
+  {u:"Unit 5",w:"worry",a:"v.",m:"担心",ex:"Don't worry, be happy!"},
+  {u:"Unit 5",w:"on",a:"prep.",m:"在……上面",ex:"The book is on the desk."},
+  {u:"Unit 5",w:"come on",a:"phr.",m:"快点；加油",ex:"Come on! Let's play!"},
+  {u:"Unit 5",w:"photo",a:"n.",m:"照片，相片",ex:"This is a photo of my family."},
+  {u:"Unit 5",w:"love",a:"v.",m:"爱，关爱",ex:"I love my mum and dad."},
+  {u:"Unit 5",w:"daddy",a:"n.",m:"爸爸",ex:"Daddy, read me a story, please."},
+  {u:"Unit 5",w:"mummy",a:"n.",m:"妈妈",ex:"Mummy, where is my cap?"},
+  {u:"Unit 5",w:"where",a:"adv.",m:"在哪里",ex:"Where is my schoolbag?"},
+  {u:"Unit 5",w:"dog",a:"n.",m:"狗",ex:"The dog is under the tree."},
+  {u:"Unit 5",w:"box",a:"n.",m:"盒；箱",ex:"The cat is in the box."},
+  {u:"Unit 6",w:"sweet",a:"adj.",m:"甜蜜的",ex:"The apple is big and sweet."},
+  {u:"Unit 6",w:"home",a:"n.",m:"家",ex:"Welcome to my home."},
+  {u:"Unit 6",w:"game",a:"n.",m:"游戏",ex:"Let's play a fun game."},
+  {u:"Unit 6",w:"room",a:"n.",m:"房间",ex:"My room is clean and tidy."},
+  {u:"Unit 6",w:"living room",a:"n.",m:"客厅",ex:"We watch TV in the living room."},
+  {u:"Unit 6",w:"bedroom",a:"n.",m:"卧室",ex:"I sleep in my bedroom."},
+  {u:"Unit 6",w:"bathroom",a:"n.",m:"浴室，卫生间",ex:"Wash your hands in the bathroom."},
+  {u:"Unit 6",w:"kitchen",a:"n.",m:"厨房",ex:"Mum is cooking in the kitchen."},
+  {u:"Unit 6",w:"dining room",a:"n.",m:"餐厅",ex:"We eat dinner in the dining room."},
+  {u:"Unit 6",w:"door",a:"n.",m:"门",ex:"Please close the door."},
+  {u:"Unit 6",w:"chair",a:"n.",m:"椅子",ex:"Sit on the chair, please."},
+  {u:"Unit 6",w:"think",a:"v.",m:"想，认为",ex:"Let me think about it."},
+  {u:"Unit 6",w:"under",a:"prep.",m:"在……下面；在……底下",ex:"The ball is under the chair."},
+  {u:"Unit 6",w:"bed",a:"n.",m:"床",ex:"I go to bed at nine."},
+  {u:"Unit 6",w:"toy",a:"n.",m:"玩具",ex:"The toys are in the box."},
+  {u:"Unit 6",w:"miaow",a:"interj.",m:"咪，喵（猫叫声）",ex:"Miaow! Miaow! The cat is hungry."},
+  {u:"Unit 6",w:"table",a:"n.",m:"桌子",ex:"The apple is on the table."},
+  {u:"Unit 6",w:"cat",a:"n.",m:"猫",ex:"The cat is sleeping on the bed."},
+  {u:"Unit 6",w:"ball",a:"n.",m:"球",ex:"The ball is under the table."},
+  {u:"Unit 6",w:"their",a:"det.",m:"他们的",ex:"This is their new house."},
+  {u:"Unit 6",w:"apple",a:"n.",m:"苹果",ex:"I eat an apple every day."},
+  {u:"Unit 6",w:"share",a:"v.",m:"共用；分享",ex:"Let's share the big apple."},
+  {u:"Unit 6",w:"put",a:"v.",m:"放",ex:"Put the toy in the box, please."},
+  {u:"Unit 6",w:"cooking",a:"v.",m:"做饭",ex:"Cooking with Mum is fun."},
+  {u:"Unit 6",w:"sun",a:"n.",m:"太阳",ex:"The sun is in the sky."},
+  {u:"Unit 6",w:"like",a:"v.",m:"喜欢",ex:"I like my new school."},
+  {u:"Unit 6",w:"run",a:"v.",m:"跑",ex:"The dogs run fast in the park."},
+  {u:"Unit 6",w:"lucky",a:"adj.",m:"幸运的",ex:"Seven is a lucky number."},
+];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+/* 从词条中提取用于发音 / 例句高亮的核心词：
+   去掉 " = let us" 这类补充、括号内容、sb / sth 等占位 */
+function coreWord(w){
+  let t=w.split("=")[0];
+  t=t.replace(/\(.*?\)/g,"").replace(/sb ?\/ ?sth/g,"");
+  return t.trim();
+}
+
+/* 例句中把目标词加粗高亮 */
+function hl(ex,word){
+  const t=coreWord(word);
+  if(!t || t.length<=2) return esc(ex);   /* a/an/I/the 等过短的不高亮 */
+  const safe=t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  try{
+    return esc(ex).replace(new RegExp("\\b"+safe+"\\b","i"),m=>"<b>"+m+"</b>");
+  }catch(_){ return esc(ex); }
+}
+
+function buildCard(w,idx){
+  const cw=coreWord(w.w);
+  const longW = w.w.length>10;
+  return `
+    <div class="card${showBack?" flipped":""}">
+      <div class="face front">
+        <div class="ring"><div class="word${longW?" long":""}">${esc(w.w)}</div></div>
+        <div class="abbr">${esc(w.a)}</div>
+        <div class="exline" data-ex="${esc(cw)}" title="点击播放例句发音">${hl(w.ex,w.w)}
+          <span class="extip">— 点击例句可播放句子发音 —</span>
+        </div>
+        <div class="play" data-word="${esc(cw)}"><span class="spk">🔊</span>播放发音</div>
+        <div class="memo" data-idx="${idx}">
+          <span class="m" data-m="know">会</span>
+          <span class="m" data-m="half">半熟</span>
+          <span class="m" data-m="forget">忘了</span>
+        </div>
+        <div class="hint">— 点击卡片翻面 —</div>
+      </div>
+      <div class="face back">
+        <div class="back-inner">
+          <div class="bunit">${esc(w.u)}</div>
+          <div class="bcn${w.m.length>14?" small":""}">${esc(w.m)}</div>
+          <div class="babbr"><span class="abbr">${esc(w.a)}</span></div>
+        </div>
+        <div class="flipback">— 点击返回 —</div>
+      </div>
+    </div>`;
+}
+
+/* 懒加载：先建空壳占位（高度固定 390px 不跳动），滚近了才填入卡片内容 */
+const grid=document.getElementById("grid");
+const scenes=WORDS.map((w,i)=>{
+  const s=document.createElement("div");
+  s.className="scene";
+  s.dataset.idx=i;
+  s.dataset.key=w.w+"|"+w.m;   /* 搜索只匹配 单词 + 中文释义 */
+  s.dataset.unit=w.u;
+  return s;
+});
+let showBack=false;   /* 展示背面模式：true 时卡片默认翻到中文一面 */
+
+function fillScene(s){
+  if(s.dataset.filled) return;
+  s.dataset.filled="1";
+  const idx=+s.dataset.idx;
+  s.innerHTML=buildCard(WORDS[idx],idx);
+  applyMemo(idx,s);
+}
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ fillScene(e.target); io.unobserve(e.target); }
+  });
+},{rootMargin:"900px 0px"});   /* 提前 900px 预渲染，滚动无白块 */
+scenes.forEach(s=>io.observe(s));
+
+/* JS 瀑布流：卡片按序号轮流分入各列（i % 列数），保证每行卡片数 = 列数 */
+let cols=[];
+let order=WORDS.map((_,i)=>i);   /* 当前展示顺序（索引数组） */
+let sortMode="orig";             /* orig=课本顺序 / rand=随机 */
+let curUnit="all";               /* all=全部 / 具体 Unit 名 */
+function colCount(){
+  const w=window.innerWidth;
+  return w<=640?1:(w<=980?2:3);
+}
+function distribute(){
+  const n=colCount();
+  if(n===cols.length) return;
+  grid.innerHTML="";
+  cols=[];
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div");
+    c.className="col";
+    grid.appendChild(c); cols.push(c);
+  }
+  order.forEach((idx,i)=>cols[i%n].appendChild(scenes[idx]));
+}
+
+/* 顶部按钮 */
+const btnBack=document.getElementById("btnBack");
+const btnRandom=document.getElementById("btnRandom");
+const btnOrig=document.getElementById("btnOrig");
+const unitSel=document.getElementById("unitSel");
+
+function refreshView(){
+  btnRandom.classList.toggle("active",sortMode==="rand");
+  btnOrig.classList.toggle("active",sortMode==="orig");
+  btnBack.classList.toggle("active",showBack);
+  unitSel.classList.toggle("active",curUnit!=="all");
+  cols.forEach(c=>c.innerHTML="");
+  const n=colCount();
+  order.forEach((idx,i)=>cols[i%n].appendChild(scenes[idx]));
+  update();
+}
+
+btnRandom.addEventListener("click",()=>{
+  order=WORDS.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  sortMode="rand"; refreshView();
+});
+btnOrig.addEventListener("click",()=>{
+  order=WORDS.map((_,i)=>i);
+  sortMode="orig"; refreshView();
+});
+btnBack.addEventListener("click",()=>{
+  showBack=!showBack;
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("flipped",showBack));
+  refreshView();
+});
+unitSel.addEventListener("change",()=>{
+  curUnit=unitSel.value;
+  refreshView();
+});
+
+/* 翻转 + 播放 + 记忆度选择 */
+grid.addEventListener("click",e=>{
+  const play=e.target.closest(".play");
+  if(play){ speak(play.dataset.word,play); return; }   /* 播放按钮不触发翻面 */
+  const exl=e.target.closest(".exline");
+  if(exl){ speak(exl.dataset.ex,exl.querySelector?exl:null); return; }   /* 点例句播例句发音 */
+  const mb=e.target.closest(".m");
+  if(mb){ setMemo(+mb.parentElement.dataset.idx, mb.dataset.m, mb); return; } /* 记忆度按钮不触发翻面 */
+  const card=e.target.closest(".card");
+  if(card) card.classList.toggle("flipped");
+});
+
+/* 记忆度：会/半熟/忘了，单选，localStorage 持久保存（与红火箭单词卡分开保存） */
+const MEMO_KEY="textbook_words_memo";
+let memo={};
+try{ memo=JSON.parse(localStorage.getItem(MEMO_KEY)||"{}"); }catch(_){ memo={}; }
+const ON={know:"on-know",half:"on-half",forget:"on-forget"};
+function applyMemo(idx,scene){
+  scene = scene || scenes[idx];
+  if(!scene || !scene.dataset.filled) return;
+  const cur=memo[idx];
+  scene.querySelectorAll(".m").forEach(el=>{
+    el.className="m"+(cur&&ON[cur]===ON[el.dataset.m]?" "+ON[el.dataset.m]:"");
+  });
+}
+function setMemo(idx,val,el){
+  /* 再点一次已选项 = 取消选择 */
+  memo[idx] = (memo[idx]===val) ? undefined : val;
+  if(!memo[idx]) delete memo[idx];
+  try{ localStorage.setItem(MEMO_KEY,JSON.stringify(memo)); }catch(_){}
+  applyMemo(idx);
+  update();   /* 顶部统计随选择实时刷新 */
+}
+/* 统计：会/半熟/忘了 各多少个 */
+function memoStats(){
+  let know=0,half=0,forget=0;
+  for(const idx of order){
+    const v=memo[idx];
+    if(v==="know") know++;
+    else if(v==="half") half++;
+    else if(v==="forget") forget++;
+  }
+  return `（其中会了 ${know} 个，半熟 ${half} 个，忘了 ${forget} 个）`;
+}
+
+/* 单词发音：Web Speech API + 在线发音兜底（本地无声时自动切换） */
+let enVoice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  enVoice = vs.find(v=>/^en(-|_)(GB|US)$/i.test(v.lang) && /female|Google|Samantha|Serena|Zira|Hazel|Libby/i.test(v.name))
+         || vs.find(v=>/^en(-|_)GB$/i.test(v.lang))
+         || vs.find(v=>/^en/i.test(v.lang)) || null;
+}
+if("speechSynthesis" in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged=pickVoice;
+}
+let onlineAudio=null;
+function playOnline(text,btn){
+  try{
+    if(onlineAudio){try{onlineAudio.pause();}catch(e){}}
+    const a=new Audio("https://fanyi.baidu.com/gettts?lan=en&text="+encodeURIComponent(text)+"&spd=3&source=web&t="+Date.now());
+    onlineAudio=a;
+    if(btn){
+      a.onended=()=>btn.classList.remove("speaking");
+      a.onerror=()=>btn.classList.remove("speaking");
+    }
+    const p=a.play();
+    if(p&&p.catch)p.catch(()=>{if(btn)btn.classList.remove("speaking");});
+  }catch(e){ if(btn)btn.classList.remove("speaking"); }
+}
+function speak(text,btn){
+  if(!text) return;
+  if(!("speechSynthesis" in window)){ playOnline(text,btn); return; }
+  speechSynthesis.cancel();
+  /* 本地没有任何英文语音 → 直接走在线发音 */
+  const vs=speechSynthesis.getVoices();
+  if(!vs.some(v=>/^en/i.test(v.lang||""))){ playOnline(text,btn); return; }
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=enVoice?enVoice.lang:"en-GB"; if(enVoice) u.voice=enVoice;
+  u.rate=0.75;          /* 慢速，适合小学生听清 */
+  u.pitch=1.05;
+  let started=false,usedOnline=false;
+  const fallback=()=>{
+    if(usedOnline)return; usedOnline=true;
+    try{speechSynthesis.cancel();}catch(e){}
+    playOnline(text,btn);
+  };
+  u.onstart=()=>{started=true;};
+  u.onend=()=>{ if(!usedOnline&&btn)btn.classList.remove("speaking"); };
+  u.onerror=()=>fallback();
+  if(btn)btn.classList.add("speaking");
+  speechSynthesis.speak(u);
+  /* 看门狗：1.5 秒内未真正开始发声（Chrome 常见静默失败）→ 切在线发音 */
+  setTimeout(()=>{ if(!started) fallback(); },1500);
+}
+
+/* 搜索：只匹配 单词本身 + 中文释义（子串匹配），例句不参与 */
+const q=document.getElementById("q"), clear=document.getElementById("clear");
+const count=document.getElementById("count"), noresult=document.getElementById("noresult");
+
+function update(){
+  const raw=q.value.trim().toLowerCase();
+  clear.style.display=raw?"block":"none";
+  const visible=[];
+  for(const idx of order){
+    const s=scenes[idx];
+    if(curUnit!=="all" && s.dataset.unit!==curUnit) continue;   /* 单元过滤 */
+    const key=s.dataset.key.toLowerCase();
+    const hit = !raw || key.includes(raw);
+    if(hit) visible.push(s);
+  }
+  /* 把命中的卡片重新按 i%列数 分入各列，保证每行满列 */
+  const n=colCount();
+  cols.forEach(c=>c.innerHTML="");
+  visible.forEach((s,i)=>cols[i%n].appendChild(s));
+  const unitLabel = curUnit==="all" ? `共 ${visible.length} 张卡片` : `${curUnit} · ${visible.length} 张卡片`;
+  count.textContent = unitLabel + (raw ? `（搜索"${q.value.trim()}"）` : "") + memoStats();
+  noresult.style.display=visible.length?"none":"block";
+}
+q.addEventListener("input",update);
+clear.addEventListener("click",()=>{q.value="";update();q.focus()});
+distribute();
+update();
+let lastCols=colCount();
+window.addEventListener("resize",()=>{
+  const n=colCount();
+  if(n!==lastCols){ lastCols=n; distribute(); update(); }
+});
+</script>
+</body>
+</html>
