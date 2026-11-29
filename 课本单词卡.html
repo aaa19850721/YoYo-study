@@ -103,14 +103,27 @@
   .searchbox .clear:hover{background:#c4d8ef}
   .count{ text-align:center;color:var(--sub);font-size:12.5px;margin:8px 0 22px }
 
+  /* ===== 记忆状态筛选：会 / 半熟 / 忘了 ===== */
+  .memofilter{display:flex;justify-content:center;gap:10px;margin:0 0 6px;flex-wrap:wrap}
+  .mf{
+    padding:6px 18px;border-radius:18px;cursor:pointer;user-select:none;
+    font-size:13px;font-weight:700;letter-spacing:.5px;
+    border:1px solid #c9d9ee;background:rgba(255,255,255,.85);color:#52677e;
+    transition:all .15s;
+  }
+  .mf:hover{transform:translateY(-1px);border-color:#8fb0da}
+  .mf.on-know{background:#3f9d6b;border-color:#3f9d6b;color:#fff;box-shadow:0 3px 8px rgba(47,125,85,.30)}
+  .mf.on-half{background:#d19a3d;border-color:#d19a3d;color:#fff;box-shadow:0 3px 8px rgba(160,110,30,.30)}
+  .mf.on-forget{background:#c2685c;border-color:#c2685c;color:#fff;box-shadow:0 3px 8px rgba(150,70,60,.30)}
+
   /* ===== 瀑布流（3列） ===== */
-  .grid{display:flex;gap:22px;align-items:flex-start}
+  .grid{display:flex;gap:18px;align-items:flex-start}
   .col{flex:1;min-width:0;display:flex;flex-direction:column}
-  @media (max-width:980px){.grid{gap:16px}}
-  @media (max-width:640px){.grid{gap:14px}}
+  @media (max-width:980px){.grid{gap:13px}}
+  @media (max-width:640px){.grid{gap:11px}}
   .scene{
-    margin-bottom:22px;
-    perspective:1400px;height:390px;
+    margin-bottom:18px;
+    perspective:1120px;height:312px;
   }
 
   /* ===== 卡片本体 ===== */
@@ -142,47 +155,47 @@
     background:transparent;
   }
   .ring{
-    width:132px;height:132px;border-radius:50%;
+    width:106px;height:106px;border-radius:50%;
     border:2px dashed rgba(61,127,217,.45);
     display:flex;align-items:center;justify-content:center;
-    margin-bottom:12px;
+    margin-bottom:10px;
     background:#ffffff;
     box-shadow:0 6px 16px rgba(43,95,176,.16), inset 0 2px 6px rgba(255,255,255,.9);
     flex-shrink:0;
   }
-  .word{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:.3px;text-align:center;max-width:112px;word-break:break-word;line-height:1.25}
-  .word.long{font-size:17px}
+  .word{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:.3px;text-align:center;max-width:90px;word-break:break-word;line-height:1.25}
+  .word.long{font-size:14px}
   .abbr{
-    padding:3px 14px;border-radius:12px;
+    padding:2px 11px;border-radius:10px;
     background:var(--accent);
-    color:#fff;font-size:13px;font-weight:600;letter-spacing:1px;
+    color:#fff;font-size:10.5px;font-weight:600;letter-spacing:1px;
     box-shadow:0 4px 10px rgba(43,95,176,.30);
   }
   .ktag{
-    position:absolute;top:10px;left:12px;
-    font-size:12px;font-weight:700;color:#e8890c;
+    position:absolute;top:8px;left:10px;
+    font-size:10px;font-weight:700;color:#e8890c;
     background:#fff4e0;border:1px solid #f5c475;
-    padding:2px 9px;border-radius:10px;
+    padding:2px 7px;border-radius:8px;
   }
   .exline{
-    margin-top:12px;padding:0 20px;
-    color:#48586a;font-size:13.5px;line-height:1.55;text-align:center;
+    margin-top:10px;padding:0 16px;
+    color:#48586a;font-size:11px;line-height:1.55;text-align:center;
     cursor:pointer;user-select:none;
   }
   .exline:hover{color:var(--accent2)}
   .exline b{color:var(--accent2);font-weight:700}
-  .exline .extip{display:block;margin-top:3px;font-size:10.5px;color:#9fb2c8;letter-spacing:1px}
-  .hint{position:absolute;bottom:14px;color:#9db1c8;font-size:11.5px;letter-spacing:1px}
+  .exline .extip{display:block;margin-top:2px;font-size:8.5px;color:#9fb2c8;letter-spacing:1px}
+  .hint{position:absolute;bottom:11px;color:#9db1c8;font-size:9px;letter-spacing:1px}
 
   /* ---- 播放按钮 ---- */
   .play{
-    margin-top:12px;
-    display:flex;align-items:center;gap:8px;
-    padding:8px 22px;border-radius:24px;cursor:pointer;
+    margin-top:10px;
+    display:flex;align-items:center;gap:6px;
+    padding:6px 18px;border-radius:19px;cursor:pointer;
     border:1px solid rgba(61,127,217,.55);
     background:rgba(61,127,217,.15);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    color:#1d5c9e;font-size:13.5px;font-weight:700;letter-spacing:1px;
+    color:#1d5c9e;font-size:11px;font-weight:700;letter-spacing:1px;
     box-shadow:0 4px 12px rgba(61,127,217,.22), inset 0 1px 3px rgba(255,255,255,.55);
     transition:transform .18s, box-shadow .18s, background .18s;
     user-select:none;
@@ -193,7 +206,7 @@
     box-shadow:0 8px 20px rgba(61,127,217,.35), inset 0 1px 3px rgba(255,255,255,.7);
   }
   .play:active{transform:scale(.96)}
-  .play .spk{font-size:16px;line-height:1}
+  .play .spk{font-size:13px;line-height:1}
   .play.speaking{animation:pulse 1s ease-in-out infinite}
   @keyframes pulse{
     0%,100%{box-shadow:0 4px 12px rgba(61,127,217,.22), inset 0 1px 3px rgba(255,255,255,.55)}
@@ -202,11 +215,11 @@
 
   /* ---- 记忆度按钮：会 / 半熟 / 忘了 ---- */
   .memo{
-    margin-top:10px;display:flex;gap:10px;user-select:none;
+    margin-top:8px;display:flex;gap:8px;user-select:none;
   }
   .m{
-    padding:5px 13px;border-radius:16px;cursor:pointer;
-    font-size:13px;font-weight:600;letter-spacing:.5px;
+    padding:4px 10px;border-radius:13px;cursor:pointer;
+    font-size:10.5px;font-weight:600;letter-spacing:.5px;
     border:1px solid #c9d9ee;background:rgba(255,255,255,.75);
     color:#52677e;transition:all .15s;
   }
@@ -221,23 +234,23 @@
     display:flex;flex-direction:column;
   }
   .back::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:6px;
+    content:"";position:absolute;left:0;right:0;top:0;height:5px;
     background:var(--accent);
   }
-  .back-inner{flex:1;overflow-y:auto;padding:18px 18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .back-inner{flex:1;overflow-y:auto;padding:14px 14px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .back-inner::-webkit-scrollbar{width:8px}
   .back-inner::-webkit-scrollbar-track{background:#edf3fb;border-radius:4px}
   .back-inner::-webkit-scrollbar-thumb{background:#a9c4e6;border-radius:4px}
   .back-inner::-webkit-scrollbar-thumb:hover{background:#8fb0da}
   .bunit{
-    font-size:12px;font-weight:700;letter-spacing:2px;color:#fff;
-    background:#8fb0da;padding:2.5px 14px;border-radius:12px;margin-bottom:16px;
+    font-size:10px;font-weight:700;letter-spacing:2px;color:#fff;
+    background:#8fb0da;padding:2px 11px;border-radius:10px;margin-bottom:13px;
   }
-  .bcn{font-size:30px;font-weight:800;color:var(--accent2);line-height:1.45;word-break:break-word}
-  .bcn.small{font-size:20px;line-height:1.6}
-  .babbr{margin-top:16px}
+  .bcn{font-size:24px;font-weight:800;color:var(--accent2);line-height:1.45;word-break:break-word}
+  .bcn.small{font-size:16px;line-height:1.6}
+  .babbr{margin-top:13px}
   .flipback{
-    text-align:center;color:#a5b6cc;font-size:12px;padding:7px 0 9px;
+    text-align:center;color:#a5b6cc;font-size:10px;padding:6px 0 7px;
     border-top:1px dashed #cfdcee;letter-spacing:1px;
   }
   .noresult{
@@ -250,7 +263,6 @@
   <div class="topbar">
     <header>
       <h1>三年级英语课本单词卡</h1>
-      <div class="subtitle">ENGLISH TEXTBOOK · WORD CARDS（Welcome — Unit 6）</div>
     </header>
 
     <div class="searchbar">
@@ -278,6 +290,11 @@
         <button id="btnRandom" class="sbtn" title="点击随机打乱卡片顺序">🔀 随机排序</button>
         <button id="btnOrig" class="sbtn" title="恢复为课本表格中的原始顺序">📋 恢复顺序</button>
       </div>
+    </div>
+    <div class="memofilter">
+      <button class="mf" id="mfKnow" data-f="know" title="只显示标记为「会」的单词；再点一次取消">✅ 会</button>
+      <button class="mf" id="mfHalf" data-f="half" title="只显示标记为「半熟」的单词；再点一次取消">🟡 半熟</button>
+      <button class="mf" id="mfForget" data-f="forget" title="只显示标记为「忘了」的单词；再点一次取消">🔴 忘了</button>
     </div>
     <div class="count" id="count"></div>
   </div>
@@ -360,12 +377,12 @@ const WORDS = [
   {u:"Unit 1",w:"with",a:"prep.",m:"和……一起",ex:"Come and play with me."},
   {u:"Unit 1",w:"me",a:"pron.",m:"我",ex:"Look at me."},
   {u:"Unit 2",w:"thing",a:"n.",m:"东西",ex:"What's that thing on the desk?"},
-  {u:"Unit 2",w:"pack",a:"v.",m:"收拾好",k:1,ex:"Pack your schoolbag, please."},
+  {u:"Unit 2",w:"pack",a:"v.",m:"收拾好",ex:"Pack your schoolbag, please."},
   {u:"Unit 2",w:"pen",a:"n.",m:"钢笔",k:1,ex:"This is my new pen."},
   {u:"Unit 2",w:"pencil",a:"n.",m:"铅笔",k:1,ex:"I draw pictures with a pencil."},
-  {u:"Unit 2",w:"pencil case",a:"n.",m:"笔袋；铅笔盒",k:1,ex:"My pencil case is blue."},
+  {u:"Unit 2",w:"pencil case",a:"n.",m:"笔袋；铅笔盒",ex:"My pencil case is blue."},
   {u:"Unit 2",w:"bag",a:"n.",m:"袋；包",k:1,ex:"My school bag is heavy."},
-  {u:"Unit 2",w:"for",a:"prep.",m:"为了",k:1,ex:"This gift is for you."},
+  {u:"Unit 2",w:"for",a:"prep.",m:"为了",ex:"This gift is for you."},
   {u:"Unit 2",w:"ruler",a:"n.",m:"尺子，直尺",k:1,ex:"I have a long ruler."},
   {u:"Unit 2",w:"eraser",a:"n.",m:"橡皮",ex:"May I use your eraser?"},
   {u:"Unit 2",w:"this",a:"pron.",m:"这，这个",ex:"This is my desk."},
@@ -375,22 +392,22 @@ const WORDS = [
   {u:"Unit 2",w:"not",a:"adv.",m:"不，不是",ex:"It is not my bag."},
   {u:"Unit 2",w:"that",a:"pron.",m:"那，那个",ex:"That is your ruler."},
   {u:"Unit 2",w:"yes",a:"adv.",m:"是，对",ex:"Yes, it is."},
-  {u:"Unit 2",w:"guess",a:"v.",m:"猜，猜测",k:1,ex:"Guess what is in my bag."},
+  {u:"Unit 2",w:"guess",a:"v.",m:"猜，猜测",ex:"Guess what is in my bag."},
   {u:"Unit 2",w:"find",a:"v.",m:"发现，找到",k:1,ex:"I can find my pen."},
   {u:"Unit 2",w:"lost and found",a:"phr.",m:"失物招领",ex:"My ruler is in the lost and found box."},
-  {u:"Unit 2",w:"bye",a:"interj.",m:"再见，拜拜",k:1,ex:"Bye-bye, see you tomorrow!"},
+  {u:"Unit 2",w:"bye",a:"interj.",m:"再见，拜拜",ex:"Bye-bye, see you tomorrow!"},
   {u:"Unit 2",w:"kid",a:"n.",m:"小孩，儿童",k:1,ex:"The kids are playing in the park."},
   {u:"Unit 2",w:"take care of sb / sth",a:"phr.",m:"照看（照料）某人/某物",ex:"Please take care of your school things."},
   {u:"Unit 2",w:"there",a:"adv.",m:"在那里",ex:"My bag is over there."},
   {u:"Unit 2",w:"please",a:"adv.",m:"请",ex:"Please open the window."},
   {u:"Unit 2",w:"back",a:"adv.",m:"回到原处",ex:"Welcome back to school!"},
-  {u:"Unit 2",w:"come back",a:"phr.",m:"回来",k:1,ex:"Please come back soon."},
+  {u:"Unit 2",w:"come back",a:"phr.",m:"回来",ex:"Please come back soon."},
   {u:"Unit 2",w:"look",a:"v.",m:"看，瞧，望",k:1,ex:"Look at my new pen."},
   {u:"Unit 2",w:"look at sb / sth",a:"phr.",m:"看某人/某物",ex:"Look at the blackboard, please."},
   {u:"Unit 3",w:"colourful",a:"adj.",m:"颜色鲜艳的，色彩丰富的",k:1,ex:"What a colourful rainbow!"},
   {u:"Unit 3",w:"world",a:"n.",m:"世界",ex:"The world is big and beautiful."},
   {u:"Unit 3",w:"umbrella",a:"n.",m:"伞；雨伞",ex:"I have a new umbrella."},
-  {u:"Unit 3",w:"clothes",a:"n.",m:"衣服",k:1,ex:"These clothes are new."},
+  {u:"Unit 3",w:"clothes",a:"n.",m:"衣服",ex:"These clothes are new."},
   {u:"Unit 3",w:"red",a:"adj.",m:"红色（的）",k:1,ex:"The apple is red."},
   {u:"Unit 3",w:"pink",a:"adj.",m:"粉红色（的）",k:1,ex:"My schoolbag is pink."},
   {u:"Unit 3",w:"green",a:"adj.",m:"绿色（的）",k:1,ex:"The tree is green in summer."},
@@ -400,7 +417,7 @@ const WORDS = [
   {u:"Unit 3",w:"purple",a:"adj.",m:"紫色（的）",ex:"The flower is purple."},
   {u:"Unit 3",w:"rainbow",a:"n.",m:"彩虹",ex:"Look at the rainbow in the sky."},
   {u:"Unit 3",w:"want",a:"v.",m:"想要",ex:"I want a red balloon."},
-  {u:"Unit 3",w:"balloon",a:"n.",m:"气球",k:1,ex:"The balloon flies up into the sky."},
+  {u:"Unit 3",w:"balloon",a:"n.",m:"气球",ex:"The balloon flies up into the sky."},
   {u:"Unit 3",w:"colour",a:"n.",m:"颜色",k:1,ex:"What colour is your bag?"},
   {u:"Unit 3",w:"can",a:"mod.v.",m:"能，会",ex:"I can sing an English song."},
   {u:"Unit 3",w:"see",a:"v.",m:"看见，看到",ex:"I can see a little bird."},
@@ -417,7 +434,7 @@ const WORDS = [
   {u:"Unit 4",w:"number",a:"n.",m:"数，数字",ex:"Seven is my lucky number."},
   {u:"Unit 4",w:"count",a:"v.",m:"数数",ex:"Let's count from one to ten."},
   {u:"Unit 4",w:"how",a:"adv.",m:"多少；怎样，如何",ex:"How many birds can you see?"},
-  {u:"Unit 4",w:"bird",a:"n.",m:"鸟",k:1,ex:"The little bird can fly."},
+  {u:"Unit 4",w:"bird",a:"n.",m:"鸟",ex:"The little bird can fly."},
   {u:"Unit 4",w:"one",a:"num.",m:"一",k:1,ex:"I have one brother."},
   {u:"Unit 4",w:"two",a:"num.",m:"二",k:1,ex:"I have two big eyes."},
   {u:"Unit 4",w:"three",a:"num.",m:"三",k:1,ex:"There are three books on the desk."},
@@ -582,6 +599,7 @@ let order=WORDS.map((_,i)=>i);   /* 当前展示顺序（索引数组） */
 let sortMode="orig";             /* orig=课本顺序 / rand=随机 */
 let curUnits=new Set();          /* 已勾选的单元集合；空 = 全部单元 */
 let keyOnly=false;               /* true=只看重点词 */
+let memoFilter="";               /* 记忆状态筛选：""=全部 / know / half / forget */
 function colCount(){
   const w=window.innerWidth;
   return w<=640?1:(w<=980?2:3);
@@ -623,6 +641,9 @@ function refreshView(){
   btnOrig.classList.toggle("active",sortMode==="orig");
   btnBack.classList.toggle("active",showBack);
   btnKey.classList.toggle("active",keyOnly);
+  [["mfKnow","know"],["mfHalf","half"],["mfForget","forget"]].forEach(([id,f])=>{
+    document.getElementById(id).classList.toggle("on-"+f,memoFilter===f);
+  });
   syncUnitBtn();
   cols.forEach(c=>c.innerHTML="");
   const n=colCount();
@@ -650,6 +671,13 @@ btnBack.addEventListener("click",()=>{
 btnKey.addEventListener("click",()=>{
   keyOnly=!keyOnly;
   refreshView();
+});
+/* 记忆状态筛选按钮：单选，再点一次取消 */
+[["mfKnow","know"],["mfHalf","half"],["mfForget","forget"]].forEach(([id,f])=>{
+  document.getElementById(id).addEventListener("click",()=>{
+    memoFilter = (memoFilter===f) ? "" : f;
+    refreshView();
+  });
 });
 /* 单元多选下拉：点击按钮开合；点面板外部自动收起 */
 unitSel.addEventListener("click",e=>{
@@ -784,6 +812,7 @@ function update(){
     const s=scenes[idx];
     if(curUnits.size && !curUnits.has(s.dataset.unit)) continue;   /* 单元过滤（可多选） */
     if(keyOnly && !s.dataset.k) continue;                       /* 重点词过滤 */
+    if(memoFilter && memo[idx]!==memoFilter) continue;            /* 记忆状态过滤 */
     const key=s.dataset.key.toLowerCase();
     const hit = !raw || key.includes(raw);
     if(hit) visible.push(s);
@@ -795,7 +824,8 @@ function update(){
   const unitLabel = curUnits.size===0 ? `共 ${visible.length} 张卡片`
                   : curUnits.size===1 ? `${[...curUnits][0]} · ${visible.length} 张卡片`
                   : `已选 ${curUnits.size} 个单元 · ${visible.length} 张卡片`;
-  count.textContent = unitLabel + (keyOnly ? "（⭐ 重点词）" : "") + (raw ? `（搜索"${q.value.trim()}"）` : "") + memoStats();
+  const mfilterLabel = memoFilter ? `（记忆：${memoFilter==="know"?"会":memoFilter==="half"?"半熟":"忘了"}）` : "";
+  count.textContent = unitLabel + (keyOnly ? "（⭐ 重点词）" : "") + mfilterLabel + (raw ? `（搜索"${q.value.trim()}"）` : "") + memoStats();
   noresult.style.display=visible.length?"none":"block";
 }
 q.addEventListener("input",update);
