@@ -1,0 +1,902 @@
+总要点数: 1206 卡片count总和假设 889
+3 be 动词 is
+3 一般现在时
+3 陈述句语序
+3 名词单数
+3 字母大小写
+3 名词复数
+3 不可数名词
+3 感叹句
+3 冠词 a / an
+3 祈使句
+3 介词短语
+3 定冠词 the
+3 动名词
+3 动词原形
+3 名词单复数
+3 不规则复数
+3 并列句
+3 合成名词
+3 字母大写
+3 字母大写与句号
+3 冠词 a/an
+3 特殊复数
+3 字母作主语
+3 不定冠词 a/an
+3 介词 for
+3 并列连词 and
+3 感叹号
+3 介词短语作状语
+3 不定冠词 a
+3 介词 in
+3 形容词作定语
+3 一般现在时 be 动词
+3 名词
+3 形容词作表语
+3 直接引语
+3 can + 动词原形
+3 名词复数加 -s
+3 like to + 动词原形
+3 可数名词复数
+3 指示代词 this
+3 介词 on
+3 第三人称单数
+3 一般过去时
+3 be 动词 are
+3 情态动词 can
+3 can 没有人称变化
+3 名词所有格 's
+3 一般现在时第三人称单数
+3 but 表示转折
+3 this + 单数名词
+3 a + 单数可数名词
+3 主系表结构
+3 too 的位置
+3 否定句
+3 like to do
+3 现在进行时
+3 too 的用法
+3 形容词性物主代词 his
+3 形容词性物主代词 my
+3 and 连接并列成分
+3 形容词性物主代词 our
+3 some + 可数名词复数
+3 be + 形容词 + to do
+3 冠词 a
+3 介词短语作地点状语
+3 不规则动词过去式
+3 some + 不可数名词
+3 名词复数不规则变化
+3 介词 on 表位置
+3 too 放句末表“也”
+3 some + 名词
+3 定冠词 the 表特指
+3 介词 to 表方向
+3 a 与 an 的用法
+3 will + 动词原形
+3 can 引导的一般疑问句
+3 一般现在时三单
+3 名词作定语
+3 be 动词与主语一致
+3 can + 动词原形，表能力
+3 定冠词 the 特指
+3 直接引语用引号，said 引出说话人
+3 be 动词过去式
+3 名词所有格
+3 There be 句型
+3 can't + 动词原形
+3 形容词性物主代词
+3 否定祈使句
+3 介词短语表地点
+3 have to + 动词原形
+3 can / can't
+3 介词短语表示地点
+3 with 短语
+3 some 的用法
+3 be + 形容词
+3 be 动词
+3 动词短语
+3 缩写形式
+3 形容词比较级
+3 一般过去时（不规则动词）
+3 will 表将来
+3 its 的用法
+3 动词不定式表目的
+3 will 将来时
+3 形容词最高级
+3 一般将来时 will
+3 一般过去时规则动词
+3 一般过去时不规则动词
+3 if 条件句
+3 can
+2 拟声词
+2 名词与动词同形
+2 不定冠词 an
+2 特殊疑问句
+2 动词 -ing 形式
+2 复合名词
+2 be 动词 am
+2 Let's + 动词原形
+2 too 放句末表示也，前面加逗号（…, too）
+2 介词 of
+2 fish 单复数同形
+2 可数名词复数加 -s
+2 介词 about
+2 人称代词宾格
+2 主谓一致
+2 可数与不可数
+2 标点与语气
+2 动词ing 的变化
+2 副词修饰动词
+2 to do 表示目的
+2 动词短语 put on
+2 make + 宾语 + 动词原形
+2 have / has
+2 be going to + 动词原形
+2 可数名词单数前要加冠词
+2 复数主语 + are
+2 第一人称复数 we + 动词原形 see
+2 like 表比喻“像……一样”
+2 have 表“有”
+2 可数与不可数名词
+2 can 后接动词原形
+2 some 修饰可数名词复数
+2 have / has 表拥有
+2 不定冠词 a 的用法
+2 副词 too 的位置
+2 like to do 与 like doing
+2 不定冠词 a / an
+2 will + 动词原形表将来
+2 too many + 可数名词复数
+2 感叹号表强烈语气
+2 指示代词 that 指较远的事物
+2 介词短语表位置
+2 一般现在时第一人称
+2 介词 in 表地点
+2 方位介词
+2 人称代词与物主代词
+2 be 动词否定
+2 形容词并列
+2 look + 形容词
+2 be + 名词
+2 三单形式
+2 一般将来时
+2 No + 名词
+2 help to do
+2 物主代词 his
+2 一般现在时（三单）
+2 like to do sth.
+2 too 表示"也"
+2 with 短语描述特征
+2 be 动词过去式 was/were
+2 代词 it/them
+2 be 动词过去式 was
+2 can 表能力
+2 and 并列
+2 but 表转折
+2 help sb. to do sth.
+2 一般现在时复数主语
+2 make + 人 + 动词原形
+2 动词不定式 to do
+2 and 连接并列动作
+2 Where 引导的特殊疑问句
+2 be 动词否定句
+2 一般疑问句
+2 There be 句型过去式
+2 一般过去时否定句
+2 can/could
+2 had to
+2 could
+2 have to
+2 when
+2 keep + 形容词
+2 can / could
+2 can't
+2 when 引导时间状语
+2 名词复数（含不规则）
+1 词类意识
+1 复数特殊变化
+1 形容词
+1 复合形容词
+1 名词短语
+1 动词 + 副词
+1 名词组合
+1 动物名词
+1 复数读音
+1 以元音字母加 y 结尾
+1 陈述句语序与句号
+1 表示人的名词
+1 以 o 结尾的名词
+1 可数名词单数
+1 书写规范
+1 动词原形 pick
+1 零冠词
+1 动词 -ing 形式作标题
+1 介词短语作定语
+1 Let's 句型
+1 短语动词
+1 a 与 an 的选择
+1 基数词作表语
+1 and 连接两个并列成分
+1 动词加 -ing 变成活动名称
+1 and 连接两个并列成分或分句（running and race）
+1 副词 very 修饰形容词，表示程度（very big）
+1 标点
+1 第一人称 I 作主语，动词用原形 go（I go up the steps.）
+1 介词 up / down 表示方向（go up / go down）
+1 人称代词 we 作主语，后接 can（We can hop.）
+1 动词单独成句
+1 第一人称复数 we 作主语，动词用原形（We like to roll balls.）
+1 代词 it 指代前面提到的球（Hit it.）
+1 第一人称 I 作主语，动词用原形 ride（I like to ride.）
+1 look at + 名词
+1 副词 fast 修饰动词，说明速度快慢（going fast）
+1 very + 副词
+1 a lot 作状语，放在句末表示程度或次数（… a lot）
+1 人称代词 he 指代前面提到的鹦鹉
+1 to 后面用动词原形，不加 -s（to eat、to drink）
+1 问候语 Hello 可以连着说，表示反复打招呼（Hello, hello, hello.）
+1 and 连接两个并列分句（And a bee can sting!）
+1 感叹词 OW 表示疼痛（OW!）
+1 go 的过去式 went（不规则变化）
+1 come 的过去式 came（不规则变化）
+1 介词 in / out 表示方向（went in / came out）
+1 be 动词 is + 形容词
+1 副词 too
+1 How + 形容词
+1 too 放在句末表示「也」（I can jump, too.）
+1 第一人称 I 与 can 连用，can 不随人称变化（I can jump.）
+1 can + 动词原形 hear
+1 第一人称复数 we 作主语，动词用原形（We can hear the dogs.）
+1 定冠词 the + 名词
+1 and 连接两个相同的词，表示反复不停（round and round）
+1 副词 too 放句末，表示也，前面加逗号（…, too.）
+1 可数名词单数前要有限定词（a ball、a top）
+1 以 -o 结尾的名词加 -s 变复数
+1 too 表示也，放在句末并用逗号隔开（…, too）
+1 主语和 be 动词要一致
+1 主语是复数名词时，动词用原形 go，不加 -s（Helicopters go up and down.）
+1 以 -o 结尾的名词加 -s
+1 and 连接两个相反的副词（up and down）
+1 please 用于礼貌请求，Yes, please. 是固定应答（Yes, please!）
+1 can 提到句首，构成一般疑问句（Can the horses go fast?）
+1 定冠词 the 加复数名词，表示一类（the pigs）
+1 副词 fast 放在动词 go 后，说明快慢（go fast）
+1 介词短语 at the beach 作地点状语，放在句末（We see sand at the beach.）
+1 不可数名词 sand
+1 感叹号用于表达强烈的语气（…at the beach!）
+1 祈使句的主语 you 通常省略（Look at the girl.）
+1 固定搭配 look at
+1 专有名词 Dad 首字母大写，前面不加 the（Look at Dad!）
+1 感叹号表达强烈的语气（Look at Dad!）
+1 and 连接两个并列的词（in and out）
+1 可数名词单数前要有限定词 a（a spoon、a train）
+1 in、out 表示方向，跟在动词后（goes in and out）
+1 can 没有人称和数的变化（This door can…）
+1 and 连接两个并列的动词（open and close）
+1 this 加单数名词作主语，谓语用 can 加动词原形（This box can open and close.）
+1 反义动词成对使用
+1 主语 I 后面动词用原形（I like）
+1 感叹号表达感情（I like the thunder!）
+1 主语 We 后面动词用原形 like（We like carrots.）
+1 以 -o 结尾的名词加 -es
+1 不可数名词 lettuce
+1 泛指一类时用复数，前面不加 the（We like vegetables.）
+1 like 加动词 -ing
+1 介词短语作地点状语，放在句末（We like fishing in the river.）
+1 主语 We 后面动词用原形 like（We like fishing.）
+1 主语 You 后面 can 不变形式（You can read about the sea.）
+1 定冠词 the 和零冠词的对比
+1 反义词成对出现
+1 Can you see…? 是一般疑问句，can 放在句首（Can you see 1 snake?）
+1 can 后接动词原形 see，不加 -s（Can you see 2 tigers?）
+1 数字加可数名词复数
+1 数字 1 后面用单数名词
+1 疑问句句末用问号，读时用升调（Can you see 3 elephants?）
+1 feel 作感官动词
+1 very + 形容词
+1 feel 后接形容词作表语，不接副词（feels sticky）
+1 very 修饰形容词，放在形容词前（very sticky）
+1 感叹词 Ooops
+1 very 修饰形容词
+1 词尾 ling
+1 动物幼崽的专门名词
+1 介词搭配
+1 冠词 a 和 the
+1 主语 I
+1 the 的用法
+1 感官动词 smell
+1 名词表形状
+1 主语 we
+1 介词短语 on a farm
+1 a + 单数名词
+1 介词 at
+1 of 表所属
+1 the + 复数名词
+1 动词加 ing
+1 副词 past
+1 指示代词 this 作主语
+1 this 加名词 与 this is
+1 主语 We + 动词原形
+1 定冠词 the + 单数名词
+1 have 与 has
+1 主语与谓语一致
+1 定冠词 the + 特定事物
+1 Here is 句型
+1 缩写 That's
+1 主语 You + 动词原形
+1 介词 from
+1 介词 up、down、from
+1 特殊疑问句 Where
+1 be 动词 am 与 is
+1 介词 for + 动词ing
+1 不规则动词
+1 介词 up 与 down
+1 介词 over
+1 双宾语
+1 语序
+1 have 的用法
+1 逗号的使用
+1 said 的用法
+1 副词 fast
+1 too 表“也”
+1 as + 形容词或副词 + as
+1 形容词与副词同形
+1 省略重复的动词
+1 主语 I 与 can
+1 see + 宾语 + 动词原形
+1 副词 up / down
+1 主语 we 是第一人称复数，动词用原形 see
+1 动词短语 clean up
+1 名词不规则复数
+1 介词 with 表示“用”
+1 形容词 little 作定语，放在名词前（little eye）
+1 was + 动词-ing
+1 动词加 -ing 的拼写
+1 副词 quietly / loudly 说明动作怎么做，放在动词后面
+1 单数主语配 was
+1 the family 表示“一家人”，看作一个整体
+1 短语独立成句
+1 情态动词 can 的疑问句
+1 can 的简略回答
+1 make ... out of ...
+1 指示代词 this + 单数名词
+1 形容词 old 作定语，放在名词前（old junk）
+1 more 表示“更多的”，后面接名词（more old junk）
+1 情态动词 can + 动词原形
+1 how + 形容词
+1 介词 on 表示“在……上面”，后面接交通工具（on my bike）
+1 主语 I 后面动词用原形，不加 -s
+1 成对使用的东西常用复数
+1 形容词 big 作定语，放在名词前（a big wind）
+1 some 修饰可数名词复数（some days）
+1 人称代词 he
+1 too 放句末
+1 a pair of + 名词复数
+1 介词 up / down 表示方向
+1 不定式 to ski 表示目的
+1 主语 I 搭配 am，不用 is 或 are
+1 成对物品常用复数
+1 help sb. with sth.
+1 人称代词宾格 me
+1 and 连接两个动作
+1 感叹句 Help! 单独成句，表示求救
+1 put + 东西 + 介词短语
+1 some + 名词复数
+1 介词 in / into
+1 some 修饰不可数名词
+1 地点状语放句首
+1 be going to 结构
+1 第一人称复数用 are
+1 名词复数规则变化
+1 动词不定式 to eat 表用途
+1 Can you …? 一般疑问句
+1 have 与 has 的选择
+1 数词 + 可数名词复数
+1 lots of + 可数名词复数
+1 the most 表“最多”
+1 第一人称复数主语 we + 动词原形（We get some food.）
+1 go to + 地点
+1 have + a + 名词
+1 play with 表示“和……一起玩”
+1 代词 it 指代前面提到的物（A boat … It floats …）
+1 介词 on 与 in 表位置
+1 祈使句 Look!
+1 介词短语 down from the sky 表方向
+1 不定冠词 a 与 an
+1 代词 it 指代动物或交通工具
+1 副词 fast 修饰动词，放在动词后面
+1 very 修饰副词
+1 单数主语 + is
+1 祈使句 Look at …
+1 all the + 复数名词
+1 副词 very 修饰 high，加强程度
+1 a 的用法
+1 动词加 ing 表正在进行的动作
+1 双写末尾辅音再加 ing
+1 be 动词复数用 are
+1 be 动词单数用 is
+1 定冠词 the + 独一无二的事物
+1 复数主语 + 动词原形
+1 人称代词主格作主语
+1 was 是 is 的过去式
+1 can 表允许
+1 a + 形容词 + 单数名词
+1 half of + 名词
+1 人称代词主格 I 与 you 作主语
+1 with 表“用（材料）”
+1 颜色词作定语
+1 a 与 the 的区别
+1 第一人称 I 作主语，动词用原形
+1 可数名词单数前加冠词
+1 介词 in 与 for
+1 be 动词 is + 名词
+1 介词 of 表材料
+1 介词短语作时间状语
+1 定冠词 the 的固定搭配
+1 数词 one 修饰单数名词
+1 help sb with sth 结构
+1 介词 at 表地点
+1 介词 on 表地点
+1 特殊疑问词 Who 引导的疑问句
+1 help 后接动词原形
+1 形容词重复表强调
+1 介词短语 like this 作方式状语
+1 可数名词单数前用 a
+1 Whose 引导的特殊疑问句
+1 一般现在时表客观情况
+1 a lot of + 可数名词复数
+1 动词 -ing 形式的变化
+1 一般现在时复数
+1 介词短语 in big danger 作表语，表状态
+1 of 短语作后置定语
+1 介词短语 like this one 作定语，放在名词后
+1 指示代词 this one 的用法
+1 but 连接两个并列分句，表转折对比
+1 不可数名词不加冠词
+1 be 动词一般现在时
+1 副词比较级规则变化
+1 副词最高级
+1 副词修饰动词，位置在动词后
+1 主语为第三人称单数时 can 不变形
+1 形容词与副词同形的词
+1 比较范围
+1 a pair of + 复数名词
+1 介词 with 表伴随
+1 but 连接两个并列分句，表对比转折
+1 介词 for 表含义、用途
+1 Who 引导的特殊疑问句
+1 介词 in / on 表地点
+1 do 替代前面的动词
+1 and 连接并列主语
+1 定冠词 the 与不定冠词 a 的区别
+1 一般将来时 will + 动词原形
+1 介词短语 out of 表来源
+1 比较级 + than
+1 too 放在句末表「也」，前面加逗号
+1 and 连接两个并列动词
+1 介词 over 表「越过」
+1 引出说话人
+1 一般现在时表能力与习惯
+1 一般将来时 will + 动词原形，表将要发生
+1 介词 with 表「和……混合」
+1 some 修饰颜色名词（不可数）
+1 颜色词用作名词，作 mix、paint 的宾语
+1 can't 是 cannot 的缩写
+1 主语变化不影响 will
+1 介词 over 表越过、到对面
+1 名词单数前用 the
+1 特殊疑问句 What do you see? 借助 do 提问
+1 What can you see? 把 can 提到主语前
+1 some 修饰可数名词复数和不可数名词
+1 a 修饰单数可数名词
+1 主语 he、she、they 变化时动词过去式不变
+1 人称代词 he 与 she 分别指男孩和女孩
+1 数词 + 名词复数
+1 形容词作定语放名词前
+1 不定冠词 one 表数量
+1 拟声词单独成句
+1 What's 是 What is 的缩写
+1 That's 是 That is 的缩写
+1 be 动词 is 与单数主语 that 搭配
+1 不可数名词作表语不加 a
+1 动词-ing 表正在进行的动作
+1 said 是 say 的过去式，用于引出说话人
+1 forget to + 动词原形
+1 get + 形容词表变化
+1 时间状语 On + 星期
+1 介词 on 用于具体某一天
+1 时间副词 Today 放句首
+1 过去进行时 was/were + 动词-ing
+1 以 y 结尾的名词变复数
+1 副词比较级
+1 介词短语 on fire 表状态
+1 定冠词 the 表类别
+1 形容词性物主代词 her、his、my
+1 动词 carry 的搭配
+1 too 放句末表也
+1 介词 on 与 in 的区别
+1 主语 my mother、my father 为单数，动词加 -s
+1 go + 动词-ing
+1 介词 into 表进入
+1 介词 on 表在……上面
+1 名词的层次递进
+1 双宾语结构
+1 介词短语作地点状语放句首
+1 Then 表顺序的副词放句首
+1 can 的否定形式 can't
+1 介词 at 表对象
+1 介词 to 表对象
+1 like 作介词表像
+1 规则动词过去式加 -ed
+1 介词短语作状语放句末
+1 主语 the string 为单数，动词用 went
+1 人称代词 it 指代前文的 the string
+1 感叹句省略主谓语
+1 动词 follow 的搭配
+1 专有名词首字母大写
+1 have got 表有
+1 have got 的疑问句把 have 提到主语前
+1 clothes 只有复数形式
+1 省略回答
+1 with 表以……开头
+1 选择疑问句
+1 It's 是 It is 的缩写
+1 be 动词 is 与单数主语搭配
+1 祈使句以动词原形开头
+1 定冠词 the 与地点名词搭配
+1 a、an + 单数可数名词
+1 have、has 表拥有
+1 have got、has got 表有
+1 have got 的否定
+1 have no + 名词表没有
+1 hair 作不可数名词，一般不加 -s
+1 have/has 表拥有
+1 介词 about 表「关于」
+1 一般疑问句 Is this…? 用 Yes / No 回答（Is this one Grandad's home?）
+1 like doing
+1 be 动词单复数
+1 look like
+1 have/has 表拥有（It has black and yellow stripes.）
+1 be + 颜色 + with
+1 缩写 It's = It is（It's a turtle!）
+1 Where is…? 询问位置（Where is that bird's head?）
+1 be 动词 + 介词短语
+1 缩写 That's = That is（That's a funny bird.）
+1 have/has 表拥有（I have a shadow. An elephant has a big shadow.）
+1 介词 on 表交通方式
+1 程度副词 too / so 修饰副词（too fast、so fast）
+1 物主代词 your
+1 be + 介词短语
+1 help + 动词原形
+1 冠词 a 的用法
+1 副词 up 表方向
+1 How old 询问年龄（How old are you?）
+1 When 询问时间（When is your birthday?）
+1 一般将来时 will + 动词原形（How old will you be?）
+1 形容词比较级 + than
+1 Do 引导的一般疑问句（Do you have brothers and sisters?）
+1 or 表选择（older or younger）
+1 介词表交通方式
+1 with + 名词
+1 宾格代词 them
+1 a set of
+1 形容词并列作定语
+1 but 连接两个并列分句（Ostriches have two wings, but they can't fly.）
+1 介词短语表时间地点
+1 with 表伴随
+1 too 放句末表「也」（Bees have four wings, too.）
+1 频率副词 often
+1 need + to do
+1 What 引导的特殊疑问句（What makes the car go?）
+1 名词复数（含不规则变化）
+1 介词短语表示时间
+1 something to eat
+1 Who 引导的特殊疑问句（Who lives in that river?）
+1 have / has 的三单形式（Who has a home in that cave?）
+1 and 连接并列主语（Swans and frogs and ducks live there.）
+1 动词 + to do 表示目的（We go to the supermarket to get some milk.）
+1 be good at + 动词ing（Are you good at hopping and counting?）
+1 Have you got...?
+1 Do 引导的一般疑问句及回答（Do you like to play games? Yes, we do!）
+1 have 表示拥有（All spiders have eight legs.）
+1 动词 + to do 表示目的（Some spiders make webs to catch insects.）
+1 like to do 表示喜欢（Birds like to eat spiders.）
+1 or 表示选择（Some spiders are white or green or orange.）
+1 have 表示拥有（They have trees and water and mud.）
+1 like to do 表示喜欢（Some people like to walk in the forest.）
+1 数词 one / two / ten
+1 介词 over / on
+1 lots of
+1 when 表示“当…的时候”（I will be a farmer when I am big.）
+1 and 连接并列动作（I will play the piano and write songs.）
+1 play the + 乐器
+1 can 的用法
+1 have 表示带有（Some storms have thunder and lightning.）
+1 have / has got
+1 形容词描述特征
+1 very 修饰形容词（It is very big.）
+1 This is...
+1 make + 宾语 + 动词原形（It makes the birds go away.）
+1 then 表示先后顺序（Then we eat the vegetables.）
+1 代词 them 指代复数名词（We put them in a wheelbarrow.）
+1 What 引导的特殊疑问句（What made the tracks in the snow?）
+1 that 的用法
+1 when 表示“当…的时候”（Children have fun when they walk or run.）
+1 or 表示选择（They can skip or jump over a rope.）
+1 have 表拥有
+1 people 作复数
+1 代词 they 指代前文的复数名词（They have fur.）
+1 it 指代前面提到的物品或自然事物（It can dig big holes.）
+1 like 表「像…一样」
+1 代词 they 指代前文的 explorers
+1 but 表转折（But she was not frightened.）
+1 人称代词 she 指代 Grace
+1 不定冠词
+1 一般过去时否定
+1 一般过去时疑问
+1 can 与 can't + 动词原形
+1 to do 表目的
+1 介词 onto 表「到…上面」（jumped onto the surfboard）
+1 人称代词宾格 me（with me）
+1 like、love、hate 后接名词表喜好（We love mud.）
+1 人称代词 they 与 we 的区别（They were not happy.）
+1 be + too + 形容词
+1 too much + 不可数名词（too much noise）
+1 副词 past 表「经过」（A big plane flew past.）
+1 祈使句的宾语
+1 表示次数
+1 Where is…? 询问地点（Where is the treasure?）
+1 Here is… 表「这里是…」（Here is the treasure!）
+1 数词 one 到 ten 的认读与书写
+1 have 与 has 表拥有
+1 no + 名词表否定
+1 with 表「用、带着」
+1 Who 引导的特殊疑问句（Who has six legs?）
+1 物主代词 my（with my four legs）
+1 数词与名词搭配（four legs、eight legs）
+1 be 动词复数
+1 to do 表目的（Come up to play.）
+1 sometimes 表频率，可放句首（Sometimes it's a jungle.）
+1 be 动词表判断
+1 be good for + 动词 ing
+1 介词 with 表「用」（with your tail）
+1 动词加 ing 作介词宾语
+1 be 动词一般疑问句
+1 Where 引导的特殊疑问句（Where is Number 6?）
+1 no one 作主语表「没有人」（No one is lost.）
+1 数词 + 形容词 + 名词复数（six silly ducklings）
+1 a bag of、a piece of 表数量（a piece of bread）
+1 give sth to sb
+1 be 动词疑问句
+1 too 放句末表「也」（She ate a piece, too.）
+1 数量短语的复数
+1 人称代词
+1 What 疑问句
+1 call 的用法
+1 love to do sth.
+1 on + 星期
+1 didn't 否定过去
+1 in / at 表地点
+1 直接引语 + said
+1 比较级 and 比较级
+1 show sth. to sb.
+1 代词 it
+1 with 表方式/工具
+1 want to do sth.
+1 Can you...? 表请求/能力
+1 can't 表不能
+1 have got 表示"有"
+1 a lot of + 名词
+1 let go of
+1 lots of + 名词
+1 more and more
+1 ask sb. to do sth.
+1 be frightened of
+1 on + 身体部位
+1 him / his
+1 There be 过去式
+1 be happy to do sth.
+1 can 表可能
+1 代词 it/they/us/them
+1 on + 形容词 + day
+1 stop to do sth.
+1 副词 fast 修饰动词
+1 all 的用法
+1 形容词比较级和最高级
+1 have/has 表示"有"
+1 be 动词 is/are
+1 主语是复数时动词用原形
+1 have to / has to + 动词原形
+1 of 短语表所属
+1 可数名词单复数
+1 冠词用法
+1 祝愿表达
+1 have to / has to
+1 like to do 与 learn to do
+1 祈使句（训练口令）
+1 or 连接并列动作
+1 have + 名词复数表拥有
+1 keep + 动词 -ing
+1 副词 later 表时间
+1 be + 过去分词表示"被……"
+1 as...as 同级比较
+1 call + 宾语 + 名字
+1 Here + be 结构
+1 介词短语作定语和状语
+1 主语复数 + 动词原形
+1 make + 宾语 + 形容词
+1 并列结构
+1 love to do 与 like to do
+1 动名词作主语
+1 频率副词 sometimes
+1 感叹表达
+1 三单动词加 -s
+1 and / or 连接并列成分
+1 How 引导的特殊疑问句
+1 keep + 宾语 + 形容词
+1 don't + 动词原形表否定
+1 It's + 形容词 + to do sth.
+1 wait for sb. to do sth.
+1 三单动词
+1 be made from / into 表示"由……制成"
+1 use sth. to do sth.
+1 get sth. from / out of
+1 see sb. do sth.
+1 help + 人 + 动词原形
+1 they / their 的用法
+1 形容词的用法
+1 There will be
+1 some 和 more 的用法
+1 人称代词 they / her / their
+1 don't 否定
+1 give + 人 + 物
+1 give + 物 + to + 人
+1 for + doing
+1 these 的用法
+1 a / an 的用法
+1 疑问词 how + to do
+1 your / you 的用法
+1 时间顺序词
+1 人称代词 they / them / their / it
+1 make + 名词 + 形容词
+1 频度副词 sometimes 放句首
+1 tell + 人 + to do
+1 动词不定式 to do 表目的
+1 物主代词 its / his
+1 all 与 some 的用法
+1 一般过去时 said
+1 Let + 宾语 + 动词原形
+1 Could 礼貌请求
+1 would like to do
+1 want / like + 人 + to do
+1 by myself
+1 be getting + 形容词
+1 形容词描述状态
+1 this / his / my 的用法
+1 did not + 动词原形
+1 we / us / you 的用法
+1 I'm sorry
+1 this 的指示用法
+1 was / were
+1 her / she 的用法
+1 颜色形容词
+1 get lost
+1 情态动词 could
+1 物主代词 my
+1 特殊疑问句 What
+1 一般现在时 like
+1 can 的否定 can't
+1 感叹句 What
+1 be 动词 + 形容词
+1 时间表达
+1 It + be + 形容词
+1 so 表示结果
+1 to do 表示目的（to take home）
+1 介词 on + 星期
+1 频率表达 every day
+1 want to + 动词原形
+1 祈使句 + please
+1 with 短语表示特征
+1 介词 of 表示所属
+1 be 动词 + 形容词作表语（You are slow.）
+1 can + 动词原形表示能力（I can run fast.）
+1 can't + 动词原形表示不能（I can't see Tortoise coming.）
+1 too + 形容词表示程度（too short、too late）
+1 keep + 动词-ing 表示持续做（I'll keep walking.）
+1 There be 否定句
+1 only 的位置
+1 be + 介词短语表示状态（He was out of the game.）
+1 can + 动词原形表示能力（It can wiggle its ears.）
+1 could + 动词原形表示可能（It could be a dog.）
+1 介词 with 表示特征（a bird with big wings）
+1 形容词性物主代词 its（its trunk、its ears）
+1 or 表示选择（a dog or a wolf）
+1 what else 表示还有什么（What else could it be?）
+1 can / can't + 动词原形（I can't get out of the net.）
+1 could / couldn't + 动词原形（The shark couldn't swim away.）
+1 let + 宾语 + 动词原形（The shark let the crab go.）
+1 介词短语表示方向
+1 too + 形容词（too big）
+1 be 动词过去式 were（They were the same.）
+1 as + 形容词 + as 同级比较（as strong as you）
+1 Let's + 动词原形表示建议（Let's have a tug-of-war!）
+1 help sb. to do sth.（helped the wild animals to pull）
+1 have / has 表示拥有（birds have wings、it has feathers）
+1 can / can't + 动词原形表示能力（An ostrich can't fly.）
+1 some / no 修饰名词复数（Some animals have fur. / No other animals have feathers.）
+1 most + 名词复数表示大多数（Most birds build nests.）
+1 could not + 动词原形表示过去不能（Bear could not get the jar off.）
+1 be 动词过去式 was / were（He was stuck.）
+1 or 用于否定句连接并列成分（He could not eat or drink.）
+1 put ... into ... 表示位置移动（put him into the cage）
+1 give sb. sth. 双宾语（gave it a drink of water）
+1 put ... in / on / to 表示位置（put a warm sweater on the bird）
+1 be + 形容词表示状态（It was cold and dirty.）
+1 be ready to do 表示准备做（was ready to go back）
+1 let sb. do sth.（let their penguins go）
+1 every day 表示频率（It swam in the pool every day.）
+1 could not + 动词原形表示不能（Stork could not eat food.）
+1 be 动词过去式 was / were（He was so hungry.）
+1 have no + 名词表示没有（Fox had no dinner at all.）
+1 so + 形容词表示程度（so hungry）
+1 介词 for 表示对象（good food for hungry Stork）
+1 be 动词 was/were
+1 动词不定式 to do 表示目的（The people ran fast to help him.）
+1 be 动词过去式 was/were（Their feet were very big!）
+1 but 连接转折（Some people fell over, but they all had fun!）
+1 be 动词过去式 were
+1 人称代词 they/them
+1 数词 two/three + 复数名词（Three parrots went flying over the trees.）
+1 did not 构成否定（The birds did not come back.）
+1 help + to do
+1 as ... as 同级比较（as long as seven elephants in a row）
+1 be like / look like
+1 will
+1 help + 某人 + 动词原形
+1 动词不定式 to do 表示目的（To find out more, we can use a book or computer.）
+1 from ... to ...
+1 物主代词 their、its（They make honey in their homes.）
+1 be for
+1 动词不定式 to do 表示目的（The bees make a honeycomb to keep their honey in.）
+1 the same ... as / different from
+1 指示代词 this/these（Look at these toy cars.）
+1 It is fun to do
+1 make + 某物 + 动词原形（The sun makes the snow melt away.）
+1 have/has
+1 频率副词 always
+1 don't / won't 否定式（So I won't get a dog after all.）
+1 much 修饰不可数名词
+1 have got
+1 could not
+1 let + 某人 + 动词原形
+1 give + 某人 + 某物
+1 need + 名词
+1 How much 疑问句
+1 be 动词 + 名词
+1 have + 名词
+1 as...as
+1 序数词 first / then / next
+1 do 开头一般疑问句
+1 be ready to do
+1 数词 + 量词
+1 What / When 特殊疑问句
+1 without 介词
+1 动词不定式表用途
+1 What / How 疑问句
+1 How old / How fast 疑问句
+1 help sb to do
+1 It's time to do
+1 频度副词 sometimes
+1 don't 否定句
+1 when / as 引导时间
+1 when / after 时间表达
+1 名词所有格与复数
+1 look like / be like
+1 must / must not
+1 give + 双宾语
+1 too much + 不可数名词
+1 Be + 形容词
+1 will / won't
+1 a lot of
+1 频率副词
