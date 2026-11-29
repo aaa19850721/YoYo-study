@@ -295,6 +295,7 @@
       <button class="mf" id="mfKnow" data-f="know" title="只显示标记为「会」的单词；再点一次取消">✅ 会</button>
       <button class="mf" id="mfHalf" data-f="half" title="只显示标记为「半熟」的单词；再点一次取消">🟡 半熟</button>
       <button class="mf" id="mfForget" data-f="forget" title="只显示标记为「忘了」的单词；再点一次取消">🔴 忘了</button>
+      <button class="mf" id="btnExportMemo" title="把当前的记忆标记（会/半熟/忘了）导出，用于更新单词表">📤 导出记忆</button>
     </div>
     <div class="count" id="count"></div>
   </div>
@@ -678,6 +679,25 @@ btnKey.addEventListener("click",()=>{
     memoFilter = (memoFilter===f) ? "" : f;
     refreshView();
   });
+});
+
+/* 导出记忆标记：优先回传给本地助手(127.0.0.1:62099)，失败则下载 JSON 文件 */
+document.getElementById("btnExportMemo").addEventListener("click",()=>{
+  const payload=JSON.stringify({exportedAt:new Date().toISOString(),words:WORDS.map(w=>w.w),memo:memo});
+  const btn=document.getElementById("btnExportMemo");
+  const done=()=>{ btn.textContent="✅ 已导出"; setTimeout(()=>btn.textContent="📤 导出记忆",2500); };
+  const dl=()=>{
+    const blob=new Blob([payload],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="textbook_memo_export.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    done();
+  };
+  fetch("http://127.0.0.1:62099/memo",{method:"POST",body:payload,headers:{"Content-Type":"text/plain"}})
+    .then(r=>{ if(r.ok){ done(); } else { dl(); } })
+    .catch(dl);
 });
 /* 单元多选下拉：点击按钮开合；点面板外部自动收起 */
 unitSel.addEventListener("click",e=>{
