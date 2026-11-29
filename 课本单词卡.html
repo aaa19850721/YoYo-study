@@ -53,12 +53,33 @@
   }
   .sbtn:hover{transform:translateY(-1px);border-color:#8fb0da;color:var(--accent2)}
   .sbtn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 8px rgba(43,95,176,.30)}
-  #unitSel{
-    height:40px;padding:0 12px;border-radius:20px;cursor:pointer;outline:none;
-    border:1px solid #c9d9ee;background:rgba(255,255,255,.85);
-    color:#52677e;font-size:13.5px;font-weight:600;
+  .unitbox{position:relative}
+  #unitSel .caret{font-size:11px;margin-left:4px}
+  .unitpanel{
+    display:none;position:absolute;top:46px;left:0;z-index:50;
+    min-width:180px;padding:10px 14px;border-radius:14px;
+    background:var(--card-face,#fff);border:1px solid #c9d9ee;
+    box-shadow:0 10px 28px rgba(43,58,85,.18);
   }
-  #unitSel.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .unitbox.open .unitpanel{display:block}
+  .upanel-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-bottom:8px;margin-bottom:6px;border-bottom:1px dashed #d5e2f2;
+  }
+  .upanel-head span{
+    cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent2);
+    padding:3px 8px;border-radius:10px;user-select:none;
+  }
+  .upanel-head span:hover{background:rgba(61,127,217,.12)}
+  .unitpanel label{
+    display:flex;align-items:center;gap:8px;
+    padding:6px 4px;font-size:14px;font-weight:600;color:#52677e;
+    cursor:pointer;border-radius:8px;user-select:none;
+  }
+  .unitpanel label:hover{background:rgba(61,127,217,.08)}
+  .unitpanel input[type=checkbox]{
+    width:16px;height:16px;accent-color:var(--accent,#2b5fb0);cursor:pointer;
+  }
   .searchbox input{
     width:100%;height:46px;border:none;outline:none;
     border-radius:23px;padding:0 46px;font-size:15px;color:var(--ink);
@@ -239,16 +260,19 @@
         <button class="clear" id="clear" title="清空">×</button>
       </div>
       <div class="tools">
-        <select id="unitSel" title="选择要展示的单元">
-          <option value="all">📚 全部单元</option>
-          <option value="Welcome">Welcome</option>
-          <option value="Unit 1">Unit 1</option>
-          <option value="Unit 2">Unit 2</option>
-          <option value="Unit 3">Unit 3</option>
-          <option value="Unit 4">Unit 4</option>
-          <option value="Unit 5">Unit 5</option>
-          <option value="Unit 6">Unit 6</option>
-        </select>
+        <div class="unitbox" id="unitBox">
+          <button id="unitSel" class="sbtn" title="选择要展示的单元，可同时勾选多个单元">📚 全部单元<span class="caret">▾</span></button>
+          <div class="unitpanel" id="unitPanel">
+            <div class="upanel-head"><span id="uAll">全选</span><span id="uNone">清空</span></div>
+            <label><input type="checkbox" value="Welcome">Welcome</label>
+            <label><input type="checkbox" value="Unit 1">Unit 1</label>
+            <label><input type="checkbox" value="Unit 2">Unit 2</label>
+            <label><input type="checkbox" value="Unit 3">Unit 3</label>
+            <label><input type="checkbox" value="Unit 4">Unit 4</label>
+            <label><input type="checkbox" value="Unit 5">Unit 5</label>
+            <label><input type="checkbox" value="Unit 6">Unit 6</label>
+          </div>
+        </div>
         <button id="btnBack" class="sbtn" title="点击后所有卡片显示中文一面，方便看中文说英文；再点一次恢复">🙈 展示背面</button>
         <button id="btnKey" class="sbtn" title="只展示课本上标了重点的单词（粉色五角星 / 灰蓝涂抹），共 53 个；再点一次恢复全部">⭐ 只看重点词</button>
         <button id="btnRandom" class="sbtn" title="点击随机打乱卡片顺序">🔀 随机排序</button>
@@ -556,7 +580,7 @@ scenes.forEach(s=>io.observe(s));
 let cols=[];
 let order=WORDS.map((_,i)=>i);   /* 当前展示顺序（索引数组） */
 let sortMode="orig";             /* orig=课本顺序 / rand=随机 */
-let curUnit="all";               /* all=全部 / 具体 Unit 名 */
+let curUnits=new Set();          /* 已勾选的单元集合；空 = 全部单元 */
 let keyOnly=false;               /* true=只看重点词 */
 function colCount(){
   const w=window.innerWidth;
@@ -581,13 +605,25 @@ const btnRandom=document.getElementById("btnRandom");
 const btnOrig=document.getElementById("btnOrig");
 const btnKey=document.getElementById("btnKey");
 const unitSel=document.getElementById("unitSel");
+const unitBox=document.getElementById("unitBox");
+
+/* 更新单元按钮文字与高亮：未选 = 全部单元；选了 = 已选 N 个单元 */
+function syncUnitBtn(){
+  const n=curUnits.size;
+  unitSel.innerHTML = n===0
+    ? '📚 全部单元<span class="caret">▾</span>'
+    : (n===1
+        ? `📚 ${[...curUnits][0]}<span class="caret">▾</span>`
+        : `📚 已选 ${n} 个单元<span class="caret">▾</span>`);
+  unitSel.classList.toggle("active",n>0);
+}
 
 function refreshView(){
   btnRandom.classList.toggle("active",sortMode==="rand");
   btnOrig.classList.toggle("active",sortMode==="orig");
   btnBack.classList.toggle("active",showBack);
   btnKey.classList.toggle("active",keyOnly);
-  unitSel.classList.toggle("active",curUnit!=="all");
+  syncUnitBtn();
   cols.forEach(c=>c.innerHTML="");
   const n=colCount();
   order.forEach((idx,i)=>cols[i%n].appendChild(scenes[idx]));
@@ -615,8 +651,27 @@ btnKey.addEventListener("click",()=>{
   keyOnly=!keyOnly;
   refreshView();
 });
-unitSel.addEventListener("change",()=>{
-  curUnit=unitSel.value;
+/* 单元多选下拉：点击按钮开合；点面板外部自动收起 */
+unitSel.addEventListener("click",e=>{
+  e.stopPropagation();
+  unitBox.classList.toggle("open");
+});
+document.addEventListener("click",e=>{
+  if(!unitBox.contains(e.target)) unitBox.classList.remove("open");
+});
+const unitChecks=[...unitBox.querySelectorAll("input[type=checkbox]")];
+unitChecks.forEach(cb=>cb.addEventListener("change",()=>{
+  curUnits=new Set(unitChecks.filter(c=>c.checked).map(c=>c.value));
+  refreshView();
+}));
+document.getElementById("uAll").addEventListener("click",()=>{
+  unitChecks.forEach(c=>c.checked=true);
+  curUnits=new Set(unitChecks.map(c=>c.value));
+  refreshView();
+});
+document.getElementById("uNone").addEventListener("click",()=>{
+  unitChecks.forEach(c=>c.checked=false);
+  curUnits=new Set();
   refreshView();
 });
 
@@ -727,7 +782,7 @@ function update(){
   const visible=[];
   for(const idx of order){
     const s=scenes[idx];
-    if(curUnit!=="all" && s.dataset.unit!==curUnit) continue;   /* 单元过滤 */
+    if(curUnits.size && !curUnits.has(s.dataset.unit)) continue;   /* 单元过滤（可多选） */
     if(keyOnly && !s.dataset.k) continue;                       /* 重点词过滤 */
     const key=s.dataset.key.toLowerCase();
     const hit = !raw || key.includes(raw);
@@ -737,7 +792,9 @@ function update(){
   const n=colCount();
   cols.forEach(c=>c.innerHTML="");
   visible.forEach((s,i)=>cols[i%n].appendChild(s));
-  const unitLabel = curUnit==="all" ? `共 ${visible.length} 张卡片` : `${curUnit} · ${visible.length} 张卡片`;
+  const unitLabel = curUnits.size===0 ? `共 ${visible.length} 张卡片`
+                  : curUnits.size===1 ? `${[...curUnits][0]} · ${visible.length} 张卡片`
+                  : `已选 ${curUnits.size} 个单元 · ${visible.length} 张卡片`;
   count.textContent = unitLabel + (keyOnly ? "（⭐ 重点词）" : "") + (raw ? `（搜索"${q.value.trim()}"）` : "") + memoStats();
   noresult.style.display=visible.length?"none":"block";
 }
