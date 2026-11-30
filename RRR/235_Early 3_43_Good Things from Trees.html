@@ -50,6 +50,10 @@ header{text-align:center;padding:16px 8px 6px}
 .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:999px;transition:width .5s}
 
 .stepper{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px}
+.stepper-wrap{display:flex;align-items:center;gap:6px;margin-bottom:18px}
+.stepper-wrap .stepper{margin-bottom:0;flex:1;min-width:0}
+.step-arrow{flex-shrink:0;width:34px;height:56px;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:20px;font-weight:800;color:var(--purple);cursor:pointer;box-shadow:var(--shadow)}
+.step-arrow:hover{background:#faf7ff;border-color:var(--purple)}
 .step{flex:1;min-width:118px;background:#fff;border:2px solid var(--line);border-radius:14px;
   padding:10px 8px;text-align:center;cursor:pointer;transition:.18s;position:relative}
 .step:hover{transform:translateY(-2px)}
@@ -178,7 +182,6 @@ header{text-align:center;padding:16px 8px 6px}
 .gx-acc.open .body{display:block}
 .gx-rule{background:#ebfbee;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.8}
 .gx-rule b{color:#2f9e44}
-.fill-src{font-size:12px;color:var(--muted);margin-bottom:6px}
 .frame-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .frame-item{display:flex;align-items:center;gap:10px;background:#faf7ff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;flex-wrap:wrap}
 .frame-item .fw{font-size:12pt;font-weight:900;color:var(--red-d);min-width:60px}
@@ -330,16 +333,13 @@ header{text-align:center;padding:16px 8px 6px}
 <div data-page-node-id="WuMBG8SjNuuF4dvuENfqSw" class="wrap">
 <header data-page-node-id="mQletblBpDjnXIXutVdesj">
   <div data-page-node-id="KrNyIZ4eWH7ZZL7WZ996GZ" class="title-line"><span data-page-node-id="LngE2aPNsuAAwr1FTTsUcr" class="title"><!--pnid:WP8nBkVjnodF3XEIvNWmZi-->🌳 Good Things from Trees</span><button data-page-node-id="SyibFmPFrrYhXKP5qMm3By" class="title-spk" id="titleSpeak" title="点一下听书名发音"><!--pnid:Zz7CTd9Wvo4bHA7TClrnmL-->🔊</button></div>
-  <div data-page-node-id="sMd4FsSqmc88EPfFZDIbGR" class="subtitle"><!--pnid:S5L1LtxogEZmkE4IfeJ7nc-->红火箭分级阅读 · 复习版 · Early 3（黄盒进阶）· 说明文</div>
   <div data-page-node-id="cG64yluF1QDuhRDZD2fbg4" class="badges">
     <span data-page-node-id="yBBibk2zjrDh6HocUyTxG5" class="badge"><!--pnid:TLqvPy8okjyheME00eG4CH-->级别 <b data-page-node-id="6kVJbGv0CKfd4rW8Mgaon5"><!--pnid:21aveXNDOlJKokt0wuCcOo-->G</b><!--pnid:4s4QZmZtlrU7H8zJzqHssh--> · RR <b data-page-node-id="H7LqFhDY0ncphtsDPLtLBX"><!--pnid:CKmV52HlxQt1Eba6MGT4Qn-->9</b></span>
     <span data-page-node-id="xGRUDasDLHLLihzF62rTPY" class="badge"><!--pnid:El2yaI4W4oUomqrRQFehZV-->主题 <b data-page-node-id="CwA0CFEZauu9DMQumG0N1A"><!--pnid:9veWnf2GswSQL4nycFYkJ5-->树木给我们的馈赠</b></span>
     <span data-page-node-id="MyRmJWQp8JxvZlUnRVYRCV" class="badge"><!--pnid:gPCKgATRT9E4BFArkZp55g-->全书 <b data-page-node-id="C86k4ekm7tRxYxiIh8diHn"><!--pnid:k7JXZtY2Bxy4an69Tx9GPs-->122</b><!--pnid:d5mXQnrK305LCz92i3j5fb--> 词</span>
-    <span data-page-node-id="WqA6aceQc2m592Rf0AJE0M" class="badge"><!--pnid:fzFl1uWOiPQcrRyQfP232d-->目标 <b data-page-node-id="DcQPFGsKD5I2ivQIoPA4LG"><!--pnid:xYM6gmrWWhSQg35CrQKzMt-->读顺 · 会讲 · 会用</b></span>
+    <span data-page-node-id="WqA6aceQc2m592Rf0AJE0M" class="badge"><!--pnid:fzFl1uWOiPQcrRyQfP232d-->Early <b data-page-node-id="DcQPFGsKD5I2ivQIoPA4LG"><!--pnid:xYM6gmrWWhSQg35CrQKzMt-->3</b></span>
   </div>
 </header>
-
-<div data-page-node-id="3SUVffbARWtWLfBAmHjWss" class="review-banner"><!--pnid:2WXgfqaN1HAAmZqBj7J1LO-->🔁 <b data-page-node-id="Itj0AUSd28ScT9r0pB48mw"><!--pnid:ISpbK6OETj0kAR7P4oVm4e-->这是复习版</b><!--pnid:GOdHKh8jut9glSvG2D0jfZ-->：按十步闭环再走一遍——先听、再读、学单词、学拼读、看短语、学语法、会造句、闯小测、能复述，最后看记录。目标是"从认识到熟练"，不是重新学一遍。</div>
 
 <div data-page-node-id="jDhN9zvcICnvNZHWrUuAnf" class="voicebar">
   <span data-page-node-id="DUpiDtLiH34TYF7NhSg36v"><!--pnid:Mqcn6K6mis3z3x6dPAjNEX-->🔊 发音</span>
@@ -350,11 +350,8 @@ header{text-align:center;padding:16px 8px 6px}
 </div>
 <div data-page-node-id="EOfrfu9a6XOVZHrqMYKfMw" class="voice-status" id="voiceStatus"><!--pnid:D3B2udHpEBpylPvnexWzhS-->🔄 正在检测发音引擎…</div>
 
-<div data-page-node-id="Dz99z7tVZLm9tVxyAQ2psf" class="progress-card">
-  <div data-page-node-id="FAElX6LE2ljAjAosk7scFa" class="progress-head"><span data-page-node-id="4uHtFopgPmxOJAugVKN7Dr"><!--pnid:SkPf5W3t1ZHd2lEC0fQwWn-->📈 本书复习进度（复习十步闭环）</span><span data-page-node-id="6wM9zxDLqVAPsgQmG0SIzg" class="pct" id="pct"><!--pnid:iMe4ggBTrWFeqK57jb6OHa-->0 / 5 步完成</span></div>
-  <div data-page-node-id="R8qLt54U0G6eVdcM7yfMtZ" class="bar"><i data-page-node-id="OHrsgvLUg9FM3VqIA6I653" id="barFill"></i></div>
-</div>
-
+<div class="stepper-wrap">
+<button class="step-arrow" id="stepArrowL" title="向左滚动步骤条">‹</button>
 <div data-page-node-id="lrnXsPzXwYjkb8oiEGst29" class="stepper" id="stepper">
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
@@ -366,6 +363,8 @@ header{text-align:center;padding:16px 8px 6px}
   <div class="step" data-s="7"><div class="si">🎯</div><div class="sn">8 闯关小测</div><div class="st">10 题</div></div>
   <div class="step" data-s="8"><div class="si">💬</div><div class="sn">9 合书复述</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="9"><div class="si">📊</div><div class="sn">复习记录</div><div class="st">每周</div></div>
+</div>
+<button class="step-arrow" id="stepArrowR" title="向右滚动步骤条">›</button>
 </div>
 
 <!--pnid:6n61hjOe88CO6O0mA0gdx7--><!-- ===== STEP 1 盲听整本 ===== -->
@@ -770,11 +769,14 @@ function showStep(i){
  stopSpeak();window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.step').forEach(s=>s.onclick=()=>showStep(+s.dataset.s));
+document.getElementById('stepArrowL').onclick=()=>document.getElementById('stepper').scrollBy({left:-260,behavior:'smooth'});
+document.getElementById('stepArrowR').onclick=()=>document.getElementById('stepper').scrollBy({left:260,behavior:'smooth'});
 function refreshProgress(){
  const DONE_STEPS=[0,1,2,3,4,5,6,8];
  const n=DONE_STEPS.filter(i=>state.steps[i]).length;
- document.getElementById('pct').textContent=n+" / "+DONE_STEPS.length+" 步完成";
- document.getElementById('barFill').style.width=(n/DONE_STEPS.length*100)+"%";
+ const pct=document.getElementById('pct');
+ if(pct){pct.textContent=n+" / "+DONE_STEPS.length+" 步完成";
+  document.getElementById('barFill').style.width=(n/DONE_STEPS.length*100)+"%";}
  document.querySelectorAll('.step').forEach((s,k)=>s.classList.toggle('done',!!state.steps[k]&&DONE_STEPS.includes(k)));
 }
 document.querySelectorAll('.done-btn').forEach(b=>{
@@ -891,7 +893,6 @@ function sentWithBlank(f,filled){
 }
 document.getElementById('frameList').innerHTML=FRAMES.map((f,i)=>
  `<div class="fill-card" data-fi="${i}">
-   <div class="fill-src">📌 来源：${f.src||''} · ${escV(f.cn)}</div>
    <div class="fill-sent" id="fs${i}">${sentWithBlank(f,false)}</div>
    <div class="fill-opts">${f.opts.map(o=>`<button class="fill-opt" data-fo="${o}" data-fi="${i}">${o}</button>`).join('')}</div>
    <div class="fill-fb" id="ffb${i}"></div>
