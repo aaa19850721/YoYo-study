@@ -450,7 +450,7 @@ header{text-align:center;padding:16px 8px 6px}
 <div class="step-card">
   <div class="step-head"><span class="big">🧩</span><h2>第五步 · 短语卡</h2></div>
   <div class="step-meta"><span class="chip-t b">3 分钟</span><span class="chip-t g">数据来自「本课新短语」列</span></div>
-  <div class="step-desc">本课短语来自《读本正文汇总》的「本课新短语」列。点短语展开课文例句，先自己读一遍，再点「听例句」核对发音。</div>
+  <div class="step-desc">本课短语来自《读本正文汇总》的「本课新短语」列。点短语展开课文例句，先自己读一遍，再点「听例句」核对发音，最后点「会 / 半熟 / 忘了」打标，复习记录页会自动汇总。</div>
   <div id="pzList"></div>
   <div class="keypoint"><b>学习要点：</b>短语是"现成的表达块"——整块记、整块用，说句子的时候直接调用，不用现场组词。每条短语都在课文里出现过，展开例句就能看到它的真实用法。</div>
   <button class="done-btn" data-step="4">✓ 完成这一步</button>
@@ -462,7 +462,7 @@ header{text-align:center;padding:16px 8px 6px}
 <div class="step-card">
   <div class="step-head"><span class="big">🧭</span><h2>第六步 · 语法加油站</h2></div>
   <div class="step-meta"><span class="chip-t b">4 分钟</span><span class="chip-t g">数据来自「本课新语法」列</span></div>
-  <div class="step-desc">本课语法点来自《读本正文汇总》的「本课新语法」列。点开每条语法点，读例句并跟着说一遍，体会句型的用法。</div>
+  <div class="step-desc">本课语法点来自《读本正文汇总》的「本课新语法」列。每条语法说明已直接展开，读例句并跟着说一遍，再点「会 / 半熟 / 忘了」打标，复习记录页会自动汇总。</div>
   <div id="gxList"></div>
   <div class="keypoint"><b>学习要点：</b>give 的两种"给法"意思一样——人在前用 give us wood，物在前用 give wood to us；for 后面的动词要加 -ing（for making things）；these 后面接复数名词（These trees）。</div>
   <button class="done-btn" data-step="5">✓ 完成这一步</button>
@@ -580,6 +580,16 @@ header{text-align:center;padding:16px 8px 6px}
   <div class="step-desc" style="margin-bottom:4px">第四步拼读卡片里点「会 / 半熟 / 忘了」会实时汇总在这里。</div>
   <div class="wrong-list" id="phList"></div>
 </div>
+<div class="wrong-card">
+  <h3>🧩 短语卡统计 <span class="wrong-count" id="pzStat">0 / 0</span></h3>
+  <div class="step-desc" style="margin-bottom:4px">第五步短语卡里点「会 / 半熟 / 忘了」会实时汇总在这里。</div>
+  <div class="wrong-list" id="pzListStat"></div>
+</div>
+<div class="wrong-card">
+  <h3>🧭 语法加油站统计 <span class="wrong-count" id="gxStat">0 / 4</span></h3>
+  <div class="step-desc" style="margin-bottom:4px">第六步语法加油站里点「会 / 半熟 / 忘了」会实时汇总在这里。</div>
+  <div class="wrong-list" id="gxListStat"></div>
+</div>
 <div class="sync-card" id="syncCard">
   <div class="sync-title">📁 复习记录文件</div>
   <div class="sync-desc">复习进度同时保存在本机和 <b>RRR/复习记录.jsonl</b>（每本书占一行，与 237 等课共用同一文件）。首次点「连接 / 新建文件」，在弹出的窗口里进入 RRR 目录、选中 <b>复习记录.jsonl</b>；之后会自动读写。单词学习、自然拼读、短语卡、语法加油站、用词造句、闯关小测的结果都会一起保存，即使页面被改动，重新连接同一个文件就能读回来。</div>
@@ -675,7 +685,7 @@ if(state.steps[3]&&!state.steps[4]){state.steps[4]=state.steps[3];delete state.s
 /* v3 迁移：v2 存档里 6=复述→8、4=造句→6（先迁复述再迁造句，避免覆盖） */
 if(state.steps[6]&&!state.steps[8]){state.steps[8]=state.steps[6];delete state.steps[6];}
 if(state.steps[4]&&!state.steps[6]){state.steps[6]=state.steps[4];delete state.steps[4];}
-state.wordMemo=state.wordMemo||{};state.phMemo=state.phMemo||{};
+state.wordMemo=state.wordMemo||{};state.phMemo=state.phMemo||{};state.pzMemo=state.pzMemo||{};state.gxMemo=state.gxMemo||{};
 let fileHandle=null,__syncTimer=null;
 function save(){localStorage.setItem(LS,JSON.stringify(state));queueSync();}
 
@@ -1058,16 +1068,55 @@ pgrid.addEventListener('click',e=>{
 const pzList=document.getElementById('pzList');
 pzList.innerHTML=PHRASE_CARDS.length?PHRASE_CARDS.map(p=>
  `<div class="pz-item"><div class="head"><span>${escV(p.p)}</span><span class="cn">${escV(p.cn)}</span></div>
-  <div class="body">例句：${escV(p.full)} <button class="btn sm ghost" data-pzs="${escV(p.full)}">🔊 听例句</button></div></div>`).join('')
+  <div class="body">例句：${escV(p.full)} <button class="btn sm ghost" data-pzs="${escV(p.full)}">🔊 听例句</button></div>
+  <div class="wmemo" data-pz="${escV(p.p)}">
+    <span class="wm" data-m="know">会</span><span class="wm" data-m="half">半熟</span><span class="wm" data-m="forget">忘了</span>
+  </div></div>`).join('')
  :'<div class="wrong-empty" style="margin-bottom:8px">🌱 本课「本课新短语」列为空，没有新短语卡，直接进入下一步吧。以后该列有内容时会自动生成短语卡。</div>';
 pzList.querySelectorAll('.pz-item .head').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
 pzList.querySelectorAll('[data-pzs]').forEach(b=>b.onclick=()=>speak(b.dataset.pzs,b));
+function applyPzMemo(p){
+ const scene=pzList.querySelector('.wmemo[data-pz="'+CSS.escape(p)+'"]');
+ if(!scene)return;
+ const cur=state.pzMemo[p];
+ scene.querySelectorAll('.wm').forEach(el=>{
+  el.className='wm'+((cur&&el.dataset.m===cur)?' on-'+cur:'');
+ });
+}
+pzList.addEventListener('click',e=>{
+ const mb=e.target.closest('.wm');
+ if(mb){const p=mb.parentElement.dataset.pz;
+  state.pzMemo[p]=(state.pzMemo[p]===mb.dataset.m)?undefined:mb.dataset.m;
+  if(!state.pzMemo[p])delete state.pzMemo[p];
+  save();applyPzMemo(p);renderPzStats();return;}
+});
+PHRASE_CARDS.forEach(p=>applyPzMemo(p.p));
 /* ===== STEP6 语法加油站渲染（仿 RoadRules_Summary_PS 语法加油站模块） ===== */
 const gxList=document.getElementById('gxList');
 gxList.innerHTML=GRAMMAR.map((g,i)=>
- `<div class="gx-acc"><div class="head"><span class="n">${i+1}</span>${escV(g.t)}<span class="chip">${escV(g.tag)}</span></div>
-  <div class="body"><div class="gx-rule">${g.body}</div></div></div>`).join('');
+ `<div class="gx-acc open"><div class="head"><span class="n">${i+1}</span>${escV(g.t)}<span class="chip">${escV(g.tag)}</span></div>
+  <div class="body"><div class="gx-rule">${g.body}</div>
+   <div class="wmemo" data-gx="${escV(g.t)}">
+     <span class="wm" data-m="know">会</span><span class="wm" data-m="half">半熟</span><span class="wm" data-m="forget">忘了</span>
+   </div>
+  </div></div>`).join('');
 gxList.querySelectorAll('.gx-acc .head').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+function applyGxMemo(t){
+ const scene=gxList.querySelector('.wmemo[data-gx="'+CSS.escape(t)+'"]');
+ if(!scene)return;
+ const cur=state.gxMemo[t];
+ scene.querySelectorAll('.wm').forEach(el=>{
+  el.className='wm'+((cur&&el.dataset.m===cur)?' on-'+cur:'');
+ });
+}
+gxList.addEventListener('click',e=>{
+ const mb=e.target.closest('.wm');
+ if(mb){const t=mb.parentElement.dataset.gx;
+  state.gxMemo[t]=(state.gxMemo[t]===mb.dataset.m)?undefined:mb.dataset.m;
+  if(!state.gxMemo[t])delete state.gxMemo[t];
+  save();applyGxMemo(t);renderGxStats();return;}
+});
+GRAMMAR.forEach(g=>applyGxMemo(g.t));
 
 /* ===== 复习记录：单词 / 拼读 记忆度统计 ===== */
 const MEMO_LABEL={know:['会了','var(--green)'],half:['半熟','var(--orange)'],forget:['忘了','var(--red)']};
@@ -1106,8 +1155,41 @@ function renderPhonicsStats(){
  if(g.none.length) html+=`<div class="wrong-empty">还有 ${g.none.length} 个拼读点未标记：${g.none.map(w=>w.name).join('、')}</div>`;
  list.innerHTML=html;
 }
+function renderPzStats(){
+ const list=document.getElementById('pzListStat');
+ if(!PHRASE_CARDS.length){
+  document.getElementById('pzStat').textContent='0 / 0';
+  list.innerHTML='<div class="wrong-empty">本课没有新短语，无需统计。</div>';
+  return;
+ }
+ const g={know:[],half:[],forget:[],none:[]};
+ PHRASE_CARDS.forEach(p=>{const v=state.pzMemo[p.p];(g[v]||g.none).push(p);});
+ document.getElementById('pzStat').textContent=(PHRASE_CARDS.length-g.none.length)+' / '+PHRASE_CARDS.length;
+ let html='';
+ for(const k of ['know','half','forget']){
+  if(g[k].length) html+=g[k].map(p=>`<div class="wrong-item">
+    <span class="wi-w">${escV(p.p)}</span><span class="wi-cn">${escV(p.cn)}</span>
+    <span class="wi-n" style="background:${MEMO_LABEL[k][1]}">${MEMO_LABEL[k][0]}</span></div>`).join('');
+ }
+ if(g.none.length) html+=`<div class="wrong-empty">还有 ${g.none.length} 条短语未标记：${g.none.map(p=>p.p).join('、')}</div>`;
+ list.innerHTML=html;
+}
+function renderGxStats(){
+ const list=document.getElementById('gxListStat');
+ const g={know:[],half:[],forget:[],none:[]};
+ GRAMMAR.forEach(gm=>{const v=state.gxMemo[gm.t];(g[v]||g.none).push(gm);});
+ document.getElementById('gxStat').textContent=(GRAMMAR.length-g.none.length)+' / '+GRAMMAR.length;
+ let html='';
+ for(const k of ['know','half','forget']){
+  if(g[k].length) html+=g[k].map(gm=>`<div class="wrong-item">
+    <span class="wi-w">${escV(gm.t)}</span><span class="wi-cn">${escV(gm.tag)}</span>
+    <span class="wi-n" style="background:${MEMO_LABEL[k][1]}">${MEMO_LABEL[k][0]}</span></div>`).join('');
+ }
+ if(g.none.length) html+=`<div class="wrong-empty">还有 ${g.none.length} 条语法点未标记：${g.none.map(gm=>gm.t).join('、')}</div>`;
+ list.innerHTML=html;
+}
 NEWWORDS.forEach(w=>applyWMemo(w.word));PHONICS.forEach(w=>applyPMemo(w.name));
-renderWordStats();renderPhonicsStats();
+renderWordStats();renderPhonicsStats();renderPzStats();renderGxStats();
 
 /* ===== QUIZ ===== */
 let qs=[],qi=0,score=0,locked=false,qAnswers=[];
@@ -1288,7 +1370,7 @@ async function writeRows(h,rows){
  await w.write(rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
  await w.close();
 }
-/* 整体序列化 state（含 steps/days/record/wrongs/mastery/quizzes/wordMemo/phMemo/fillAnswers），未来加字段也不漏 */
+/* 整体序列化 state（含 steps/days/record/wrongs/mastery/quizzes/wordMemo/phMemo/pzMemo/gxMemo/fillAnswers），未来加字段也不漏 */
 function rowFromState(){
  let rate=null;try{rate=localStorage.getItem(LS+'_rate');}catch(e){}
  return {lesson:LESSON_KEY,ts:Date.now(),state:JSON.parse(JSON.stringify(state)),rate:rate};
@@ -1303,7 +1385,7 @@ function mergeRowIntoState(row){
  /* 结构守卫：保证各模块字段存在，避免旧文件/缺字段报错 */
  state.steps=state.steps||{};state.days=state.days||{};
  state.record=state.record||{times:0,retell:0};state.wrongs=state.wrongs||{};state.mastery=state.mastery||{};
- state.quizzes=state.quizzes||[];state.wordMemo=state.wordMemo||{};state.phMemo=state.phMemo||{};state.fillAnswers=state.fillAnswers||{};
+ state.quizzes=state.quizzes||[];state.wordMemo=state.wordMemo||{};state.phMemo=state.phMemo||{};state.pzMemo=state.pzMemo||{};state.gxMemo=state.gxMemo||{};state.fillAnswers=state.fillAnswers||{};
  localStorage.setItem(LS,JSON.stringify(state));
  if(row && row.rate!=null){try{localStorage.setItem(LS+'_rate',row.rate);}catch(e){}}
 }
