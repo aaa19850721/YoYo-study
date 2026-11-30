@@ -6,7 +6,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge')
     pg = b.new_page(viewport={'width': 1400, 'height': 900})
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('file:///D:/YoYo/YoYo-study/YoYo-study/phonics.html')
+    pg.goto('file:///D:/YoYo/YoYo-study/YoYo-study/Phonics/phonics.html')
     pg.wait_for_timeout(800)
 
     # 1. 基础渲染

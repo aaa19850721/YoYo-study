@@ -5,7 +5,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge')
     pg = b.new_page(viewport={'width': 1400, 'height': 900})
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('file:///D:/YoYo/YoYo-study/YoYo-study/grammar.html')
+    pg.goto('file:///D:/YoYo/YoYo-study/YoYo-study/Grammar/grammar.html')
     pg.wait_for_timeout(800)
     keys = pg.evaluate("() => [...document.querySelectorAll('.scene')].map(s=>s.dataset.key.split('|')[0])")
     print('场景数:', len(keys))

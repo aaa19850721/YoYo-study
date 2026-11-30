@@ -635,5 +635,5 @@ window.addEventListener("resize",()=>{
 """
 
 html = HTML.replace('__DATA__', DATA)
-open(r'D:\YoYo\YoYo-study\YoYo-study\phonics.html', 'w', encoding='utf-8').write(html)
+open(r'D:\YoYo\YoYo-study\YoYo-study\Phonics\phonics.html', 'w', encoding='utf-8').write(html)
 print('phonics.html 生成完成，大小 KB:', len(html.encode())//1024)

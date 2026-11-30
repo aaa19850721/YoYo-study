@@ -42,7 +42,7 @@ for name in cards:
     for p in cards[name]: del p['order']
 
 # ---------- 3. 解析 grammar.html 现有 WORDS，附加 points ----------
-P = 'grammar.html'
+P = 'Grammar/grammar.html'
 html = open(P, encoding='utf-8').read()
 m = re.search(r'const WORDS = \[\n(.*?)\n\];', html, re.S)
 assert m, 'WORDS array not found'

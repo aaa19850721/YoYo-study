@@ -376,5 +376,5 @@ window.addEventListener("resize",()=>{{
 
 data='\n'.join('  '+json.dumps(w,ensure_ascii=False)+',' for w in WORDS)
 html=html.replace('__DATA__',data)
-open(BASE+r'\grammar.html','w',encoding='utf-8').write(html)
+open(BASE+r'\Grammar\grammar.html','w',encoding='utf-8').write(html)
 print('grammar.html 已生成：',len(WORDS),'张卡片,',len(html.encode('utf-8')),'bytes')
