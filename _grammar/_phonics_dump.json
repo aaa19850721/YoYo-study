@@ -1,0 +1,4134 @@
+[
+ {
+  "name": "a /æ/",
+  "letter": "a",
+  "ipa": "/æ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "am",
+   "cat",
+   "bag",
+   "can",
+   "man"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "a /ɔː/",
+  "letter": "a",
+  "ipa": "/ɔː/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "ball",
+   "tall",
+   "wall"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "Aa /æ/",
+  "letter": "Aa",
+  "ipa": "/æ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "apples",
+   "ant",
+   "bag",
+   "alligators",
+   "cat",
+   "apple"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "Aa /ɑː/",
+  "letter": "Aa",
+  "ipa": "/ɑː/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "arm",
+   "car",
+   "star"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "e /e/",
+  "letter": "e",
+  "ipa": "/e/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "web",
+   "pen",
+   "red",
+   "hen",
+   "ten",
+   "friends"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "Ee /e/",
+  "letter": "Ee",
+  "ipa": "/e/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "leg",
+   "bed",
+   "pen",
+   "elephant",
+   "egg",
+   "red",
+   "ten"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "i /aɪ/",
+  "letter": "i",
+  "ipa": "/aɪ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "tiger",
+   "dinosaur",
+   "bike",
+   "lion",
+   "spider"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "i /ɪ/",
+  "letter": "i",
+  "ipa": "/ɪ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "big",
+   "fish",
+   "pig",
+   "hit",
+   "it",
+   "sit"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "Ii /aɪ/",
+  "letter": "Ii",
+  "ipa": "/aɪ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "ice",
+   "bike",
+   "five",
+   "lion",
+   "island",
+   "iceberg"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "Ii /ɪ/",
+  "letter": "Ii",
+  "ipa": "/ɪ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "singing",
+   "sit",
+   "big",
+   "insect",
+   "ink",
+   "pig"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "o /ɒ/",
+  "letter": "o",
+  "ipa": "/ɒ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "hop",
+   "dog",
+   "box",
+   "lot",
+   "top",
+   "dot"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "o /əʊ/",
+  "letter": "o",
+  "ipa": "/əʊ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "cold",
+   "old",
+   "go",
+   "home"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "o /ʌ/",
+  "letter": "o",
+  "ipa": "/ʌ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "one",
+   "son",
+   "love",
+   "some",
+   "come",
+   "mother",
+   "money"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "Oo /ɒ/",
+  "letter": "Oo",
+  "ipa": "/ɒ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "oranges",
+   "box",
+   "dog",
+   "doll",
+   "pot"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "u /ʊ/",
+  "letter": "u",
+  "ipa": "/ʊ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "put",
+   "push",
+   "pull"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "u /ʌ/",
+  "letter": "u",
+  "ipa": "/ʌ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "mud",
+   "sun",
+   "cup",
+   "fun",
+   "bus",
+   "trumpet",
+   "drum",
+   "truck"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 8
+ },
+ {
+  "name": "Uu /ʌ/",
+  "letter": "Uu",
+  "ipa": "/ʌ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "元音",
+  "examples": [
+   "umbrella",
+   "up",
+   "under"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "Bb /b/",
+  "letter": "Bb",
+  "ipa": "/b/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "bananas",
+   "bed",
+   "book",
+   "bath",
+   "bag",
+   "bears"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "c /k/",
+  "letter": "c",
+  "ipa": "/k/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "can",
+   "cage",
+   "candle",
+   "cat",
+   "cup",
+   "come"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "Cc /k/",
+  "letter": "Cc",
+  "ipa": "/k/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "cave",
+   "cat",
+   "cup",
+   "crash",
+   "cow",
+   "calf"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "Dd /d/",
+  "letter": "Dd",
+  "ipa": "/d/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "dinosaur",
+   "dog",
+   "duck",
+   "drum",
+   "door"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "f /f/",
+  "letter": "f",
+  "ipa": "/f/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "fire",
+   "fish",
+   "fan",
+   "frog"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "Ff /f/",
+  "letter": "Ff",
+  "ipa": "/f/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "farmer",
+   "fish",
+   "five",
+   "fence",
+   "giraffe",
+   "cliff",
+   "off",
+   "buffalo"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 8
+ },
+ {
+  "name": "g /g/",
+  "letter": "g",
+  "ipa": "/g/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "gorillas",
+   "big"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "Gg /g/",
+  "letter": "Gg",
+  "ipa": "/g/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "grapes",
+   "gate",
+   "goat",
+   "garden",
+   "guitar"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "Hh /h/",
+  "letter": "Hh",
+  "ipa": "/h/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "hat",
+   "hand",
+   "hot",
+   "hole",
+   "horns"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "j /dʒ/",
+  "letter": "j",
+  "ipa": "/dʒ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "jump",
+   "jam",
+   "juice",
+   "juggle"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "Jj /dʒ/",
+  "letter": "Jj",
+  "ipa": "/dʒ/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "juggler",
+   "jam",
+   "jet",
+   "jacket",
+   "jungle"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "k /k/",
+  "letter": "k",
+  "ipa": "/k/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "kite",
+   "key",
+   "kid"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "Kk /k/",
+  "letter": "Kk",
+  "ipa": "/k/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "king",
+   "kite",
+   "kid",
+   "kangaroo",
+   "key",
+   "kites"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "l /l/",
+  "letter": "l",
+  "ipa": "/l/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "little",
+   "lizard",
+   "lion"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "Ll /l/",
+  "letter": "Ll",
+  "ipa": "/l/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "lion",
+   "leg",
+   "leaf",
+   "little",
+   "lizard",
+   "hill",
+   "wall",
+   "bell",
+   "windmill",
+   "ball",
+   "small",
+   "tall"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 12
+ },
+ {
+  "name": "Mm /m/",
+  "letter": "Mm",
+  "ipa": "/m/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "music",
+   "mum",
+   "map",
+   "middle",
+   "mouse",
+   "moon"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "Nn /n/",
+  "letter": "Nn",
+  "ipa": "/n/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "nest",
+   "net",
+   "nine",
+   "neck",
+   "no"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "Pp /p/",
+  "letter": "Pp",
+  "ipa": "/p/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "pirate",
+   "pen",
+   "pig",
+   "pineapples",
+   "pants",
+   "hippos",
+   "happy"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "Qq /kw/",
+  "letter": "Qq",
+  "ipa": "/kw/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "queen",
+   "quick",
+   "quiz",
+   "quack"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "Rr /r/",
+  "letter": "Rr",
+  "ipa": "/r/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "river",
+   "red",
+   "run",
+   "rabbit",
+   "rooster"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "Ss /s/",
+  "letter": "Ss",
+  "ipa": "/s/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "sailor",
+   "sun",
+   "sock",
+   "strawberries",
+   "socks",
+   "sad"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "t /t/",
+  "letter": "t",
+  "ipa": "/t/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "turtles",
+   "tigers"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "Tt /t/",
+  "letter": "Tt",
+  "ipa": "/t/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "trumpet",
+   "ten",
+   "top",
+   "troll",
+   "tiger",
+   "turtle",
+   "kitten",
+   "little",
+   "letter",
+   "lettuce"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 10
+ },
+ {
+  "name": "v /v/",
+  "letter": "v",
+  "ipa": "/v/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "van",
+   "very",
+   "visit",
+   "violin"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "Vv /v/",
+  "letter": "Vv",
+  "ipa": "/v/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "violin",
+   "van",
+   "vest",
+   "vet",
+   "very",
+   "vegetables"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "w /w/",
+  "letter": "w",
+  "ipa": "/w/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "worm",
+   "water",
+   "wind",
+   "wolves"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "Ww /w/",
+  "letter": "Ww",
+  "ipa": "/w/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "watermelons",
+   "window",
+   "water",
+   "walk",
+   "wing"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "x /ks/",
+  "letter": "x",
+  "ipa": "/ks/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "fox",
+   "box",
+   "six",
+   "lunchbox"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "Xx /ks/",
+  "letter": "Xx",
+  "ipa": "/ks/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "x-rays",
+   "box",
+   "six"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "y /j/",
+  "letter": "y",
+  "ipa": "/j/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "yum",
+   "yes",
+   "yellow",
+   "yak",
+   "yoghurt"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "Yy /j/",
+  "letter": "Yy",
+  "ipa": "/j/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "yo-yo",
+   "yes",
+   "yellow"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "z /z/",
+  "letter": "z",
+  "ipa": "/z/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "zebra",
+   "zoo",
+   "zip",
+   "zero",
+   "lizard"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "Zz /z/",
+  "letter": "Zz",
+  "ipa": "/z/",
+  "kind": "字母",
+  "cat": "字母音",
+  "sub": "辅音",
+  "examples": [
+   "zip",
+   "zoo",
+   "zero",
+   "zebra"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "bl /bl/",
+  "letter": "bl",
+  "ipa": "/bl/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "blindfold",
+   "blue",
+   "blanket",
+   "black",
+   "blow"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "bl 连缀 /bl/",
+  "letter": "bl 连缀",
+  "ipa": "/bl/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "blow",
+   "blue"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "br /br/",
+  "letter": "br",
+  "ipa": "/br/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "brushes",
+   "bread",
+   "brown",
+   "brothers",
+   "bridge"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "cl /kl/",
+  "letter": "cl",
+  "ipa": "/kl/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "clown",
+   "clock",
+   "clean",
+   "clapping",
+   "clap",
+   "claws"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "cl 辅音连缀",
+  "letter": "cl 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "climb",
+   "clean",
+   "clock"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "cr /kr/",
+  "letter": "cr",
+  "ipa": "/kr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "crabs",
+   "crocodile",
+   "cry",
+   "crocodiles",
+   "crab"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "cr 辅音连缀",
+  "letter": "cr 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "crab",
+   "cry",
+   "cream"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "dr /dr/",
+  "letter": "dr",
+  "ipa": "/dr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "drink",
+   "dress",
+   "drum",
+   "drums",
+   "draw",
+   "dry"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "dr 辅音连缀",
+  "letter": "dr 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "dragonfly",
+   "dress",
+   "drink",
+   "drums"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "dr 连缀 /dr/",
+  "letter": "dr 连缀",
+  "ipa": "/dr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "drink",
+   "dress"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "fl /fl/",
+  "letter": "fl",
+  "ipa": "/fl/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "flower",
+   "flag",
+   "fly",
+   "flying",
+   "floor"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "fl 辅音连缀",
+  "letter": "fl 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "butterfly",
+   "flower",
+   "fly",
+   "flowers",
+   "flag"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "fr /fr/",
+  "letter": "fr",
+  "ipa": "/fr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "frog",
+   "friend",
+   "fruit",
+   "frying"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "ft /ft/",
+  "letter": "ft",
+  "ipa": "/ft/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "lift",
+   "gift",
+   "soft"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "gl /gl/",
+  "letter": "gl",
+  "ipa": "/gl/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "gloves",
+   "glue",
+   "glass",
+   "glacier"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "gr /gr/",
+  "letter": "gr",
+  "ipa": "/gr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "grunt",
+   "green",
+   "grass",
+   "ground",
+   "growing"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "gr /ɡr/",
+  "letter": "gr",
+  "ipa": "/ɡr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "grow",
+   "green"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "gr 辅音连缀",
+  "letter": "gr 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "gorillas",
+   "green",
+   "grass",
+   "grasshopper"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "lf /lf/",
+  "letter": "lf",
+  "ipa": "/lf/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "wolf",
+   "self",
+   "shelf"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "mp /mp/",
+  "letter": "mp",
+  "ipa": "/mp/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "jump",
+   "lamp",
+   "camp",
+   "pumpkins"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "nd /nd/",
+  "letter": "nd",
+  "ipa": "/nd/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "wind",
+   "hand",
+   "hands",
+   "sand"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "nk /ŋk/",
+  "letter": "nk",
+  "ipa": "/ŋk/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "drink",
+   "donkeys",
+   "trunk"
+  ],
+  "notes": [],
+  "count": 3
+ },
+ {
+  "name": "nt /nt/",
+  "letter": "nt",
+  "ipa": "/nt/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "mountains",
+   "went",
+   "ant"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "pl /pl/",
+  "letter": "pl",
+  "ipa": "/pl/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "playground",
+   "plane",
+   "plus",
+   "play",
+   "please"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "pl 辅音连缀",
+  "letter": "pl 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "apples",
+   "plane",
+   "play",
+   "please",
+   "planets"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "sc /sk/",
+  "letter": "sc",
+  "ipa": "/sk/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "scones",
+   "school",
+   "scarf",
+   "scooter"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "sc 辅音连缀",
+  "letter": "sc 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "scooter",
+   "school",
+   "score"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "scr /skr/",
+  "letter": "scr",
+  "ipa": "/skr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "scratching",
+   "scream",
+   "screen",
+   "scratch"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "sk /sk/",
+  "letter": "sk",
+  "ipa": "/sk/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "skip",
+   "skate",
+   "sky",
+   "skateboarding",
+   "skiing",
+   "skirt",
+   "skateboard"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "sk 辅音连缀",
+  "letter": "sk 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "skateboard",
+   "skis",
+   "sky"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "sl /sl/",
+  "letter": "sl",
+  "ipa": "/sl/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "slow",
+   "sleep",
+   "sliding",
+   "slippers"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "sm /sm/",
+  "letter": "sm",
+  "ipa": "/sm/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "smile",
+   "small",
+   "smell"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "sn /sn/",
+  "letter": "sn",
+  "ipa": "/sn/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "snail",
+   "snake",
+   "snow",
+   "snakes",
+   "snap"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "sp /sp/",
+  "letter": "sp",
+  "ipa": "/sp/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "spider",
+   "spoon",
+   "spot",
+   "wasp",
+   "spots"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "sq /skw/",
+  "letter": "sq",
+  "ipa": "/skw/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "squirrels",
+   "squid"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "st /st/",
+  "letter": "st",
+  "ipa": "/st/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "steps",
+   "star",
+   "stop",
+   "stove",
+   "sticks"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "st 辅音连缀",
+  "letter": "st 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "nest",
+   "star",
+   "stop"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "str /str/",
+  "letter": "str",
+  "ipa": "/str/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "stripes",
+   "street",
+   "strong",
+   "stream",
+   "string"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "sw /sw/",
+  "letter": "sw",
+  "ipa": "/sw/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "swan",
+   "swim",
+   "sweet",
+   "swimming",
+   "swing",
+   "sweater"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "sw 辅音连缀",
+  "letter": "sw 辅音连缀",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "swim",
+   "swing",
+   "sweet"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "sw 连缀 /sw/",
+  "letter": "sw 连缀",
+  "ipa": "/sw/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "swing",
+   "swim"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "thr /θr/",
+  "letter": "thr",
+  "ipa": "/θr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "through",
+   "three"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "tr /tr/",
+  "letter": "tr",
+  "ipa": "/tr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "truck",
+   "train",
+   "tree",
+   "trumpet"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "ts /ts/",
+  "letter": "ts",
+  "ipa": "/ts/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "rabbits",
+   "rats",
+   "plants"
+  ],
+  "notes": [],
+  "count": 3
+ },
+ {
+  "name": "tw /tw/",
+  "letter": "tw",
+  "ipa": "/tw/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "twins",
+   "twelve"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "辅音连缀 cr /kr/",
+  "letter": "辅音连缀 cr",
+  "ipa": "/kr/",
+  "kind": "字母组合",
+  "cat": "字母音",
+  "sub": "辅音混合音",
+  "examples": [
+   "craters",
+   "crashed；sp /sp/：space",
+   "spaceships"
+  ],
+  "notes": [],
+  "count": 3
+ },
+ {
+  "name": "短元音 a",
+  "letter": "短元音 a",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "grass",
+   "factory",
+   "cat",
+   "fast",
+   "sand",
+   "crab"
+  ],
+  "notes": [],
+  "count": 6
+ },
+ {
+  "name": "短元音 a /æ/",
+  "letter": "短元音 a",
+  "ipa": "/æ/",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "bat",
+   "crab",
+   "grass",
+   "ladybug",
+   "cat",
+   "bag",
+   "carrots"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "短元音 e",
+  "letter": "短元音 e",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "red",
+   "eggs",
+   "ten",
+   "elbow"
+  ],
+  "notes": [],
+  "count": 4
+ },
+ {
+  "name": "短元音 e /e/",
+  "letter": "短元音 e",
+  "ipa": "/e/",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "vet",
+   "pen",
+   "bed",
+   "eggs",
+   "nest",
+   "hen",
+   "elephants",
+   "ten"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 8
+ },
+ {
+  "name": "短元音 i",
+  "letter": "短元音 i",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "six",
+   "insect",
+   "big",
+   "swim"
+  ],
+  "notes": [
+   "部分为常见词：pig、sit"
+  ],
+  "count": 4
+ },
+ {
+  "name": "短元音 i /ɪ/",
+  "letter": "短元音 i",
+  "ipa": "/ɪ/",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "fish",
+   "spider",
+   "pig",
+   "six",
+   "big",
+   "insect"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "短元音 o",
+  "letter": "短元音 o",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "hot",
+   "top"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "短元音 o /ɒ/",
+  "letter": "短元音 o",
+  "ipa": "/ɒ/",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "crocodile",
+   "dog",
+   "box",
+   "frog",
+   "hop"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "短元音 u",
+  "letter": "短元音 u",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "fun",
+   "run"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "短元音 u /ʌ/",
+  "letter": "短元音 u",
+  "ipa": "/ʌ/",
+  "kind": "字母组合",
+  "cat": "短元音",
+  "sub": "短元音",
+  "examples": [
+   "duck",
+   "sun",
+   "cup",
+   "bus",
+   "truck",
+   "lunch"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "-ng /ŋ/",
+  "letter": "-ng",
+  "ipa": "/ŋ/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "sing",
+   "king",
+   "ring",
+   "sting"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "ch /tʃ/",
+  "letter": "ch",
+  "ipa": "/tʃ/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "children",
+   "chair",
+   "cheese",
+   "lunch"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "ck /k/",
+  "letter": "ck",
+  "ipa": "/k/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "crack",
+   "duck",
+   "black",
+   "rocket",
+   "kick",
+   "sock"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "ing /ɪŋ/",
+  "letter": "ing",
+  "ipa": "/ɪŋ/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "lifting",
+   "waving",
+   "clapping",
+   "sailing",
+   "going"
+  ],
+  "notes": [
+   "词尾变化",
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "ng /ŋ/",
+  "letter": "ng",
+  "ipa": "/ŋ/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "penguin",
+   "sing",
+   "long",
+   "climbing",
+   "sitting",
+   "swimming",
+   "running",
+   "barking"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 8
+ },
+ {
+  "name": "ph /f/",
+  "letter": "ph",
+  "ipa": "/f/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "dolphin",
+   "phone",
+   "photo",
+   "elephant"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "qu /kw/",
+  "letter": "qu",
+  "ipa": "/kw/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "quiet",
+   "queen",
+   "quick",
+   "squirrel",
+   "quietly"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "sh /ʃ/",
+  "letter": "sh",
+  "ipa": "/ʃ/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "splash",
+   "fish",
+   "ship",
+   "shop",
+   "sheep"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "tch /tʃ/",
+  "letter": "tch",
+  "ipa": "/tʃ/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "catch",
+   "watch",
+   "match",
+   "scratch"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "th /ð/",
+  "letter": "th",
+  "ipa": "/ð/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "this",
+   "that",
+   "the",
+   "mother",
+   "brother"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "th /θ/",
+  "letter": "th",
+  "ipa": "/θ/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "three",
+   "thin",
+   "bath",
+   "birthday",
+   "thunder"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "wh /w/",
+  "letter": "wh",
+  "ipa": "/w/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "常见辅音组合",
+  "examples": [
+   "whistle",
+   "white",
+   "wheel",
+   "whiskers",
+   "whale"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "c /s/",
+  "letter": "c",
+  "ipa": "/s/",
+  "kind": "字母",
+  "cat": "辅音组合与特殊发音",
+  "sub": "特殊辅音",
+  "examples": [
+   "police",
+   "city",
+   "ice"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ch /k/",
+  "letter": "ch",
+  "ipa": "/k/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "特殊辅音",
+  "examples": [
+   "helicopter",
+   "school",
+   "Christmas"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "dge /dʒ/",
+  "letter": "dge",
+  "ipa": "/dʒ/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "特殊辅音",
+  "examples": [
+   "bridge",
+   "fridge",
+   "edge",
+   "hedgehogs"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "g /dʒ/",
+  "letter": "g",
+  "ipa": "/dʒ/",
+  "kind": "字母",
+  "cat": "辅音组合与特殊发音",
+  "sub": "特殊辅音",
+  "examples": [
+   "giraffe",
+   "giant",
+   "orange",
+   "gym"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "gh（不发音）",
+  "letter": "gh（不发音）",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "特殊辅音",
+  "examples": [
+   "lighthouse",
+   "light",
+   "night"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "kn /n/",
+  "letter": "kn",
+  "ipa": "/n/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "特殊辅音",
+  "examples": [
+   "knot",
+   "know"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "lk /k/",
+  "letter": "lk",
+  "ipa": "/k/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "特殊辅音",
+  "examples": [
+   "milk",
+   "talk",
+   "walk"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "mb /m/",
+  "letter": "mb",
+  "ipa": "/m/",
+  "kind": "字母组合",
+  "cat": "辅音组合与特殊发音",
+  "sub": "特殊辅音",
+  "examples": [
+   "climb",
+   "lamb",
+   "comb"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "a_e /eɪ/",
+  "letter": "a_e",
+  "ipa": "/eɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "Magic E",
+  "examples": [
+   "cake",
+   "name",
+   "late",
+   "gate",
+   "game"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "i_e /aɪ/",
+  "letter": "i_e",
+  "ipa": "/aɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "Magic E",
+  "examples": [
+   "kite",
+   "bike",
+   "five",
+   "fire",
+   "nine"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "o_e /əʊ/",
+  "letter": "o_e",
+  "ipa": "/əʊ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "Magic E",
+  "examples": [
+   "telescope",
+   "nose",
+   "home",
+   "rope",
+   "close"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "u_e /juː/",
+  "letter": "u_e",
+  "ipa": "/juː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "Magic E",
+  "examples": [
+   "use",
+   "cute"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "u_e /uː/",
+  "letter": "u_e",
+  "ipa": "/uː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "Magic E",
+  "examples": [
+   "flute",
+   "June",
+   "rule",
+   "use",
+   "tube"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "ai /e/",
+  "letter": "ai",
+  "ipa": "/e/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "said",
+   "says"
+  ],
+  "notes": [
+   "特殊读音"
+  ],
+  "count": 2
+ },
+ {
+  "name": "ai /eɪ/",
+  "letter": "ai",
+  "ipa": "/eɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "rain",
+   "train",
+   "wait",
+   "tail"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "al /ɔː/",
+  "letter": "al",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "walk",
+   "small",
+   "tall"
+  ],
+  "notes": [
+   "部分为常见词：talk、chalk",
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "al /ɔːl/",
+  "letter": "al",
+  "ipa": "/ɔːl/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "salt",
+   "ball",
+   "talk"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "alk /ɔː/",
+  "letter": "alk",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "walk",
+   "talk"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "alk /ɔːk/",
+  "letter": "alk",
+  "ipa": "/ɔːk/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "talk",
+   "walk",
+   "chalk"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "all /ɔː/",
+  "letter": "all",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "ball",
+   "call",
+   "all",
+   "tall"
+  ],
+  "notes": [
+   "部分为常见词：small、tall",
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "all /ɔːl/",
+  "letter": "all",
+  "ipa": "/ɔːl/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "balls",
+   "wall",
+   "tall",
+   "ball",
+   "all",
+   "always"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "au /ɔː/",
+  "letter": "au",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "astronaut",
+   "autumn",
+   "August"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "aw /ɔː/",
+  "letter": "aw",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "saw",
+   "draw"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "ay /eɪ/",
+  "letter": "ay",
+  "ipa": "/eɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "tray",
+   "day",
+   "play",
+   "say"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "ea /e/",
+  "letter": "ea",
+  "ipa": "/e/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "heavy",
+   "feather",
+   "bread",
+   "head"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "ea /iː/",
+  "letter": "ea",
+  "ipa": "/iː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "eagle",
+   "sea",
+   "eat",
+   "beach",
+   "tea",
+   "team"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "ea /ɪə/",
+  "letter": "ea",
+  "ipa": "/ɪə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "ears",
+   "hear",
+   "near"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ee /iː/",
+  "letter": "ee",
+  "ipa": "/iː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "teeth",
+   "see",
+   "green",
+   "tree",
+   "eel",
+   "bee"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "eigh /eɪ/",
+  "letter": "eigh",
+  "ipa": "/eɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "eight",
+   "weigh",
+   "neighbour"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ew /uː/",
+  "letter": "ew",
+  "ipa": "/uː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "blew",
+   "new",
+   "few",
+   "flew",
+   "grew"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "ey /i/",
+  "letter": "ey",
+  "ipa": "/i/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "donkeys",
+   "monkeys",
+   "donkey",
+   "monkey"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "ie /aɪ/",
+  "letter": "ie",
+  "ipa": "/aɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "pie",
+   "tie",
+   "lie"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ie /iː/",
+  "letter": "ie",
+  "ipa": "/iː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "piece",
+   "thief"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "igh /aɪ/",
+  "letter": "igh",
+  "ipa": "/aɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "high",
+   "light",
+   "night"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ight /aɪt/",
+  "letter": "ight",
+  "ipa": "/aɪt/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "night",
+   "light"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "oa /ɔː/",
+  "letter": "oa",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "surfboard",
+   "skateboard"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "oa /əʊ/",
+  "letter": "oa",
+  "ipa": "/əʊ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "boat",
+   "coat",
+   "goat",
+   "road"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "oe /uː/",
+  "letter": "oe",
+  "ipa": "/uː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "shoes",
+   "canoe"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "oi /ɔɪ/",
+  "letter": "oi",
+  "ipa": "/ɔɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "noise",
+   "boy",
+   "coin",
+   "noisy",
+   "toy",
+   "coins",
+   "point"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "oo /uː/",
+  "letter": "oo",
+  "ipa": "/uː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "boots",
+   "moon",
+   "food",
+   "goose",
+   "roof"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "oo /ɔː/",
+  "letter": "oo",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "door",
+   "floor"
+  ],
+  "notes": [
+   "部分为常见词",
+   "部分为常见词：book、look"
+  ],
+  "count": 2
+ },
+ {
+  "name": "oo /ʊ/",
+  "letter": "oo",
+  "ipa": "/ʊ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "foot",
+   "book",
+   "good",
+   "wolf",
+   "books",
+   "look"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "ou /aʊ/",
+  "letter": "ou",
+  "ipa": "/aʊ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "house",
+   "mouse",
+   "out"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ou /uː/",
+  "letter": "ou",
+  "ipa": "/uː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "soup",
+   "group",
+   "you"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ou /ʌ/",
+  "letter": "ou",
+  "ipa": "/ʌ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "young",
+   "country"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "ow /aʊ/",
+  "letter": "ow",
+  "ipa": "/aʊ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "cow",
+   "clown",
+   "how",
+   "down",
+   "town",
+   "tower",
+   "flower"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "ow /əʊ/",
+  "letter": "ow",
+  "ipa": "/əʊ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "blow",
+   "snow",
+   "grow",
+   "throw",
+   "bowl"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "oy /ɔɪ/",
+  "letter": "oy",
+  "ipa": "/ɔɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "joy",
+   "boy",
+   "toy",
+   "pointing"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "ue /uː/",
+  "letter": "ue",
+  "ipa": "/uː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "blue",
+   "glue"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "ui /uː/",
+  "letter": "ui",
+  "ipa": "/uː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "juice",
+   "fruit",
+   "suit"
+  ],
+  "notes": [
+   "juice、fruit 为正文词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "y /aɪ/",
+  "letter": "y",
+  "ipa": "/aɪ/",
+  "kind": "字母",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "fly",
+   "sky",
+   "my",
+   "xylophone"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "y /i/",
+  "letter": "y",
+  "ipa": "/i/",
+  "kind": "字母",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "lady",
+   "happy",
+   "baby",
+   "noisy",
+   "prickly"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "y /aɪ/ 词尾",
+  "letter": "y /aɪ/ 词尾",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "dry",
+   "my"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "y 结尾 /aɪ/",
+  "letter": "y 结尾",
+  "ipa": "/aɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "fly"
+  ],
+  "notes": [
+   "部分为常见词：my、sky"
+  ],
+  "count": 1
+ },
+ {
+  "name": "词尾 -y /ɪ/",
+  "letter": "词尾 -y",
+  "ipa": "/ɪ/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "hungry",
+   "dirty",
+   "sleepy"
+  ],
+  "notes": [],
+  "count": 3
+ },
+ {
+  "name": "词尾 ey /i/",
+  "letter": "词尾 ey",
+  "ipa": "/i/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "monkey",
+   "donkey",
+   "honey"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "词尾 y /i/",
+  "letter": "词尾 y",
+  "ipa": "/i/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "元音组合",
+  "examples": [
+   "merry",
+   "happy",
+   "library",
+   "sticky",
+   "windy"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "air /eə/",
+  "letter": "air",
+  "ipa": "/eə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "pair",
+   "chair",
+   "hair"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ar /ɑː/",
+  "letter": "ar",
+  "ipa": "/ɑː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "farm",
+   "car",
+   "star",
+   "bark",
+   "park"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "ar /ə/",
+  "letter": "ar",
+  "ipa": "/ə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "caterpillars",
+   "sugar"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "are/air /eə/",
+  "letter": "are/air",
+  "ipa": "/eə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "scared",
+   "hair"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "ear /eə/",
+  "letter": "ear",
+  "ipa": "/eə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "bear",
+   "pear",
+   "wear"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ear /ɜː/",
+  "letter": "ear",
+  "ipa": "/ɜː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "earth",
+   "learn",
+   "early"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ear /ɪə/",
+  "letter": "ear",
+  "ipa": "/ɪə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "hear",
+   "ear",
+   "near",
+   "ears"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "er /ə/",
+  "letter": "er",
+  "ipa": "/ə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "builder",
+   "driver",
+   "keeper",
+   "spider",
+   "grasshopper",
+   "tiger",
+   "feathers",
+   "mother"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 8
+ },
+ {
+  "name": "ir /ɜː/",
+  "letter": "ir",
+  "ipa": "/ɜː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "bird",
+   "girl",
+   "shirt"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "oor /ɔː/",
+  "letter": "oor",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "door",
+   "floor"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "or /ɔː/",
+  "letter": "or",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "horse",
+   "short",
+   "sport",
+   "morning",
+   "fork"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "or /ɜː/",
+  "letter": "or",
+  "ipa": "/ɜː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "work",
+   "word",
+   "world"
+  ],
+  "notes": [
+   "部分为常见词",
+   "部分为常见词：word、work"
+  ],
+  "count": 3
+ },
+ {
+  "name": "our /aʊə/",
+  "letter": "our",
+  "ipa": "/aʊə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "flour",
+   "hour",
+   "our"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "our /ɔː/",
+  "letter": "our",
+  "ipa": "/ɔː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "four",
+   "your",
+   "pour"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "ur /ə/",
+  "letter": "ur",
+  "ipa": "/ə/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "turtle",
+   "turn"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "ur /ɜː/",
+  "letter": "ur",
+  "ipa": "/ɜː/",
+  "kind": "字母组合",
+  "cat": "长元音与元音组合",
+  "sub": "R音节",
+  "examples": [
+   "purr",
+   "nurse",
+   "turn",
+   "turtle",
+   "turtles"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 5
+ },
+ {
+  "name": "-pp- /p/",
+  "letter": "-pp-",
+  "ipa": "/p/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "音节划分规则",
+  "examples": [
+   "hoppity",
+   "happy",
+   "apple"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "-ed",
+  "letter": "-ed",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "jumped",
+   "looked",
+   "zoomed",
+   "sailed",
+   "smiled",
+   "walked",
+   "asked"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "-ed /d/",
+  "letter": "-ed",
+  "ipa": "/d/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "lived",
+   "loved",
+   "played",
+   "danced",
+   "pulled",
+   "tied"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "-ed /t/",
+  "letter": "-ed",
+  "ipa": "/t/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "looked",
+   "helped",
+   "popped"
+  ],
+  "notes": [],
+  "count": 3
+ },
+ {
+  "name": "-ed /ɪd/",
+  "letter": "-ed",
+  "ipa": "/ɪd/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "waited",
+   "wanted"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "-er /ə/",
+  "letter": "-er",
+  "ipa": "/ə/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "spider",
+   "grasshopper"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "-ing",
+  "letter": "-ing",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "wearing",
+   "looking",
+   "feeding",
+   "sliding",
+   "jumping",
+   "flying",
+   "swimming"
+  ],
+  "notes": [],
+  "count": 7
+ },
+ {
+  "name": "-ing /ɪŋ/",
+  "letter": "-ing",
+  "ipa": "/ɪŋ/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "running",
+   "biking",
+   "surfing",
+   "racing",
+   "going",
+   "singing",
+   "swimming"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 7
+ },
+ {
+  "name": "-le",
+  "letter": "-le",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "little",
+   "apple"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 2
+ },
+ {
+  "name": "-le /l/",
+  "letter": "-le",
+  "ipa": "/l/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "crocodile",
+   "turtle",
+   "apple"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "-s /s/",
+  "letter": "-s",
+  "ipa": "/s/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "rabbits",
+   "penguins",
+   "cats"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "-s /z/",
+  "letter": "-s",
+  "ipa": "/z/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "dogs",
+   "pigs",
+   "sirens"
+  ],
+  "notes": [],
+  "count": 3
+ },
+ {
+  "name": "动词加 ing",
+  "letter": "动词加 ing",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "painting",
+   "racing",
+   "eating"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "双写加 ing",
+  "letter": "双写加 ing",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "digging",
+   "buzzing",
+   "running"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "第三人称单数加 s",
+  "letter": "第三人称单数加 s",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "floats",
+   "looks",
+   "runs"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "词尾 -ed",
+  "letter": "词尾 -ed",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "wiggled",
+   "showed",
+   "shouted",
+   "pulled",
+   "looked",
+   "rained"
+  ],
+  "notes": [],
+  "count": 6
+ },
+ {
+  "name": "词尾 -er /ə/",
+  "letter": "词尾 -er",
+  "ipa": "/ə/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "swimmer",
+   "worker",
+   "higher",
+   "faster",
+   "slippers",
+   "teacher"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "词尾 -er 比较级",
+  "letter": "词尾 -er 比较级",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "older",
+   "younger"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "词尾 -es",
+  "letter": "词尾 -es",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "goes"
+  ],
+  "notes": [
+   "动词三单形式，go 加 es"
+  ],
+  "count": 1
+ },
+ {
+  "name": "词尾 -es /z/",
+  "letter": "词尾 -es",
+  "ipa": "/z/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "goes"
+  ],
+  "notes": [],
+  "count": 1
+ },
+ {
+  "name": "词尾 -es /ɪz/",
+  "letter": "词尾 -es",
+  "ipa": "/ɪz/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "tomatoes"
+  ],
+  "notes": [],
+  "count": 1
+ },
+ {
+  "name": "词尾 -est /ɪst/",
+  "letter": "词尾 -est",
+  "ipa": "/ɪst/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "highest",
+   "fastest"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "词尾 -ing",
+  "letter": "词尾 -ing",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "fishing",
+   "ticking",
+   "sleeping",
+   "jumping",
+   "collecting",
+   "reading"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 6
+ },
+ {
+  "name": "词尾 -ing /ɪŋ/",
+  "letter": "词尾 -ing",
+  "ipa": "/ɪŋ/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "hiding",
+   "sticking"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "词尾 -ing（双写末尾辅音）",
+  "letter": "词尾 -ing（双写末尾辅音）",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "sitting",
+   "running"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "词尾 -le",
+  "letter": "词尾 -le",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "little",
+   "apple",
+   "jungle"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "词尾 -s",
+  "letter": "词尾 -s",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "cats /s/",
+   "dogs /z/",
+   "horses /ɪz/",
+   "kites /s/",
+   "books /s/",
+   "games /z/",
+   "boys /z/",
+   "girls /z/",
+   "ducks /s/"
+  ],
+  "notes": [
+   "复数的三种读音"
+  ],
+  "count": 9
+ },
+ {
+  "name": "词尾 -s /z/",
+  "letter": "词尾 -s",
+  "ipa": "/z/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "snails",
+   "turtles",
+   "helicopters",
+   "escalators",
+   "dogs",
+   "pigs"
+  ],
+  "notes": [],
+  "count": 6
+ },
+ {
+  "name": "词尾 -s /s/ /z/",
+  "letter": "词尾 -s /s/",
+  "ipa": "/z/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "logs",
+   "things",
+   "messages",
+   "ships",
+   "stairs",
+   "horns",
+   "eggs",
+   "butterflies",
+   "wings"
+  ],
+  "notes": [],
+  "count": 9
+ },
+ {
+  "name": "词尾 -s 三单",
+  "letter": "词尾 -s 三单",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "makes",
+   "runs",
+   "swings"
+  ],
+  "notes": [],
+  "count": 3
+ },
+ {
+  "name": "词尾 -s 复数",
+  "letter": "词尾 -s 复数",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "stripes",
+   "horns",
+   "spots",
+   "homes",
+   "houses",
+   "machines"
+  ],
+  "notes": [],
+  "count": 6
+ },
+ {
+  "name": "词尾 -s/-es",
+  "letter": "词尾 -s/-es",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "grapes",
+   "oranges"
+  ],
+  "notes": [],
+  "count": 2
+ },
+ {
+  "name": "词尾 -s（三单与复数）",
+  "letter": "词尾 -s（三单与复数）",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "reads",
+   "puts",
+   "copies"
+  ],
+  "notes": [],
+  "count": 3
+ },
+ {
+  "name": "词尾 -s（三单）",
+  "letter": "词尾 -s（三单）",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "likes",
+   "plays",
+   "goes",
+   "comes",
+   "gets",
+   "grows",
+   "takes"
+  ],
+  "notes": [],
+  "count": 7
+ },
+ {
+  "name": "词尾 -s（复数）",
+  "letter": "词尾 -s（复数）",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "builders",
+   "doctors",
+   "pilots",
+   "lions",
+   "tigers",
+   "frogs",
+   "diggers",
+   "trucks",
+   "cars"
+  ],
+  "notes": [],
+  "count": 9
+ },
+ {
+  "name": "词尾 es",
+  "letter": "词尾 es",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "goes",
+   "boxes",
+   "watches",
+   "oranges"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 4
+ },
+ {
+  "name": "词尾 ing /ɪŋ/",
+  "letter": "词尾 ing",
+  "ipa": "/ɪŋ/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "going",
+   "looking",
+   "playing"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 3
+ },
+ {
+  "name": "词尾 s",
+  "letter": "词尾 s",
+  "ipa": "",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "cows",
+   "dogs",
+   "bananas",
+   "wheels",
+   "trains",
+   "rollerblades",
+   "books",
+   "balls"
+  ],
+  "notes": [],
+  "count": 8
+ },
+ {
+  "name": "词尾 s /z/",
+  "letter": "词尾 s",
+  "ipa": "/z/",
+  "kind": "字母组合",
+  "cat": "多音节词拼读与词缀",
+  "sub": "前缀与后缀",
+  "examples": [
+   "feels",
+   "plays",
+   "reads",
+   "friends",
+   "games",
+   "flowers",
+   "pigs",
+   "paints"
+  ],
+  "notes": [
+   "部分为常见词"
+  ],
+  "count": 8
+ }
+]
