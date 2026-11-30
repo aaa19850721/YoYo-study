@@ -4,3 +4,4 @@ _phrase_work/
 ~$*.xlsx
 _grammar/gen_rrr/*.json
 _grammar/gen_rrr/*.png
+_grammar/gen_rrr/*.jpg
