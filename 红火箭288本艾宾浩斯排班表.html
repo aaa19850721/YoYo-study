@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>红火箭 288 本 · 艾宾浩斯排班表（三次版）</title>
+<title>红火箭 288 本 · 艾宾浩斯排班表（工作日版）</title>
 <style>
 :root{
   --ink:#2e2a44; --muted:#7d7790; --purple:#7b61d6; --purple-d:#5d47b8;
@@ -23,9 +23,9 @@ body{
 .shell{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
 .hero{text-align:center;padding:8px 10px 22px}
 .hero h1{
-  display:inline-block;font-size:clamp(20px,2.8vw,29px);font-weight:900;letter-spacing:.5px;
+  display:inline-block;font-size:clamp(19px,2.6vw,27px);font-weight:900;letter-spacing:.5px;
   color:#6b4fc4;background:linear-gradient(120deg,#fff9e8,#f3ecff);
-  border:2px solid #e9d9ff;border-radius:999px;padding:12px 30px;box-shadow:var(--shadow);
+  border:2px solid #e9d9ff;border-radius:999px;padding:12px 28px;box-shadow:var(--shadow);
 }
 .hero p{margin-top:12px;font-size:13.5px;color:var(--muted)}
 .hero b{color:var(--purple-d)}
@@ -55,7 +55,7 @@ body{
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:0 18px 18px}
 .stat{border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#fffdf8,#f8f5ff);padding:12px 14px}
-.stat .v{font-size:23px;font-weight:900;color:var(--purple-d);line-height:1.2}
+.stat .v{font-size:22px;font-weight:900;color:var(--purple-d);line-height:1.2}
 .stat .k{font-size:11.5px;color:var(--muted);margin-top:3px}
 
 .trace{padding:4px 18px 18px;display:none}
@@ -84,6 +84,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 .daycell{text-align:left!important;padding-left:16px!important}
 .daycell b{font-size:13.5px;color:var(--ink)}
 .daycell small{display:block;font-size:11px;color:var(--muted)}
+.datecell{font-size:12.5px;color:#5f5974}
+.we{color:#e08a5b}
 .tag{display:inline-block;min-width:62px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff}
 .tag.t1{background:var(--purple)}.tag.t2{background:var(--blue)}.tag.t3{background:var(--orange)}
 .dash{color:#c9c3d6}
@@ -114,29 +116,29 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 <div class="shell">
 
   <div class="hero">
-    <h1>🚀 红火箭 288 本 · 艾宾浩斯排班表（三次版）</h1>
-    <p>每天一本新绘本，每本按 <b>第 1 / 4 / 11 天</b> 各学一次，共 <b>298 天</b> 走完全部三轮。</p>
+    <h1>🚀 红火箭 288 本 · 艾宾浩斯排班表（工作日版）</h1>
+    <p>周一至周五每天一本新绘本，每本在<b>第 1 / 4 / 11 个学习日</b>各学一次，周末不排，约 <b>60 周</b>走完三轮。</p>
   </div>
 
   <div class="card">
     <div class="card-h">
       <h2>使用说明</h2>
-      <span class="sub">起始日期可改，改完表格日期会自动更新</span>
+      <span class="sub">起始日期可改，日期与结束日会自动更新</span>
     </div>
     <div class="rule">
-      以某本书第一次学习的那天记为「第 1 天」：<br>
-      <span class="pill p1">第 1 天</span>第一次学习（新书）→
-      <span class="pill p2">第 4 天</span>第二次学习（间隔 3 天）→
-      <span class="pill p3">第 11 天</span>第三次学习（间隔 10 天）。<br>
-      第 n 本书：第 n 天新学，第 n+3 天二学，第 n+10 天三学。第 289～298 天没有新书，只剩复习收尾。
+      只在周一至周五学习，周末自动跳过（未扣除法定节假日）。把「第 N 天」改成「<b>第 N 个学习日</b>」：<br>
+      <span class="pill p1">第 1 个学习日</span>第一次学习（新书）→
+      <span class="pill p2">第 4 个学习日</span>第二次（间隔 3 个学习日，自然间隔 3～5 天）→
+      <span class="pill p3">第 11 个学习日</span>第三次（间隔 10 个学习日，自然间隔恰好 14 天）。<br>
+      第 n 本书：第 n / n+3 / n+10 个学习日。第 289～298 个学习日没有新书，只剩复习收尾。起始日期若落在周末，自动顺延到下周一。
     </div>
     <div class="controls">
       <div class="field">
-        <label for="startDate">第 1 天对应日期</label>
+        <label for="startDate">第 1 个学习日（可改）</label>
         <input type="date" id="startDate" value="2026-12-01">
       </div>
       <div class="field">
-        <label for="dayInput">查某一天（1～298）</label>
+        <label for="dayInput">查某个学习日（1～298）</label>
         <input type="number" id="dayInput" min="1" max="298" placeholder="例如 11" style="width:110px">
       </div>
       <div class="field"><button id="btnDay">查看这天</button></div>
@@ -152,8 +154,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
     <div class="stats">
       <div class="stat"><div class="v">288</div><div class="k">绘本总本数</div></div>
       <div class="stat"><div class="v">864</div><div class="k">总学习次数（每本 3 次）</div></div>
-      <div class="stat"><div class="v">298</div><div class="k">排班总天数（含 10 天收尾）</div></div>
-      <div class="stat"><div class="v">3</div><div class="k">单日最多学习本数（第 11～288 天）</div></div>
+      <div class="stat"><div class="v">298</div><div class="k">学习日总数（约 60 周）</div></div>
+      <div class="stat"><div class="v" id="endStat">—</div><div class="k">预计完成日期</div></div>
     </div>
     <div class="trace" id="trace"></div>
   </div>
@@ -161,23 +163,24 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
   <div class="card">
     <div class="card-h">
       <h2>每日排班明细</h2>
-      <span class="sub" id="tableSub">共 298 天 · 每天列出三种学习任务对应的绘本编号</span>
+      <span class="sub" id="tableSub">共 298 个学习日 · 周末不排课</span>
     </div>
     <div class="tablewrap">
       <table>
         <thead>
           <tr>
             <th style="text-align:left;padding-left:16px">学习日</th>
+            <th>日期</th>
             <th>第一次学习（新书）</th>
-            <th>第二次学习（第 4 天）</th>
-            <th>第三次学习（第 11 天）</th>
+            <th>第二次学习（第 4 个）</th>
+            <th>第三次学习（第 11 个）</th>
             <th>当日合计</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
-    <div class="foot">编号 #001～#288 对应全量 288 本绘本。表格中「—」表示当天没有该轮次任务。</div>
+    <div class="foot">编号 #001～#288 对应全量 288 本绘本。「—」表示当天没有该轮次任务。表格只列周一至周五，周末空白。</div>
   </div>
 
 </div>
@@ -187,7 +190,29 @@ const TOTAL_BOOKS = 288;
 const TOTAL_DAYS  = TOTAL_BOOKS + 10;
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(3, '0');
+let WD = [];
 
+function startDateRaw(){
+  const v = $('startDate').value || '2026-12-01';
+  const [y,m,d] = v.split('-').map(Number);
+  return new Date(y, m-1, d);
+}
+function buildWorkdays(){
+  const d = startDateRaw();
+  while(d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+  WD = [];
+  while(WD.length < TOTAL_DAYS){
+    if(d.getDay() >= 1 && d.getDay() <= 5) WD.push(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+    d.setDate(d.getDate() + 1);
+  }
+  const last = WD[WD.length-1];
+  $('endStat').textContent = (last.getMonth()+1) + '/' + last.getDate();
+}
+function dateStr(k){
+  const d = WD[k-1];
+  if(!d) return '—';
+  return (d.getMonth()+1) + '/' + d.getDate() + ' 周' + '日一二三四五六'[d.getDay()];
+}
 function tasks(d){
   return {
     day:d,
@@ -195,22 +220,6 @@ function tasks(d){
     second: (d-3  >= 1 && d-3  <= TOTAL_BOOKS) ? d-3  : null,
     third : (d-10 >= 1 && d-10 <= TOTAL_BOOKS) ? d-10 : null
   };
-}
-
-function startDate(){
-  const v = $('startDate').value || '2026-12-01';
-  const [y,m,d] = v.split('-').map(Number);
-  return new Date(y, m-1, d);
-}
-function dateOf(day){
-  const s = startDate();
-  const d = new Date(s.getFullYear(), s.getMonth(), s.getDate());
-  d.setDate(d.getDate() + day - 1);
-  return d;
-}
-function dateStr(day){
-  const d = dateOf(day);
-  return (d.getMonth()+1) + '/' + d.getDate() + ' 周' + '日一二三四五六'[d.getDay()];
 }
 function tag(n, cls){
   return n === null ? '<span class="dash">—</span>' : '<span class="tag ' + cls + '">#' + pad(n) + '</span>';
@@ -221,8 +230,11 @@ function renderTable(){
   for(let d = 1; d <= TOTAL_DAYS; d++){
     const t = tasks(d);
     const cnt = [t.first,t.second,t.third].filter(x => x !== null).length;
+    const dayStr = dateStr(d);
+    const we = dayStr.indexOf('周日') >= 0 || dayStr.indexOf('周六') >= 0 ? ' class="we"' : '';
     rows.push('<tr data-day="' + d + '">' +
-      '<td class="daycell"><b>第 ' + d + ' 天</b><small>' + dateStr(d) + '</small></td>' +
+      '<td class="daycell"><b>第 ' + d + ' 天</b></td>' +
+      '<td class="datecell"' + we + '>' + dayStr + '</td>' +
       '<td>' + tag(t.first,'t1') + '</td>' +
       '<td>' + tag(t.second,'t2') + '</td>' +
       '<td>' + tag(t.third,'t3') + '</td>' +
@@ -230,33 +242,30 @@ function renderTable(){
     '</tr>');
   }
   $('tbody').innerHTML = rows.join('');
-  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 天 · 每天列出三种学习任务对应的绘本编号';
+  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 个学习日 · 周末不排课';
 }
 
 function showErr(msg){
   $('err').textContent = msg;
   $('err').style.display = msg ? 'block' : 'none';
 }
-
 function filterDay(){
   const d = Number($('dayInput').value);
   if(!Number.isInteger(d) || d < 1 || d > TOTAL_DAYS){
-    showErr('请输入 1～' + TOTAL_DAYS + ' 之间的天数。'); return;
+    showErr('请输入 1～' + TOTAL_DAYS + ' 之间的学习日序号。'); return;
   }
   showErr('');
   document.querySelectorAll('#tbody tr').forEach(tr => {
     tr.style.display = Number(tr.dataset.day) === d ? '' : 'none';
   });
-  $('tableSub').textContent = '当前只看第 ' + d + ' 天（' + dateStr(d) + '）';
+  $('tableSub').textContent = '当前只看第 ' + d + ' 个学习日（' + dateStr(d) + '）';
   $('tbody').scrollIntoView({behavior:'smooth', block:'start'});
 }
-
 function showAll(){
   showErr('');
   document.querySelectorAll('#tbody tr').forEach(tr => tr.style.display = '');
-  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 天 · 每天列出三种学习任务对应的绘本编号';
+  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 个学习日 · 周末不排课';
 }
-
 function traceBook(){
   const n = Number($('bookInput').value);
   if(!Number.isInteger(n) || n < 1 || n > TOTAL_BOOKS){
@@ -265,13 +274,13 @@ function traceBook(){
   showErr('');
   const list = [
     {s:1, d:n,     t:'第一次学习（新书）'},
-    {s:2, d:n+3,   t:'第二次学习（第 4 天）'},
-    {s:3, d:n+10,  t:'第三次学习（第 11 天）'}
+    {s:2, d:n+3,   t:'第二次学习（第 4 个学习日）'},
+    {s:3, d:n+10,  t:'第三次学习（第 11 个学习日）'}
   ];
   $('trace').innerHTML = '<div style="font-weight:900;color:var(--purple-d);font-size:14px">绘本 #' + pad(n) + ' 的三次学习安排</div>' +
     '<div class="trace-row">' + list.map(x =>
       '<div class="trace-item s' + x.s + '"><div class="n">' + x.t + '</div>' +
-      '<div class="b">第 ' + x.d + ' 天</div>' +
+      '<div class="b">第 ' + x.d + ' 个学习日</div>' +
       '<div class="d">' + dateStr(x.d) + '</div></div>'
     ).join('') + '</div>';
   $('trace').classList.add('show');
@@ -279,7 +288,7 @@ function traceBook(){
 }
 
 $('startDate').addEventListener('change', () => {
-  renderTable();
+  buildWorkdays(); renderTable();
   if($('trace').classList.contains('show')) traceBook();
 });
 $('btnDay').addEventListener('click', filterDay);
@@ -289,6 +298,7 @@ $('btnPrint').addEventListener('click', () => window.print());
 $('dayInput').addEventListener('keydown', e => { if(e.key === 'Enter') filterDay(); });
 $('bookInput').addEventListener('keydown', e => { if(e.key === 'Enter') traceBook(); });
 
+buildWorkdays();
 renderTable();
 </script>
 </body>
