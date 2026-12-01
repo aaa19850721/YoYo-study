@@ -206,8 +206,9 @@ def process_pdf(folder, fname):
         if pg in BUBBLE_PAGES:          # 只对明确含气泡的页清理，白纸页不能走气泡逻辑
             a, _ = remove_speech_bubble(a)
         a, _ = remove_page_number(a)
-        Image.fromarray(a).save(os.path.join(outdir, f'p{pg:02d}.jpg'), quality=JPEG_Q)
-        print(f'p{pg:02d} strip={has_strip}')
+        # 按书中实际页码命名：正文页码 = PDF 页索引 - 1（如 PDF idx3 → 书页2）
+        Image.fromarray(a).save(os.path.join(outdir, f'p{pg - 1:02d}.jpg'), quality=JPEG_Q)
+        print(f'p{pg - 1:02d} strip={has_strip}')
     doc.close()
     print('输出目录:', outdir)
 
