@@ -81,7 +81,7 @@ def main():
             # 满版照片页优先判断（背景非白）：整页即照片，无文字可去
             bgv = np.median(np.concatenate([a[:30].mean(axis=(1, 2)), a[-30:].mean(axis=(1, 2))]))
             if bgv < 220:
-                im.save(os.path.join(outdir, f'p{pg:02d}.jpg'), quality=90)
+                im.save(os.path.join(outdir, f'{stem}_p{pg:02d}.jpg'), quality=90)
                 cnt += 1
                 continue
             r = photo_rect(a)
@@ -90,7 +90,7 @@ def main():
                 continue
             y0, y1, x0, x1 = r
             crop = im.crop((max(x0 - 2, 0), max(y0 - 2, 0), min(x1 + 3, Wd), min(y1 + 3, H)))
-            crop.save(os.path.join(outdir, f'p{pg:02d}.jpg'), quality=90)
+            crop.save(os.path.join(outdir, f'{stem}_p{pg:02d}.jpg'), quality=90)
             cnt += 1
         doc.close()
         print(f'{stem:6s} -> {cnt} 张')
