@@ -189,6 +189,9 @@ header{text-align:center;padding:16px 8px 6px}
 .frame-item .fc{font-size:12pt;color:var(--muted);flex-basis:100%}
 
 .fill-card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.fill-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.fill-head .fill-sent{flex:1;margin-bottom:0}
+.fill-head [data-read]{flex:none;white-space:nowrap;padding:5px 10px;font-size:12px}
 .fill-sent{font-size:19px;font-weight:800;line-height:1.7;margin-bottom:6px}
 .fill-sent .blank{display:inline-block;min-width:96px;padding:2px 10px;margin:0 4px;border-radius:8px;
   background:#fff3cd;border-bottom:3px solid var(--orange);color:#a36000;text-align:center}
@@ -474,7 +477,7 @@ header{text-align:center;padding:16px 8px 6px}
 <div data-page-node-id="CDkPaOHrqMzU2kwQCybFL7" class="step-card">
   <div data-page-node-id="Ik7GBccpB2POzDR1j2vvnp" class="step-head"><span data-page-node-id="xfQPqCZwtRZGCIGArsW74L" class="big"><!--pnid:QG3qisttYu0LAy9VDNDQEA-->✍️</span><h2 data-page-node-id="lZtmttGJKtGkXLL6XZaMeq"><!--pnid:8bx1oay118h8cn8LLqguUw-->第七步 · 用词造句</h2></div>
   <div data-page-node-id="pQP32RhUVv8CgyG1B8hXGk" class="step-meta"><span data-page-node-id="ELcz2TpnVlLW1x8hApRkjl" class="chip-t b"><!--pnid:xIbT0zF5o0cMfzThL9ZYMP-->5 分钟</span><span data-page-node-id="fBAQ1fJi9C41NRanFdj3Nz" class="chip-t" style="background:#f3e6f7; color:#7c3fa8"><!--pnid:pRqeFsl9L0Pl9PFcs9a7tU-->主动词汇</span></div>
-  <div data-page-node-id="10bADGlvPqmqTxheIhY5Zp" class="step-desc"><!--pnid:8FTMReRBkB4hyXaobmV7et-->这一步<b data-page-node-id="IYdSpCFajfxUXgPPyV9N2M">把被动词汇变成主动词汇</b>：10 道选词填空题里的单词选自《读本正文汇总》的 <b>Key Words、词汇表、本课新单词</b> 三列。读句子，从 3 个选项里点正确的词填进空里，填对可以点「听整句」跟读一遍。</div>
+  <div data-page-node-id="10bADGlvPqmqTxheIhY5Zp" class="step-desc"><!--pnid:8FTMReRBkB4hyXaobmV7et-->这一步<b data-page-node-id="IYdSpCFajfxUXgPPyV9N2M">把被动词汇变成主动词汇</b>：10 道选词填空题里的单词选自《读本正文汇总》的 <b>Key Words、词汇表、本课新单词</b> 三列。点句子前面的「听整句」听一遍，从 3 个选项里点正确的词填进空里；填对后可以再点「听整句」跟读一遍。</div>
 
   <div data-page-node-id="m5cKg3NvkA7k4oXuWfuihK" class="guess-q" style="margin-top:4px">✍️ 选词填空（15 题）：读句子，从 3 个选项里点一个正确的填进去</div>
   <div data-page-node-id="DBpUiIobST1eEpu0dpKxPB" class="frame-list" id="frameList"></div>
@@ -922,12 +925,12 @@ state.fillAnswers=state.fillAnswers||{};
 document.getElementById('frameList').innerHTML=FRAMES.map((f,i)=>{
  const _fa=state.fillAnswers[i], _done=_fa&&_fa.ok;
  return `<div class="fill-card" data-fi="${i}">
-   <div class="fill-sent" id="fs${i}">${sentWithBlank(f,!!_done)}</div>
+   <div class="fill-head">
+     <button class="btn sm ghost" data-read="${i}">🔊 听整句</button>
+     <div class="fill-sent" id="fs${i}">${sentWithBlank(f,!!_done)}</div>
+   </div>
    <div class="fill-opts">${f.opts.map(o=>`<button class="fill-opt" data-fo="${o}" data-fi="${i}">${o}</button>`).join('')}</div>
    <div class="fill-fb" id="ffb${i}"></div>
-   <div class="toolrow" style="justify-content:flex-start;margin-top:6px">
-     <button class="btn sm ghost" data-read="${i}">🔊 听整句</button>
-   </div>
  </div>`;}).join('');
 document.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{
  const i=+b.dataset.fi, f=FRAMES[i], okWord=(b.dataset.fo===f.knock);
@@ -939,7 +942,6 @@ document.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{
  if(okWord){
    document.getElementById('fs'+i).innerHTML=sentWithBlank(f,true);
    fb.style.color='var(--green)';fb.textContent='✅ 填对啦！点"听整句"跟着读一遍';
-   speak(f.sent);
  }else{
    fb.style.color='var(--red)';fb.textContent='再想想～ 提示：' + f.cn;
  }
