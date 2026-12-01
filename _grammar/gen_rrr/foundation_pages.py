@@ -60,6 +60,10 @@ def main():
         doc = pymupdf.open(pdf)
         W = doc[0].rect.width
         scale = TARGET_W / W
+        # 封面（第0页）→ 同名文件夹/{stem}_cover.jpg
+        pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(scale, scale))
+        Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB').save(
+            os.path.join(outdir, f'{stem}_cover.jpg'), quality=90)
         cnt = 0
         for pg in range(2, len(doc) - 2):        # 跳过封面/版权页与儿歌/封底
             pix = doc[pg].get_pixmap(matrix=pymupdf.Matrix(scale, scale))
