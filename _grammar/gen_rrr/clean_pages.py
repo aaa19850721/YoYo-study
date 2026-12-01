@@ -42,9 +42,16 @@ def clean_bubble_text(img: Image.Image):
         ys, xs = np.where(comp)
         h = ys.max() - ys.min() + 1
         w = xs.max() - xs.min() + 1
+        # 守卫0：整页近白纸面（占比>60%）不是气泡页，跳过——虚构类书页
+        # 纸面占80%+，若不跳过会把整页插画涂光
+        if white.mean() > 0.60:
+            continue
         # 守卫1：气泡是紧凑的圆角矩形（填充率高）；雪地/云等不规则白色区域跳过
         # 守卫1b：只擦句子大气泡（宽≥220）；右上角关键词小标签按235惯例保留
         if comp.sum() / (h * w) < 0.65 or h < 60 or w < 220:
+            continue
+        # 守卫1c：气泡面积不得超过页面 30%（照片里的小气泡），防止整页纸面被涂
+        if comp.sum() > a.shape[0] * a.shape[1] * 0.30:
             continue
         # 守卫2：纸色均匀（标准差小）；照片白噪声大则跳过
         std = bright[comp].std()
@@ -104,12 +111,15 @@ def inpaint_mask(a: np.ndarray, mask: np.ndarray) -> np.ndarray:
     return out
 
 
-def erase_text_strokes(img: Image.Image, zone: np.ndarray = None) -> Image.Image:
+def erase_text_strokes(img: Image.Image, zone: np.ndarray = None,
+                       extra_protect: np.ndarray = None) -> Image.Image:
     """第二道工序：擦掉直接印在照片/纸面上的文字（无独立白气泡包裹）。
     检测字符大小的暗色笔画并按行聚类，用中值滤波(周边真实背景色)修补"""
     a = np.asarray(img.convert('RGB')).copy()
     bright = a.mean(axis=2)
     protect = find_label_pills(a, bright)
+    if extra_protect is not None:
+        protect |= extra_protect
     dark = bright < 135
     dark &= ~protect                       # 标签里的字不擦
     lab, n = ndimage.label(dark)
@@ -188,25 +198,26 @@ def render_page(doc, pg):
     return Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB')
 
 
-for num, fname in BOOKS.items():
-    doc = pymupdf.open(f'{PDF_DIR}\\{fname}')
-    imgs = []
-    # 封面(PDF第0页，保留文字)
-    cover = render_page(doc, 0)
-    cover.save(f'cover_{num}.jpg', quality=JPEG_Q)
-    # 正文页(涂白文字)
-    for pg in range(FIRST, FIRST + N_PAGES):
-        im = render_page(doc, pg)
-        im, zone = clean_bubble_text(im)
-        im = erase_text_strokes(im, zone)
-        buf = io.BytesIO()
-        im.save(buf, 'JPEG', quality=JPEG_Q)
-        imgs.append('data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode())
-    doc.close()
-    # 写回 new_{num}.json 的 PAGE_IMGS
-    jpath = f'new_{num}.json'
-    d = json.load(open(jpath, encoding='utf-8'))
-    d['PAGE_IMGS'] = json.dumps(imgs, ensure_ascii=False)
-    json.dump(d, open(jpath, 'w', encoding='utf-8'), ensure_ascii=False)
-    print(num, '正文图', len(imgs), '张已涂白, 封面 cover_%d.jpg' % num,
-          '单图约%dKB' % (len(imgs[0]) // 1024))
+if __name__ == '__main__':
+    for num, fname in BOOKS.items():
+        doc = pymupdf.open(f'{PDF_DIR}\\{fname}')
+        imgs = []
+        # 封面(PDF第0页，保留文字)
+        cover = render_page(doc, 0)
+        cover.save(f'cover_{num}.jpg', quality=JPEG_Q)
+        # 正文页(涂白文字)
+        for pg in range(FIRST, FIRST + N_PAGES):
+            im = render_page(doc, pg)
+            im, zone = clean_bubble_text(im)
+            im = erase_text_strokes(im, zone)
+            buf = io.BytesIO()
+            im.save(buf, 'JPEG', quality=JPEG_Q)
+            imgs.append('data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode())
+        doc.close()
+        # 写回 new_{num}.json 的 PAGE_IMGS
+        jpath = f'new_{num}.json'
+        d = json.load(open(jpath, encoding='utf-8'))
+        d['PAGE_IMGS'] = json.dumps(imgs, ensure_ascii=False)
+        json.dump(d, open(jpath, 'w', encoding='utf-8'), ensure_ascii=False)
+        print(num, '正文图', len(imgs), '张已涂白, 封面 cover_%d.jpg' % num,
+              '单图约%dKB' % (len(imgs[0]) // 1024))
