@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>红火箭 288 本 · 艾宾浩斯排班表</title>
+<style>
+:root{
+  --ink:#2e2a44; --muted:#7d7790; --purple:#7b61d6; --purple-d:#5d47b8;
+  --gold:#ffb524; --card:#fff; --line:#ebe4f7;
+  --blue:#3d8bfd; --orange:#ef8b3c; --green:#38a169;
+  --shadow:0 10px 30px rgba(86,64,150,.12); --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);line-height:1.6;
+  background:radial-gradient(circle at 12% 8%,#fff3d6 0,transparent 30%),
+             radial-gradient(circle at 88% 12%,#e5e9ff 0,transparent 32%),
+             linear-gradient(160deg,#fffdf8 0%,#f6f3ff 58%,#eef7ff 100%);
+  background-attachment:fixed;
+}
+.shell{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+.hero{text-align:center;padding:8px 10px 22px}
+.hero h1{
+  display:inline-block;font-size:clamp(20px,2.8vw,29px);font-weight:900;letter-spacing:.5px;
+  color:#6b4fc4;background:linear-gradient(120deg,#fff9e8,#f3ecff);
+  border:2px solid #e9d9ff;border-radius:999px;padding:12px 30px;box-shadow:var(--shadow);
+}
+.hero p{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.hero b{color:var(--purple-d)}
+
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid #eadcff;
+  border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}
+.card-h{padding:15px 18px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-h h2{font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
+.card-h h2::after{content:"✦ ✦";color:#ffd77a;font-size:12px;letter-spacing:2px}
+.card-h .sub{font-size:11.5px;color:var(--muted)}
+
+.controls{padding:6px 18px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.5px}
+.field input,.field button{
+  font:inherit;font-size:14px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;
+  background:#faf8ff;color:var(--ink);height:39px;
+}
+.field input:focus{outline:2px solid #d9ccff;border-color:var(--purple)}
+.field button{cursor:pointer;background:var(--purple);color:#fff;border-color:var(--purple);font-weight:800;transition:.18s}
+.field button:hover{background:var(--purple-d);transform:translateY(-1px)}
+.field button.ghost{background:#fff;color:var(--purple-d)}
+.field button.ghost:hover{background:#f3edff}
+.rule{padding:0 18px 16px;font-size:13px;color:#5f5974;line-height:1.9}
+.rule .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:800;color:#fff;margin:0 2px}
+.p1{background:var(--purple)}.p2{background:var(--blue)}.p3{background:var(--orange)}.p4{background:var(--green)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:0 18px 18px}
+.stat{border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#fffdf8,#f8f5ff);padding:12px 14px}
+.stat .v{font-size:23px;font-weight:900;color:var(--purple-d);line-height:1.2}
+.stat .k{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+.trace{padding:4px 18px 18px;display:none}
+.trace.show{display:block}
+.trace-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.trace-item{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:#fdfcff}
+.trace-item .n{font-size:11.5px;font-weight:800;color:var(--muted)}
+.trace-item .b{font-size:17px;font-weight:900;margin:3px 0}
+.trace-item .d{font-size:12.5px;color:#5f5974}
+.trace-item.s1{border-left:4px solid var(--purple)}
+.trace-item.s2{border-left:4px solid var(--blue)}
+.trace-item.s3{border-left:4px solid var(--orange)}
+.trace-item.s4{border-left:4px solid var(--green)}
+.err{color:#d33;font-size:12.5px;margin-top:8px;display:none}
+
+.tablewrap{overflow:auto;max-height:none}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+thead th{
+  position:sticky;top:0;z-index:2;background:#f4efff;color:var(--purple-d);
+  font-weight:900;font-size:12.5px;padding:11px 8px;text-align:center;
+  border-bottom:2px solid #e2d6fb;white-space:nowrap;
+}
+tbody td{padding:9px 8px;text-align:center;border-bottom:1px solid #f2eefb;white-space:nowrap}
+tbody tr:hover{background:#fbf8ff}
+tbody tr:nth-child(even){background:#fdfcff}
+tbody tr:nth-child(even):hover{background:#fbf8ff}
+.daycell{text-align:left!important;padding-left:16px!important}
+.daycell b{font-size:13.5px;color:var(--ink)}
+.daycell small{display:block;font-size:11px;color:var(--muted)}
+.tag{display:inline-block;min-width:62px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff}
+.tag.t1{background:var(--purple)}.tag.t2{background:var(--blue)}
+.tag.t3{background:var(--orange)}.tag.t4{background:var(--green)}
+.dash{color:#c9c3d6}
+.cnt{font-weight:900;color:var(--purple-d)}
+.foot{padding:12px 18px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+
+@media(max-width:640px){
+  .shell{padding:16px 10px 40px}
+  .card-h{padding:13px 12px 4px}
+  .controls,.rule,.stats,.foot{padding-left:12px;padding-right:12px}
+  .daycell{padding-left:10px!important}
+}
+@media print{
+  body{background:#fff}
+  .shell{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:auto}
+  .controls,.trace,.err,.rule .pill,.noprint{display:none!important}
+  .hero h1{box-shadow:none;border:1px solid #ddd}
+  table{font-size:11px}
+  thead th{background:#eee!important;color:#222!important;position:static}
+  tbody td{padding:5px 4px}
+  .tag{color:#000!important;background:#fff!important;border:1px solid #999!important;min-width:52px}
+  .card-h h2::after{content:""}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="hero">
+    <h1>🚀 红火箭 288 本 · 艾宾浩斯排班表</h1>
+    <p>每天一本新绘本，每本按 <b>第 1 / 3 / 7 / 14 天</b> 各学一次，共 <b>301 天</b> 走完全部四轮。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <h2>使用说明</h2>
+      <span class="sub">起始日期可改，改完表格日期会自动更新</span>
+    </div>
+    <div class="rule">
+      以某本书第一次学习的那天记为「第 1 天」：<br>
+      <span class="pill p1">第 1 天</span>第一次学习（新书）→
+      <span class="pill p2">第 3 天</span>第二次学习（间隔 2 天）→
+      <span class="pill p3">第 7 天</span>第三次学习（间隔 6 天）→
+      <span class="pill p4">第 14 天</span>第四次学习（间隔 13 天）。<br>
+      第 n 本书：第 n 天新学，第 n+2 天二学，第 n+6 天三学，第 n+13 天四学。第 289～301 天没有新书，只剩复习收尾。
+    </div>
+    <div class="controls">
+      <div class="field">
+        <label for="startDate">第 1 天对应日期</label>
+        <input type="date" id="startDate" value="2026-12-01">
+      </div>
+      <div class="field">
+        <label for="dayInput">查某一天（1～301）</label>
+        <input type="number" id="dayInput" min="1" max="301" placeholder="例如 14" style="width:110px">
+      </div>
+      <div class="field"><button id="btnDay">查看这天</button></div>
+      <div class="field"><button id="btnAll" class="ghost">显示全部</button></div>
+      <div class="field">
+        <label for="bookInput">查某本书（1～288）</label>
+        <input type="number" id="bookInput" min="1" max="288" placeholder="例如 100" style="width:110px">
+      </div>
+      <div class="field"><button id="btnBook">查看学习轨迹</button></div>
+      <div class="field"><button id="btnPrint" class="ghost">打印 / 存 PDF</button></div>
+    </div>
+    <div class="err" id="err"></div>
+    <div class="stats">
+      <div class="stat"><div class="v">288</div><div class="k">绘本总本数</div></div>
+      <div class="stat"><div class="v">1152</div><div class="k">总学习次数（每本 4 次）</div></div>
+      <div class="stat"><div class="v">301</div><div class="k">排班总天数（含 13 天收尾）</div></div>
+      <div class="stat"><div class="v">4</div><div class="k">单日最多学习本数（第 14～288 天）</div></div>
+    </div>
+    <div class="trace" id="trace"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <h2>每日排班明细</h2>
+      <span class="sub" id="tableSub">共 301 天 · 每天列出四种学习任务对应的绘本编号</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left;padding-left:16px">学习日</th>
+            <th>第一次学习（新书）</th>
+            <th>第二次学习（第 3 天）</th>
+            <th>第三次学习（第 7 天）</th>
+            <th>第四次学习（第 14 天）</th>
+            <th>当日合计</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="foot">编号 #001～#288 对应全量 288 本绘本。表格中「—」表示当天没有该轮次任务。</div>
+  </div>
+
+</div>
+
+<script>
+const TOTAL_BOOKS = 288;
+const TOTAL_DAYS  = TOTAL_BOOKS + 13;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(3, '0');
+
+function tasks(d){
+  return {
+    day:d,
+    first : d <= TOTAL_BOOKS ? d : null,
+    second: (d-2  >= 1 && d-2  <= TOTAL_BOOKS) ? d-2  : null,
+    third : (d-6  >= 1 && d-6  <= TOTAL_BOOKS) ? d-6  : null,
+    fourth: (d-13 >= 1 && d-13 <= TOTAL_BOOKS) ? d-13 : null
+  };
+}
+
+function startDate(){
+  const v = $('startDate').value || '2026-12-01';
+  const [y,m,d] = v.split('-').map(Number);
+  return new Date(y, m-1, d);
+}
+function dateOf(day){
+  const s = startDate();
+  const d = new Date(s.getFullYear(), s.getMonth(), s.getDate());
+  d.setDate(d.getDate() + day - 1);
+  return d;
+}
+function dateStr(day){
+  const d = dateOf(day);
+  return (d.getMonth()+1) + '/' + d.getDate() + ' 周' + '日一二三四五六'[d.getDay()];
+}
+function tag(n, cls){
+  return n === null ? '<span class="dash">—</span>' : '<span class="tag ' + cls + '">#' + pad(n) + '</span>';
+}
+
+function renderTable(){
+  const rows = [];
+  for(let d = 1; d <= TOTAL_DAYS; d++){
+    const t = tasks(d);
+    const cnt = [t.first,t.second,t.third,t.fourth].filter(x => x !== null).length;
+    rows.push('<tr data-day="' + d + '">' +
+      '<td class="daycell"><b>第 ' + d + ' 天</b><small>' + dateStr(d) + '</small></td>' +
+      '<td>' + tag(t.first,'t1') + '</td>' +
+      '<td>' + tag(t.second,'t2') + '</td>' +
+      '<td>' + tag(t.third,'t3') + '</td>' +
+      '<td>' + tag(t.fourth,'t4') + '</td>' +
+      '<td class="cnt">' + cnt + '</td>' +
+    '</tr>');
+  }
+  $('tbody').innerHTML = rows.join('');
+  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 天 · 每天列出四种学习任务对应的绘本编号';
+}
+
+function showErr(msg){
+  $('err').textContent = msg;
+  $('err').style.display = msg ? 'block' : 'none';
+}
+
+function filterDay(){
+  const d = Number($('dayInput').value);
+  if(!Number.isInteger(d) || d < 1 || d > TOTAL_DAYS){
+    showErr('请输入 1～' + TOTAL_DAYS + ' 之间的天数。'); return;
+  }
+  showErr('');
+  document.querySelectorAll('#tbody tr').forEach(tr => {
+    tr.style.display = Number(tr.dataset.day) === d ? '' : 'none';
+  });
+  $('tableSub').textContent = '当前只看第 ' + d + ' 天（' + dateStr(d) + '）';
+  $('tbody').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function showAll(){
+  showErr('');
+  document.querySelectorAll('#tbody tr').forEach(tr => tr.style.display = '');
+  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 天 · 每天列出四种学习任务对应的绘本编号';
+}
+
+function traceBook(){
+  const n = Number($('bookInput').value);
+  if(!Number.isInteger(n) || n < 1 || n > TOTAL_BOOKS){
+    showErr('请输入 1～' + TOTAL_BOOKS + ' 之间的书号。'); return;
+  }
+  showErr('');
+  const list = [
+    {s:1, d:n,     t:'第一次学习（新书）'},
+    {s:2, d:n+2,   t:'第二次学习（第 3 天）'},
+    {s:3, d:n+6,   t:'第三次学习（第 7 天）'},
+    {s:4, d:n+13,  t:'第四次学习（第 14 天）'}
+  ];
+  $('trace').innerHTML = '<div style="font-weight:900;color:var(--purple-d);font-size:14px">绘本 #' + pad(n) + ' 的四次学习安排</div>' +
+    '<div class="trace-row">' + list.map(x =>
+      '<div class="trace-item s' + x.s + '"><div class="n">' + x.t + '</div>' +
+      '<div class="b">第 ' + x.d + ' 天</div>' +
+      '<div class="d">' + dateStr(x.d) + '</div></div>'
+    ).join('') + '</div>';
+  $('trace').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+$('startDate').addEventListener('change', () => {
+  renderTable();
+  if($('trace').classList.contains('show')) traceBook();
+});
+$('btnDay').addEventListener('click', filterDay);
+$('btnAll').addEventListener('click', showAll);
+$('btnBook').addEventListener('click', traceBook);
+$('btnPrint').addEventListener('click', () => window.print());
+$('dayInput').addEventListener('keydown', e => { if(e.key === 'Enter') filterDay(); });
+$('bookInput').addEventListener('keydown', e => { if(e.key === 'Enter') traceBook(); });
+
+renderTable();
+</script>
+</body>
+</html>
