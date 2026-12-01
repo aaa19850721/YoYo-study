@@ -537,12 +537,11 @@ header{text-align:center;padding:16px 8px 6px}
 <div data-page-node-id="emr5zuM3J07dISwPheB4NB" class="info-grid">
   <div data-page-node-id="UkdGYEeAFAPnY4GsnOCfIs" class="info-card">
     <h3 data-page-node-id="CR2Kw3o9BzHZ0joSPSrXZr"><!--pnid:RV3fSrsJw22oqXPlFXwVEy-->📅 间隔复习打卡</h3>
-    <div data-page-node-id="N3tgXuheT4tAMKAr16k1QN" class="step-desc" style="margin-bottom:8px"><!--pnid:vINtetIHtMORmnwy23eAOd-->按遗忘曲线安排：今天之后第 1、3、7、14 天各复习一次，越往后越省力。点亮的打卡会自动保存。</div>
+    <div data-page-node-id="N3tgXuheT4tAMKAr16k1QN" class="step-desc" style="margin-bottom:8px"><!--pnid:vINtetIHtMORmnwy23eAOd-->按遗忘曲线安排：今天之后第 1、4、11 天各学习一次，越往后越省力。点亮的打卡会自动保存。</div>
     <div data-page-node-id="Xc2PcWa5ZFDLSO84gI3UNr" class="spaced-days" id="spacedDays">
       <div data-page-node-id="IxrRTQyWyk49WUaWHGfH6V" class="day-chip" data-day="1"><!--pnid:hOmhUOLPx64F2WESo0hUeA-->第 1 天</div>
-      <div data-page-node-id="dRPV2MTHg8h451IrvhSHjM" class="day-chip" data-day="3"><!--pnid:jbTfXL9WKP1NSFUFRqht9x-->第 3 天</div>
-      <div data-page-node-id="cIY8UmPV85uV0mHWKoqwxL" class="day-chip" data-day="7"><!--pnid:qJZLjwrjZNxnJLipTFrkn6-->第 7 天</div>
-      <div data-page-node-id="PJitYzXpMsgpHtrE1MyjOy" class="day-chip" data-day="14"><!--pnid:hmxBReZcn5a9ei5GHGAEMz-->第 14 天</div>
+      <div data-page-node-id="dRPV2MTHg8h451IrvhSHjM" class="day-chip" data-day="4"><!--pnid:jbTfXL9WKP1NSFUFRqht9x-->第 4 天</div>
+      <div data-page-node-id="cIY8UmPV85uV0mHWKoqwxL" class="day-chip" data-day="11"><!--pnid:qJZLjwrjZNxnJLipTFrkn6-->第 11 天</div>
     </div>
     <div data-page-node-id="T0HcGS5AyjVM3IPJAQXn6y" class="save-note"><!--pnid:wkY0DLvr39zZD1uQstC0DW-->✅ 自动保存 · 数据留在这台设备</div>
   </div>
@@ -676,6 +675,14 @@ const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="learning_to_swim_v1";
 let state=JSON.parse(localStorage.getItem(LS)||"{}");
 state.steps=state.steps||{};state.days=state.days||{};
+/* v4 迁移：打卡节点由 1/3/7/14 天改为 1/4/11 天，保留已点亮的记录 */
+function migrateDays(){
+ if(!state.days||typeof state.days!=='object'){state.days={};return;}
+ if(state.days[3]){state.days[4]=true;delete state.days[3];}
+ if(state.days[7]){state.days[11]=true;delete state.days[7];}
+ delete state.days[14];
+}
+migrateDays();
 state.record=state.record||{times:0,retell:0};state.wrongs=state.wrongs||{};state.mastery=state.mastery||{};
 state.quizzes=state.quizzes||[];
 /* 旧存档步骤编号迁移：原 step2=合书复述(现6)、step3=用词造句(现4) */
@@ -1221,7 +1228,7 @@ function answer(w){if(locked)return;locked=true;const q=qs[qi],right=w===q.w;
 document.getElementById('qNext').onclick=()=>{
  if(qi<qs.length-1){qi++;showQ();}
  else{const n=qs.length;state.quizzes.push(score/n);save();renderRecord();
-  const msg=score>=n-1?'🏆 太棒了！几乎全对！':score>=n*0.7?'🎉 很不错，继续加油！':'💪 再多听几遍，下次更好！';
+  const msg=score===n?'🏆 全部正确！':score>=8?'🏆 几乎全对！':score>=5?'🎉 继续加油！':'💪 还得加把劲啊！';
   document.getElementById('qPrompt').textContent=msg;
   document.getElementById('qSub').textContent=`本次得分：${score} / ${n}`;
   document.getElementById('qOpts').innerHTML='';document.getElementById('qAudio').style.display='none';
@@ -1375,6 +1382,7 @@ function mergeRowIntoState(row){
  state.steps=state.steps||{};state.days=state.days||{};
  state.record=state.record||{times:0,retell:0};state.wrongs=state.wrongs||{};state.mastery=state.mastery||{};
  state.quizzes=state.quizzes||[];state.wordMemo=state.wordMemo||{};state.phMemo=state.phMemo||{};state.pzMemo=state.pzMemo||{};state.gxMemo=state.gxMemo||{};state.fillAnswers=state.fillAnswers||{};
+ migrateDays();
  localStorage.setItem(LS,JSON.stringify(state));
  if(row && row.rate!=null){try{localStorage.setItem(LS+'_rate',row.rate);}catch(e){}}
 }
