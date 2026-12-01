@@ -85,10 +85,14 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 .daycell{text-align:left!important;padding-left:16px!important}
 .daycell b{font-size:13.5px;color:var(--ink)}
 .datecell{font-size:12.5px;color:#5f5974}
-.opcell{padding:4px 6px!important}
-.addbtn{cursor:pointer;font:inherit;font-size:11.5px;padding:3px 9px;border:1px solid #d9ccff;border-radius:8px;background:#faf8ff;color:var(--purple-d);font-weight:800;transition:.15s}
-.addbtn:hover{background:#efe8ff;border-color:var(--purple)}
-.addbtn.done{background:#fff3d6;border-color:#ffd98a;color:#a96c00}
+.opcell{padding:4px 6px!important;white-space:nowrap!important}
+.adjbtns{display:inline-flex;gap:4px}
+.adjbtn{cursor:pointer;font:inherit;font-size:15px;line-height:1;width:26px;height:26px;padding:0;border:1px solid #d9ccff;border-radius:8px;background:#faf8ff;color:var(--purple-d);font-weight:800;transition:.15s}
+.adjbtn:hover{background:#efe8ff;border-color:var(--purple)}
+.adjbtn.minus{border-color:#ffd0a8;color:#c2611a}
+.adjbtn.minus:hover{background:#fff0e2}
+.adjbtn.act{background:#fff3d6;border-color:#ffd98a;color:#a96c00}
+.adjbtn.minus.act{background:#ffe8d6;border-color:#f0a868;color:#a33d00}
 .tag{display:inline-block;min-width:62px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff}
 .tag.t1{background:var(--purple)}.tag.t2{background:var(--blue)}.tag.t3{background:var(--orange)}
 .dash{color:#c9c3d6}
@@ -105,7 +109,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
   body{background:#fff}
   .shell{max-width:none;padding:0}
   .card{box-shadow:none;border:1px solid #ddd;break-inside:auto}
-  .controls,.trace,.err,.rule .pill,.rule .tip,.noprint,.opcell,.addbtn{display:none!important}
+  .controls,.trace,.err,.rule .pill,.rule .tip,.noprint,.opcell,.adjbtn{display:none!important}
   .hero h1{box-shadow:none;border:1px solid #ddd}
   table{font-size:11px}
   thead th{background:#eee!important;color:#222!important;position:static}
@@ -134,7 +138,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
       <span class="pill p2">第 4 个学习日</span>第二次（间隔 3 个学习日，自然间隔 3～5 天）→
       <span class="pill p3">第 11 个学习日</span>第三次（间隔 10 个学习日，自然间隔恰好 14 天）。<br>
       第 n 本书：第 n / n+3 / n+10 个学习日。第 289～298 个学习日没有新书，只剩复习收尾。起始日期若落在周末，自动顺延到下周一。
-      <span class="tip"><b>「加一天」怎么用：</b>如果某个学习日呦呦没空，点该行最前面的「加一天」——这一天及之后的所有排班都顺延到下一个学习日（周末自动跳过），这一天前面的排班不变。可以点多次；顺延记录保存在本机，刷新页面也不会丢。误点可用「撤销一次」或「清除全部顺延」恢复。</span>
+      <span class="tip"><b>「+ / −」怎么用：</b>某个学习日呦呦没空，点该行最前面的「+」——这一天及之后的所有排班都顺延一个学习日（周末自动跳过）；点「−」则相反，这一天及之后的所有排班都提前一个学习日。两种操作都只影响当天及以后，前面的排班不变，可多次点击、可相互抵消。记录保存在本机，刷新也不会丢；误点可用「撤销一次操作」或「清除全部调整」恢复。提前操作不会越过第 1 个学习日。</span>
     </div>
     <div class="controls">
       <div class="field">
@@ -152,8 +156,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
         <input type="number" id="bookInput" min="1" max="288" placeholder="例如 100" style="width:110px">
       </div>
       <div class="field"><button id="btnBook">查看学习轨迹</button></div>
-      <div class="field"><button id="btnUndo" class="ghost">撤销一次顺延</button></div>
-      <div class="field"><button id="btnClear" class="ghost">清除全部顺延</button></div>
+      <div class="field"><button id="btnUndo" class="ghost">撤销一次操作</button></div>
+      <div class="field"><button id="btnClear" class="ghost">清除全部调整</button></div>
       <div class="field"><button id="btnPrint" class="ghost">打印 / 存 PDF</button></div>
     </div>
     <div class="err" id="err"></div>
@@ -162,7 +166,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
       <div class="stat"><div class="v">864</div><div class="k">总学习次数（每本 3 次）</div></div>
       <div class="stat"><div class="v">298</div><div class="k">学习日总数（约 60 周）</div></div>
       <div class="stat"><div class="v" id="endStat">—</div><div class="k">预计完成日期</div></div>
-      <div class="stat"><div class="v" id="skipStat">0</div><div class="k">累计顺延次数</div></div>
+      <div class="stat"><div class="v" id="skipStat">0</div><div class="k">净调整天数（+1 / −1）</div></div>
     </div>
     <div class="trace" id="trace"></div>
   </div>
@@ -188,7 +192,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
         <tbody id="tbody"></tbody>
       </table>
     </div>
-    <div class="foot">编号 #001～#288 对应全量 288 本绘本。「—」表示当天没有该轮次任务。表格只列周一至周五，周末不排。顺延记录保存在本机浏览器 localStorage，换设备不会同步。</div>
+    <div class="foot">编号 #001～#288 对应全量 288 本绘本。「—」表示当天没有该轮次任务。表格只列周一至周五，周末不排。「+ / −」调整记录保存在本机浏览器 localStorage，换设备不会同步。</div>
   </div>
 
 </div>
@@ -201,7 +205,7 @@ const STORE_KEY   = 'rocket_weekday_schedule_v1';
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(3, '0');
 let WD = [];
-let skips = [];
+let ops = [];
 let currentFilter = null;
 
 function startDateRaw(){
@@ -213,16 +217,19 @@ function buildWorkdays(){
   const d = startDateRaw();
   while(d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
   WD = [];
-  const need = TOTAL_DAYS + EXTRA_DAYS + skips.length + 2;
+  const need = TOTAL_DAYS + EXTRA_DAYS + ops.length + 2;
   while(WD.length < need){
     if(d.getDay() >= 1 && d.getDay() <= 5) WD.push(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
     d.setDate(d.getDate() + 1);
   }
 }
-function dateIndex(k){
-  let n = k - 1;
-  for(const s of skips){ if(s <= k) n++; }
+function netAt(k){
+  let n = 0;
+  for(const op of ops){ if(op.k <= k) n += op.delta; }
   return n;
+}
+function dateIndex(k){
+  return (k - 1) + netAt(k);
 }
 function dateOf(k){ return WD[dateIndex(k)] || null; }
 function fmt(d){
@@ -244,30 +251,37 @@ function tag(n, cls){
   return n === null ? '<span class="dash">—</span>' : '<span class="tag ' + cls + '">#' + pad(n) + '</span>';
 }
 function saveState(){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify({start:$('startDate').value, skips:skips})); }catch(e){}
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({start:$('startDate').value, ops:ops})); }catch(e){}
 }
 function loadState(){
   try{
     const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
     if(s){
       if(s.start) $('startDate').value = s.start;
-      if(Array.isArray(s.skips)) skips = s.skips.filter(x => Number.isInteger(x) && x >= 1 && x <= TOTAL_DAYS);
+      if(Array.isArray(s.ops)){
+        ops = s.ops.filter(o => o && Number.isInteger(o.k) && o.k >= 1 && o.k <= TOTAL_DAYS && (o.delta === -1 || o.delta === 1));
+      }else if(Array.isArray(s.skips)){
+        ops = s.skips.filter(x => Number.isInteger(x) && x >= 1 && x <= TOTAL_DAYS).map(k => ({k:k, delta:1}));
+      }
     }
   }catch(e){}
 }
 function updateStats(){
   const last = dateOf(TOTAL_DAYS);
   $('endStat').textContent = last ? (last.getFullYear()+'/'+ (last.getMonth()+1) +'/'+ last.getDate()) : '—';
-  $('skipStat').textContent = skips.length;
+  $('skipStat').textContent = (ops.reduce((a,o) => a + o.delta, 0) > 0 ? '+' : '') + ops.reduce((a,o) => a + o.delta, 0);
 }
 function renderTable(){
   const rows = [];
   for(let d = 1; d <= TOTAL_DAYS; d++){
     const t = tasks(d);
     const cnt = [t.first,t.second,t.third].filter(x => x !== null).length;
-    const skipped = skips.includes(d);
+    const net = netAt(d);
     rows.push('<tr data-day="' + d + '">' +
-      '<td class="opcell"><button class="addbtn' + (skipped ? ' done' : '') + '" data-day="' + d + '" title="从这天起后面全部顺延一个学习日">加一天</button></td>' +
+      '<td class="opcell"><span class="adjbtns">' +
+        '<button class="adjbtn' + (net > 0 ? ' act' : '') + '" data-day="' + d + '" data-delta="1" title="从这天起后面全部顺延一个学习日">+</button>' +
+        '<button class="adjbtn minus' + (net < 0 ? ' act' : '') + '" data-day="' + d + '" data-delta="-1" title="从这天起后面全部提前一个学习日">−</button>' +
+      '</span></td>' +
       '<td class="daycell"><b>第 ' + d + ' 天</b></td>' +
       '<td class="datecell">' + dateStr(d) + '</td>' +
       '<td>' + tag(t.first,'t1') + '</td>' +
@@ -332,23 +346,27 @@ function refresh(){
   updateStats();
   if($('trace').classList.contains('show')) traceBook();
 }
-function addSkip(k){
-  skips.push(k);
+function adjust(k, delta){
+  ops.push({k:k, delta:delta});
+  let bad = false;
+  for(let i = 1; i <= TOTAL_DAYS; i++){ if(dateIndex(i) < 0){ bad = true; break; } }
+  if(bad){ ops.pop(); showErr('再提前会越过第 1 个学习日，不能再减了。'); return; }
+  showErr('');
   saveState();
   refresh();
 }
 
 $('tbody').addEventListener('click', e => {
-  const btn = e.target.closest('.addbtn');
-  if(btn) addSkip(Number(btn.dataset.day));
+  const btn = e.target.closest('.adjbtn');
+  if(btn) adjust(Number(btn.dataset.day), Number(btn.dataset.delta));
 });
 $('btnUndo').addEventListener('click', () => {
-  if(!skips.length){ showErr('目前没有顺延记录可撤销。'); return; }
-  skips.pop(); showErr(''); saveState(); refresh();
+  if(!ops.length){ showErr('目前没有调整记录可撤销。'); return; }
+  ops.pop(); showErr(''); saveState(); refresh();
 });
 $('btnClear').addEventListener('click', () => {
-  if(!skips.length){ showErr('目前没有顺延记录可清除。'); return; }
-  skips = []; showErr(''); saveState(); refresh();
+  if(!ops.length){ showErr('目前没有调整记录可清除。'); return; }
+  ops = []; showErr(''); saveState(); refresh();
 });
 $('startDate').addEventListener('change', () => { saveState(); refresh(); });
 $('btnDay').addEventListener('click', filterDay);
