@@ -15,34 +15,42 @@ SRC = r'D:\YoYo\蒙彼利埃小学\英语\红火箭\红火箭原书PDF\00 Fundat
 TARGET_W = 1000
 SKIP = {'ae'}            # ae.pdf 是系列介绍手册，无字母正文照片页
 
-def longest_run(row):
-    """一行/列 bool 数组的最长连续 True 长度"""
-    x = np.concatenate(([0], row.astype(np.int8), [0]))
+def run_bounds(col):
+    """一列 bool 的最长连续 True 段的 (start, end)，无则 (None, None)"""
+    x = np.concatenate(([0], col.astype(np.int8), [0]))
     d = np.diff(x)
     starts = np.where(d == 1)[0]
     ends = np.where(d == -1)[0]
     if len(starts) == 0:
-        return 0
-    return int((ends - starts).max())
+        return None, None
+    k = int(np.argmax(ends - starts))
+    return int(starts[k]), int(ends[k] - 1)
 
 def photo_rect(a):
-    """v3：自适应阈值 + 列游程定左右边 + 行暗占比定上下边"""
+    """v4：左右边框竖线的连续暗游程直接给出照片上下边界。
+    过滤页边扫描阴影（游程贯穿整页，start≈0 或 end≈页底），
+    修复 z/p06、n/p07 把底部单词一起裁进来的漏洞。"""
     bright = a.mean(axis=2)
     bg = np.median(np.concatenate([bright[:30].ravel(), bright[-30:].ravel()]))
-    dark = bright < (bg - 7)                 # 自适应阈值（扫描淡的边框也能捕获）
+    dark = bright < (bg - 7)                 # 自适应阈值（淡扫描边框也能捕获）
     H, W = dark.shape
-    cols = np.fromiter((longest_run(dark[:, x]) for x in range(W)), dtype=int, count=W)
-    cv = np.where(cols > 0.40 * H)[0]        # 左右边框：纵向长游程
-    if len(cv) == 0:
+    cand = []
+    for x in range(W):
+        s, e = run_bounds(dark[:, x])
+        if s is None:
+            continue
+        # 照片边框竖线：起点在照片顶(0.04-0.35H)、终点在照片底(<0.92H)、足够长
+        if 0.04 * H < s < 0.35 * H and e < 0.92 * H and (e - s) > 0.45 * H:
+            cand.append((x, s, e))
+    if not cand:
         return None
-    x0, x1 = int(cv.min()), int(cv.max())
-    strip = dark[:, x0:x1 + 1]
-    frac = strip.mean(axis=1)                # 每行在照片条带内的暗像素占比
-    hit = np.where(frac > 0.75)[0]           # 上下边框行：占比高（接近整行暗线）
-    if len(hit) == 0:
+    xs = [c[0] for c in cand]
+    x0, x1 = min(xs), max(xs)
+    if x1 - x0 < 0.4 * W:
         return None
-    y0, y1 = int(hit.min()), int(hit.max())
-    if (y1 - y0) < 0.3 * H or (x1 - x0) < 0.4 * W:
+    y0 = int(np.median([c[1] for c in cand]))
+    y1 = int(np.median([c[2] for c in cand]))
+    if (y1 - y0) < 0.3 * H:
         return None
     return y0, y1, x0, x1
 
@@ -70,15 +78,15 @@ def main():
             im = Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB')
             a = np.asarray(im)
             H, Wd = a.shape[:2]
+            # 满版照片页优先判断（背景非白）：整页即照片，无文字可去
+            bgv = np.median(np.concatenate([a[:30].mean(axis=(1, 2)), a[-30:].mean(axis=(1, 2))]))
+            if bgv < 220:
+                im.save(os.path.join(outdir, f'p{pg:02d}.jpg'), quality=90)
+                cnt += 1
+                continue
             r = photo_rect(a)
             if r is None:
-                # 兜底：满版照片页（背景非白、无文字）整页保存
-                bgv = np.median(np.concatenate([a[:30].mean(axis=(1, 2)), a[-30:].mean(axis=(1, 2))]))
-                if bgv < 220:
-                    im.save(os.path.join(outdir, f'p{pg:02d}.jpg'), quality=90)
-                    cnt += 1
-                else:
-                    warn.append(f'{stem} p{pg}: 未找到边框且非满版照片')
+                warn.append(f'{stem} p{pg}: 未找到边框且非满版照片')
                 continue
             y0, y1, x0, x1 = r
             crop = im.crop((max(x0 - 2, 0), max(y0 - 2, 0), min(x1 + 3, Wd), min(y1 + 3, H)))
