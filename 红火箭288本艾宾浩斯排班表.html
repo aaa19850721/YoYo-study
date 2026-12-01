@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>红火箭 288 本 · 艾宾浩斯排班表</title>
+<title>红火箭 288 本 · 艾宾浩斯排班表（三次版）</title>
 <style>
 :root{
   --ink:#2e2a44; --muted:#7d7790; --purple:#7b61d6; --purple-d:#5d47b8;
   --gold:#ffb524; --card:#fff; --line:#ebe4f7;
-  --blue:#3d8bfd; --orange:#ef8b3c; --green:#38a169;
+  --blue:#3d8bfd; --orange:#ef8b3c;
   --shadow:0 10px 30px rgba(86,64,150,.12); --radius:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -51,7 +51,7 @@ body{
 .field button.ghost:hover{background:#f3edff}
 .rule{padding:0 18px 16px;font-size:13px;color:#5f5974;line-height:1.9}
 .rule .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:800;color:#fff;margin:0 2px}
-.p1{background:var(--purple)}.p2{background:var(--blue)}.p3{background:var(--orange)}.p4{background:var(--green)}
+.p1{background:var(--purple)}.p2{background:var(--blue)}.p3{background:var(--orange)}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:0 18px 18px}
 .stat{border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#fffdf8,#f8f5ff);padding:12px 14px}
@@ -68,7 +68,6 @@ body{
 .trace-item.s1{border-left:4px solid var(--purple)}
 .trace-item.s2{border-left:4px solid var(--blue)}
 .trace-item.s3{border-left:4px solid var(--orange)}
-.trace-item.s4{border-left:4px solid var(--green)}
 .err{color:#d33;font-size:12.5px;margin-top:8px;display:none}
 
 .tablewrap{overflow:auto;max-height:none}
@@ -86,8 +85,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 .daycell b{font-size:13.5px;color:var(--ink)}
 .daycell small{display:block;font-size:11px;color:var(--muted)}
 .tag{display:inline-block;min-width:62px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff}
-.tag.t1{background:var(--purple)}.tag.t2{background:var(--blue)}
-.tag.t3{background:var(--orange)}.tag.t4{background:var(--green)}
+.tag.t1{background:var(--purple)}.tag.t2{background:var(--blue)}.tag.t3{background:var(--orange)}
 .dash{color:#c9c3d6}
 .cnt{font-weight:900;color:var(--purple-d)}
 .foot{padding:12px 18px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
@@ -116,8 +114,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 <div class="shell">
 
   <div class="hero">
-    <h1>🚀 红火箭 288 本 · 艾宾浩斯排班表</h1>
-    <p>每天一本新绘本，每本按 <b>第 1 / 3 / 7 / 14 天</b> 各学一次，共 <b>301 天</b> 走完全部四轮。</p>
+    <h1>🚀 红火箭 288 本 · 艾宾浩斯排班表（三次版）</h1>
+    <p>每天一本新绘本，每本按 <b>第 1 / 4 / 11 天</b> 各学一次，共 <b>298 天</b> 走完全部三轮。</p>
   </div>
 
   <div class="card">
@@ -128,10 +126,9 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
     <div class="rule">
       以某本书第一次学习的那天记为「第 1 天」：<br>
       <span class="pill p1">第 1 天</span>第一次学习（新书）→
-      <span class="pill p2">第 3 天</span>第二次学习（间隔 2 天）→
-      <span class="pill p3">第 7 天</span>第三次学习（间隔 6 天）→
-      <span class="pill p4">第 14 天</span>第四次学习（间隔 13 天）。<br>
-      第 n 本书：第 n 天新学，第 n+2 天二学，第 n+6 天三学，第 n+13 天四学。第 289～301 天没有新书，只剩复习收尾。
+      <span class="pill p2">第 4 天</span>第二次学习（间隔 3 天）→
+      <span class="pill p3">第 11 天</span>第三次学习（间隔 10 天）。<br>
+      第 n 本书：第 n 天新学，第 n+3 天二学，第 n+10 天三学。第 289～298 天没有新书，只剩复习收尾。
     </div>
     <div class="controls">
       <div class="field">
@@ -139,8 +136,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
         <input type="date" id="startDate" value="2026-12-01">
       </div>
       <div class="field">
-        <label for="dayInput">查某一天（1～301）</label>
-        <input type="number" id="dayInput" min="1" max="301" placeholder="例如 14" style="width:110px">
+        <label for="dayInput">查某一天（1～298）</label>
+        <input type="number" id="dayInput" min="1" max="298" placeholder="例如 11" style="width:110px">
       </div>
       <div class="field"><button id="btnDay">查看这天</button></div>
       <div class="field"><button id="btnAll" class="ghost">显示全部</button></div>
@@ -154,9 +151,9 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
     <div class="err" id="err"></div>
     <div class="stats">
       <div class="stat"><div class="v">288</div><div class="k">绘本总本数</div></div>
-      <div class="stat"><div class="v">1152</div><div class="k">总学习次数（每本 4 次）</div></div>
-      <div class="stat"><div class="v">301</div><div class="k">排班总天数（含 13 天收尾）</div></div>
-      <div class="stat"><div class="v">4</div><div class="k">单日最多学习本数（第 14～288 天）</div></div>
+      <div class="stat"><div class="v">864</div><div class="k">总学习次数（每本 3 次）</div></div>
+      <div class="stat"><div class="v">298</div><div class="k">排班总天数（含 10 天收尾）</div></div>
+      <div class="stat"><div class="v">3</div><div class="k">单日最多学习本数（第 11～288 天）</div></div>
     </div>
     <div class="trace" id="trace"></div>
   </div>
@@ -164,7 +161,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
   <div class="card">
     <div class="card-h">
       <h2>每日排班明细</h2>
-      <span class="sub" id="tableSub">共 301 天 · 每天列出四种学习任务对应的绘本编号</span>
+      <span class="sub" id="tableSub">共 298 天 · 每天列出三种学习任务对应的绘本编号</span>
     </div>
     <div class="tablewrap">
       <table>
@@ -172,9 +169,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
           <tr>
             <th style="text-align:left;padding-left:16px">学习日</th>
             <th>第一次学习（新书）</th>
-            <th>第二次学习（第 3 天）</th>
-            <th>第三次学习（第 7 天）</th>
-            <th>第四次学习（第 14 天）</th>
+            <th>第二次学习（第 4 天）</th>
+            <th>第三次学习（第 11 天）</th>
             <th>当日合计</th>
           </tr>
         </thead>
@@ -188,7 +184,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 
 <script>
 const TOTAL_BOOKS = 288;
-const TOTAL_DAYS  = TOTAL_BOOKS + 13;
+const TOTAL_DAYS  = TOTAL_BOOKS + 10;
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(3, '0');
 
@@ -196,9 +192,8 @@ function tasks(d){
   return {
     day:d,
     first : d <= TOTAL_BOOKS ? d : null,
-    second: (d-2  >= 1 && d-2  <= TOTAL_BOOKS) ? d-2  : null,
-    third : (d-6  >= 1 && d-6  <= TOTAL_BOOKS) ? d-6  : null,
-    fourth: (d-13 >= 1 && d-13 <= TOTAL_BOOKS) ? d-13 : null
+    second: (d-3  >= 1 && d-3  <= TOTAL_BOOKS) ? d-3  : null,
+    third : (d-10 >= 1 && d-10 <= TOTAL_BOOKS) ? d-10 : null
   };
 }
 
@@ -225,18 +220,17 @@ function renderTable(){
   const rows = [];
   for(let d = 1; d <= TOTAL_DAYS; d++){
     const t = tasks(d);
-    const cnt = [t.first,t.second,t.third,t.fourth].filter(x => x !== null).length;
+    const cnt = [t.first,t.second,t.third].filter(x => x !== null).length;
     rows.push('<tr data-day="' + d + '">' +
       '<td class="daycell"><b>第 ' + d + ' 天</b><small>' + dateStr(d) + '</small></td>' +
       '<td>' + tag(t.first,'t1') + '</td>' +
       '<td>' + tag(t.second,'t2') + '</td>' +
       '<td>' + tag(t.third,'t3') + '</td>' +
-      '<td>' + tag(t.fourth,'t4') + '</td>' +
       '<td class="cnt">' + cnt + '</td>' +
     '</tr>');
   }
   $('tbody').innerHTML = rows.join('');
-  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 天 · 每天列出四种学习任务对应的绘本编号';
+  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 天 · 每天列出三种学习任务对应的绘本编号';
 }
 
 function showErr(msg){
@@ -260,7 +254,7 @@ function filterDay(){
 function showAll(){
   showErr('');
   document.querySelectorAll('#tbody tr').forEach(tr => tr.style.display = '');
-  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 天 · 每天列出四种学习任务对应的绘本编号';
+  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 天 · 每天列出三种学习任务对应的绘本编号';
 }
 
 function traceBook(){
@@ -271,11 +265,10 @@ function traceBook(){
   showErr('');
   const list = [
     {s:1, d:n,     t:'第一次学习（新书）'},
-    {s:2, d:n+2,   t:'第二次学习（第 3 天）'},
-    {s:3, d:n+6,   t:'第三次学习（第 7 天）'},
-    {s:4, d:n+13,  t:'第四次学习（第 14 天）'}
+    {s:2, d:n+3,   t:'第二次学习（第 4 天）'},
+    {s:3, d:n+10,  t:'第三次学习（第 11 天）'}
   ];
-  $('trace').innerHTML = '<div style="font-weight:900;color:var(--purple-d);font-size:14px">绘本 #' + pad(n) + ' 的四次学习安排</div>' +
+  $('trace').innerHTML = '<div style="font-weight:900;color:var(--purple-d);font-size:14px">绘本 #' + pad(n) + ' 的三次学习安排</div>' +
     '<div class="trace-row">' + list.map(x =>
       '<div class="trace-item s' + x.s + '"><div class="n">' + x.t + '</div>' +
       '<div class="b">第 ' + x.d + ' 天</div>' +
