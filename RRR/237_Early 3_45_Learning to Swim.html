@@ -1347,24 +1347,38 @@ async function idbGetHandle(){
  }catch(e){return null;}
 }
 
-async function permOK(h,mode){
- try{
-  let p=await h.queryPermission({mode:mode});
-  if(p!=='granted')p=await h.requestPermission({mode:mode});
-  return p==='granted';
- }catch(e){return false;}
+/* 权限判断只做 query，绝不在这里 requestPermission：
+   file:// 下对本地文件句柄调用 requestPermission 会直接失败，
+   而 showSaveFilePicker 本身就是授权动作，选中后即可读写。 */
+async function hasPerm(h,mode){
+ try{ return (await h.queryPermission({mode:mode}))==='granted'; }
+ catch(e){ return false; }
+}
+function isPermErr(e){
+ const n=e&&e.name;
+ return n==='NotAllowedError'||n==='SecurityError'||n==='InvalidStateError'||/permission|denied/i.test((e&&e.message)||'');
 }
 async function readRows(h){
- if(!await permOK(h,'readwrite'))throw new Error('permission');
+ /* 直接 IO：读得到即权限有效；失败交给上层提示重新连接 */
  const file=await h.getFile();
  const text=await file.text();
  return text.split(/\r?\n/).filter(l=>l.trim()).map(l=>{try{return JSON.parse(l);}catch(e){return null;}}).filter(Boolean);
 }
 async function writeRows(h,rows){
- if(!await permOK(h,'readwrite'))throw new Error('permission');
  const w=await h.createWritable();
  await w.write(rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
  await w.close();
+}
+/* 在用户点击手势内取一个可读写句柄：权限有效则复用，否则弹 picker 重选同一文件 */
+async function ensureHandle(){
+ if(fileHandle && await hasPerm(fileHandle,'readwrite')) return fileHandle;
+ const h=await showSaveFilePicker({
+  suggestedName:'复习记录.jsonl',
+  types:[{description:'复习记录文件',accept:{'text/plain':['.jsonl','.txt','.json']}}]
+ });
+ fileHandle=h;
+ try{await idbSetHandle(h);}catch(e){}
+ return h;
 }
 /* 整体序列化 state（含 steps/days/record/wrongs/mastery/quizzes/wordMemo/phMemo/pzMemo/gxMemo/fillAnswers），未来加字段也不漏 */
 function rowFromState(){
@@ -1396,7 +1410,7 @@ async function syncToFile(){
   await writeRows(fileHandle,rows);
   setSyncStatus('已保存到文件 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false}));
  }catch(e){
-  setSyncStatus(e.message==='permission'?'保存失败：请点「连接文件」重新授权':('保存失败：'+e.message));
+  setSyncStatus(isPermErr(e)?'保存失败：请点「连接 / 新建文件」重新选择同一文件':('保存失败：'+(e&&e.message||e)));
  }
 }
 function queueSync(){
@@ -1417,15 +1431,17 @@ async function autoRestore(h){
  h=h||fileHandle;
  if(!h)return;
  try{
-  if(!await permOK(h,'readwrite'))return;
+  /* 页面加载无用户手势，不能调 requestPermission；仅当权限仍有效时才读回 */
+  if(!await hasPerm(h,'readwrite'))return;
   const rows=await readRows(h);
   const row=rows.find(r=>r&&r.lesson===LESSON_KEY);
   if(row)applyAndReload(row);
  }catch(e){}
 }
 async function connectFile(){
- if(!window.showSaveFilePicker){setSyncStatus('当前浏览器不支持文件读写，请用 Edge / Chrome');return;}
+ if(!window.showSaveFilePicker){setSyncStatus('当前浏览器不支持文件读写，请用 Edge / Chrome 打开本文件');return;}
  try{
+  /* picker 处于用户手势中，选中即获授权，直接读，不要再 requestPermission */
   const h=await showSaveFilePicker({
    suggestedName:'复习记录.jsonl',
    types:[{description:'复习记录文件',accept:{'text/plain':['.jsonl','.txt','.json']}}]
@@ -1443,18 +1459,28 @@ async function connectFile(){
  }
 }
 async function restoreFromFile(){
- if(!fileHandle){setSyncStatus('请先点「连接 / 新建文件」');return;}
+ if(!window.showSaveFilePicker){setSyncStatus('当前浏览器不支持文件读写，请用 Edge / Chrome 打开本文件');return;}
  try{
-  const rows=await readRows(fileHandle);
+  /* 若记住的句柄权限失效，在用户手势里重弹 picker 重选同一文件 */
+  const h=await ensureHandle();
+  const rows=await readRows(h);
   const row=rows.find(r=>r&&r.lesson===LESSON_KEY);
   if(!row){setSyncStatus('文件中还没有本课的复习记录');return;}
   applyAndReload(row);
  }catch(e){
-  setSyncStatus(e.message==='permission'?'读取失败：请点「连接文件」重新授权':('读取失败：'+e.message));
+  if(e&&e.name==='AbortError'){setSyncStatus('已取消选择');return;}
+  setSyncStatus(isPermErr(e)?'读取失败：请点「连接 / 新建文件」重新选择同一文件':('读取失败：'+(e&&e.message||e)));
  }
 }
 document.getElementById('syncConnect').onclick=connectFile;
-document.getElementById('syncSave').onclick=()=>{if(!fileHandle){setSyncStatus('请先点「连接 / 新建文件」');return;}syncToFile();};
+/* 保存/读回都走 ensureHandle：权限失效时借用户手势重弹 picker，避免死循环 */
+document.getElementById('syncSave').onclick=async()=>{
+ try{ await ensureHandle(); await syncToFile(); }
+ catch(e){
+  if(e&&e.name==='AbortError'){setSyncStatus('已取消选择');return;}
+  setSyncStatus('保存失败：'+(e&&e.message||e));
+ }
+};
 document.getElementById('syncRestore').onclick=restoreFromFile;
 
 /* 页面加载：若已连接过文件且已授权，先从文件反读覆盖本机，再渲染（一次，避免 reload 循环） */
@@ -1462,7 +1488,8 @@ document.getElementById('syncRestore').onclick=restoreFromFile;
  const h=await idbGetHandle();
  if(!h)return;
  fileHandle=h;
- setSyncStatus('已记住文件：'+(h.name||'复习记录.jsonl')+' · 自动同步中');
+ const ok=await hasPerm(h,'readwrite');
+ setSyncStatus('已记住文件：'+(h.name||'复习记录.jsonl')+(ok?' · 自动同步中':' · 点「保存 / 读回」时重选同一文件即可'));
  try{
   if(sessionStorage.getItem('__rr_file_restored'))return;
  }catch(e){}
