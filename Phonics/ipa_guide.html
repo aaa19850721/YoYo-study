@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语国际音标学习手册 · IPA Guide</title>
+<style>
+  :root{
+    --bg:#f3f8ff; --ink:#283346; --sub:#8290a6;
+    --accent:#3f6fbf; --accent2:#2b4d8a; --card:#ffffff; --line:#e2eaf6;
+    --ok:#3f9d6b; --warn:#c8801f; --soft:#eaf2ff;
+    --shadow:0 2px 6px rgba(43,77,138,.07),0 10px 28px rgba(43,77,138,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.6;
+    padding:24px 18px 70px; font-size:15px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  header{text-align:center;margin-bottom:20px}
+  h1{font-size:32px;color:var(--accent2);letter-spacing:1px;font-weight:800}
+  .subtitle{color:var(--sub);font-size:13px;letter-spacing:1.5px;margin-top:6px}
+  .lead{
+    max-width:880px;margin:16px auto 0;background:var(--soft);border:1px solid #d5e5ff;
+    border-radius:14px;padding:12px 18px;font-size:13.5px;color:#5b6c86;text-align:left
+  }
+  .lead b{color:var(--accent2)}
+
+  .topbar{position:sticky;top:0;z-index:50;background:var(--bg);padding:10px 0 12px;margin-bottom:14px;box-shadow:0 2px 10px rgba(43,77,138,.07)}
+  .navrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+  .chip{
+    border:1px solid #d3e0f2;background:#fff;color:#5d708f;border-radius:18px;
+    padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap
+  }
+  .chip:hover{border-color:#9dbbe4;color:var(--accent2)}
+  .chip.done{background:#eaf7f0;border-color:#a9d8bf;color:var(--ok)}
+  .toolrow{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:9px;flex-wrap:wrap}
+  .tool{
+    border:1px solid #d3e0f2;background:#fff;border-radius:18px;padding:5px 13px;
+    font-size:12.5px;color:#5d708f;cursor:pointer;font-weight:600
+  }
+  .tool.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .progress{font-size:12.5px;color:var(--sub);min-width:96px;text-align:center}
+
+  .unit{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px 26px 28px;margin-bottom:24px}
+  .uhead{display:flex;align-items:flex-start;gap:14px;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+  .unum{
+    flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 3px 8px rgba(63,111,191,.25)
+  }
+  .utitle{flex:1}
+  .utitle h2{font-size:22px;color:var(--accent2);line-height:1.35}
+  .utitle p{color:var(--sub);font-size:13px;margin-top:4px}
+  .udone{
+    flex:0 0 auto;border:1px solid #d3e0f2;background:#fff;border-radius:20px;padding:7px 14px;
+    font-size:12.5px;cursor:pointer;color:#5d708f;font-weight:600
+  }
+  .udone.done{background:var(--ok);border-color:var(--ok);color:#fff}
+  .tips{background:#f4f9ff;border:1px solid #dbe9fb;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+  .tips h3,.quiz h3{font-size:14px;color:var(--accent2);margin-bottom:6px}
+  .tips ul{padding-left:20px}
+  .tips li{font-size:13px;margin:3px 0;color:#5a6b84}
+
+  .group{border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
+  .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 15px;background:#f0f6ff;border-bottom:1px solid var(--line)}
+  .pat{font-size:22px;font-weight:800;color:var(--accent2);letter-spacing:1px;min-width:70px;font-family:"Segoe UI Symbol","Segoe UI",sans-serif}
+  .ipa{font-size:13px;color:#5c779e;font-weight:600}
+  .gtip{font-size:12.5px;color:#6c7f99;flex:1;min-width:180px}
+  .words{width:100%;border-collapse:collapse;font-size:13.5px}
+  .words th{background:#f8fbff;color:#7e90a9;font-size:12px;font-weight:700;text-align:left;padding:7px 12px;border-bottom:1px solid var(--line)}
+  .words td{padding:8px 12px;border-bottom:1px solid #f0f5fb;vertical-align:top}
+  .words tr:last-child td{border-bottom:none}
+  .words tr:hover td{background:#fbfdff}
+  .w{font-size:15px;font-weight:700;color:var(--accent2);white-space:nowrap;cursor:pointer}
+  .w:hover{text-decoration:underline}
+  .wp{color:#5c779e;font-size:12.5px;white-space:nowrap;font-family:"Segoe UI Symbol","Segoe UI",sans-serif}
+  .wc{color:#4f5b6d;white-space:nowrap}
+  .we{color:#283346;cursor:pointer}
+  .we:hover{color:var(--accent)}
+  .wec{color:#8b98aa;font-size:12.5px}
+  .say{
+    display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+    border:1px solid #c9daf1;background:#fff;color:var(--accent);font-size:11px;cursor:pointer;margin-left:6px;vertical-align:middle
+  }
+  .say:hover,.say.speaking{background:var(--accent);color:#fff;border-color:var(--accent)}
+  body.hide-cn .wec{filter:blur(5px);cursor:pointer}
+  body.hide-cn .wec:hover{filter:none}
+
+  .quiz{background:#f4fbf7;border:1px solid #d6ebdd;border-radius:14px;padding:14px 18px;margin-top:20px}
+  .quiz h3{color:var(--ok)}
+  .qitem{margin:10px 0 14px}
+  .qq{font-size:13.5px;font-weight:600;margin-bottom:7px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{border:1px solid #cfe3d6;background:#fff;border-radius:16px;padding:5px 14px;font-size:13px;cursor:pointer;color:#4d6b58}
+  .opt:hover{border-color:var(--ok)}
+  .opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opt.wrong{background:#f3b7b3;border-color:#e58b85;color:#fff}
+  .why{font-size:12.5px;color:#6f8c78;margin-top:6px;min-height:18px}
+
+  footer{text-align:center;color:#a2adbd;font-size:12px;margin-top:30px;line-height:1.9}
+  @media(max-width:760px){
+    body{padding:16px 10px 50px}
+    h1{font-size:25px}
+    .unit{padding:18px 13px}
+    .utitle h2{font-size:18px}
+    .unum{width:42px;height:42px;font-size:17px}
+    .words,.words tbody,.words tr,.words td{display:block;width:100%}
+    .words thead{display:none}
+    .words td{padding:3px 10px;border:none}
+    .words tr{border-bottom:1px solid var(--line);padding:8px 0}
+    .wc:before{content:"中文：";color:#aab6c7;font-size:12px}
+    .wec:before{content:"译：";color:#aab6c7;font-size:12px}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .topbar,.udone,.say,.quiz .opts{display:none}
+    .unit{box-shadow:none;break-inside:avoid;margin-bottom:14px}
+    body.hide-cn .wec{filter:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>英语国际音标学习手册</h1>
+    <div class="subtitle">IPA GUIDE · 48 个音标，一次学清楚</div>
+    <div class="lead"><b>怎么用：</b>按单元顺序学，每个音标先看发音要点（口型、舌位、清浊），再听例词、读例句。点 🔊 听发音；建议先不看中文，自己读出单词再核对。每个单元末尾有 3 道小测，做完勾选「已学会」。搭配《自然拼读完整学习手册》使用：音标解决「怎么读准」，拼读解决「怎么自己拼」。</div>
+  </header>
+  <div class="topbar">
+    <div class="navrow" id="navrow"></div>
+    <div class="toolrow">
+      <button class="tool" id="toggleCn">隐藏例句中文</button>
+      <button class="tool" id="readAll">朗读本组单词</button>
+      <span class="progress" id="progress"></span>
+    </div>
+  </div>
+  <main id="main"></main>
+  <footer>
+    国际音标学习手册 · 英式发音（RP）体系，48 个音标<br>
+    发音优先使用本机英文语音，若无英文语音自动切换在线发音（需联网）
+  </footer>
+</div>
+<script>
+/* ============ 数据：每个单元含 rules（音标组）与 quiz（小测） ============ */
+/* 字段：t 音标 / ipa 常见拼写 / tip 发音要点 / w 例词 [单词,音标,中文,例句,例句中文] */
+const UNITS = [
+{id:"u1",title:"音标基础：认识 48 个音",intro:"音标是记录声音的符号。学会音标，遇到任何新词都能查出发音，不用等别人教。",
+ tips:["英语常用 48 个国际音标：20 个元音 + 28 个辅音（本手册采用英式 RP 体系）。","元音发音时气流从口腔畅通流出，不受阻碍；辅音发音时气流会受到唇、齿、舌等阻碍。","音标放在两条斜线里，如 /iː/；冒号「ː」表示长音，要读得长一些。","清辅音声带不振动（/p/ /t/ /k/），浊辅音声带振动（/b/ /d/ /ɡ/）。用手摸喉咙可以感受。"],
+ rules:[
+  {t:"IPA",ipa:"音标 = 声音的符号",tip:"同一个音可以由不同字母表示；音标让我们只关注声音。",w:[
+   ["see","/siː/","看见","I see the sea.","我看见大海。"],
+   ["sea","/siː/","大海","The sea is blue.","大海是蓝色的。"],
+   ["me","/miː/","我（宾格）","Look at me.","看着我。"],
+   ["these","/ðiːz/","这些","These are my books.","这些是我的书。"],
+   ["blue","/bluː/","蓝色","The sky is blue.","天空是蓝色的。"],
+   ["true","/truː/","真的","It is true.","这是真的。"]]},
+  {t:"Vowels",ipa:"20 个元音",tip:"12 个单元音 + 8 个双元音。元音是音节的核心，每个单词至少有一个元音。",w:[
+   ["see","/siː/","看见（长音）","I see a bird.","我看见一只鸟。"],
+   ["sit","/sɪt/","坐（短音）","Sit down, please.","请坐。"],
+   ["bed","/bed/","床","I sleep in bed.","我在床上睡觉。"],
+   ["cat","/kæt/","猫","The cat is fat.","这只猫很胖。"],
+   ["car","/kɑː/","汽车","My dad has a car.","我爸爸有一辆车。"],
+   ["dog","/dɒɡ/","狗","The dog can run.","这只狗会跑。"]]},
+  {t:"Consonants",ipa:"28 个辅音",tip:"按发音方式分为爆破音、摩擦音、破擦音、鼻音、舌边音和半元音。",w:[
+   ["pen","/pen/","钢笔","I write with a pen.","我用钢笔写字。"],
+   ["bed","/bed/","床","The bed is soft.","床很软。"],
+   ["ten","/ten/","十","I have ten toes.","我有十个脚趾。"],
+   ["dog","/dɒɡ/","狗","The dog is big.","这只狗很大。"],
+   ["fish","/fɪʃ/","鱼","The fish can swim.","鱼会游泳。"],
+   ["van","/væn/","面包车","The van is red.","面包车是红色的。"]]},
+  {t:"清 vs 浊",ipa:"voiceless / voiced",tip:"口型相同，只是声带是否振动。成对练最容易感受。",w:[
+   ["pen","/p/ 清","钢笔","P, p, pen.","p、p、pen。"],
+   ["bed","/b/ 浊","床","B, b, bed.","b、b、bed。"],
+   ["ten","/t/ 清","十","T, t, ten.","t、t、ten。"],
+   ["dog","/d/ 浊","狗","D, d, dog.","d、d、dog。"],
+   ["cat","/k/ 清","猫","K, k, cat.","k、k、cat。"],
+   ["go","/ɡ/ 浊","去","G, g, go.","g、g、go。"]]}
+ ],
+ quiz:[
+  {q:"英语常用的国际音标一共有多少个？",a:["48 个","26 个","44 个"],ok:0,why:"本手册采用英式 RP 体系：20 个元音 + 28 个辅音，共 48 个音标。"},
+  {q:"下面哪个音标是清辅音？",a:["/p/","/b/","/d/"],ok:0,why:"/p/ 声带不振动，是清辅音；/b/ 和 /d/ 是浊辅音。"},
+  {q:"音标中的长音符号是什么？",a:["ː","'","-"],ok:0,why:"长音符号是「ː」，如 /iː/、/ɑː/，表示这个音要读长一些。"}
+ ]},
+{id:"u2",title:"前元音：/iː/ /ɪ/ /e/ /æ/",intro:"这四个音都在口腔前部发音。重点是口型大小和长短：/iː/ 长而扁，/ɪ/ 短而松，/e/ 中等，/æ/ 嘴巴最大。",
+ tips:["/iː/ 嘴角向两边拉开，像微笑，声音拉长。","/ɪ/ 嘴巴放松、短促，不要读成 /iː/。ship 和 sheep 是不同的词。","/e/ 嘴巴微张，嘴角略向两边，舌尖轻抵下齿。","/æ/ 嘴巴张大、下巴放下，像小羊叫。"],
+ rules:[
+  {t:"/iː/",ipa:"ee, ea, e, ie",tip:"长音：嘴角向两边拉，像微笑。注意是「长」不是「重」。",w:[
+   ["see","/siː/","看见","I see a bird.","我看见一只鸟。"],
+   ["bee","/biː/","蜜蜂","A bee is on the flower.","蜜蜂在花上。"],
+   ["tree","/triː/","树","The tree is tall.","这棵树很高。"],
+   ["sea","/siː/","大海","The sea is blue.","大海是蓝色的。"],
+   ["eat","/iːt/","吃","I eat an apple.","我吃苹果。"],
+   ["me","/miː/","我","Look at me.","看着我。"],
+   ["these","/ðiːz/","这些","These are my pens.","这些是我的笔。"],
+   ["field","/fiːld/","田地","The field is green.","田地是绿色的。"]]},
+  {t:"/ɪ/",ipa:"i, y, e",tip:"短音：嘴巴放松，声音短促。与 /iː/ 对比练。",w:[
+   ["sit","/sɪt/","坐","Sit down, please.","请坐。"],
+   ["pig","/pɪɡ/","猪","The pig is pink.","这只猪是粉色的。"],
+   ["big","/bɪɡ/","大的","The tree is big.","这棵树很大。"],
+   ["fish","/fɪʃ/","鱼","The fish can swim.","鱼会游泳。"],
+   ["wish","/wɪʃ/","希望","I wish you luck.","祝你好运。"],
+   ["baby","/ˈbeɪbi/","宝宝","The baby is small.","宝宝很小。"],
+   ["sunny","/ˈsʌni/","晴朗的","It is sunny today.","今天是晴天。"],
+   ["little","/ˈlɪtl/","小的","A little bird.","一只小鸟。"]]},
+  {t:"/e/",ipa:"e, ea, ai",tip:"嘴巴微张，舌尖轻抵下齿。head、bread、said 也是这个音。",w:[
+   ["bed","/bed/","床","I sleep in bed.","我在床上睡觉。"],
+   ["pen","/pen/","钢笔","I write with a pen.","我用钢笔写字。"],
+   ["red","/red/","红色","The apple is red.","苹果是红色的。"],
+   ["head","/hed/","头","My head hurts.","我头疼。"],
+   ["bread","/bred/","面包","I eat bread.","我吃面包。"],
+   ["said","/sed/","说（过去式）","He said hello.","他说了你好。"],
+   ["many","/ˈmeni/","许多","I have many books.","我有很多书。"],
+   ["friend","/frend/","朋友","He is my friend.","他是我的朋友。"]]},
+  {t:"/æ/",ipa:"a",tip:"嘴巴张大，下巴放下，舌位低。注意和 /e/ 区分。",w:[
+   ["cat","/kæt/","猫","The cat is fat.","这只猫很胖。"],
+   ["hat","/hæt/","帽子","I wear a hat.","我戴帽子。"],
+   ["bag","/bæɡ/","书包","My bag is big.","我的书包很大。"],
+   ["map","/mæp/","地图","Look at the map.","看这张地图。"],
+   ["apple","/ˈæpl/","苹果","I eat an apple.","我吃苹果。"],
+   ["ant","/ænt/","蚂蚁","An ant is on my hand.","一只蚂蚁在我手上。"],
+   ["hand","/hænd/","手","Wash your hands.","洗手。"],
+   ["black","/blæk/","黑色","I have a black cat.","我有一只黑猫。"]]},
+  {t:"对比：/iː/ vs /ɪ/",ipa:"长 vs 短",tip:"同样口型，长的读成 /iː/，短的读成 /ɪ/。读错意思就变了。",w:[
+   ["sheep","/ʃiːp/","绵羊","The sheep is white.","绵羊是白色的。"],
+   ["ship","/ʃɪp/","船","The ship is big.","这艘船很大。"],
+   ["eat","/iːt/","吃","I eat an apple.","我吃苹果。"],
+   ["it","/ɪt/","它","It is a cat.","它是一只猫。"],
+   ["feel","/fiːl/","感觉","I feel happy.","我感觉很开心。"],
+   ["fill","/fɪl/","装满","Fill the cup.","把杯子装满。"]]}
+ ],
+ quiz:[
+  {q:"sheep 和 ship 的区别是什么？",a:["元音长短不同","辅音不同","完全相同"],ok:0,why:"sheep 是长音 /ʃiːp/（绵羊），ship 是短音 /ʃɪp/（船）。"},
+  {q:"下面哪个词含 /æ/ 音？",a:["cat","bed","pen"],ok:0,why:"cat 的 a 读 /æ/，嘴巴张大；bed 和 pen 是 /e/。"},
+  {q:"发音时嘴角向两边拉、像微笑的是哪个音？",a:["/iː/","/æ/","/ɒ/"],ok:0,why:"/iː/ 是长元音，嘴角向两边拉开，像微笑。"}
+ ]},
+{id:"u3",title:"后元音：/ɑː/ /ɒ/ /ɔː/ /ʊ/ /uː/",intro:"这几个音在口腔后部发音。重点是嘴唇的圆度和口型大小：/ɑː/ 嘴最大，/uː/ 嘴最圆最小。",
+ tips:["/ɑː/ 嘴巴张大、舌头放平，如 car、star。","/ɒ/ 嘴巴圆而张大、短促，如 dog、box。","/ɔː/ 嘴唇收圆、声音拉长，如 for、horse。","/ʊ/ 短而放松，/uː/ 长而圆；book 是短音，moon 是长音。"],
+ rules:[
+  {t:"/ɑː/",ipa:"ar, a",tip:"嘴巴张大，舌位低而平，声音拉长。",w:[
+   ["car","/kɑː/","汽车","My dad has a car.","我爸爸有一辆车。"],
+   ["star","/stɑː/","星星","The star is bright.","星星很亮。"],
+   ["park","/pɑːk/","公园","We play in the park.","我们在公园玩。"],
+   ["far","/fɑː/","远的","The school is far.","学校很远。"],
+   ["arm","/ɑːm/","手臂","My arm is strong.","我的手臂很有力。"],
+   ["father","/ˈfɑːðə/","爸爸","My father is tall.","我爸爸很高。"],
+   ["grass","/ɡrɑːs/","草","The grass is green.","草是绿色的。"],
+   ["fast","/fɑːst/","快的","The horse is fast.","这匹马很快。"]]},
+  {t:"/ɒ/",ipa:"o, a",tip:"嘴巴圆而张大，短促。不要和 /ɑː/ 混淆。",w:[
+   ["dog","/dɒɡ/","狗","The dog can run.","这只狗会跑。"],
+   ["box","/bɒks/","盒子","The toy is in the box.","玩具在盒子里。"],
+   ["hot","/hɒt/","热的","It is hot today.","今天很热。"],
+   ["clock","/klɒk/","钟","The clock is on the wall.","钟在墙上。"],
+   ["sock","/sɒk/","袜子","My sock is blue.","我的袜子是蓝色的。"],
+   ["orange","/ˈɒrɪndʒ/","橙子","This orange is sweet.","这个橙子很甜。"],
+   ["what","/wɒt/","什么","What is your name?","你叫什么名字？"],
+   ["wash","/wɒʃ/","洗","Wash your hands.","洗手。"]]},
+  {t:"/ɔː/",ipa:"or, aw, au, ore",tip:"嘴唇收圆，舌位较高，声音拉长。",w:[
+   ["for","/fɔː/","为了","This is for you.","这是给你的。"],
+   ["horse","/hɔːs/","马","The horse is tall.","这匹马很高。"],
+   ["short","/ʃɔːt/","短的","The pencil is short.","铅笔很短。"],
+   ["fork","/fɔːk/","叉子","I eat with a fork.","我用叉子吃饭。"],
+   ["more","/mɔː/","更多","I want more.","我还想要更多。"],
+   ["door","/dɔː/","门","Close the door.","关门。"],
+   ["draw","/drɔː/","画画","I can draw.","我会画画。"],
+   ["autumn","/ˈɔːtəm/","秋天","Autumn is cool.","秋天很凉爽。"]]},
+  {t:"/ʊ/",ipa:"oo, u",tip:"短音：嘴唇略圆，放松，短促。",w:[
+   ["book","/bʊk/","书","This is my book.","这是我的书。"],
+   ["look","/lʊk/","看","Look at me.","看着我。"],
+   ["good","/ɡʊd/","好的","Good morning!","早上好！"],
+   ["foot","/fʊt/","脚","My foot hurts.","我的脚疼。"],
+   ["wood","/wʊd/","木头","The desk is wood.","桌子是木头的。"],
+   ["cook","/kʊk/","做饭","Mom can cook.","妈妈会做饭。"],
+   ["put","/pʊt/","放","Put it here.","把它放这里。"],
+   ["woman","/ˈwʊmən/","女人","The woman is kind.","这位女士很善良。"]]},
+  {t:"/uː/",ipa:"oo, ue, u_e",tip:"长音：嘴唇收得很圆，向前突出，声音拉长。",w:[
+   ["moon","/muːn/","月亮","The moon is bright.","月亮很明亮。"],
+   ["food","/fuːd/","食物","The food is good.","食物很好吃。"],
+   ["school","/skuːl/","学校","I go to school.","我去上学。"],
+   ["blue","/bluː/","蓝色","The sky is blue.","天空是蓝色的。"],
+   ["glue","/ɡluː/","胶水","Use the glue.","用胶水。"],
+   ["true","/truː/","真的","It is true.","这是真的。"],
+   ["June","/dʒuːn/","六月","My birthday is in June.","我的生日在六月。"],
+   ["rule","/ruːl/","规则","We know the rule.","我们知道规则。"]]},
+  {t:"对比：/ʊ/ vs /uː/",ipa:"短 vs 长",tip:"book 短、moon 长；口型大小和一个词里就能感受到。",w:[
+   ["book","/bʊk/","书（短）","The book is new.","这本书是新的。"],
+   ["food","/fuːd/","食物（长）","The food is good.","食物很好吃。"],
+   ["look","/lʊk/","看（短）","Look at the sky.","看天空。"],
+   ["moon","/muːn/","月亮（长）","The moon is bright.","月亮很明亮。"],
+   ["foot","/fʊt/","脚（短）","My foot hurts.","我的脚疼。"],
+   ["school","/skuːl/","学校（长）","I go to school.","我去上学。"]]}
+ ],
+ quiz:[
+  {q:"book 里的 oo 读哪个音？",a:["/ʊ/","/uː/","/ɒ/"],ok:0,why:"book、look、good、foot 里的 oo 是短音 /ʊ/。"},
+  {q:"下面哪个词含 /ɑː/ 音？",a:["car","dog","box"],ok:0,why:"car、star、park 的 ar 读 /ɑː/；dog 和 box 是 /ɒ/。"},
+  {q:"/ɔː/ 的口型是怎样的？",a:["嘴唇收圆，声音拉长","嘴巴张大，舌位低","嘴角向两边拉"],ok:0,why:"/ɔː/ 嘴唇收圆、舌位较高，读得长，如 for、horse。"}
+ ]},
+{id:"u4",title:"中央元音：/ʌ/ /ɜː/ /ə/",intro:"这三个音在口腔中部发音。/ə/ 是英语里最常见的音，出现在大量不重读的音节中。",
+ tips:["/ʌ/ 嘴巴放松微张，短促有力，如 sun、cup。","/ɜː/ 舌位居中、嘴唇放松，声音拉长，如 bird、nurse。","/ə/ 叫「弱读中央元音」，轻而短，几乎不重读，如 about、teacher 的第二个音节。","很多单词的重读音节读 /ɜː/，非重读音节弱化成 /ə/。"],
+ rules:[
+  {t:"/ʌ/",ipa:"u, o, ou",tip:"嘴巴放松微张，舌位居中，短促。",w:[
+   ["sun","/sʌn/","太阳","The sun is bright.","阳光明媚。"],
+   ["run","/rʌn/","跑","I run every day.","我每天跑步。"],
+   ["cup","/kʌp/","杯子","The cup is blue.","这个杯子是蓝色的。"],
+   ["bus","/bʌs/","公交车","I go by bus.","我坐公交车去。"],
+   ["duck","/dʌk/","鸭子","The duck is in the water.","鸭子在水里。"],
+   ["under","/ˈʌndə/","在……下面","The cat is under the bed.","猫在床底下。"],
+   ["love","/lʌv/","爱","I love my family.","我爱我的家人。"],
+   ["come","/kʌm/","来","Come here, please.","请过来。"]]},
+  {t:"/ɜː/",ipa:"ir, er, ur, or",tip:"舌位居中，嘴唇放松，声音拉长。四个常见拼写读音相同。",w:[
+   ["bird","/bɜːd/","鸟","A bird is in the tree.","树上有一只鸟。"],
+   ["girl","/ɡɜːl/","女孩","The girl is my friend.","这个女孩是我的朋友。"],
+   ["nurse","/nɜːs/","护士","My mom is a nurse.","我妈妈是护士。"],
+   ["turn","/tɜːn/","转","Turn the page.","翻页。"],
+   ["purple","/ˈpɜːpl/","紫色","I like purple.","我喜欢紫色。"],
+   ["her","/hɜː/","她的","That is her bag.","那是她的书包。"],
+   ["work","/wɜːk/","工作","My dad is at work.","我爸爸在工作。"],
+   ["word","/wɜːd/","单词","This is a new word.","这是一个新单词。"]]},
+  {t:"/ə/",ipa:"a, e, i, o, u（弱读）",tip:"最轻最短的音，嘴唇完全放松，几乎不带重音。",w:[
+   ["about","/əˈbaʊt/","关于","This book is about cats.","这本书是关于猫的。"],
+   ["teacher","/ˈtiːtʃə/","老师","She is a teacher.","她是一名老师。"],
+   ["sister","/ˈsɪstə/","姐妹","I have a sister.","我有一个姐姐。"],
+   ["water","/ˈwɔːtə/","水","I drink water.","我喝水。"],
+   ["mother","/ˈmʌðə/","妈妈","My mother is kind.","我妈妈很善良。"],
+   ["panda","/ˈpændə/","熊猫","The panda eats bamboo.","熊猫吃竹子。"],
+   ["elephant","/ˈelɪfənt/","大象","The elephant is big.","大象很大。"],
+   ["tomorrow","/təˈmɒrəʊ/","明天","See you tomorrow.","明天见。"]]},
+  {t:"/ɜː/ vs /ə/",ipa:"重读 vs 弱读",tip:"同一个 er，重读时拉长为 /ɜː/，弱读时变轻为 /ə/。",w:[
+   ["her","/hɜː/","她的（重读）","Her bag is red.","她的书包是红色的。"],
+   ["teacher","/ˈtiːtʃə/","老师（弱读）","He is a teacher.","他是一名老师。"],
+   ["bird","/bɜːd/","鸟（重读）","The bird can fly.","鸟会飞。"],
+   ["water","/ˈwɔːtə/","水（弱读）","Drink some water.","喝点水。"],
+   ["nurse","/nɜːs/","护士（重读）","She is a nurse.","她是护士。"],
+   ["sister","/ˈsɪstə/","姐妹（弱读）","My sister is nine.","我姐姐九岁。"]]}
+ ],
+ quiz:[
+  {q:"英语中最常见、最轻短的元音是哪个？",a:["/ə/","/ɑː/","/iː/"],ok:0,why:"/ə/ 是弱读中央元音，出现在 about、teacher、water 等大量词里。"},
+  {q:"bird 里的 ir 读什么音？",a:["/ɜː/","/ɪ/","/aɪ/"],ok:0,why:"ir、er、ur、or 在重读音节都可以读 /ɜː/。"},
+  {q:"sun、cup、bus 里的元音是？",a:["/ʌ/","/ɑː/","/ɒ/"],ok:0,why:"这几个词里的 u 都读短音 /ʌ/，嘴巴放松微张。"}
+ ]}
+,
+{id:"u5",title:"双元音（一）：/eɪ/ /aɪ/ /ɔɪ/",intro:"双元音由一个音滑向另一个音，口腔从第一个口型滑动到第二个。读的时候要「滑」得连贯，不能拆成两个音。",
+ tips:["/eɪ/ 从 /e/ 滑向 /ɪ/，口型由半开到微笑，如 cake、play。","/aɪ/ 从 /a/ 滑向 /ɪ/，嘴巴由大到小，如 bike、nine。","/ɔɪ/ 从 /ɔ/ 滑向 /ɪ/，嘴唇由圆到扁，如 coin、boy。","双元音都要读得饱满、有滑动感；前一个音重，后一个音轻。"],
+ rules:[
+  {t:"/eɪ/",ipa:"a_e, ai, ay, ea",tip:"从 /e/ 滑向 /ɪ/，口型由半开到微笑。",w:[
+   ["cake","/keɪk/","蛋糕","The cake is sweet.","蛋糕很甜。"],
+   ["name","/neɪm/","名字","What is your name?","你叫什么名字？"],
+   ["play","/pleɪ/","玩","Let's play together.","我们一起玩吧。"],
+   ["rain","/reɪn/","雨","The rain is falling.","雨在下。"],
+   ["train","/treɪn/","火车","The train is fast.","火车很快。"],
+   ["day","/deɪ/","白天","Have a nice day.","祝你有美好的一天。"],
+   ["eight","/eɪt/","八","I have eight pens.","我有八支笔。"],
+   ["great","/ɡreɪt/","很棒的","You are great.","你很棒。"]]},
+  {t:"/aɪ/",ipa:"i_e, igh, y",tip:"从 /a/ 滑向 /ɪ/，嘴巴由张大到微笑。",w:[
+   ["bike","/baɪk/","自行车","I ride a bike.","我骑自行车。"],
+   ["kite","/kaɪt/","风筝","Let's fly a kite.","我们去放风筝吧。"],
+   ["nine","/naɪn/","九","I am nine.","我九岁。"],
+   ["time","/taɪm/","时间","What time is it?","现在几点？"],
+   ["like","/laɪk/","喜欢","I like apples.","我喜欢苹果。"],
+   ["five","/faɪv/","五","I have five fingers.","我有五根手指。"],
+   ["high","/haɪ/","高的","The plane is high.","飞机飞得高。"],
+   ["night","/naɪt/","夜晚","Good night!","晚安！"]]},
+  {t:"/ɔɪ/",ipa:"oi, oy",tip:"从 /ɔ/ 滑向 /ɪ/，嘴唇由圆到扁。",w:[
+   ["coin","/kɔɪn/","硬币","I have a coin.","我有一枚硬币。"],
+   ["boy","/bɔɪ/","男孩","The boy is happy.","男孩很开心。"],
+   ["toy","/tɔɪ/","玩具","This is my toy.","这是我的玩具。"],
+   ["oil","/ɔɪl/","油","The oil is in the bottle.","油在瓶子里。"],
+   ["point","/pɔɪnt/","指；点","Point to the door.","指着门。"],
+   ["join","/dʒɔɪn/","加入","Join us, please.","请加入我们。"],
+   ["enjoy","/ɪnˈdʒɔɪ/","享受","I enjoy the game.","我享受这个游戏。"],
+   ["voice","/vɔɪs/","声音","She has a nice voice.","她声音很好听。"]]},
+  {t:"对比：/eɪ/ vs /aɪ/",ipa:"滑向不同",tip:"两条滑行路线不同，仔细听口型变化。",w:[
+   ["late","/leɪt/","迟的","Don't be late.","别迟到。"],
+   ["light","/laɪt/","灯","Turn on the light.","开灯。"],
+   ["name","/neɪm/","名字","My name is Sam.","我叫山姆。"],
+   ["nine","/naɪn/","九","She is nine.","她九岁。"],
+   ["wait","/weɪt/","等待","Wait for me.","等等我。"],
+   ["white","/waɪt/","白色","The cloud is white.","云是白色的。"]]}
+ ],
+ quiz:[
+  {q:"下面哪个词含 /ɔɪ/ 音？",a:["coin","cake","bike"],ok:0,why:"coin、boy、toy 里的 oi/oy 读 /ɔɪ/，嘴唇由圆滑向扁。"},
+  {q:"cake 里的双元音是？",a:["/eɪ/","/aɪ/","/əʊ/"],ok:0,why:"cake 是 /keɪk/，a_e 读 /eɪ/，从 /e/ 滑向 /ɪ/。"},
+  {q:"读双元音时应该怎么做？",a:["从一个口型滑向另一个","两个音分开读","只读第一个音"],ok:0,why:"双元音要连贯滑动，前一个音重、后一个音轻。"}
+ ]},
+{id:"u6",title:"双元音（二）：/əʊ/ /aʊ/ /ɪə/ /eə/ /ʊə/",intro:"这组双元音的起点在口腔中部或后部。/əʊ/ 和 /aʊ/ 最容易混，多对比练；/ɪə/、/eə/、/ʊə/ 都以 /ə/ 结尾。",
+ tips:["/əʊ/ 从 /ə/ 滑向 /ʊ/，嘴唇由放松变圆，如 nose、boat。","/aʊ/ 从 /a/ 滑向 /ʊ/，嘴巴由大变圆，如 house、cow。","/ɪə/ 从 /ɪ/ 滑向 /ə/，如 ear、here；/eə/ 从 /e/ 滑向 /ə/，如 air、bear。","/ʊə/ 在现代英语中较少见，主要出现在 poor、sure、tour 等词。"],
+ rules:[
+  {t:"/əʊ/",ipa:"o_e, oa, ow, o",tip:"从 /ə/ 滑向 /ʊ/，嘴唇由放松变圆。",w:[
+   ["nose","/nəʊz/","鼻子","An elephant has a long nose.","大象有长鼻子。"],
+   ["home","/həʊm/","家","I go home.","我回家。"],
+   ["go","/ɡəʊ/","去","Let's go.","我们走吧。"],
+   ["boat","/bəʊt/","船","The boat is small.","船很小。"],
+   ["snow","/snəʊ/","雪","The snow is white.","雪是白色的。"],
+   ["window","/ˈwɪndəʊ/","窗户","Open the window.","打开窗户。"],
+   ["rose","/rəʊz/","玫瑰","The rose is red.","玫瑰是红色的。"],
+   ["hope","/həʊp/","希望","I hope so.","我希望如此。"]]},
+  {t:"/aʊ/",ipa:"ou, ow",tip:"从 /a/ 滑向 /ʊ/，嘴巴由大变小变圆。",w:[
+   ["house","/haʊs/","房子","We live in a house.","我们住在房子里。"],
+   ["mouth","/maʊθ/","嘴","Open your mouth.","张开嘴。"],
+   ["cow","/kaʊ/","奶牛","The cow is black and white.","奶牛是黑白相间的。"],
+   ["now","/naʊ/","现在","Come now.","现在过来。"],
+   ["flower","/ˈflaʊə/","花","The flower is pretty.","花很漂亮。"],
+   ["brown","/braʊn/","棕色","The bear is brown.","熊是棕色的。"],
+   ["down","/daʊn/","向下","Sit down.","坐下。"],
+   ["out","/aʊt/","出去","Go out.","出去。"]]},
+  {t:"/ɪə/",ipa:"ear, eer, ere",tip:"从 /ɪ/ 滑向 /ə/，嘴角先扁后放松。",w:[
+   ["ear","/ɪə/","耳朵","An elephant has big ears.","大象有大门耳朵。"],
+   ["hear","/hɪə/","听见","I can hear you.","我能听见你。"],
+   ["near","/nɪə/","近的","The park is near.","公园很近。"],
+   ["year","/jɪə/","年","Happy New Year!","新年快乐！"],
+   ["here","/hɪə/","这里","Come here.","到这里来。"],
+   ["dear","/dɪə/","亲爱的","My dear friend.","我亲爱的朋友。"],
+   ["clear","/klɪə/","清楚的","The water is clear.","水很清澈。"],
+   ["idea","/aɪˈdɪə/","主意","Good idea!","好主意！"]]},
+  {t:"/eə/",ipa:"air, are, ear",tip:"从 /e/ 滑向 /ə/，嘴巴先微张再放松。",w:[
+   ["air","/eə/","空气","The air is fresh.","空气很新鲜。"],
+   ["hair","/heə/","头发","She has long hair.","她有长头发。"],
+   ["chair","/tʃeə/","椅子","Sit on the chair.","坐在椅子上。"],
+   ["bear","/beə/","熊","The bear is brown.","熊是棕色的。"],
+   ["pear","/peə/","梨","This pear is sweet.","这个梨很甜。"],
+   ["care","/keə/","关心","Take care!","保重！"],
+   ["share","/ʃeə/","分享","Share your toys.","分享你的玩具。"],
+   ["there","/ðeə/","那里","Put it there.","把它放在那里。"]]},
+  {t:"/ʊə/",ipa:"oor, our, ure",tip:"从 /ʊ/ 滑向 /ə/，唇由圆到松。现代英语中较少见。",w:[
+   ["poor","/pʊə/","贫穷的","The man is poor.","这个人很穷。"],
+   ["sure","/ʃʊə/","确定的","I am sure.","我很确定。"],
+   ["tour","/tʊə/","旅行","We go on a tour.","我们去旅行。"],
+   ["cure","/kjʊə/","治愈","The cure works.","这个疗法有效。"],
+   ["pure","/pjʊə/","纯净的","The water is pure.","水很纯净。"],
+   ["Europe","/ˈjʊərəp/","欧洲","We go to Europe.","我们去欧洲。"]]},
+  {t:"对比：/əʊ/ vs /aʊ/",ipa:"起点不同",tip:"/əʊ/ 起点放松，/aʊ/ 起点张大。对比读，差别很明显。",w:[
+   ["go","/ɡəʊ/","去","Let's go home.","我们回家吧。"],
+   ["cow","/kaʊ/","奶牛","The cow is big.","奶牛很大。"],
+   ["snow","/snəʊ/","雪","The snow is white.","雪是白色的。"],
+   ["now","/naʊ/","现在","It is raining now.","现在正在下雨。"],
+   ["coat","/kəʊt/","外套","Put on your coat.","穿上外套。"],
+   ["house","/haʊs/","房子","This is my house.","这是我的房子。"]]}
+ ],
+ quiz:[
+  {q:"house 里的双元音是？",a:["/aʊ/","/əʊ/","/eə/"],ok:0,why:"house 是 /haʊs/，ou 读 /aʊ/，嘴巴由大变小变圆。"},
+  {q:"下面哪组词都含 /ɪə/？",a:["ear, here, near","air, bear, pear","go, home, nose"],ok:0,why:"ear、hear、near、here 都读 /ɪə/；air 那组是 /eə/。"},
+  {q:"/əʊ/ 和 /aʊ/ 的主要区别是？",a:["起点口型不同","结尾不同","声带是否振动"],ok:0,why:"/əʊ/ 起点是放松的 /ə/，/aʊ/ 起点是张大的 /a/，结尾都滑向 /ʊ/。"}
+ ]},
+{id:"u7",title:"爆破音：/p/ /b/ /t/ /d/ /k/ /ɡ/",intro:"爆破音是气流被完全堵住再突然放开发出的音。三对清浊音：/p-b/、/t-d/、/k-ɡ/，口型相同，只差声带是否振动。",
+ tips:["/p/ /b/ 双唇闭合再打开；/t/ /d/ 舌尖抵上齿龈再弹开；/k/ /ɡ/ 舌根抵软腭再放开。","清音 /p/ /t/ /k/ 送气强、声带不振动；浊音 /b/ /d/ /ɡ/ 不送气、声带振动。","把手放在喉咙上读 pen 和 bed，能感受到 bed 时喉咙在振动。","词尾的浊音不要拖长，如 dog、bed 结尾要干净。"],
+ rules:[
+  {t:"/p/",ipa:"p, pp",tip:"清辅音：双唇闭合再打开，送气，声带不振动。",w:[
+   ["pen","/pen/","钢笔","I write with a pen.","我用钢笔写字。"],
+   ["pig","/pɪɡ/","猪","The pig is pink.","这只猪是粉色的。"],
+   ["park","/pɑːk/","公园","We play in the park.","我们在公园玩。"],
+   ["cap","/kæp/","帽子","I wear a cap.","我戴棒球帽。"],
+   ["apple","/ˈæpl/","苹果","I eat an apple.","我吃苹果。"],
+   ["happy","/ˈhæpi/","开心的","I am happy.","我很开心。"],
+   ["play","/pleɪ/","玩","Let's play.","我们玩吧。"],
+   ["stop","/stɒp/","停","Stop the car.","把车停下。"]]},
+  {t:"/b/",ipa:"b, bb",tip:"浊辅音：口型同 /p/，但声带振动、不送气。",w:[
+   ["book","/bʊk/","书","This is my book.","这是我的书。"],
+   ["ball","/bɔːl/","球","I kick the ball.","我踢球。"],
+   ["bag","/bæɡ/","书包","My bag is big.","我的书包很大。"],
+   ["bed","/bed/","床","I sleep in bed.","我在床上睡觉。"],
+   ["baby","/ˈbeɪbi/","宝宝","The baby is small.","宝宝很小。"],
+   ["rabbit","/ˈræbɪt/","兔子","The rabbit can jump.","兔子会跳。"],
+   ["table","/ˈteɪbl/","桌子","The book is on the table.","书在桌子上。"],
+   ["climb","/klaɪm/","爬","We climb the hill.","我们爬山。"]]},
+  {t:"/t/",ipa:"t, tt",tip:"清辅音：舌尖抵上齿龈再弹开，送气。",w:[
+   ["ten","/ten/","十","I have ten toes.","我有十个脚趾。"],
+   ["tiger","/ˈtaɪɡə/","老虎","The tiger has stripes.","老虎有条纹。"],
+   ["table","/ˈteɪbl/","桌子","The book is on the table.","书在桌子上。"],
+   ["cat","/kæt/","猫","The cat is sleeping.","猫在睡觉。"],
+   ["water","/ˈwɔːtə/","水","I drink water.","我喝水。"],
+   ["little","/ˈlɪtl/","小的","A little bird.","一只小鸟。"],
+   ["student","/ˈstjuːdnt/","学生","He is a student.","他是学生。"],
+   ["want","/wɒnt/","想要","I want a toy.","我想要一个玩具。"]]},
+  {t:"/d/",ipa:"d, dd",tip:"浊辅音：口型同 /t/，声带振动、不送气。",w:[
+   ["dog","/dɒɡ/","狗","The dog can run.","这只狗会跑。"],
+   ["door","/dɔː/","门","Please close the door.","请关门。"],
+   ["duck","/dʌk/","鸭子","A duck is in the water.","一只鸭子在水里。"],
+   ["red","/red/","红色","The apple is red.","苹果是红色的。"],
+   ["body","/ˈbɒdi/","身体","My body is strong.","我的身体很强壮。"],
+   ["middle","/ˈmɪdl/","中间","The cat is in the middle.","猫在中间。"],
+   ["hand","/hænd/","手","Wash your hands.","洗手。"],
+   ["friend","/frend/","朋友","He is my friend.","他是我的朋友。"]]},
+  {t:"/k/",ipa:"k, c, ck",tip:"清辅音：舌根抵软腭再放开，送气。",w:[
+   ["cat","/kæt/","猫","The cat is fat.","这只猫很胖。"],
+   ["car","/kɑː/","汽车","My dad has a car.","我爸爸有一辆车。"],
+   ["cake","/keɪk/","蛋糕","The cake is sweet.","蛋糕很甜。"],
+   ["book","/bʊk/","书","This is my book.","这是我的书。"],
+   ["clock","/klɒk/","钟","The clock is loud.","钟很响。"],
+   ["school","/skuːl/","学校","I go to school.","我去上学。"],
+   ["duck","/dʌk/","鸭子","The duck can swim.","鸭子会游泳。"],
+   ["sky","/skaɪ/","天空","The sky is blue.","天空是蓝色的。"]]},
+  {t:"/ɡ/",ipa:"g, gg",tip:"浊辅音：口型同 /k/，声带振动、不送气。",w:[
+   ["go","/ɡəʊ/","去","Let's go.","我们走吧。"],
+   ["girl","/ɡɜːl/","女孩","The girl is my friend.","这个女孩是我的朋友。"],
+   ["green","/ɡriːn/","绿色","I like green.","我喜欢绿色。"],
+   ["bag","/bæɡ/","书包","My bag is big.","我的书包很大。"],
+   ["dog","/dɒɡ/","狗","The dog is big.","这只狗很大。"],
+   ["big","/bɪɡ/","大的","The tree is big.","这棵树很大。"],
+   ["egg","/eɡ/","鸡蛋","I eat an egg.","我吃一个鸡蛋。"],
+   ["glass","/ɡlɑːs/","玻璃杯","The glass is clean.","玻璃杯很干净。"]]},
+  {t:"三对清浊对比",ipa:"p-b / t-d / k-ɡ",tip:"口型一样，只差声带。成对读，感受喉咙的振动。",w:[
+   ["pen","/p/ 清","钢笔","P, pen.","p，pen。"],
+   ["bed","/b/ 浊","床","B, bed.","b，bed。"],
+   ["ten","/t/ 清","十","T, ten.","t，ten。"],
+   ["dog","/d/ 浊","狗","D, dog.","d，dog。"],
+   ["cat","/k/ 清","猫","K, cat.","k，cat。"],
+   ["go","/ɡ/ 浊","去","G, go.","g，go。"]]}
+ ],
+ quiz:[
+  {q:"下面哪个是浊辅音？",a:["/b/","/p/","/k/"],ok:0,why:"/b/ 声带振动，是浊辅音；/p/ 和 /k/ 是清辅音。"},
+  {q:"/t/ 发音时舌尖放在哪里？",a:["抵住上齿龈","放在两唇之间","抵住软腭"],ok:0,why:"/t/ 和 /d/ 舌尖抵上齿龈再弹开；/p/ /b/ 用双唇，/k/ /ɡ/ 用舌根。"},
+  {q:"dog 结尾的 /ɡ/ 应该读得怎样？",a:["干净短促","拖得很长","变成 /k/"],ok:0,why:"词尾浊音要干净，不要拖长，也不要清化成 /k/。"}
+ ]},
+{id:"u8",title:"摩擦音：/f/ /v/ /θ/ /ð/ /s/ /z/",intro:"摩擦音是气流从狭窄的缝隙中挤出来发出的音，可以持续发音。/θ-ð/ 是英语特有的「咬舌音」，要重点练。",
+ tips:["/f/ /v/ 上齿轻咬下唇，气流从唇齿缝出来；/v/ 声带振动。","/θ/ /ð/ 舌尖轻放在上下齿之间，气流从舌齿缝出来；/ð/ 声带振动。","/s/ /z/ 舌尖靠近上齿龈，气流从窄缝出来，像蛇「嘶」；/z/ 声带振动。","摩擦音可以延长来感受：ffff、ssss、θθθθ。"],
+ rules:[
+  {t:"/f/",ipa:"f, ff, ph",tip:"清辅音：上齿轻咬下唇，送气，声带不振动。",w:[
+   ["fish","/fɪʃ/","鱼","The fish can swim.","鱼会游泳。"],
+   ["fan","/fæn/","风扇","The fan is on.","风扇开着。"],
+   ["five","/faɪv/","五","I have five pens.","我有五支笔。"],
+   ["face","/feɪs/","脸","Wash your face.","洗脸。"],
+   ["phone","/fəʊn/","电话","My phone is new.","我的电话是新的。"],
+   ["photo","/ˈfəʊtəʊ/","照片","Look at this photo.","看这张照片。"],
+   ["leaf","/liːf/","叶子","The leaf is green.","叶子是绿色的。"],
+   ["half","/hɑːf/","一半","I eat half an apple.","我吃半个苹果。"]]},
+  {t:"/v/",ipa:"v, ve",tip:"浊辅音：口型同 /f/，但声带振动。",w:[
+   ["van","/væn/","面包车","The van is big.","面包车很大。"],
+   ["vase","/vɑːz/","花瓶","The flower is in the vase.","花在花瓶里。"],
+   ["violin","/ˌvaɪəˈlɪn/","小提琴","She plays the violin.","她拉小提琴。"],
+   ["vest","/vest/","背心","He wears a vest.","他穿着背心。"],
+   ["love","/lʌv/","爱","I love my family.","我爱我的家人。"],
+   ["live","/lɪv/","居住","I live here.","我住在这里。"],
+   ["river","/ˈrɪvə/","河","The river is long.","这条河很长。"],
+   ["seven","/ˈsevn/","七","I have seven books.","我有七本书。"]]},
+  {t:"/θ/",ipa:"th",tip:"清辅音：舌尖轻放齿间，吹气，声带不振动。",w:[
+   ["think","/θɪŋk/","想","I think it is fun.","我觉得这很好玩。"],
+   ["three","/θriː/","三","I have three books.","我有三本书。"],
+   ["thank","/θæŋk/","谢谢","Thank you.","谢谢你。"],
+   ["mouth","/maʊθ/","嘴","Open your mouth.","张开嘴。"],
+   ["teeth","/tiːθ/","牙齿","Brush your teeth.","刷牙。"],
+   ["maths","/mæθs/","数学","I like maths.","我喜欢数学。"],
+   ["thick","/θɪk/","厚的","The book is thick.","这本书很厚。"],
+   ["Thursday","/ˈθɜːzdeɪ/","星期四","We have PE on Thursday.","我们星期四有体育课。"]]},
+  {t:"/ð/",ipa:"th",tip:"浊辅音：舌尖位置同 /θ/，但声带要振动。",w:[
+   ["this","/ðɪs/","这个","This is my pen.","这是我的钢笔。"],
+   ["that","/ðæt/","那个","That is my bag.","那是我的书包。"],
+   ["they","/ðeɪ/","他们","They are playing.","他们正在玩。"],
+   ["them","/ðem/","他们（宾格）","I can see them.","我能看见他们。"],
+   ["mother","/ˈmʌðə/","妈妈","My mother is kind.","我妈妈很善良。"],
+   ["father","/ˈfɑːðə/","爸爸","My father is tall.","我爸爸很高。"],
+   ["brother","/ˈbrʌðə/","兄弟","I have a brother.","我有一个兄弟。"],
+   ["weather","/ˈweðə/","天气","The weather is nice.","天气很好。"]]},
+  {t:"/s/",ipa:"s, ss, c",tip:"清辅音：舌尖靠近上齿龈，气流从窄缝出来，像蛇「嘶」。",w:[
+   ["sun","/sʌn/","太阳","The sun is hot.","太阳很热。"],
+   ["six","/sɪks/","六","I have six crayons.","我有六支蜡笔。"],
+   ["see","/siː/","看见","I see a bird.","我看见一只鸟。"],
+   ["bus","/bʌs/","公交车","I go by bus.","我坐公交车去。"],
+   ["miss","/mɪs/","想念","I miss you.","我想你。"],
+   ["class","/klɑːs/","班级","We are in one class.","我们在同一个班。"],
+   ["city","/ˈsɪti/","城市","We live in a city.","我们住在城市。"],
+   ["school","/skuːl/","学校","I go to school.","我去上学。"]]},
+  {t:"/z/",ipa:"z, s（浊化）",tip:"浊辅音：口型同 /s/，声带振动，像蜜蜂「嗡」。",w:[
+   ["zoo","/zuː/","动物园","We go to the zoo.","我们去动物园。"],
+   ["zebra","/ˈzebrə/","斑马","The zebra has stripes.","斑马有条纹。"],
+   ["zip","/zɪp/","拉链","Zip up your coat.","把外套拉链拉上。"],
+   ["eyes","/aɪz/","眼睛","Her eyes are big.","她的眼睛很大。"],
+   ["bags","/bæɡz/","书包（复数）","Two bags are here.","两个书包在这里。"],
+   ["dogs","/dɒɡz/","狗（复数）","The dogs are sleeping.","狗们在睡觉。"],
+   ["is","/ɪz/","是","She is my friend.","她是我的朋友。"],
+   ["these","/ðiːz/","这些","These are my books.","这些是我的书。"]]},
+  {t:"对比：/θ/ vs /s/",ipa:"咬舌 vs 不咬舌",tip:"/θ/ 舌尖要露在齿间，/s/ 舌尖藏在齿后。",w:[
+   ["think","/θɪŋk/","想","I think so.","我是这样想的。"],
+   ["sink","/sɪŋk/","水槽","The bowl is in the sink.","碗在水槽里。"],
+   ["three","/θriː/","三","I have three cats.","我有三只猫。"],
+   ["tree","/triː/","树","The tree is tall.","树很高。"],
+   ["mouth","/maʊθ/","嘴","Open your mouth.","张开嘴。"],
+   ["mouse","/maʊs/","老鼠","A mouse is small.","老鼠很小。"]]}
+ ],
+ quiz:[
+  {q:"发 /θ/ 音时舌尖应该放在哪里？",a:["上下齿之间","上齿龈后面","两唇之间"],ok:0,why:"/θ/ 和 /ð/ 是咬舌音，舌尖轻放在上下齿之间。"},
+  {q:"下面哪个词含浊辅音 /v/？",a:["van","fan","fish"],ok:0,why:"van 以 /v/ 开头，声带振动；fan 和 fish 是清辅音 /f/。"},
+  {q:"sink 和 think 的区别是？",a:["/s/ 与 /θ/ 的区别","元音不同","结尾不同"],ok:0,why:"sink 开头是 /s/（舌尖在齿后），think 开头是 /θ/（舌尖在齿间）。"}
+ ]}
+,
+{id:"u9",title:"摩擦音（二）与破擦音：/ʃ/ /ʒ/ /h/ /tʃ/ /dʒ/",intro:"/ʃ/ 和 /ʒ/ 是「嘘」音，/tʃ/ 和 /dʒ/ 是「火车」音，/h/ 只是轻轻哈气。注意 /ʃ/ 与 /tʃ/ 的区别。",
+ tips:["/ʃ/ 嘴唇向前突出，像让别人安静的「嘘」；/ʒ/ 口型相同，声带振动。","/tʃ/ 舌尖先抵住上齿龈再放开，像火车「ch-ch」；/dʒ/ 口型相同，声带振动。","/h/ 嘴巴张开、轻轻哈气，不摩擦，声带不振动。","/ʒ/ 常出现在 measure、television、usually 这类词里，拼写多为 s、si、ge。"],
+ rules:[
+  {t:"/ʃ/",ipa:"sh, ti, ci",tip:"清辅音：嘴唇前突，像「嘘」。",w:[
+   ["ship","/ʃɪp/","船","The ship is big.","这艘船很大。"],
+   ["sheep","/ʃiːp/","绵羊","The sheep is white.","绵羊是白色的。"],
+   ["shop","/ʃɒp/","商店","We go to the shop.","我们去商店。"],
+   ["fish","/fɪʃ/","鱼","I can see a fish.","我能看见一条鱼。"],
+   ["wash","/wɒʃ/","洗","Wash your hands.","洗手。"],
+   ["brush","/brʌʃ/","刷子","I brush my teeth.","我刷牙。"],
+   ["she","/ʃiː/","她","She is my friend.","她是我的朋友。"],
+   ["sure","/ʃʊə/","确定的","I am sure.","我很确定。"]]},
+  {t:"/ʒ/",ipa:"s, si, ge",tip:"浊辅音：口型同 /ʃ/，声带振动。",w:[
+   ["measure","/ˈmeʒə/","测量","Measure the water.","量一量水。"],
+   ["pleasure","/ˈpleʒə/","快乐","It is my pleasure.","这是我的荣幸。"],
+   ["television","/ˈtelɪvɪʒn/","电视","We watch television.","我们看电视。"],
+   ["usually","/ˈjuːʒuəli/","通常","I usually walk.","我通常走路。"],
+   ["vision","/ˈvɪʒn/","视力","Her vision is good.","她视力很好。"],
+   ["garage","/ˈɡærɑːʒ/","车库","The car is in the garage.","车在车库里。"],
+   ["treasure","/ˈtreʒə/","宝藏","They find treasure.","他们找到了宝藏。"],
+   ["decision","/dɪˈsɪʒn/","决定","It is a good decision.","这是个好决定。"]]},
+  {t:"/h/",ipa:"h",tip:"清辅音：嘴巴张开，轻轻哈气，声带不振动。",w:[
+   ["hat","/hæt/","帽子","He wears a red hat.","他戴着一顶红帽子。"],
+   ["hen","/hen/","母鸡","The hen has a chick.","母鸡有一只小鸡。"],
+   ["hand","/hænd/","手","Wash your hands.","洗手。"],
+   ["house","/haʊs/","房子","We live in a house.","我们住在一栋房子里。"],
+   ["happy","/ˈhæpi/","开心的","I am happy.","我很开心。"],
+   ["hello","/həˈləʊ/","你好","Say hello.","说你好。"],
+   ["head","/hed/","头","My head hurts.","我头疼。"],
+   ["behind","/bɪˈhaɪnd/","在……后面","The cat is behind the door.","猫在门后面。"]]},
+  {t:"/tʃ/",ipa:"ch, tch",tip:"清辅音：舌尖抵上齿龈再放开，像火车「ch」。",w:[
+   ["chair","/tʃeə/","椅子","Sit on the chair.","坐在椅子上。"],
+   ["cheese","/tʃiːz/","奶酪","I like cheese.","我喜欢奶酪。"],
+   ["chick","/tʃɪk/","小鸡","The chick is yellow.","小鸡是黄色的。"],
+   ["lunch","/lʌntʃ/","午餐","We have lunch at school.","我们在学校吃午饭。"],
+   ["much","/mʌtʃ/","许多","How much is it?","这个多少钱？"],
+   ["rich","/rɪtʃ/","富有的","The man is rich.","这个男人很富有。"],
+   ["watch","/wɒtʃ/","手表；观看","I watch TV.","我看电视。"],
+   ["teacher","/ˈtiːtʃə/","老师","She is a teacher.","她是一名老师。"]]},
+  {t:"/dʒ/",ipa:"j, g, dge",tip:"浊辅音：口型同 /tʃ/，声带振动。",w:[
+   ["jump","/dʒʌmp/","跳","The rabbit can jump.","兔子会跳。"],
+   ["juice","/dʒuːs/","果汁","I drink orange juice.","我喝橙汁。"],
+   ["jam","/dʒæm/","果酱","I put jam on the bread.","我在面包上抹果酱。"],
+   ["jacket","/ˈdʒækɪt/","夹克","Put on your jacket.","穿上你的夹克。"],
+   ["giraffe","/dʒəˈrɑːf/","长颈鹿","The giraffe is tall.","长颈鹿很高。"],
+   ["bridge","/brɪdʒ/","桥","We cross the bridge.","我们过桥。"],
+   ["page","/peɪdʒ/","页","Turn to page ten.","翻到第十页。"],
+   ["orange","/ˈɒrɪndʒ/","橙子","This orange is sweet.","这个橙子很甜。"]]},
+  {t:"对比：/ʃ/ vs /tʃ/",ipa:"持续 vs 爆破",tip:"/ʃ/ 气流持续摩擦，/tʃ/ 先堵住再突然放开。",w:[
+   ["sheep","/ʃiːp/","绵羊","The sheep is white.","绵羊是白色的。"],
+   ["cheap","/tʃiːp/","便宜的","The bag is cheap.","这个包很便宜。"],
+   ["ship","/ʃɪp/","船","The ship is big.","船很大。"],
+   ["chip","/tʃɪp/","薯片","I eat a chip.","我吃一片薯片。"],
+   ["wash","/wɒʃ/","洗","Wash your face.","洗脸。"],
+   ["watch","/wɒtʃ/","观看","Watch the bird.","看那只鸟。"]]}
+ ],
+ quiz:[
+  {q:"发 /ʃ/ 音时嘴唇要怎样？",a:["向前突出","向两边拉","闭紧不动"],ok:0,why:"/ʃ/ 像「嘘」，嘴唇向前突出，气流从唇齿间摩擦出来。"},
+  {q:"下面哪个词里含 /dʒ/ 音？",a:["jump","chair","ship"],ok:0,why:"jump 的 j 读 /dʒ/；chair 是 /tʃ/，ship 是 /ʃ/。"},
+  {q:"/h/ 发音时声带振动吗？",a:["不振动","振动","有时振动"],ok:0,why:"/h/ 是清辅音，只是轻轻哈气，声带不振动。"}
+ ]},
+{id:"u10",title:"破擦音与鼻音：/tr/ /dr/ /ts/ /dz/ /m/ /n/ /ŋ/",intro:"这一组包括四个「连在一起读」的破擦音和三个鼻音。鼻音的气流从鼻子出来，嘴巴可以闭上（/m/）或张开（/ŋ/）。",
+ tips:["/tr/ /dr/ 先发 /t/ 或 /d/，再快速滑到 /r/，如 tree、dress。","/ts/ /dz/ 常见于名词复数和动词三单词尾，如 cats、dogs。","/m/ 双唇闭合，气流从鼻子出来；/n/ 舌尖抵上齿龈，气流从鼻子出来。","/ŋ/ 舌根抬起，气流从鼻子出来，嘴巴不闭合，如 sing、long。"],
+ rules:[
+  {t:"/tr/",ipa:"tr",tip:"先 /t/ 后 /r/，快速连读。",w:[
+   ["tree","/triː/","树","The tree is tall.","这棵树很高。"],
+   ["train","/treɪn/","火车","The train is long.","火车很长。"],
+   ["truck","/trʌk/","卡车","The truck is big.","卡车很大。"],
+   ["try","/traɪ/","尝试","Try again.","再试一次。"],
+   ["street","/striːt/","街道","We cross the street.","我们过马路。"],
+   ["strong","/strɒŋ/","强壮的","The ox is strong.","公牛很强壮。"],
+   ["trip","/trɪp/","旅行","Have a nice trip.","旅途愉快。"],
+   ["country","/ˈkʌntri/","国家","China is a big country.","中国是一个大国。"]]},
+  {t:"/dr/",ipa:"dr",tip:"先 /d/ 后 /r/，快速连读，声带振动。",w:[
+   ["dress","/dres/","连衣裙","She has a new dress.","她有一条新裙子。"],
+   ["drink","/drɪŋk/","喝","Drink some water.","喝点水。"],
+   ["drive","/draɪv/","开车","Dad can drive.","爸爸会开车。"],
+   ["dream","/driːm/","梦想；做梦","I had a dream.","我做了一个梦。"],
+   ["drum","/drʌm/","鼓","He plays the drum.","他打鼓。"],
+   ["drop","/drɒp/","落下","Don't drop the cup.","别把杯子掉了。"],
+   ["children","/ˈtʃɪldrən/","孩子们","The children are happy.","孩子们很开心。"],
+   ["hundred","/ˈhʌndrəd/","一百","I have a hundred stamps.","我有一百张邮票。"]]},
+  {t:"/ts/",ipa:"ts（词尾）",tip:"像「次」的轻读，常见于 cats、boots 等词尾。",w:[
+   ["cats","/kæts/","猫（复数）","I have two cats.","我有两只猫。"],
+   ["hats","/hæts/","帽子（复数）","Two hats are on the bed.","两顶帽子在床上。"],
+   ["boots","/buːts/","靴子","My boots are new.","我的靴子是新的。"],
+   ["sports","/spɔːts/","运动","I like sports.","我喜欢运动。"],
+   ["students","/ˈstjuːdnts/","学生们","The students are reading.","学生们在读书。"],
+   ["sits","/sɪts/","坐（三单）","He sits on the chair.","他坐在椅子上。"],
+   ["gets","/ɡets/","得到（三单）","She gets a gift.","她收到一份礼物。"],
+   ["its","/ɪts/","它的","The cat licks its paws.","猫舔它的爪子。"]]},
+  {t:"/dz/",ipa:"dz（词尾）",tip:"像「兹」，声带振动，常见于 dogs、birds 等词尾。",w:[
+   ["birds","/bɜːdz/","鸟（复数）","I can see birds.","我能看见鸟。"],
+   ["dogs","/dɒɡz/","狗（复数）","The dogs are sleeping.","狗们在睡觉。"],
+   ["beds","/bedz/","床（复数）","Two beds are in the room.","房间里有两张床。"],
+   ["words","/wɜːdz/","单词（复数）","These words are new.","这些单词是新的。"],
+   ["friends","/frendz/","朋友（复数）","My friends are here.","我的朋友们在这里。"],
+   ["hands","/hændz/","手（复数）","Wash your hands.","洗手。"],
+   ["kids","/kɪdz/","孩子们","The kids are playing.","孩子们在玩。"],
+   ["rides","/raɪdz/","骑（三单）","He rides a bike.","他骑自行车。"]]},
+  {t:"/m/",ipa:"m, mm",tip:"浊辅音：双唇闭合，气流从鼻子出来。",w:[
+   ["moon","/muːn/","月亮","The moon is bright.","月亮很明亮。"],
+   ["milk","/mɪlk/","牛奶","I drink milk.","我喝牛奶。"],
+   ["map","/mæp/","地图","Look at the map.","看这张地图。"],
+   ["mouse","/maʊs/","老鼠","A mouse is small.","老鼠很小。"],
+   ["mother","/ˈmʌðə/","妈妈","My mother is kind.","我妈妈很善良。"],
+   ["summer","/ˈsʌmə/","夏天","Summer is hot.","夏天很热。"],
+   ["swim","/swɪm/","游泳","I can swim.","我会游泳。"],
+   ["time","/taɪm/","时间","What time is it?","现在几点？"]]},
+  {t:"/n/",ipa:"n, nn",tip:"浊辅音：舌尖抵上齿龈，气流从鼻子出来。",w:[
+   ["nose","/nəʊz/","鼻子","An elephant has a long nose.","大象有长鼻子。"],
+   ["nine","/naɪn/","九","I am nine.","我九岁。"],
+   ["nest","/nest/","鸟巢","A bird is in the nest.","鸟在鸟巢里。"],
+   ["sun","/sʌn/","太阳","The sun is bright.","阳光明媚。"],
+   ["dinner","/ˈdɪnə/","晚餐","We have dinner at six.","我们六点吃晚饭。"],
+   ["green","/ɡriːn/","绿色","The grass is green.","草是绿色的。"],
+   ["know","/nəʊ/","知道","I know the answer.","我知道答案。"],
+   ["autumn","/ˈɔːtəm/","秋天","Autumn is cool.","秋天很凉爽。"]]},
+  {t:"/ŋ/",ipa:"ng, nk",tip:"浊辅音：舌根抬起，气流从鼻子出来，嘴巴不闭合。",w:[
+   ["sing","/sɪŋ/","唱歌","I can sing.","我会唱歌。"],
+   ["ring","/rɪŋ/","铃；戒指","The bell will ring.","铃会响。"],
+   ["king","/kɪŋ/","国王","The king is kind.","国王很善良。"],
+   ["long","/lɒŋ/","长的","The rope is long.","绳子很长。"],
+   ["strong","/strɒŋ/","强壮的","The ox is strong.","公牛很强壮。"],
+   ["spring","/sprɪŋ/","春天","Spring is warm.","春天很暖和。"],
+   ["think","/θɪŋk/","想","I think so.","我是这样想的。"],
+   ["English","/ˈɪŋɡlɪʃ/","英语","I learn English.","我学英语。"]]},
+  {t:"对比：/n/ vs /ŋ/",ipa:"舌尖 vs 舌根",tip:"/n/ 舌尖抵上齿龈，/ŋ/ 舌根抬起；一个在前，一个在后。",w:[
+   ["sin","/sɪn/","罪","A sin is a bad act.","罪是坏的行为。"],
+   ["sing","/sɪŋ/","唱歌","I can sing.","我会唱歌。"],
+   ["thin","/θɪn/","瘦的","The cat is thin.","这只猫很瘦。"],
+   ["thing","/θɪŋ/","东西","This is a good thing.","这是件好事。"],
+   ["win","/wɪn/","赢","I can win.","我能赢。"],
+   ["wing","/wɪŋ/","翅膀","A bird has wings.","鸟有翅膀。"]]}
+ ],
+ quiz:[
+  {q:"/m/ 发音时嘴巴是什么状态？",a:["双唇闭合","张大","舌尖抵齿"],ok:0,why:"/m/ 双唇闭合，气流从鼻子出来，如 moon、milk。"},
+  {q:"sing 结尾的音是？",a:["/ŋ/","/n/","/ɡ/"],ok:0,why:"sing 是 /sɪŋ/，ng 在词尾读后鼻音 /ŋ/，嘴巴不闭合。"},
+  {q:"/ts/ 常见于哪类词？",a:["名词复数或动词三单","形容词比较级","过去分词"],ok:0,why:"cats、boots、students 等复数词和 sits、gets 等三单词尾读 /ts/。"}
+ ]},
+{id:"u11",title:"舌边音与半元音：/l/ /r/ /w/ /j/ + 总复习",intro:"最后四个辅音：/l/ 舌尖抵上齿龈，气流从舌头两边出来；/r/ 舌尖卷起不碰上颚；/w/ 和 /j/ 是滑音，要快速滑到后面的元音。",
+ tips:["/l/ 在词首清晰（lion）；在词尾偏暗（ball、small），舌尖仍要抵住上齿龈。","/r/ 舌尖向上卷，但不碰上颚，嘴唇略圆，如 rabbit、red。","/w/ 嘴唇收圆像吹口哨再快速滑开，如 water、we。","/j/ 像汉语「耶」的开头，快速滑到后面的元音，如 yellow、yes。"],
+ rules:[
+  {t:"/l/",ipa:"l, ll",tip:"浊辅音：舌尖抵上齿龈，气流从舌头两边出来。",w:[
+   ["lion","/ˈlaɪən/","狮子","The lion is strong.","狮子很强壮。"],
+   ["leg","/leɡ/","腿","The bird has two legs.","鸟有两条腿。"],
+   ["lamp","/læmp/","台灯","Turn on the lamp.","打开台灯。"],
+   ["look","/lʊk/","看","Look at me.","看着我。"],
+   ["yellow","/ˈjeləʊ/","黄色","The sun is yellow.","太阳是黄色的。"],
+   ["hello","/həˈləʊ/","你好","Say hello.","说你好。"],
+   ["play","/pleɪ/","玩","Let's play.","我们玩吧。"],
+   ["small","/smɔːl/","小的","The cat is small.","这只猫很小。"]]},
+  {t:"/r/",ipa:"r, rr, wr",tip:"浊辅音：舌尖上卷但不碰上颚，嘴唇略圆。",w:[
+   ["rabbit","/ˈræbɪt/","兔子","The rabbit has long ears.","兔子有长耳朵。"],
+   ["red","/red/","红色","I like the red hat.","我喜欢那顶红帽子。"],
+   ["run","/rʌn/","跑","I can run fast.","我能跑得快。"],
+   ["rain","/reɪn/","雨","The rain is falling.","雨在下。"],
+   ["green","/ɡriːn/","绿色","The grass is green.","草是绿色的。"],
+   ["write","/raɪt/","写","I write with a pen.","我用钢笔写字。"],
+   ["wrong","/rɒŋ/","错误的","The answer is wrong.","答案是错的。"],
+   ["around","/əˈraʊnd/","周围","Look around.","看看周围。"]]},
+  {t:"/w/",ipa:"w, wh",tip:"浊辅音：嘴唇收圆再快速滑开。",w:[
+   ["water","/ˈwɔːtə/","水","I drink water.","我喝水。"],
+   ["window","/ˈwɪndəʊ/","窗户","Open the window.","打开窗户。"],
+   ["we","/wiː/","我们","We can swim.","我们会游泳。"],
+   ["what","/wɒt/","什么","What is your name?","你叫什么名字？"],
+   ["why","/waɪ/","为什么","Why are you happy?","你为什么开心？"],
+   ["white","/waɪt/","白色","The cloud is white.","云是白色的。"],
+   ["woman","/ˈwʊmən/","女人","The woman is kind.","这位女士很善良。"],
+   ["answer","/ˈɑːnsə/","回答","Answer the question.","回答这个问题。"]]},
+  {t:"/j/",ipa:"y, u",tip:"浊辅音：像「耶」的开头，快速滑到后面的元音。",w:[
+   ["yellow","/ˈjeləʊ/","黄色","The sun is yellow.","太阳是黄色的。"],
+   ["yes","/jes/","是的","Yes, I can.","是的，我能。"],
+   ["you","/juː/","你","You are kind.","你很善良。"],
+   ["yo-yo","/ˈjəʊjəʊ/","溜溜球","I can play with a yo-yo.","我会玩溜溜球。"],
+   ["young","/jʌŋ/","年轻的","The boy is young.","这个男孩很小。"],
+   ["year","/jɪə/","年","Happy New Year!","新年快乐！"],
+   ["music","/ˈmjuːzɪk/","音乐","I like music.","我喜欢音乐。"],
+   ["new","/njuː/","新的","I have a new bag.","我有一个新书包。"]]},
+  {t:"对比：/l/ vs /n/",ipa:"舌头两边 vs 鼻子",tip:"/l/ 气流从舌头两边出来，/n/ 气流从鼻子出来。",w:[
+   ["light","/laɪt/","灯","Turn on the light.","开灯。"],
+   ["night","/naɪt/","夜晚","Good night!","晚安！"],
+   ["low","/ləʊ/","低的","The wall is low.","墙很低。"],
+   ["no","/nəʊ/","不","No, thank you.","不用了，谢谢。"],
+   ["long","/lɒŋ/","长的","The rope is long.","绳子很长。"],
+   ["strong","/strɒŋ/","强壮的","The ox is strong.","公牛很强壮。"]]},
+  {t:"总复习：读一读",ipa:"48 音标综合",tip:"把学过的音标放进句子里，读准每个音，再连成自然的句子。",w:[
+   ["The cat sat on the mat.","/ðə kæt sæt ɒn ðə mæt/","猫坐在垫子上。","The cat sat on the mat.","猫坐在垫子上。"],
+   ["I like to ride my bike.","/aɪ laɪk tə raɪd maɪ baɪk/","我喜欢骑我的自行车。","I like to ride my bike.","我喜欢骑我的自行车。"],
+   ["The bird is in the tree.","/ðə bɜːd ɪz ɪn ðə triː/","鸟在树上。","The bird is in the tree.","鸟在树上。"],
+   ["We play in the park on Sunday.","/wiː pleɪ ɪn ðə pɑːk ɒn ˈsʌndeɪ/","我们星期天在公园玩。","We play in the park on Sunday.","我们星期天在公园玩。"],
+   ["She has a pink kite and a blue bag.","/ʃiː hæz ə pɪŋk kaɪt ænd ə bluː bæɡ/","她有一只粉色风筝和一个蓝书包。","She has a pink kite and a blue bag.","她有一只粉色风筝和一个蓝书包。"]]}
+ ],
+ quiz:[
+  {q:"发 /l/ 音时气流从哪里出来？",a:["舌头两边","鼻子","嘴唇中间"],ok:0,why:"/l/ 舌尖抵上齿龈，气流从舌头两边出来；/n/ 才是从鼻子出来。"},
+  {q:"/w/ 发音时嘴唇要怎样？",a:["收圆再滑开","向两边拉","闭紧"],ok:0,why:"/w/ 嘴唇先收圆像吹口哨，再快速滑开到后面的元音。"},
+  {q:"学完 48 个音标后，最好的巩固方法是？",a:["放进单词和句子里读","只背音标表","只读单个音"],ok:0,why:"音标要回到真实单词和句子中反复使用，才能真正变成自己的发音能力。"}
+ ]}
+];
+/* ============ 渲染与互动 ============ */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* 发音：本地语音优先，2 秒未发声则切换在线 TTS */
+let enVoice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  enVoice=vs.find(v=>/^en(-|_)(GB|US)$/i.test(v.lang)&&/female|Google|Samantha|Serena|Zira|Hazel|Libby/i.test(v.name))
+        ||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function onlineSpeak(text,btn){
+  try{
+    const a=new Audio("https://fanyi.baidu.com/gettts?lan=en&text="+encodeURIComponent(text)+"&spd=3&source=web&t="+Date.now());
+    a.onended=()=>{if(btn)btn.classList.remove("speaking");};
+    a.onerror=()=>{if(btn)btn.classList.remove("speaking");};
+    a.play();
+  }catch(e){if(btn)btn.classList.remove("speaking");}
+}
+function speak(text,btn){
+  if(!text)return;
+  if(btn)btn.classList.add("speaking");
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){onlineSpeak(text,btn);return;}
+  let started=false,usedOnline=false;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=enVoice?enVoice.lang:"en-GB";if(enVoice)u.voice=enVoice;
+  u.rate=.75;u.pitch=1.05;
+  const watchdog=setTimeout(()=>{
+    if(started||usedOnline)return;
+    usedOnline=true;try{speechSynthesis.cancel();}catch(e){}onlineSpeak(text,btn);
+  },2000);
+  u.onstart=()=>{started=true;clearTimeout(watchdog);};
+  u.onend=()=>{clearTimeout(watchdog);if(btn)btn.classList.remove("speaking");};
+  u.onerror=()=>{clearTimeout(watchdog);if(btn)btn.classList.remove("speaking");};
+  try{speechSynthesis.speak(u);}catch(e){clearTimeout(watchdog);onlineSpeak(text,btn);}
+}
+
+/* 进度 */
+const KEY="rocket_ipa_guide_done";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){done={};}
+function saveDone(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+function renderProgress(){
+  const n=UNITS.filter(u=>done[u.id]).length;
+  document.getElementById("progress").textContent="已学 "+n+" / "+UNITS.length+" 单元";
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("done",!!done[c.dataset.id]));
+  document.querySelectorAll(".udone").forEach(b=>{
+    const d=!!done[b.dataset.id];b.classList.toggle("done",d);b.textContent=d?"✓ 已学会":"标记已学会";
+  });
+}
+/* 渲染 */
+const main=document.getElementById("main"),nav=document.getElementById("navrow");
+UNITS.forEach((u,ui)=>{
+  const chip=document.createElement("button");chip.className="chip";chip.dataset.id=u.id;
+  chip.textContent=(ui+1)+" · "+u.title.split("：")[0];
+  chip.onclick=()=>document.getElementById(u.id).scrollIntoView({behavior:"smooth",block:"start"});
+  nav.appendChild(chip);
+  const sec=document.createElement("section");sec.className="unit";sec.id=u.id;
+  let h='<div class="uhead"><div class="unum">'+(ui+1)+'</div><div class="utitle"><h2>'+esc(u.title)+'</h2><p>'+esc(u.intro)+'</p></div>'+
+        '<button class="udone" data-id="'+u.id+'" onclick="toggleDone(\''+u.id+'\')">标记已学会</button></div>';
+  h+='<div class="tips"><h3>学习要点</h3><ul>'+u.tips.map(t=>"<li>"+esc(t)+"</li>").join("")+'</ul></div>';
+  u.rules.forEach((r,ri)=>{
+    h+='<div class="group" data-group="'+u.id+'-'+ri+'"><div class="ghead"><span class="pat">'+esc(r.t)+'</span><span class="ipa">'+esc(r.ipa)+'</span><span class="gtip">'+esc(r.tip)+'</span></div>'+
+       '<table class="words"><thead><tr><th>例词</th><th>音标</th><th>中文</th><th>例句（点读）</th><th>例句中文</th></tr></thead><tbody>';
+    r.w.forEach(w=>{
+      h+='<tr><td><span class="w" data-say="'+esc(w[0])+'">'+esc(w[0])+'</span><button class="say" data-say="'+esc(w[0])+'" title="朗读单词">🔊</button></td>'+
+         '<td class="wp">'+esc(w[1])+'</td><td class="wc">'+esc(w[2])+'</td>'+
+         '<td><span class="we" data-say="'+esc(w[3])+'">'+esc(w[3])+'</span><button class="say" data-say="'+esc(w[3])+'" title="朗读例句">🔊</button></td>'+
+         '<td class="wec">'+esc(w[4])+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  h+='<div class="quiz"><h3>趣味小测 · 想一想再点</h3>';
+  u.quiz.forEach((q,qi)=>{
+    h+='<div class="qitem" data-q="'+u.id+'-'+qi+'"><div class="qq">'+(qi+1)+'. '+esc(q.q)+'</div><div class="opts">'+
+       q.a.map((a,i)=>'<button class="opt" data-i="'+i+'" data-ok="'+q.ok+'" data-why="'+esc(q.why)+'">'+esc(a)+'</button>').join("")+
+       '</div><div class="why"></div></div>';
+  });
+  h+='</div>';
+  sec.innerHTML=h;main.appendChild(sec);
+});
+function toggleDone(id){done[id]=!done[id];saveDone();renderProgress();}
+document.addEventListener("click",e=>{
+  const say=e.target.closest("[data-say]");
+  if(say){speak(say.dataset.say,say.classList.contains("say")?say:null);return;}
+  const opt=e.target.closest(".opt");
+  if(opt){
+    const box=opt.closest(".qitem");const ok=opt.dataset.i===opt.dataset.ok;
+    box.querySelectorAll(".opt").forEach(b=>b.classList.remove("right","wrong"));
+    opt.classList.add(ok?"right":"wrong");
+    box.querySelector(".why").textContent=(ok?"✓ 答对了！":"再想一想：")+opt.dataset.why;
+    return;
+  }
+  const cn=e.target.closest(".wec");
+  if(cn&&document.body.classList.contains("hide-cn")){cn.style.filter="none";}
+});
+const tc=document.getElementById("toggleCn");
+tc.onclick=()=>{
+  const on=document.body.classList.toggle("hide-cn");
+  tc.textContent=on?"显示例句中文":"隐藏例句中文";tc.classList.toggle("on",on);
+  document.querySelectorAll(".wec").forEach(x=>x.style.filter="");
+};
+document.getElementById("readAll").onclick=()=>{
+  let g=null,best=1e9;
+  document.querySelectorAll(".group").forEach(el=>{
+    const r=el.getBoundingClientRect(),d=Math.abs(r.top-120);
+    if(r.bottom>100&&d<best){best=d;g=el;}
+  });
+  if(g){const ws=[...g.querySelectorAll("td .w")];let i=0;
+    const next=()=>{if(i<ws.length){speak(ws[i].dataset.say,ws[i]);i++;setTimeout(next,1400);}};
+    next();}
+};
+renderProgress();
+</script>
+</body>
+</html>
