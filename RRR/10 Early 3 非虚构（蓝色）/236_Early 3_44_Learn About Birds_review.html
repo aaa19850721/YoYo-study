@@ -674,16 +674,16 @@ const SENTS=[
  {en:"Do you know a bird that can't fly, but it can swim? It is called the penguin.",cn:"你知道有一种不会飞但会游泳的鸟吗？它叫企鹅。",e:"🐧"}];
 const PAGE_IMGS=["pages_236/p01.webp", "pages_236/p02.webp", "pages_236/p03.webp", "pages_236/p04.webp", "pages_236/p05.webp", "pages_236/p06.webp", "pages_236/p07.webp", "pages_236/p08.webp", "pages_236/p09.webp", "pages_236/p10.webp", "pages_236/p11.webp", "pages_236/p12.webp", "pages_236/p13.webp", "pages_236/p14.webp", "pages_236/p15.webp"];
 const FRAMES=[
- {sent:"It has bright feathers.",knock:"bright feathers",opts:["bright feathers", "beautiful tail", "in the world"],cn:"鲜艳的羽毛"},
+ {sent:"It has bright feathers.",knock:"bright feathers",opts:["bright feathers", "in the world", "beautiful tail"],cn:"鲜艳的羽毛"},
  {sent:"Its tail is like a big fan.",knock:"fan",opts:["fan", "tail", "wing"],cn:"扇子"},
- {sent:"It is called a peacock.",knock:"peacock",opts:["peacock", "pelican", "owl"],cn:"孔雀"},
- {sent:"Do you know the biggest bird in the world?",knock:"biggest",opts:["biggest", "smallest", "bright"],cn:"最大的"},
- {sent:"It can dive for fish.",knock:"dive for fish",opts:["dive for fish", "come out at night", "fly very fast"],cn:"潜入水中捕鱼"},
+ {sent:"It is called a peacock.",knock:"peacock",opts:["pelican", "peacock", "owl"],cn:"孔雀"},
+ {sent:"Do you know the biggest bird in the world?",knock:"biggest",opts:["bright", "biggest", "smallest"],cn:"最大的"},
+ {sent:"It can dive for fish.",knock:"dive for fish",opts:["fly very fast", "dive for fish", "come out at night"],cn:"潜入水中捕鱼"},
  {sent:"An owl sleeps all day.",knock:"all day",opts:["all day", "at night", "in the world"],cn:"一整天"},
- {sent:"An owl can come out at night.",knock:"come out at night",opts:["come out at night", "dive for fish", "on the sea"],cn:"晚上出来"},
+ {sent:"An owl can come out at night.",knock:"come out at night",opts:["dive for fish", "on the sea", "come out at night"],cn:"晚上出来"},
  {sent:"It can sleep on the sea.",knock:"on the sea",opts:["on the sea", "in the world", "all day"],cn:"在海面上"},
- {sent:"Its name is the albatross.",knock:"albatross",opts:["albatross", "pelican", "hummingbird"],cn:"信天翁"},
- {sent:"It can fly very fast!",knock:"fly very fast",opts:["fly very fast", "dive for fish", "come out at night"],cn:"飞得很快"},
+ {sent:"Its name is the albatross.",knock:"albatross",opts:["hummingbird", "pelican", "albatross"],cn:"信天翁"},
+ {sent:"It can fly very fast!",knock:"fly very fast",opts:["come out at night", "dive for fish", "fly very fast"],cn:"飞得很快"},
 ];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];

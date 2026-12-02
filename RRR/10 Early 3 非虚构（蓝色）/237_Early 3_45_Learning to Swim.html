@@ -678,15 +678,15 @@ const SENTS=[
 const PAGE_IMGS=["pages_237/p01.webp","pages_237/p02.webp","pages_237/p03.webp","pages_237/p04.webp","pages_237/p05.webp","pages_237/p06.webp","pages_237/p07.webp","pages_237/p08.webp","pages_237/p09.webp","pages_237/p10.webp","pages_237/p11.webp","pages_237/p12.webp","pages_237/p13.webp","pages_237/p14.webp","pages_237/p15.webp"];
 const FRAMES=[
  {"sent": "You will find out how to swim.", "knock": "find out", "opts": ["find out", "show you", "blow bubbles"], "cn": "弄明白；学会"},
- {"sent": "You will have a teacher to help you find out how to swim.", "knock": "how to swim", "opts": ["how to swim", "how to dive", "how to kick"], "cn": "怎样游泳"},
- {"sent": "Your teacher will show you what to do.", "knock": "show you", "opts": ["show you", "help you", "find out"], "cn": "演示给你看"},
- {"sent": "You will walk and jump in the water.", "knock": "in the water", "opts": ["in the water", "on your back", "some day"], "cn": "在水里"},
- {"sent": "You will find out how to blow bubbles in the water.", "knock": "blow bubbles", "opts": ["blow bubbles", "make a good kick", "float on your back"], "cn": "吹泡泡"},
- {"sent": "Your teacher will show you how to make a good kick.", "knock": "make a good kick", "opts": ["make a good kick", "blow bubbles", "use your arms"], "cn": "做出漂亮的打腿动作"},
+ {"sent": "You will have a teacher to help you find out how to swim.", "knock": "how to swim", "opts": ["how to kick", "how to swim", "how to dive"], "cn": "怎样游泳"},
+ {"sent": "Your teacher will show you what to do.", "knock": "show you", "opts": ["help you", "show you", "find out"], "cn": "演示给你看"},
+ {"sent": "You will walk and jump in the water.", "knock": "in the water", "opts": ["in the water", "some day", "on your back"], "cn": "在水里"},
+ {"sent": "You will find out how to blow bubbles in the water.", "knock": "blow bubbles", "opts": ["float on your back", "blow bubbles", "make a good kick"], "cn": "吹泡泡"},
+ {"sent": "Your teacher will show you how to make a good kick.", "knock": "make a good kick", "opts": ["blow bubbles", "use your arms", "make a good kick"], "cn": "做出漂亮的打腿动作"},
  {"sent": "Next you will find out how to float on your back.", "knock": "float on your back", "opts": ["float on your back", "use your arms", "swim on your back"], "cn": "仰面漂浮"},
  {"sent": "Next you will find out how to use your arms.", "knock": "use your arms", "opts": ["use your arms", "make a good kick", "show you"], "cn": "使用手臂"},
- {"sent": "You will have a board to help you.", "knock": "board", "opts": ["board", "bubble", "ball"], "cn": "浮板"},
- {"sent": "You will find out how to dive some day, too!", "knock": "some day", "opts": ["some day", "all day", "every day"], "cn": "将来有一天"}];
+ {"sent": "You will have a board to help you.", "knock": "board", "opts": ["bubble", "ball", "board"], "cn": "浮板"},
+ {"sent": "You will find out how to dive some day, too!", "knock": "some day", "opts": ["all day", "every day", "some day"], "cn": "将来有一天"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="learning_to_swim_v1";
