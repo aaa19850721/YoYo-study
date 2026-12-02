@@ -671,16 +671,16 @@ const SENTS=[{en:"Do you know where butterflies come from?",cn:"你知道蝴蝶�
  {en:"Soon there will be more new butterflies!",cn:"很快会有更多的新蝴蝶！",e:"🦋"}];
 const PAGE_IMGS=["pages_234/p01.webp", "pages_234/p02.webp", "pages_234/p03.webp", "pages_234/p04.webp", "pages_234/p05.webp", "pages_234/p06.webp", "pages_234/p07.webp", "pages_234/p08.webp", "pages_234/p09.webp", "pages_234/p10.webp", "pages_234/p11.webp", "pages_234/p12.webp", "pages_234/p13.webp", "pages_234/p14.webp", "pages_234/p15.webp"];
 const FRAMES=[
- {sent:"Do you know where butterflies come from?",knock:"know",opts:["know", "lay", "grow"],cn:"知道"},
- {sent:"Butterflies come from eggs.",knock:"come from",opts:["come from", "fly away", "look like"],cn:"来自"},
- {sent:"Mother butterflies lay eggs in the trees.",knock:"lay",opts:["lay", "know", "fly"],cn:"产（卵）"},
+ {sent:"Do you know where butterflies come from?",knock:"know",opts:["grow", "lay", "know"],cn:"知道"},
+ {sent:"Butterflies come from eggs.",knock:"come from",opts:["look like", "come from", "fly away"],cn:"来自"},
+ {sent:"Mother butterflies lay eggs in the trees.",knock:"lay",opts:["lay", "fly", "know"],cn:"产（卵）"},
  {sent:"Little caterpillars grow from eggs.",knock:"grow from eggs",opts:["grow from eggs", "come from", "eat a lot"],cn:"从卵长大"},
- {sent:"The eggs are in a tree.",knock:"in a tree",opts:["in a tree", "come from", "make new homes"],cn:"在树上"},
- {sent:"The caterpillars eat a lot.",knock:"eat a lot",opts:["eat a lot", "look like", "fly away"],cn:"吃得很多"},
- {sent:"They soon grow big and fat.",knock:"fat",opts:["fat", "fit", "flat"],cn:"胖的"},
- {sent:"The big caterpillars make new homes.",knock:"make new homes",opts:["make new homes", "grow from eggs", "look like"],cn:"筑新家"},
- {sent:"They don't look like caterpillars!",knock:"look like",opts:["look like", "go to find", "fly away"],cn:"看起来像"},
- {sent:"Soon the new butterflies can fly away.",knock:"fly away",opts:["fly away", "come from", "eat a lot"],cn:"飞走"},
+ {sent:"The eggs are in a tree.",knock:"in a tree",opts:["make new homes", "in a tree", "come from"],cn:"在树上"},
+ {sent:"The caterpillars eat a lot.",knock:"eat a lot",opts:["fly away", "look like", "eat a lot"],cn:"吃得很多"},
+ {sent:"They soon grow big and fat.",knock:"fat",opts:["fit", "fat", "flat"],cn:"胖的"},
+ {sent:"The big caterpillars make new homes.",knock:"make new homes",opts:["grow from eggs", "look like", "make new homes"],cn:"筑新家"},
+ {sent:"They don't look like caterpillars!",knock:"look like",opts:["look like", "fly away", "go to find"],cn:"看起来像"},
+ {sent:"Soon the new butterflies can fly away.",knock:"fly away",opts:["fly away", "eat a lot", "come from"],cn:"飞走"},
 ];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
