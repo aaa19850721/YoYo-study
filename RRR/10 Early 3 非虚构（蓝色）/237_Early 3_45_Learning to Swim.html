@@ -308,16 +308,18 @@ header{text-align:center;padding:16px 8px 6px}
 .pgrid .wback::before{background:var(--red)}
 .pgrid .wplay{border-color:#eeb9b6;background:#fdeeee;color:var(--red-d)}
 /* 单词卡片：仿 vocabulary.html 去圆圈、大字配图（仅 STEP3 单词卡，拼读卡不变） */
-.wgrid .wscene{height:440px}
+.wgrid .wscene{height:490px}
 .wgrid .wface{background:rgba(139,111,214,.10);border:2px solid #ddd0f5}
 .wgrid .wface.front{align-items:center;justify-content:center}
 .wgrid .wword{font-size:26px;font-weight:900;color:#5b3fa8;letter-spacing:.5px;text-align:center;max-width:220px;word-break:break-word;line-height:1.2}
 .wgrid .wword.ww-long{font-size:17px}
 .wgrid .wword.ww-mid{font-size:21px}
 .wgrid .wipa{margin-top:4px;font-size:13px;color:var(--purple);font-weight:700}
-.wgrid .wpic{width:104px;height:104px;object-fit:cover;border-radius:10px;border:2px solid #fff;background:#fff;margin-top:12px;
+.wgrid .wpic{width:190px;height:190px;object-fit:cover;border-radius:12px;border:2px solid #fff;background:#fff;margin-top:12px;
   box-shadow:0 3px 10px rgba(90,60,140,.18)}
-.wgrid .wabbr{margin-top:10px}
+.wgrid .wmetarow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.wgrid .wabbr{margin-top:0}
+.wgrid .wplay{width:34px;height:34px;padding:0;border-radius:50%;justify-content:center;font-size:17px;margin-top:0;flex:none}
 
 @media(max-width:640px){.info-grid{grid-template-columns:1fr}}
 .sync-card{margin:18px 0 0;padding:16px 18px;border:2px solid #ded0ff;border-radius:var(--radius);background:linear-gradient(135deg,#faf7ff,#f0f7ff)}
@@ -979,12 +981,13 @@ function vcard(w,i){
     <div class="wword ${w.word.length>10?'ww-long':(w.word.length>6?'ww-mid':'')}">${escV(w.word)}</div>
     <div class="wipa">${escV(w.ipa)}</div>
     <img class="wpic" src="${escV(w.pic||'')}" alt="${escV(w.word)}" loading="lazy">
-    <div class="wabbr">${escV(w.abbr)}</div>
-    <div class="wplay" data-wsay="${escV(w.word)}"><span>🔊</span>播放发音</div>
+    <div class="wmetarow">
+      <div class="wabbr">${escV(w.abbr)}</div>
+      <div class="wplay" data-wsay="${escV(w.word)}" title="播放发音"><span>🔊</span></div>
+    </div>
     <div class="wmemo" data-w="${escV(w.word)}">
       <span class="wm" data-m="know">会</span><span class="wm" data-m="half">半熟</span><span class="wm" data-m="forget">忘了</span>
     </div>
-    <div class="whint">— 点击卡片翻面 —</div>
   </div>
   <div class="wface wback">
     <div class="winner">
