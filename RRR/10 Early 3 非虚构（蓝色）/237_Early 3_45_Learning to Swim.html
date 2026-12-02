@@ -125,6 +125,7 @@ header{text-align:center;padding:16px 8px 6px}
 .seg-pos{display:block;margin:10px auto 0;font-size:12pt;font-weight:800;color:var(--purple);min-width:110px;text-align:center}
 .seg-card .seg-t{font-size:12pt;font-weight:800;color:var(--purple);margin-bottom:8px}
 .seg-card .seg-en{font-size:26px;font-weight:900;line-height:1.7}
+.seg-card .seg-cn{font-size:12pt;color:var(--muted);font-weight:600;line-height:1.5;margin-top:4px}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -155,8 +156,10 @@ header{text-align:center;padding:16px 8px 6px}
 .retell-main .tip{font-size:12pt;color:var(--muted)}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
 .book-closed h4{font-size:12pt;margin-bottom:10px}
-.seg-card .story-reveal{display:none;font-size:12pt;font-weight:800;color:#b91c1c;text-align:center;line-height:1.35;word-break:break-word;margin-top:10px}
+.seg-card .story-cn{font-size:12pt;color:var(--muted);font-weight:700;text-align:center;line-height:1.5;margin-top:8px}
+.seg-card .story-reveal{display:none;margin-top:8px}
 .seg-card.revealed .story-reveal{display:block}
+.seg-card .story-en{font-size:12pt;font-weight:800;color:#b91c1c;text-align:center;line-height:1.35;word-break:break-word}
 .story-hide{display:block;margin:6px auto 0;border:1.5px solid var(--purple);background:#fff;color:var(--purple);border-radius:8px;padding:3px 9px;font-size:12pt;font-weight:700;cursor:pointer}
 #storyTrack .seg-pics img{cursor:pointer}
 
@@ -516,7 +519,7 @@ header{text-align:center;padding:16px 8px 6px}
 
   <div data-page-node-id="EW2uEU0hThvidqflNdEJxv" class="retell-box">
     <div data-page-node-id="Tm5PNCPd53E4U8sXZQAGEX" class="book-closed">
-      <h4 data-page-node-id="W3pU7LyZTlCboKZZhHrIkj"><!--pnid:OWtKZbXf0Mb4B3I8A1Bg8y-->看图提示（点每张图显示句子文字，试着按顺序讲出来）</h4>
+      <h4 data-page-node-id="W3pU7LyZTlCboKZZhHrIkj"><!--pnid:OWtKZbXf0Mb4B3I8A1Bg8y-->看图提示（图下先看中文，点图片显示英文，试着按顺序讲出来）</h4>
       <div class="slider-wrap">
     <button class="slider-arrow" id="storyPrev" title="上一段">←</button>
     <div class="seg-view" id="storyView"><div class="seg-track" id="storyTrack"></div></div>
@@ -858,23 +861,22 @@ function segTexts(){
  ];
 }
 const SEGS=segTexts();
+function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
 const blindSw=document.getElementById('blindSw');blindSw.classList.add('on');
 blindSw.onclick=()=>{blind=!blind;blindSw.classList.toggle('on',blind);listenBlur();};
-function listenCnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
 document.getElementById('listenTrack').innerHTML=SEGS.map((en,i)=>
  `<div class="seg-card" data-li="${i}">
    <div class="seg-t">第 ${i+1} 段 · 盲听</div>
    <div class="seg-pics">${[2*i,2*i+1].filter(k=>k<PAGE_IMGS.length).map(k=>`<img src="${PAGE_IMGS[k]}" alt="第 ${k+1} 页配图">`).join('')}</div>
    <div class="listen-text">${en}</div>
-   <div class="listen-cn">${listenCnOf(i)}</div>
    <div class="seg-ctrl">
      <button class="icon-btn" title="听这一段" data-ls="${i}">🔊</button>
    </div></div>`).join('');
 function listenBlur(){
- document.querySelectorAll('#listenTrack .listen-text,#listenTrack .listen-cn').forEach(el=>el.classList.toggle('blur',blind));
+ document.querySelectorAll('#listenTrack .listen-text').forEach(el=>el.classList.toggle('blur',blind));
 }
 listenBlur();
 document.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.ls],b,b.closest('.seg-card').querySelector('.listen-text')));
@@ -893,6 +895,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
  `<div class="seg-card"><div class="seg-t">第 ${i+1} 段 · 连贯朗读</div>
    <div class="seg-pics">${[2*i,2*i+1].filter(k=>k<PAGE_IMGS.length).map(k=>`<img src="${PAGE_IMGS[k]}" alt="第 ${k+1} 页配图">`).join('')}</div>
    <div class="seg-en">${en.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</div>
+   <div class="seg-cn">${cnOf(i)}</div>
    <div class="seg-ctrl">
      <button class="icon-btn" title="听范读" data-fan="${i}">🔊</button>
    </div></div>`).join('');
@@ -901,24 +904,23 @@ document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.d
 makeSlider('segView','segPrev','segPos','segNext',SEGS.length);
 /* ===== STEP3 合书复述（8 段横滑，点图片看句子） ===== */
 document.getElementById('storyTrack').innerHTML=SEGS.map((en,i)=>{
- const cn=SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');
  return `<div class="seg-card" data-si="${i}">
-   <div class="seg-t">第 ${i+1} 段 · 合书复述（点图片看句子）</div>
+   <div class="seg-t">第 ${i+1} 段 · 合书复述（点图片看英文）</div>
    <div class="seg-pics">${[2*i,2*i+1].filter(k=>k<PAGE_IMGS.length).map(k=>`<img src="${PAGE_IMGS[k]}" alt="第 ${k+1} 页配图">`).join('')}</div>
-   <div class="story-reveal">${en}<span class="sr-cn">${cn}</span><button class="story-hide" data-hide="${i}">🙈 隐藏句子文字</button></div>
+   <div class="story-cn">${cnOf(i)}</div>
+   <div class="story-reveal"><div class="story-en">${en}</div><button class="story-hide" data-hide="${i}">🙈 隐藏句子文字</button></div>
  </div>`;}).join('');
 document.querySelectorAll('#storyTrack .seg-card').forEach(card=>{
  card.querySelector('.seg-pics').onclick=()=>{
   const i=+card.dataset.si;
   document.querySelectorAll('#storyTrack .seg-card').forEach(c=>c.classList.remove('revealed'));
   card.classList.add('revealed');
-  const cn=SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');
-  document.getElementById('retellWord').textContent=`第 ${i+1} 段：${SEGS[i]}　「${cn}」`;
+  document.getElementById('retellWord').textContent=`第 ${i+1} 段：${SEGS[i]}　「${cnOf(i)}」`;
  };
 });
 document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>{
  const card=b.closest('.seg-card');card.classList.remove('revealed');
- document.getElementById('retellWord').textContent='🙈 已隐藏句子文字，点每张图可再次显示。';
+ document.getElementById('retellWord').textContent='🙈 已隐藏英文句子，中文翻译仍保留，点每张图可再次显示。';
 });
 makeSlider('storyView','storyPrev','storyPos','storyNext',SEGS.length);
 
