@@ -125,7 +125,12 @@ header{text-align:center;padding:16px 8px 6px}
 .seg-pos{display:block;margin:10px auto 0;font-size:12pt;font-weight:800;color:var(--purple);min-width:110px;text-align:center}
 .seg-card .seg-t{font-size:12pt;font-weight:800;color:var(--purple);margin-bottom:8px}
 .seg-card .seg-en{font-size:26px;font-weight:900;line-height:1.7}
-.seg-card .seg-cn{font-size:12pt;color:var(--muted);font-weight:600;line-height:1.5;margin-top:4px}
+.seg-card .seg-cn{font-size:12pt;color:var(--muted);font-weight:600;line-height:1.5;display:none;flex:1;min-width:0;align-self:center}
+body.show-seg-cn .seg-card .seg-cn{display:block}
+#segTrack .seg-ctrl{flex-wrap:nowrap;align-items:center;gap:10px}
+.seg-cn-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;margin:0;border:1px solid var(--purple);background:#fff;color:var(--purple);border-radius:999px;padding:7px 14px;font-size:12pt;font-weight:800;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg-cn-toggle:hover{background:#f6f0ff}
+.seg-cn-toggle:active{transform:scale(.97)}
 
 .gloss-tok{cursor:pointer;border-bottom:1px dashed var(--purple);padding-bottom:1px;border-radius:3px}
 .gloss-tok:hover{background:#faf7ff}
@@ -993,9 +998,10 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
  `<div class="seg-card"><div class="seg-t">第 ${i+1} 段 · 连贯朗读</div>
    <div class="seg-pics">${[2*i,2*i+1].filter(k=>k<PAGE_IMGS.length).map(k=>`<img src="${PAGE_IMGS[k]}" alt="第 ${k+1} 页配图">`).join('')}</div>
    <div class="seg-en">${markGloss(en)}</div>
-   <div class="seg-cn">${cnOf(i)}</div>
    <div class="seg-ctrl">
      <button class="icon-btn" title="听范读" data-fan="${i}">🔊</button>
+     <div class="seg-cn">${cnOf(i)}</div>
+     <button type="button" class="seg-cn-toggle" aria-expanded="false" aria-controls="segTrack">👀 展示翻译</button>
    </div>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
@@ -1031,6 +1037,16 @@ document.addEventListener('click',hideGlossCards);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')hideGlossCards();});
 /* 段落左右切换（通用函数 makeSlider 定义见第一步上方） */
 makeSlider('segView','segPrev','segPos','segNext',SEGS.length);
+/* 第二步中文翻译默认隐藏：每张卡片同一行的按钮统一切换全部段落 */
+document.querySelectorAll('#segTrack .seg-cn-toggle').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var on=document.body.classList.toggle('show-seg-cn');
+    document.querySelectorAll('#segTrack .seg-cn-toggle').forEach(function(b){
+      b.textContent=on?'🙈 隐藏翻译':'👀 展示翻译';
+      b.setAttribute('aria-expanded',on?'true':'false');
+    });
+  });
+});
 /* ===== STEP3 合书复述（8 段横滑，点图片看句子） ===== */
 document.getElementById('storyTrack').innerHTML=SEGS.map((en,i)=>{
  return `<div class="seg-card" data-si="${i}">
