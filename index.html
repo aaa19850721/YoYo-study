@@ -37,11 +37,12 @@ body{
 .brand b{color:var(--purple-d)}
 
 .layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,13fr);grid-template-rows:auto auto auto;gap:20px;align-items:stretch}
-.panel-hist{grid-area:2/1}
-.panel-today{grid-area:1/2}
-.panel-know{grid-area:2/2}
-.panel-books{grid-area:3/2}
-.panel-quote{grid-area:3/1}
+/* 左上：日历跨前两行；右上：第一行今日书单，第二行历史+名言；底行：左英语知识 / 右 Red Rocket */
+.panel-cal{grid-column:1;grid-row:1 / span 2}
+.panel-today{grid-column:2;grid-row:1}
+.side-row{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.panel-know{grid-column:1;grid-row:3}
+.panel-books{grid-column:2;grid-row:3}
 .panel{background:var(--card);border:1px solid var(--line);border-top:3px solid #eadcff;border-radius:var(--radius);box-shadow:var(--shadow)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 4px}
 .panel-head h2{font-size:17px;font-weight:900;display:flex;align-items:center;gap:9px}
@@ -110,6 +111,9 @@ body{
 }
 .book-grid::-webkit-scrollbar{display:none}
 .book-grid .card{flex:0 0 calc((100% - 2 * var(--gap)) / 3);scroll-snap-align:start}
+/* 英语知识在窄列里一次只显示一张卡片，左右滑动查看其余 */
+.panel-know .book-grid .card{flex:0 0 100%;aspect-ratio:16/10}
+.panel-know .card img{object-position:center 28%}
 .slider-arrow{
   flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #e6ddf6;
   background:#f6f1ff;color:#7b61d6;font-size:22px;font-weight:900;line-height:1;
@@ -195,8 +199,9 @@ body{
 .today-flag.t3{background:#6b4fc4}
 .today-card .card-tag{font-size:11.5px}
 @media(max-width:900px){
-  .layout{grid-template-columns:1fr}
-  .panel-hist,.panel-today,.panel-books,.panel-know,.panel-quote{grid-area:auto}
+  .layout{grid-template-columns:1fr;grid-template-rows:auto}
+  .panel-cal,.panel-today,.panel-know,.panel-books,.side-row{grid-column:auto;grid-row:auto}
+  .side-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .book-grid{--gap:10px}
   .slider-arrow{width:32px;height:32px;font-size:19px}
   .day{min-height:40px}
@@ -206,6 +211,7 @@ body{
   .cheer{font-size:17px;padding:10px 16px}
   .book-grid{--gap:12px}
   .book-grid .card{flex:0 0 100%}
+  .side-row{grid-template-columns:1fr}
   .slider-arrow{width:30px;height:30px;font-size:18px}
   .card{aspect-ratio:16/10}
   .card img{object-position:center 28%}
@@ -221,7 +227,7 @@ body{
   </header>
 
   <main class="layout">
-    <section class="panel">
+    <section class="panel panel-cal">
       <div class="panel-head">
         <h2>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M7 2h10c1.1 0 2 .9 2 2v16l-7-3-7 3V4c0-1.1.9-2 2-2zm1.6 11.3 1.4-3 1.4 3 3.3.4-2.5 2.2.7 3.3L10 15.7 7.1 16.2l.7-3.3-1.5-2.9z"/></svg>
@@ -271,6 +277,40 @@ body{
       </div>
     </section>
 
+    <div class="side-row">
+      <section class="panel panel-hist">
+        <div class="panel-head">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1z"/></svg>
+            <span id="histTitle">历史上的今天</span>
+          </h2>
+          <span class="sub" id="histSub"></span>
+        </div>
+        <div class="hist">
+          <div class="hist-box">
+            <div class="hist-date" id="histDate"></div>
+            <div class="hist-text" id="histText"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-quote">
+        <div class="panel-head">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            名人名言
+          </h2>
+          <span class="sub">每天一句 · 365天内不重复</span>
+        </div>
+        <div class="quote">
+          <div class="quote-box">
+            <div class="quote-text" id="quoteText"></div>
+            <div class="quote-author" id="quoteAuthor"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <section class="panel panel-know">
       <div class="panel-head">
         <h2>
@@ -317,37 +357,6 @@ body{
       </div>
     </section>
 
-    <section class="panel panel-hist">
-      <div class="panel-head">
-        <h2>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1z"/></svg>
-          <span id="histTitle">历史上的今天</span>
-        </h2>
-        <span class="sub" id="histSub"></span>
-      </div>
-      <div class="hist">
-        <div class="hist-box">
-          <div class="hist-date" id="histDate"></div>
-          <div class="hist-text" id="histText"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel panel-quote">
-      <div class="panel-head">
-        <h2>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-          名人名言
-        </h2>
-        <span class="sub">每天一句 · 365天内不重复</span>
-      </div>
-      <div class="quote">
-        <div class="quote-box">
-          <div class="quote-text" id="quoteText"></div>
-          <div class="quote-author" id="quoteAuthor"></div>
-        </div>
-      </div>
-    </section>
   </main>
 </div>
 
