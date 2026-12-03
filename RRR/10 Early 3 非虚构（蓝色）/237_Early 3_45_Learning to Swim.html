@@ -1356,7 +1356,11 @@ function showQ(){locked=false;const q=qs[qi];const listen=qi%2===0;q._listen=lis
  /* 图片题排除同图或单复数近似词，避免一张图对应多个答案 */
  const near=w=>{const a=w.toLowerCase(),b=q.w.toLowerCase(),stem=b.endsWith('y')?b.slice(0,-1):b;
   return a===b||a===b+'s'||a===b+'es'||a===stem+'ies';};
- const distract=ALL.filter(x=>x.w!==q.w && !(picQ && (QPIC[x.w]===QPIC[q.w] || near(x.w))));
+ /* 干扰项按词去重：ALL 中 KEY/ANIMALS 可能重复同一个词，避免选项出现两个相同答案 */
+ const used=new Set([q.w]);
+ const distract=ALL.filter(x=>{if(used.has(x.w))return false;
+  if(picQ && (QPIC[x.w]===QPIC[q.w] || near(x.w)))return false;
+  used.add(x.w);return true;});
  const opts=shuffle([q,...shuffle(distract).slice(0,3)]);
  document.getElementById('qOpts').innerHTML=opts.map(o=>`<button class="opt" data-w="${o.w}">${listen?o.w+' <span style="font-size:12pt;color:#999">'+(o.ipa||'')+'</span>':(o.e||'')+' '+o.w}</button>`).join('');
  document.getElementById('qOpts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.w));
