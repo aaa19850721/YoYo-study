@@ -28,13 +28,11 @@ body{
 .hero .s3{left:17%;bottom:2px;animation-delay:1.4s}
 @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
 .cheer{
-  display:inline-block;font-size:clamp(18px,2.5vw,27px);font-weight:900;letter-spacing:.5px;
+  display:inline-block;font-size:clamp(16px,2.2vw,24px);font-weight:900;letter-spacing:.5px;
   color:#6b4fc4;background:linear-gradient(120deg,#fff9e8,#f3ecff);
   border:2px solid #e9d9ff;border-radius:999px;padding:12px 28px;
   box-shadow:var(--shadow);
 }
-.brand{margin-top:12px;font-size:15px;color:var(--muted);font-weight:600;letter-spacing:2px}
-.brand b{color:var(--purple-d)}
 
 .layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,13fr);grid-template-rows:auto auto auto;gap:20px;align-items:stretch}
 /* 左上：日历跨前两行；右上：第一行今日书单，第二行历史+名言；底行：左英语知识 / 右 Red Rocket */
@@ -208,7 +206,7 @@ body{
 }
 @media(max-width:520px){
   .shell{padding:18px 13px 40px}
-  .cheer{font-size:17px;padding:10px 16px}
+  .cheer{font-size:15px;padding:10px 16px}
   .book-grid{--gap:12px}
   .book-grid .card{flex:0 0 100%}
   .side-row{grid-template-columns:1fr}
@@ -223,7 +221,6 @@ body{
   <header class="hero">
     <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
     <div class="cheer">呦呦，每翻开一页红火箭，都是一次小小的起飞——今天也要闪闪发光呀！</div>
-    <div class="brand"><b>红火箭分级阅读</b> · 呦呦的学习主页</div>
   </header>
 
   <main class="layout">
