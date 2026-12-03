@@ -181,6 +181,7 @@ body{
 }
 .sync-btn:hover{background:#efe8ff;border-color:#c9b3f5}
 .sync-btn.busy{opacity:.6;pointer-events:none}
+a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
 /* 今天该读哪一本 */
 .today-date{margin-top:10px;padding:9px 12px;border-radius:11px;
   background:linear-gradient(100deg,#f2edff,#eef7ff);font-size:12.5px;font-weight:800;color:var(--purple-d)}
@@ -243,6 +244,7 @@ body{
               <button type="button" id="nextM" aria-label="下个月">›</button>
             </div>
             <button type="button" class="sync-btn" id="syncSched" title="重新读取排班表的最新设置">↻ 同步排班</button>
+            <a class="sync-btn" id="openSched" href="https://aaa19850721.github.io/YoYo-study/红火箭288本艾宾浩斯排班表.html" target="_blank" rel="noopener noreferrer" title="在新标签页打开完整排班表">📋 打开排班表</a>
           </div>
         </div>
         <div class="weekdays">
