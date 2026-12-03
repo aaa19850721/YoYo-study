@@ -1346,14 +1346,18 @@ function showQ(){locked=false;const q=qs[qi];const listen=qi%2===0;q._listen=lis
  document.getElementById('qNext').style.display=(qAnswers[qi]!==undefined)?'inline-block':'none';
  document.getElementById('qNext').textContent=qi===qs.length-1?'查看成绩 🏆':'下一题 →';
  document.getElementById('qProgress').textContent=`第 ${qi+1} / ${qs.length} 题`;
- const picQ=!listen;
- document.getElementById('qPrompt').textContent=picQ?'🖼️ 看图片，选出对应的英文':'🔊 听一听，选出你听到的单词';
+ const picQ=!listen && !!QPIC[q.w];
+ document.getElementById('qPrompt').textContent=picQ?'🖼️ 看图片，选出对应的英文':(listen?'🔊 听一听，选出你听到的单词':'🇨🇳 看中文，选出对应的英文');
  const qSub=document.getElementById('qSub');
- if(picQ)qSub.innerHTML=`<img class="q-pic" src="${QPIC[q.w]||''}" alt="题目图片">`;
- else qSub.textContent='点喇叭播放发音，可以反复听';
+ if(picQ)qSub.innerHTML=`<img class="q-pic" src="${QPIC[q.w]}" alt="题目图片">`;
+ else qSub.textContent=listen?'点喇叭播放发音，可以反复听':`正确答案含义：「${q.cn}」`;
  document.getElementById('qAudio').style.display=listen?'inline-block':'none';
  document.getElementById('qFb').textContent='';
- const opts=shuffle([q,...shuffle(ALL.filter(x=>x.w!==q.w)).slice(0,3)]);
+ /* 图片题排除同图或单复数近似词，避免一张图对应多个答案 */
+ const near=w=>{const a=w.toLowerCase(),b=q.w.toLowerCase(),stem=b.endsWith('y')?b.slice(0,-1):b;
+  return a===b||a===b+'s'||a===b+'es'||a===stem+'ies';};
+ const distract=ALL.filter(x=>x.w!==q.w && !(picQ && (QPIC[x.w]===QPIC[q.w] || near(x.w))));
+ const opts=shuffle([q,...shuffle(distract).slice(0,3)]);
  document.getElementById('qOpts').innerHTML=opts.map(o=>`<button class="opt" data-w="${o.w}">${listen?o.w+' <span style="font-size:12pt;color:#999">'+(o.ipa||'')+'</span>':(o.e||'')+' '+o.w}</button>`).join('');
  document.getElementById('qOpts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.w));
  if(listen)setTimeout(()=>speak(q.w),250);}

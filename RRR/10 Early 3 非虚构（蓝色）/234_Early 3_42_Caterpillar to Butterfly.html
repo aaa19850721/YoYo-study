@@ -224,6 +224,7 @@ header{text-align:center;padding:16px 8px 6px}
 .stars{color:#e8a900;font-size:12pt}
 .q-prompt{font-size:21px;font-weight:800;margin-bottom:6px}
 .q-sub{color:var(--muted);font-size:12pt;margin-bottom:18px}
+.q-pic{display:block;width:150px;height:150px;object-fit:contain;background:#fff;border:2px solid var(--line);border-radius:16px;margin:0 auto 4px}
 .q-audio{width:70px;height:70px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--blue),#6fb1f0);color:#fff;font-size:30px;cursor:pointer;box-shadow:var(--shadow);margin-bottom:18px}
 .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:0 auto}
 .opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-size:12pt;font-weight:700;cursor:pointer;transition:.15s}
@@ -521,7 +522,7 @@ header{text-align:center;padding:16px 8px 6px}
 <div data-page-node-id="Pt2m5GBwy4BLmdlMX8X4Ea" class="step-card">
   <div data-page-node-id="AKOyiVLHRLUDeg72CQO25v" class="step-head"><span data-page-node-id="EwKirbukMfEPdgMEeiXU1G" class="big"><!--pnid:Mtsx1zXz7RQAR6Ow9IGp8Y-->🎯</span><h2 data-page-node-id="e6qIgl5MR4KIhSDYythfDD"><!--pnid:QaBkwx6pdrtEkoa6ERTCdN-->闯关小测</h2></div>
   <div data-page-node-id="AziRlrKg3kyjToJ5c60sLQ" class="step-meta"><span data-page-node-id="AtBBCNnDDmULsbDlAxIQOj" class="chip-t b"><!--pnid:O7tWo7aO2dp3MDsPIlXhFg-->10 题</span><span data-page-node-id="mjoqY0nsjiixaq283Htskw" class="chip-t g"><!--pnid:wzffBCqfwrmAqJIVSBgDL9-->检验复习效果</span></div>
-  <div data-page-node-id="xMHnAJjCAIRNQggndCSuVT" class="step-desc"><!--pnid:KSJwOdKEcZMU23pbGNQ8yc-->复习后检验一下：交替"听音选词"和"看中文选英文"，答对得星星 ⭐。答错的词自动进错题本，隔天再练。</div>
+  <div data-page-node-id="xMHnAJjCAIRNQggndCSuVT" class="step-desc"><!--pnid:KSJwOdKEcZMU23pbGNQ8yc-->复习后检验一下：交替"听音选词"和"看图片选英文"，答对得星星 ⭐。答错的词自动进错题本，隔天再练。</div>
   <div data-page-node-id="NDIDrv1RY2KCnfchkMnyHg" class="quiz-box">
     <div data-page-node-id="gQfZ2LdYXAfJW3LhWKWjtS" class="q-meta"><span data-page-node-id="UmhrjjZ5wy2vCqSvEkIM6R" id="qProgress"><!--pnid:VD7rwVxi5xilo4PObLwsaU-->第 1 / 10 题</span><span data-page-node-id="9TQdHkpA813BlSE7y2tcL5" class="stars" id="qStars"><!--pnid:hOn4SeEQpiXA3kymU04b54-->⭐ 0</span></div>
     <div data-page-node-id="II2IlpcsuDs3Zwq1BHH49P" class="q-prompt" id="qPrompt"><!--pnid:zgRcAV6SoClqt1JkwD0KN9-->听一听，选出你听到的单词</div>
@@ -1317,6 +1318,28 @@ NEWWORDS.forEach(w=>applyWMemo(w.word));PHONICS.forEach(w=>applyPMemo(w.name));
 renderWordStats();renderPhonicsStats();renderPzStats();renderGxStats();
 
 /* ===== QUIZ ===== */
+/* 图片题词条图：与 vocabulary.html 对应单词的配图一致；缺图词保留中文题 */
+const QPIC={
+ 'find':'../../Vocabulary/wordimgs/0808_find.webp',
+ 'grow':'../../Vocabulary/wordimgs/0679_grow.webp',
+ 'know':'../../Vocabulary/wordimgs/1118_know.webp',
+ 'more':'../../Vocabulary/wordimgs/0624_more.webp',
+ 'new':'../../Vocabulary/wordimgs/0459_new.webp',
+ 'now':'../../Vocabulary/wordimgs/0802_now.webp',
+ 'soon':'../../Vocabulary/wordimgs/1037_soon.webp',
+ 'butterfly':'../../Vocabulary/wordimgs/0001_butterfly.webp',
+ 'caterpillar':'../../Vocabulary/wordimgs/0188_caterpillar.webp',
+ 'chrysalis':'../../Vocabulary/wordimgs/1170_chrysalis.webp',
+ 'eggs':'../../Vocabulary/wordimgs/0223_egg.webp',
+ 'wings':'../../Vocabulary/wordimgs/0080_wing.webp',
+ 'leaf':'../../Vocabulary/wordimgs/0248_leaf.webp',
+ 'life cycle':'../../Vocabulary/wordimgs/1416_cycle.webp',
+ 'mother':'../../Vocabulary/wordimgs/0056_mother.webp',
+ 'caterpillars':'../../Vocabulary/wordimgs/0188_caterpillar.webp',
+ 'trees':'../../Vocabulary/wordimgs/0144_tree.webp',
+ 'leaves':'../../Vocabulary/wordimgs/1245_leave.webp',
+ 'homes':'../../Vocabulary/wordimgs/0669_home.webp'
+};
 let qs=[],qi=0,score=0,locked=false,qAnswers=[];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let quizBank=null;
@@ -1329,11 +1352,18 @@ function showQ(){locked=false;const q=qs[qi];const listen=qi%2===0;q._listen=lis
  document.getElementById('qNext').style.display=(qAnswers[qi]!==undefined)?'inline-block':'none';
  document.getElementById('qNext').textContent=qi===qs.length-1?'查看成绩 🏆':'下一题 →';
  document.getElementById('qProgress').textContent=`第 ${qi+1} / ${qs.length} 题`;
- document.getElementById('qPrompt').textContent=listen?'🔊 听一听，选出你听到的单词':'🇨🇳 看中文，选出对应的英文';
- document.getElementById('qSub').textContent=listen?'点喇叭播放发音，可以反复听':`正确答案含义：「${q.cn}」`;
+ const picQ=!listen && !!QPIC[q.w];
+ document.getElementById('qPrompt').textContent=picQ?'🖼️ 看图片，选出对应的英文':(listen?'🔊 听一听，选出你听到的单词':'🇨🇳 看中文，选出对应的英文');
+ const qSub=document.getElementById('qSub');
+ if(picQ)qSub.innerHTML=`<img class="q-pic" src="${QPIC[q.w]}" alt="题目图片">`;
+ else qSub.textContent=listen?'点喇叭播放发音，可以反复听':`正确答案含义：「${q.cn}」`;
  document.getElementById('qAudio').style.display=listen?'inline-block':'none';
  document.getElementById('qFb').textContent='';
- const opts=shuffle([q,...shuffle(ALL.filter(x=>x.w!==q.w)).slice(0,3)]);
+ /* 图片题排除同图或单复数近似词，避免一张图对应多个答案 */
+ const near=w=>{const a=w.toLowerCase(),b=q.w.toLowerCase(),stem=b.endsWith('y')?b.slice(0,-1):b;
+  return a===b||a===b+'s'||a===b+'es'||a===stem+'ies';};
+ const distract=ALL.filter(x=>x.w!==q.w && !(picQ && (QPIC[x.w]===QPIC[q.w] || near(x.w))));
+ const opts=shuffle([q,...shuffle(distract).slice(0,3)]);
  document.getElementById('qOpts').innerHTML=opts.map(o=>`<button class="opt" data-w="${o.w}">${listen?o.w+' <span style="font-size:12pt;color:#999">'+(o.ipa||'')+'</span>':(o.e||'')+' '+o.w}</button>`).join('');
  document.getElementById('qOpts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.w));
  if(listen)setTimeout(()=>speak(q.w),250);}
