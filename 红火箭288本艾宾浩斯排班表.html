@@ -130,7 +130,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
   <div class="card">
     <div class="card-h">
       <h2>使用说明</h2>
-      <span class="sub">起始日期可改，顺延状态自动保存在本机浏览器</span>
+      <span class="sub">起始日期可改，改完请点「保存起始日」；顺延状态自动保存在本机浏览器</span>
     </div>
     <div class="rule">
       只在周一至周五学习，周末自动跳过（未扣除法定节假日）。把「第 N 天」改成「<b>第 N 个学习日</b>」：<br>
@@ -144,6 +144,10 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
       <div class="field">
         <label for="startDate">第 1 个学习日（可改）</label>
         <input type="date" id="startDate" value="2026-12-01">
+      </div>
+      <div class="field">
+        <label for="btnSaveStart">起始日保存</label>
+        <button type="button" id="btnSaveStart">💾 保存起始日</button>
       </div>
       <div class="field">
         <label for="dayInput">查某个学习日（1～298）</label>
@@ -369,6 +373,15 @@ $('btnClear').addEventListener('click', () => {
   ops = []; showErr(''); saveState(); refresh();
 });
 $('startDate').addEventListener('change', () => { saveState(); refresh(); });
+/* 输入即保存：即使改完直接关掉页面，起始日也不会回退 */
+$('startDate').addEventListener('input', () => { saveState(); });
+$('btnSaveStart').addEventListener('click', () => {
+  saveState(); refresh();
+  const btn = $('btnSaveStart'), old = '💾 保存起始日';
+  btn.textContent = '✅ 已保存';
+  clearTimeout(btn._resetTimer);
+  btn._resetTimer = setTimeout(() => { btn.textContent = old; }, 1800);
+});
 $('btnDay').addEventListener('click', filterDay);
 $('btnAll').addEventListener('click', showAll);
 $('btnBook').addEventListener('click', traceBook);
