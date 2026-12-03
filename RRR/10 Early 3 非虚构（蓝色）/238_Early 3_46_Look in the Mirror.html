@@ -116,7 +116,7 @@ header{text-align:center;padding:16px 8px 6px}
 .seg-view{overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-ms-overflow-style:none}
 .seg-view::-webkit-scrollbar{display:none}
 .seg-track{display:flex;gap:14px}
-.seg-card{flex:0 0 100%;scroll-snap-align:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;box-sizing:border-box}
+.seg-card{position:relative;flex:0 0 100%;scroll-snap-align:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;box-sizing:border-box}
 .slider-wrap{display:flex;align-items:center;gap:8px}
 .slider-wrap .seg-view{flex:1;min-width:0}
 .slider-arrow{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:24px;color:var(--ink);cursor:pointer;transition:.15s;user-select:none;line-height:1}
@@ -126,6 +126,18 @@ header{text-align:center;padding:16px 8px 6px}
 .seg-card .seg-t{font-size:12pt;font-weight:800;color:var(--purple);margin-bottom:8px}
 .seg-card .seg-en{font-size:26px;font-weight:900;line-height:1.7}
 .seg-card .seg-cn{font-size:12pt;color:var(--muted);font-weight:600;line-height:1.5;margin-top:4px}
+
+.gloss-tok{cursor:pointer;border-bottom:1px dashed var(--purple);padding-bottom:1px;border-radius:3px}
+.gloss-tok:hover{background:#faf7ff}
+.gloss-card{position:absolute;display:none;width:280px;max-width:calc(100% - 16px);background:#EAF3DE;border:1px solid #C0DD97;border-radius:14px;padding:12px 14px;z-index:20;box-shadow:0 8px 24px rgba(60,100,30,.16)}
+.gc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gc-term{font-size:18px;font-weight:900;color:#173404}
+.gc-spk{flex:none;width:28px;height:28px;border:1px solid #C0DD97;background:#fff;color:#3B6D11;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gc-spk.playing{background:#3B6D11;color:#fff}
+.gc-meta{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
+.gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
+.gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -838,17 +850,109 @@ document.getElementById('listenAll').onclick=async()=>{
 };
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
+/* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
+const GLOSS={
+  'at the back of':{ipa:'/æt ðə bæk ɒv/',pos:'phr. 介词短语',mean:'在……后面'},
+  'telescopes':{ipa:'/ˈtelɪskəʊps/',pos:'n. 名词',mean:'望远镜（复数）'},
+  'look back':{ipa:'/lʊk bæk/',pos:'phr. v. 动词短语',mean:'回头看'},
+  'look like':{ipa:'/lʊk laɪk/',pos:'phr. v. 动词短语',mean:'看起来像'},
+  'play with':{ipa:'/pleɪ wɪð/',pos:'phr. v. 动词短语',mean:'玩……；和……一起玩'},
+  'sometimes':{ipa:'/ˈsʌmtaɪmz/',pos:'adv. 副词',mean:'有时'},
+  'dentists':{ipa:'/ˈdentɪsts/',pos:'n. 名词',mean:'牙医（复数）'},
+  'drivers':{ipa:'/ˈdraɪvəz/',pos:'n. 名词',mean:'司机（复数）'},
+  'look at':{ipa:'/lʊk æt/',pos:'phr. v. 动词短语',mean:'看'},
+  'look in':{ipa:'/lʊk ɪn/',pos:'phr. v. 动词短语',mean:'照；往里看'},
+  'mirrors':{ipa:'/ˈmɪrəz/',pos:'n. 名词',mean:'镜子（复数）'},
+  'monkeys':{ipa:'/ˈmʌŋkiz/',pos:'n. 名词',mean:'猴子（复数）'},
+  'picture':{ipa:'/ˈpɪktʃə/',pos:'n. 名词',mean:'图画；照片'},
+  'houses':{ipa:'/ˈhaʊzɪz/',pos:'n. 名词',mean:'房子（复数）'},
+  'mirror':{ipa:'/ˈmɪrə/',pos:'n. 名词',mean:'镜子'},
+  'mouths':{ipa:'/maʊθz/',pos:'n. 名词',mean:'嘴（复数）'},
+  'people':{ipa:'/ˈpiːpl/',pos:'n. 名词',mean:'人们'},
+  'things':{ipa:'/θɪŋz/',pos:'n. 名词',mean:'东西；物品'},
+  'small':{ipa:'/smɔːl/',pos:'adj. 形容词',mean:'小的'},
+  'space':{ipa:'/speɪs/',pos:'n. 名词',mean:'太空；空间'},
+  'teeth':{ipa:'/tiːθ/',pos:'n. 名词',mean:'牙齿（复数）'},
+  'their':{ipa:'/ðeə(r)/',pos:'det. 限定词',mean:'他们的；她们的；它们的'},
+  'water':{ipa:'/ˈwɔːtə(r)/',pos:'n. 名词',mean:'水'},
+  'back':{ipa:'/bæk/',pos:'adv. 副词',mean:'回；向后'},
+  'bird':{ipa:'/bɜːd/',pos:'n. 名词',mean:'鸟'},
+  'cage':{ipa:'/keɪdʒ/',pos:'n. 名词',mean:'笼子'},
+  'cars':{ipa:'/kɑːz/',pos:'n. 名词',mean:'汽车（复数）'},
+  'lake':{ipa:'/leɪk/',pos:'n. 名词',mean:'湖'},
+  'look':{ipa:'/lʊk/',pos:'v. 动词',mean:'看；看起来'},
+  'make':{ipa:'/meɪk/',pos:'v. 动词',mean:'做；制作'},
+  'pets':{ipa:'/pets/',pos:'n. 名词',mean:'宠物（复数）'},
+  'play':{ipa:'/pleɪ/',pos:'v. 动词',mean:'玩；玩耍'},
+  'some':{ipa:'/sʌm/',pos:'det. 限定词',mean:'一些；某个'},
+  'big':{ipa:'/bɪɡ/',pos:'adj. 形容词',mean:'大的'},
+  'can':{ipa:'/kæn/',pos:'v. 动词',mean:'能；会（情态动词）'},
+  'put':{ipa:'/pʊt/',pos:'v. 动词',mean:'放'},
+  'see':{ipa:'/siː/',pos:'v. 动词',mean:'看见'},
+  'the':{ipa:'/ðə/',pos:'det. 限定词',mean:'这个；那个'},
+  'zoo':{ipa:'/zuː/',pos:'n. 名词',mean:'动物园'},
+  'so':{ipa:'/səʊ/',pos:'adv. 副词',mean:'所以；如此'},
+  'a':{ipa:'/ə/',pos:'det. 限定词',mean:'一个；某一'}
+};
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function markGloss(en){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp('\\b('+keys.map(escRe).join('|')+')\\b','gi');
+  return en.replace(re,function(m){
+    var k=m.toLowerCase();
+    return (k in GLOSS)?'<span class="gloss-tok" data-g="'+k+'">'+m+'</span>':m;
+  });
+}
+function placeGloss(el,card,host){
+  var r=el.getBoundingClientRect(),p=host.getBoundingClientRect();
+  var left=Math.max(8,Math.min(r.left-p.left,p.width-card.offsetWidth-8));
+  var above=r.top-p.top-card.offsetHeight-12;
+  var below=r.bottom-p.top+12;
+  var top=above>=8?above:Math.min(below,p.height-card.offsetHeight-8);
+  card.style.left=left+'px';card.style.top=Math.max(8,top)+'px';
+}
 /* ===== STEP2 连贯跟读 + 打分 ===== */
 const segView=document.getElementById('segView');
 document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
  `<div class="seg-card"><div class="seg-t">第 ${i+1} 段 · 连贯朗读</div>
    <div class="seg-pics">${[2*i,2*i+1].filter(k=>k<PAGE_IMGS.length).map(k=>`<img src="${PAGE_IMGS[k]}" alt="第 ${k+1} 页配图">`).join('')}</div>
-   <div class="seg-en">${en.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</div>
+   <div class="seg-en">${markGloss(en)}</div>
    <div class="seg-cn">${cnOf(i)}</div>
    <div class="seg-ctrl">
      <button class="icon-btn" title="听范读" data-fan="${i}">🔊</button>
+   </div>
+   <div class="gloss-card">
+     <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
+     <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
+     <div class="gc-mean"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
+
+/* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
+function hideGlossCards(){document.querySelectorAll('#segTrack .gloss-card').forEach(c=>{c.style.display='none';});}
+document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
+  el.addEventListener('click',function(e){
+    e.stopPropagation();
+    var host=el.closest('.seg-card'),card=host.querySelector('.gloss-card');
+    var d=GLOSS[el.dataset.g];if(!d)return;
+    hideGlossCards();
+    card.querySelector('.gc-term').textContent=el.textContent;
+    card.querySelector('.gc-ipa').textContent=d.ipa;
+    card.querySelector('.gc-pos').textContent=d.pos;
+    card.querySelector('.gc-mean').textContent=d.mean;
+    card.style.display='block';
+    placeGloss(el,card,host);
+  });
+});
+document.querySelectorAll('#segTrack .gc-spk').forEach(function(btn){
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var term=btn.closest('.gloss-card').querySelector('.gc-term').textContent;
+    speak(term,btn);
+  });
+});
+document.addEventListener('click',hideGlossCards);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hideGlossCards();});
 /* 段落左右切换（通用函数 makeSlider 定义见第一步上方） */
 makeSlider('segView','segPrev','segPos','segNext',SEGS.length);
 /* ===== STEP3 合书复述（8 段横滑，点图片看句子） ===== */
