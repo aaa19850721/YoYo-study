@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>红火箭 288 本 · 艾宾浩斯排班表（工作日版）</title>
+<title>红火箭 288 本 · 艾宾浩斯排班表（周计划版）</title>
 <style>
 :root{
   --ink:#2e2a44; --muted:#7d7790; --purple:#7b61d6; --purple-d:#5d47b8;
@@ -93,10 +93,11 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 .adjbtn.minus:hover{background:#fff0e2}
 .adjbtn.act{background:#fff3d6;border-color:#ffd98a;color:#a96c00}
 .adjbtn.minus.act{background:#ffe8d6;border-color:#f0a868;color:#a33d00}
-.tag{display:inline-block;min-width:62px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff}
+.tag{display:inline-block;min-width:62px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff;margin:1px 2px}
 .tag.t1{background:var(--purple)}.tag.t2{background:var(--blue)}.tag.t3{background:var(--orange)}
 .dash{color:#c9c3d6}
 .cnt{font-weight:900;color:var(--purple-d)}
+.off{color:#c2611a;font-size:11.5px;font-weight:700}
 .foot{padding:12px 18px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
 
 @media(max-width:640px){
@@ -123,8 +124,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 <div class="shell">
 
   <div class="hero">
-    <h1>🚀 红火箭 288 本 · 艾宾浩斯排班表（工作日版）</h1>
-    <p>周一至周五每天一本新绘本，每本在<b>第 1 / 4 / 11 个学习日</b>各学一次，周末不排，约 <b>60 周</b>走完三轮。</p>
+    <h1>🚀 红火箭 288 本 · 艾宾浩斯排班表（周计划版）</h1>
+    <p>周一至周五每天一本新绘本，每本在新学后的第 1 / 2 / 4～6 个学习日各学一次；<b>周日集中复习本周 4 本</b>，周六与法定节假日不排课。</p>
   </div>
 
   <div class="card">
@@ -133,25 +134,26 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
       <span class="sub">起始日期可改，改完请点「保存起始日」；顺延状态自动保存在本机浏览器</span>
     </div>
     <div class="rule">
-      只在周一至周五学习，周末自动跳过（未扣除法定节假日）。把「第 N 天」改成「<b>第 N 个学习日</b>」：<br>
-      <span class="pill p1">第 1 个学习日</span>第一次学习（新书）→
-      <span class="pill p2">第 4 个学习日</span>第二次（间隔 3 个学习日，自然间隔 3～5 天）→
-      <span class="pill p3">第 11 个学习日</span>第三次（间隔 10 个学习日，自然间隔恰好 14 天）。<br>
-      第 n 本书：第 n / n+3 / n+10 个学习日。第 289～298 个学习日没有新书，只剩复习收尾。起始日期若落在周末，自动顺延到下周一。
-      <span class="tip"><b>「+ / −」怎么用：</b>某个学习日呦呦没空，点该行最前面的「+」——这一天及之后的所有排班都顺延一个学习日（周末自动跳过）；点「−」则相反，这一天及之后的所有排班都提前一个学习日。两种操作都只影响当天及以后，前面的排班不变，可多次点击、可相互抵消。记录保存在本机，刷新也不会丢；误点可用「撤销一次操作」或「清除全部调整」恢复。提前操作不会越过第 1 个学习日。</span>
+      <b>每本书学 3 次：</b>
+      <span class="pill p1">第 1 个学习日</span>新学（第一次）→
+      <span class="pill p2">第 2 个学习日</span>紧接着复习（第二次）→
+      <span class="pill p3">第 4～6 个学习日</span>之间挑一天复习（第三次）。<br>
+      <b>每周节奏：</b>周一、二、三、五各学 1 本新书 + 复习 1 本；周四复习 2 本（含上周一本的第三次）；周日一次性复习本周学的 4 本（前三本的第三次 + 周五那本的第二遍）。<br>
+      <b>休息日：</b>周六、法定节假日（已内置 2027 年安排）自动跳过，不占用学习日。
+      <span class="tip"><b>「+ / −」怎么用：</b>某个学习日呦呦没空，点该行最前面的「+」——这一天及之后的所有排班都顺延一个学习日（周末和节假日自动跳过）；点「−」则相反。只影响当天及以后，可多次点击、相互抵消。记录保存在本机，刷新不丢；误点可用「撤销一次操作」或「清除全部调整」恢复。</span>
     </div>
     <div class="controls">
       <div class="field">
         <label for="startDate">第 1 个学习日（可改）</label>
-        <input type="date" id="startDate" value="2026-12-01">
+        <input type="date" id="startDate" value="2027-01-04">
       </div>
       <div class="field">
         <label for="btnSaveStart">起始日保存</label>
         <button type="button" id="btnSaveStart">💾 保存起始日</button>
       </div>
       <div class="field">
-        <label for="dayInput">查某个学习日（1～298）</label>
-        <input type="number" id="dayInput" min="1" max="298" placeholder="例如 11" style="width:110px">
+        <label for="dayInput">查某个学习日（1～436）</label>
+        <input type="number" id="dayInput" min="1" max="436" placeholder="例如 6" style="width:110px">
       </div>
       <div class="field"><button id="btnDay">查看这天</button></div>
       <div class="field"><button id="btnAll" class="ghost">显示全部</button></div>
@@ -168,7 +170,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
     <div class="stats">
       <div class="stat"><div class="v">288</div><div class="k">绘本总本数</div></div>
       <div class="stat"><div class="v">864</div><div class="k">总学习次数（每本 3 次）</div></div>
-      <div class="stat"><div class="v">298</div><div class="k">学习日总数（约 60 周）</div></div>
+      <div class="stat"><div class="v" id="dayStat">436</div><div class="k">学习日总数（72 周 + 收尾）</div></div>
       <div class="stat"><div class="v" id="endStat">—</div><div class="k">预计完成日期</div></div>
       <div class="stat"><div class="v" id="skipStat">0</div><div class="k">净调整天数（+1 / −1）</div></div>
     </div>
@@ -178,7 +180,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
   <div class="card">
     <div class="card-h">
       <h2>每日排班明细</h2>
-      <span class="sub" id="tableSub">共 298 个学习日 · 周末不排课</span>
+      <span class="sub" id="tableSub">共 436 个学习日 · 周六与节假日不排课</span>
     </div>
     <div class="tablewrap">
       <table>
@@ -187,43 +189,57 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
             <th class="opcell">操作</th>
             <th style="text-align:left;padding-left:16px">学习日</th>
             <th>日期</th>
-            <th>第一次学习（新书）</th>
-            <th>第二次学习（第 4 个）</th>
-            <th>第三次学习（第 11 个）</th>
+            <th>第一次（新书）</th>
+            <th>第二次（次日）</th>
+            <th>第三次（第 4～6 个）</th>
             <th>当日合计</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
-    <div class="foot">编号 #001～#288 对应全量 288 本绘本。「—」表示当天没有该轮次任务。表格只列周一至周五，周末不排。「+ / −」调整记录保存在本机浏览器 localStorage，换设备不会同步。</div>
+    <div class="foot">编号 #001～#288 对应全量 288 本绘本。「—」表示当天没有该轮次任务。周六和法定节假日不排课。「+ / −」调整记录保存在本机浏览器 localStorage，换设备不会同步。</div>
   </div>
 
 </div>
 
 <script>
 const TOTAL_BOOKS = 288;
-const TOTAL_DAYS  = TOTAL_BOOKS + 10;
-const EXTRA_DAYS  = 1000;
-const STORE_KEY   = 'rocket_weekday_schedule_v1';
+const TOTAL_DAYS  = 436;   // 72 周 × 6 个学习日 + 收尾 4 天
+const EXTRA_DAYS  = 1200;
+const STORE_KEY   = 'rocket_weekday_schedule_v2';
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(3, '0');
 let WD = [];
 let ops = [];
 let currentFilter = null;
 
+/* 2027 年法定节假日放假日期（国务院办公厅 2026-11-05 通知；含周末，统一跳过） */
+const HOLIDAYS_2027 = [
+  '2027-01-01','2027-01-02','2027-01-03',
+  '2027-02-05','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-02-10','2027-02-11','2027-02-12','2027-02-13',
+  '2027-04-03','2027-04-04','2027-04-05',
+  '2027-05-01','2027-05-02','2027-05-03','2027-05-04','2027-05-05',
+  '2027-06-09',
+  '2027-09-15',
+  '2027-10-01','2027-10-02','2027-10-03','2027-10-04','2027-10-05','2027-10-06','2027-10-07'
+];
+const HOLIDAY_SET = new Set(HOLIDAYS_2027);
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function isOff(d){ return d.getDay() === 6 || HOLIDAY_SET.has(iso(d)); }  /* 周六或节假日 */
+
 function startDateRaw(){
-  const v = $('startDate').value || '2026-12-01';
+  const v = $('startDate').value || '2027-01-04';
   const [y,m,d] = v.split('-').map(Number);
   return new Date(y, m-1, d);
 }
 function buildWorkdays(){
   const d = startDateRaw();
-  while(d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+  while(isOff(d)) d.setDate(d.getDate() + 1);   /* 起始日若是周六/节假日，顺延 */
   WD = [];
   const need = TOTAL_DAYS + EXTRA_DAYS + ops.length + 2;
   while(WD.length < need){
-    if(d.getDay() >= 1 && d.getDay() <= 5) WD.push(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+    if(!isOff(d)) WD.push(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
     d.setDate(d.getDate() + 1);
   }
 }
@@ -232,9 +248,7 @@ function netAt(k){
   for(const op of ops){ if(op.k <= k) n += op.delta; }
   return n;
 }
-function dateIndex(k){
-  return (k - 1) + netAt(k);
-}
+function dateIndex(k){ return (k - 1) + netAt(k); }
 function dateOf(k){ return WD[dateIndex(k)] || null; }
 function fmt(d){
   return d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate() + ' 周' + '日一二三四五六'[d.getDay()];
@@ -243,16 +257,32 @@ function dateStr(k){
   const d = dateOf(k);
   return d ? fmt(d) : '—';
 }
-function tasks(d){
-  return {
-    day:d,
-    first : d <= TOTAL_BOOKS ? d : null,
-    second: (d-3  >= 1 && d-3  <= TOTAL_BOOKS) ? d-3  : null,
-    third : (d-10 >= 1 && d-10 <= TOTAL_BOOKS) ? d-10 : null
-  };
+/* 单本书的三次学习日（学习日序号，1-based） */
+function bookTrace(n){
+  const w = Math.floor((n-1)/4), r = (n-1)%4;
+  const d1 = [6*w+1, 6*w+2, 6*w+3, 6*w+5][r];
+  const d2 = d1 + 1;
+  const d3 = (r <= 2) ? 6*w+6 : 6*(w+1)+4;
+  return [d1, d2, d3];
 }
-function tag(n, cls){
-  return n === null ? '<span class="dash">—</span>' : '<span class="tag ' + cls + '">#' + pad(n) + '</span>';
+/* 某天的任务：first=新书编号或null；second/third=书编号数组 */
+function tasks(d){
+  const w = Math.floor((d-1)/6), pos = (d-1)%6 + 1;
+  let first = null;
+  if(pos === 1) first = 4*w+1;
+  else if(pos === 2) first = 4*w+2;
+  else if(pos === 3) first = 4*w+3;
+  else if(pos === 5) first = 4*w+4;
+  const second = [], third = [];
+  if(pos === 2) second.push(4*w+1);
+  if(pos === 3) second.push(4*w+2);
+  if(pos === 4){ second.push(4*w+3); third.push(4*(w-1)+4); }
+  if(pos === 6){ third.push(4*w+1, 4*w+2, 4*w+3); second.push(4*w+4); }
+  const ok = x => x >= 1 && x <= TOTAL_BOOKS;
+  return { day:d, first:ok(first) ? first : null, second:second.filter(ok), third:third.filter(ok) };
+}
+function tags(list, cls){
+  return list.length ? list.map(n => '<span class="tag '+cls+'">#'+pad(n)+'</span>').join('') : '<span class="dash">—</span>';
 }
 function saveState(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify({start:$('startDate').value, ops:ops})); }catch(e){}
@@ -264,8 +294,6 @@ function loadState(){
       if(s.start) $('startDate').value = s.start;
       if(Array.isArray(s.ops)){
         ops = s.ops.filter(o => o && Number.isInteger(o.k) && o.k >= 1 && o.k <= TOTAL_DAYS && (o.delta === -1 || o.delta === 1));
-      }else if(Array.isArray(s.skips)){
-        ops = s.skips.filter(x => Number.isInteger(x) && x >= 1 && x <= TOTAL_DAYS).map(k => ({k:k, delta:1}));
       }
     }
   }catch(e){}
@@ -273,30 +301,33 @@ function loadState(){
 function updateStats(){
   const last = dateOf(TOTAL_DAYS);
   $('endStat').textContent = last ? (last.getFullYear()+'/'+ (last.getMonth()+1) +'/'+ last.getDate()) : '—';
-  $('skipStat').textContent = (ops.reduce((a,o) => a + o.delta, 0) > 0 ? '+' : '') + ops.reduce((a,o) => a + o.delta, 0);
+  const net = ops.reduce((a,o) => a + o.delta, 0);
+  $('skipStat').textContent = (net > 0 ? '+' : '') + net;
 }
 function renderTable(){
   const rows = [];
   for(let d = 1; d <= TOTAL_DAYS; d++){
     const t = tasks(d);
-    const cnt = [t.first,t.second,t.third].filter(x => x !== null).length;
+    const cnt = (t.first ? 1 : 0) + t.second.length + t.third.length;
     const net = netAt(d);
+    const dt = dateOf(d);
+    const offNote = dt && isOff(dt) ? '<span class="off">休息日</span>' : '';
     rows.push('<tr data-day="' + d + '">' +
       '<td class="opcell"><span class="adjbtns">' +
         '<button class="adjbtn' + (net > 0 ? ' act' : '') + '" data-day="' + d + '" data-delta="1" title="从这天起后面全部顺延一个学习日">+</button>' +
         '<button class="adjbtn minus' + (net < 0 ? ' act' : '') + '" data-day="' + d + '" data-delta="-1" title="从这天起后面全部提前一个学习日">−</button>' +
       '</span></td>' +
       '<td class="daycell"><b>第 ' + d + ' 天</b></td>' +
-      '<td class="datecell">' + dateStr(d) + '</td>' +
-      '<td>' + tag(t.first,'t1') + '</td>' +
-      '<td>' + tag(t.second,'t2') + '</td>' +
-      '<td>' + tag(t.third,'t3') + '</td>' +
+      '<td class="datecell">' + dateStr(d) + (offNote ? '<br>'+offNote : '') + '</td>' +
+      '<td>' + (t.first ? '<span class="tag t1">#'+pad(t.first)+'</span>' : '<span class="dash">—</span>') + '</td>' +
+      '<td>' + tags(t.second,'t2') + '</td>' +
+      '<td>' + tags(t.third,'t3') + '</td>' +
       '<td class="cnt">' + cnt + '</td>' +
     '</tr>');
   }
   $('tbody').innerHTML = rows.join('');
-  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 个学习日 · 周末不排课';
   if(currentFilter !== null) applyFilter(currentFilter, false);
+  else $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 个学习日 · 周六与节假日不排课';
 }
 function applyFilter(d, scroll){
   document.querySelectorAll('#tbody tr').forEach(tr => {
@@ -322,7 +353,7 @@ function showAll(){
   showErr('');
   currentFilter = null;
   document.querySelectorAll('#tbody tr').forEach(tr => tr.style.display = '');
-  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 个学习日 · 周末不排课';
+  $('tableSub').textContent = '共 ' + TOTAL_DAYS + ' 个学习日 · 周六与节假日不排课';
 }
 function traceBook(){
   const n = Number($('bookInput').value);
@@ -330,10 +361,11 @@ function traceBook(){
     showErr('请输入 1～' + TOTAL_BOOKS + ' 之间的书号。'); return;
   }
   showErr('');
+  const ds = bookTrace(n);
   const list = [
-    {s:1, d:n,     t:'第一次学习（新书）'},
-    {s:2, d:n+3,   t:'第二次学习（第 4 个学习日）'},
-    {s:3, d:n+10,  t:'第三次学习（第 11 个学习日）'}
+    {s:1, d:ds[0], t:'第一次 · 新学'},
+    {s:2, d:ds[1], t:'第二次 · 次日复习'},
+    {s:3, d:ds[2], t:'第三次 · 第 4～6 个学习日'}
   ];
   $('trace').innerHTML = '<div style="font-weight:900;color:var(--purple-d);font-size:14px">绘本 #' + pad(n) + ' 的三次学习安排</div>' +
     '<div class="trace-row">' + list.map(x =>
@@ -373,7 +405,6 @@ $('btnClear').addEventListener('click', () => {
   ops = []; showErr(''); saveState(); refresh();
 });
 $('startDate').addEventListener('change', () => { saveState(); refresh(); });
-/* 输入即保存：即使改完直接关掉页面，起始日也不会回退 */
 $('startDate').addEventListener('input', () => { saveState(); });
 $('btnSaveStart').addEventListener('click', () => {
   saveState(); refresh();
