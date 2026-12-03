@@ -445,8 +445,8 @@ body{
 
   var now = new Date(), todayKey = iso(now);
   var view = new Date(now.getFullYear(), now.getMonth(), 1);
-  var scheduledKeys = Object.keys(date2day).sort();
-  var selKey = (todayKey in date2day) ? todayKey : (scheduledKeys[0] || '');
+  /* 始终先定位到今天；即使今天不在排班范围内，也显示今天（无排班状态） */
+  var selKey = todayKey;
   var daysEl = document.getElementById('days');
   var titleEl = document.getElementById('calTitle');
   function renderCal(){
@@ -724,10 +724,8 @@ body{
     setTimeout(function(){
       readSchedule();
       todayKey = iso(new Date());
-      var keys = Object.keys(date2day).sort();
-      /* 同步排班后仍停留在原来选中的日期；该日期失效时才回退到今天/首个排班日 */
-      var focusKey = (selKey in date2day) ? selKey :
-        ((todayKey in date2day) ? todayKey : (keys[0] || ''));
+      /* 同步排班后仍停留在原来选中的日期；即使该日期不在新排班内也保留 */
+      var focusKey = selKey || todayKey;
       selKey = focusKey;
       if(focusKey){
         var fp = focusKey.split('-').map(Number);
