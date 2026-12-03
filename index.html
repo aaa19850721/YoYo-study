@@ -65,23 +65,39 @@ body{
 .day{
   min-height:44px;border:1px solid #f0ebf8;border-radius:10px;background:#fdfcff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  position:relative;padding:2px;
+  position:relative;padding:2px;cursor:pointer;transition:background .15s,border-color .15s;
 }
+.day:hover{background:#f6f1ff;border-color:#cdbcf0}
+.day.out{opacity:.32;pointer-events:none}
 .day .num{font-size:12px;font-weight:700;color:#6b6580}
-.day.out{opacity:.32}
-.day.today{border:2px solid var(--purple);background:#f6f1ff;box-shadow:0 0 0 2px rgba(123,97,214,.12)}
-.day.today .num{color:var(--purple-d);font-weight:900}
-.day.future{background:#fbfafc}
-.star{width:16px;height:16px;display:block}
-.star path{fill:#e9e4f2}
-.day.lit{background:linear-gradient(160deg,#fffaf0,#fff4d9);border-color:#ffe0a3}
-.day.lit .star path{fill:var(--gold);filter:drop-shadow(0 1px 3px rgba(255,181,36,.65))}
-.day.lit .num{color:#a96c00}
+.day .dot{width:5px;height:5px;border-radius:50%;background:#cbb9ef;line-height:0}
+.day.today .num{text-decoration:underline;text-underline-offset:2px}
+.day.sel{border:2px solid var(--purple);background:linear-gradient(160deg,#f2ebff,#e9f1ff);box-shadow:0 0 0 2px rgba(123,97,214,.14)}
+.day.sel .num{color:var(--purple-d);font-weight:900}
+.day.sel .dot{background:var(--purple)}
 .cal-foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding:9px 10px;
   background:linear-gradient(100deg,#fff8e8,#f7f1ff);border-radius:11px;font-size:11.5px;color:#6b6180}
-.cal-foot b{color:var(--gold-d);font-size:15px}
+.cal-foot b{color:var(--gold-d);font-size:14px}
 .legend{display:flex;align-items:center;gap:5px}
-.legend svg{width:14px;height:14px}.legend svg path{fill:var(--gold)}
+.legend i{width:7px;height:7px;border-radius:50%;background:#cbb9ef;display:inline-block}
+.legend i.sel{background:var(--purple)}
+.day-plan{margin-top:10px;border:1px solid #e6ddf6;border-radius:13px;background:linear-gradient(120deg,#fbf9ff,#f5f9ff);padding:11px 12px}
+.plan-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px dashed #ded4f4}
+.plan-head b{font-size:13.5px;color:var(--purple-d)}
+.plan-head span{font-size:11.5px;color:#8a82a0}
+.plan-row{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:12.5px}
+.plan-tag{flex:none;min-width:104px;padding:3px 7px;border-radius:7px;font-weight:800;font-size:11px;text-align:center}
+.plan-tag.t1{background:#e9f6ee;color:#27865a}
+.plan-tag.t2{background:#fff2df;color:#b37716}
+.plan-tag.t3{background:#eee9ff;color:#6b4fc4}
+.plan-books{line-height:1.7;word-break:break-word;color:#4c4465}
+.pbook-link{color:#4b3a8f;font-weight:700;text-decoration:none;border-bottom:1px dotted #b7a6e8}
+.pbook-link:hover{color:var(--purple)}
+.pbook-id{color:#9b93ad;font-weight:700;margin-right:6px}
+.pbook-title{margin-left:0}
+.plan-none{color:#b9b2c8}
+.plan-empty{text-align:center;color:#8a82a0;padding:8px 0;font-size:12.5px}
+.plan-empty span{font-size:11px;color:#aca4bd}
 
 /* 书本卡片 */
 .books{padding:4px 18px 16px}
@@ -118,6 +134,18 @@ body{
 }
 .card:hover .card-tag{background:linear-gradient(transparent,rgba(36,25,66,.9))}
 .hint{margin-top:12px;text-align:center;font-size:12px;color:#9b93ad}
+.dirpick{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dirpick label{font-size:12px;font-weight:800;color:var(--purple-d);white-space:nowrap}
+.dirpick select{flex:1;min-width:190px;padding:8px 10px;border:1.5px solid #e2d7fa;border-radius:10px;
+  background:#faf8ff;color:#4c4465;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.dirpick select:focus{outline:none;border-color:var(--purple)}
+.dirpick .sub{font-size:11px}
+.nocover{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(150deg,#f3ecff,#e8f0ff);color:var(--purple-d);text-align:center;padding:10px}
+.nocover b{font-size:21px}
+.nocover span{font-size:12px;line-height:1.45;font-weight:700}
+.emptybook{flex:1 0 100%;padding:36px 10px;text-align:center;color:#9b93ad;font-size:13px;line-height:1.9}
+.emptybook span{font-size:11px;color:#b5aec5}
 
 /* 历史上的今天 */
 .hist{padding:4px 18px 16px}
@@ -174,7 +202,7 @@ body{
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M7 2h10c1.1 0 2 .9 2 2v16l-7-3-7 3V4c0-1.1.9-2 2-2zm1.6 11.3 1.4-3 1.4 3 3.3.4-2.5 2.2.7 3.3L10 15.7 7.1 16.2l.7-3.3-1.5-2.9z"/></svg>
           阅读打卡日历
         </h2>
-        <span class="sub">打开主页即点亮当天</span>
+        <span class="sub">点日期查看当天书单</span>
       </div>
       <div class="cal">
         <div class="cal-bar">
@@ -189,12 +217,10 @@ body{
         </div>
         <div class="days" id="days"></div>
         <div class="cal-foot">
-          <span>本月点亮 <b id="monthCount">0</b> 天 · 累计 <b id="totalCount">0</b> 天</span>
-          <span class="legend">
-            <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
-            已点亮
-          </span>
+          <span>排班起始 <b id="startDateLabel">—</b> · 共 288 本</span>
+          <span class="legend"><i></i>有排班&nbsp;&nbsp;<i class="sel"></i>已选中</span>
         </div>
+        <div class="day-plan" id="dayPlan"></div>
       </div>
     </section>
 
@@ -202,25 +228,22 @@ body{
       <div class="panel-head">
         <h2>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4V4zm16 0h-4a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20V4z"/></svg>
-          今天读哪一本？
+          Red Rocket Readers
         </h2>
-        <span class="sub">点击封面开始复习</span>
+        <span class="sub">选择级别目录，按书号从大到小排列</span>
       </div>
       <div class="books">
+        <div class="dirpick">
+          <label for="dirSel">级别目录</label>
+          <select id="dirSel" aria-label="选择 RRR 子目录"></select>
+          <span class="sub" id="bookCount"></span>
+        </div>
         <div class="book-slider">
           <button type="button" class="slider-arrow" id="bookPrev" aria-label="向左滑动">‹</button>
-          <div class="book-grid" id="bookGrid">
-        <a class="card" href="RRR/10%20Early%203%20%E9%9D%9E%E8%99%9A%E6%9E%84%EF%BC%88%E8%93%9D%E8%89%B2%EF%BC%89/240_Early%203_48_Water%20from%20Rain.html" aria-label="打开 Water from Rain"><img src="covers/240_Water_from_Rain.webp" alt="Water from Rain 封面"><span class="card-tag">开始阅读 →</span></a>
-        <a class="card" href="RRR/10%20Early%203%20%E9%9D%9E%E8%99%9A%E6%9E%84%EF%BC%88%E8%93%9D%E8%89%B2%EF%BC%89/239_Early%203_47_Ringing%20Bells.html" aria-label="打开 Ringing Bells"><img src="covers/239_Ringing_Bells.webp" alt="Ringing Bells 封面"><span class="card-tag">开始阅读 →</span></a>
-        <a class="card" href="RRR/10%20Early%203%20%E9%9D%9E%E8%99%9A%E6%9E%84%EF%BC%88%E8%93%9D%E8%89%B2%EF%BC%89/238_Early%203_46_Look%20in%20the%20Mirror.html" aria-label="打开 Look in the Mirror"><img src="covers/238_Look_in_the_Mirror.webp" alt="Look in the Mirror 封面"><span class="card-tag">开始阅读 →</span></a>
-        <a class="card" href="RRR/10%20Early%203%20%E9%9D%9E%E8%99%9A%E6%9E%84%EF%BC%88%E8%93%9D%E8%89%B2%EF%BC%89/237_Early%203_45_Learning%20to%20Swim.html" aria-label="打开 Learning to Swim"><img src="covers/237_Learning_to_Swim.webp" alt="Learning to Swim 封面"><span class="card-tag">开始阅读 →</span></a>
-        <a class="card" href="RRR/10%20Early%203%20%E9%9D%9E%E8%99%9A%E6%9E%84%EF%BC%88%E8%93%9D%E8%89%B2%EF%BC%89/236_Early%203_44_Learn%20About%20Birds_review.html" data-online="https://www.workbuddy.cn/space/d/UINsmYVRGCykOkkpUfgR8o" aria-label="打开 Learn About Birds"><img src="covers/236_Learn_About_Birds.webp" alt="Learn About Birds 封面"><span class="card-tag">开始阅读 →</span></a>
-        <a class="card" href="RRR/10%20Early%203%20%E9%9D%9E%E8%99%9A%E6%9E%84%EF%BC%88%E8%93%9D%E8%89%B2%EF%BC%89/235_Early%203_43_Good%20Things%20from%20Trees.html" data-online="https://www.workbuddy.cn/space/d/SWZFQQ0o4wZKXkR304IWwT" aria-label="打开 Good Things from Trees"><img src="covers/235_Good_Things_from_Trees.webp" alt="Good Things from Trees 封面"><span class="card-tag">开始阅读 →</span></a>
-        <a class="card" href="RRR/10%20Early%203%20%E9%9D%9E%E8%99%9A%E6%9E%84%EF%BC%88%E8%93%9D%E8%89%B2%EF%BC%89/234_Early%203_42_Caterpillar%20to%20Butterfly.html" data-online="https://www.workbuddy.cn/space/d/PFRWKgXK9WhDhMGab1s7Or" aria-label="打开 Caterpillar to Butterfly"><img src="covers/234_Caterpillar_to_Butterfly.webp" alt="Caterpillar to Butterfly 封面"><span class="card-tag">开始阅读 →</span></a>
-          </div>
+          <div class="book-grid" id="bookGrid"></div>
           <button type="button" class="slider-arrow" id="bookNext" aria-label="向右滑动">›</button>
         </div>
-        <div class="hint">读完一本，回到这里再点亮今天的星星吧。</div>
+        <div class="hint">点封面打开复习页；左右箭头可切换卡片。</div>
       </div>
     </section>
 
@@ -284,46 +307,115 @@ body{
 
 <script>
 (function(){
-  /* ---------- 阅读打卡 ---------- */
-  var KEY = 'yy_redrocket_visit_days_v1';
-  var starSVG = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
-  function pad(n){ return n < 10 ? '0' + n : '' + n; }
-  function keyOf(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
-  var visited = {};
-  try { visited = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ visited = {}; }
-  var now = new Date();
-  var todayKey = keyOf(now);
-  visited[todayKey] = true;
-  try { localStorage.setItem(KEY, JSON.stringify(visited)); } catch(e){}
+  var RR_DATA = {"books":{"1":{"t":"Dress-up Day","l":"Pre-Reading"},"2":{"t":"Fruit for You","l":"Pre-Reading"},"3":{"t":"Getting Ready","l":"Pre-Reading"},"4":{"t":"Look At My Home","l":"Pre-Reading"},"5":{"t":"Make Music","l":"Pre-Reading"},"6":{"t":"Naughty Goldilocks","l":"Pre-Reading"},"7":{"t":"Three Billy Goats Gruff","l":"Pre-Reading"},"8":{"t":"X-Rays","l":"Pre-Reading"},"9":{"t":"Farm Friends","l":"Pre-Reading"},"10":{"t":"Happy Birthday","l":"Pre-Reading"},"11":{"t":"King of the Zoo","l":"Pre-Reading"},"12":{"t":"Our Toy Box","l":"Pre-Reading"},"13":{"t":"Paint a Picture","l":"Pre-Reading"},"14":{"t":"Red Riding Hood","l":"Pre-Reading"},"15":{"t":"Three Little Pigs","l":"Pre-Reading"},"16":{"t":"When I Grow Up","l":"Pre-Reading"},"17":{"t":"A Brave Girl","l":"Pre-Reading"},"18":{"t":"Balloons Fly By","l":"Pre-Reading"},"19":{"t":"Cross the River","l":"Pre-Reading"},"20":{"t":"Getting Clean","l":"Pre-Reading"},"21":{"t":"Having Fun","l":"Pre-Reading"},"22":{"t":"How Many Legs?","l":"Pre-Reading"},"23":{"t":"Noisy Traffic","l":"Pre-Reading"},"24":{"t":"Who Swims Here?","l":"Pre-Reading"},"25":{"t":"At School","l":"Pre-Reading"},"26":{"t":"From Eggs","l":"Pre-Reading"},"27":{"t":"Games We Play","l":"Pre-Reading"},"28":{"t":"Make a Salad","l":"Pre-Reading"},"29":{"t":"Noisy Animals","l":"Pre-Reading"},"30":{"t":"Plant a Plant","l":"Pre-Reading"},"31":{"t":"Sea Life","l":"Pre-Reading"},"32":{"t":"Who Has Stripes?","l":"Pre-Reading"},"33":{"t":"An Apple Tree","l":"Pre-Reading"},"34":{"t":"Bird Life","l":"Pre-Reading"},"35":{"t":"Fun at the Park","l":"Pre-Reading"},"36":{"t":"Get Moving!","l":"Pre-Reading"},"37":{"t":"Looking at Bugs","l":"Pre-Reading"},"38":{"t":"Machines That Go","l":"Pre-Reading"},"39":{"t":"Out in Space","l":"Pre-Reading"},"40":{"t":"Who Has Claws?","l":"Pre-Reading"},"41":{"t":"Animals in Danger","l":"Pre-Reading"},"42":{"t":"Let’s Go Riding","l":"Pre-Reading"},"43":{"t":"Look After Pets","l":"Pre-Reading"},"44":{"t":"Musical Instruments","l":"Pre-Reading"},"45":{"t":"Name the Numbers","l":"Pre-Reading"},"46":{"t":"Our World","l":"Pre-Reading"},"47":{"t":"Things to Do","l":"Pre-Reading"},"48":{"t":"We Like Sports","l":"Pre-Reading"},"49":{"t":"Big Animals","l":"Emergent"},"50":{"t":"Going Up","l":"Emergent"},"51":{"t":"Hoppity Hop","l":"Emergent"},"52":{"t":"Let’s Play Ball","l":"Emergent"},"53":{"t":"See Me Ride","l":"Emergent"},"54":{"t":"So Fast","l":"Emergent"},"55":{"t":"Stickybeak the Parrot","l":"Emergent"},"56":{"t":"What Can Fly?","l":"Emergent"},"57":{"t":"Baking Day","l":"Emergent"},"58":{"t":"How Tall?","l":"Emergent"},"59":{"t":"Jump for Joy","l":"Emergent"},"60":{"t":"Listen to That","l":"Emergent"},"61":{"t":"Round and Round","l":"Emergent"},"62":{"t":"Slow Movers","l":"Emergent"},"63":{"t":"Up and Down","l":"Emergent"},"64":{"t":"Yes, Please!","l":"Emergent"},"65":{"t":"Animal Races","l":"Emergent"},"66":{"t":"At the Beach","l":"Emergent"},"67":{"t":"Donkey’s Tail","l":"Emergent"},"68":{"t":"In and Out","l":"Emergent"},"69":{"t":"Open and Close","l":"Emergent"},"70":{"t":"Our Weather","l":"Emergent"},"71":{"t":"Vegetable Basket","l":"Emergent"},"72":{"t":"We Like Fishing","l":"Emergent"},"73":{"t":"Come to the Library","l":"Emergent"},"74":{"t":"Opposites","l":"Emergent"},"75":{"t":"What Can You See?","l":"Emergent"},"76":{"t":"What Feels Cold?","l":"Emergent"},"77":{"t":"What Feels Sticky?","l":"Emergent"},"78":{"t":"What is Fun?","l":"Emergent"},"79":{"t":"What is Noisy?","l":"Emergent"},"80":{"t":"What is Quiet?","l":"Emergent"},"81":{"t":"Baby Animals","l":"Emergent"},"82":{"t":"Friends are Fun","l":"Emergent"},"83":{"t":"Look How We Cook","l":"Emergent"},"84":{"t":"Toys That Can Go","l":"Emergent"},"85":{"t":"What Can You Smell?","l":"Emergent"},"86":{"t":"What is Inside?","l":"Emergent"},"87":{"t":"What Shape is This?","l":"Emergent"},"88":{"t":"Who Lives on a Farm?","l":"Emergent"},"89":{"t":"All Kinds of Ears","l":"Emergent"},"90":{"t":"Go! Go! Go!","l":"Emergent"},"91":{"t":"Hot Stuff","l":"Emergent"},"92":{"t":"Little Animals","l":"Emergent"},"93":{"t":"What Is Soft?","l":"Emergent"},"94":{"t":"Who Has Horns?","l":"Emergent"},"95":{"t":"Who Has Whiskers?","l":"Emergent"},"96":{"t":"Who Lives In The Sea?","l":"Emergent"},"97":{"t":"A Quick Picnic","l":"Early 1"},"98":{"t":"Are You Hungry?","l":"Early 1"},"99":{"t":"Max Monkey","l":"Early 1"},"100":{"t":"My Hands","l":"Early 1"},"101":{"t":"The Flying Monkey","l":"Early 1"},"102":{"t":"Show Me a Shape","l":"Early 1"},"103":{"t":"Spots and Stripes","l":"Early 1"},"104":{"t":"Watch Me Swim","l":"Early 1"},"105":{"t":"As Fast as You Can","l":"Early 1"},"106":{"t":"At the Airport","l":"Early 1"},"107":{"t":"Clean Up Time","l":"Early 1"},"108":{"t":"I Spy","l":"Early 1"},"109":{"t":"One Quiet Night","l":"Early 1"},"110":{"t":"Ready for Lift Off","l":"Early 1"},"111":{"t":"The Junk Box","l":"Early 1"},"112":{"t":"Zoom! Zoom!","l":"Early 1"},"113":{"t":"Blow Wind, Blow!","l":"Early 1"},"114":{"t":"Busy Buddy","l":"Early 1"},"115":{"t":"Faces Show Feelings","l":"Early 1"},"116":{"t":"Going to Ski","l":"Early 1"},"117":{"t":"Help Me Please","l":"Early 1"},"118":{"t":"Make a Snowman","l":"Early 1"},"119":{"t":"Sand Everywhere!","l":"Early 1"},"120":{"t":"What Will We Eat?","l":"Early 1"},"121":{"t":"How Many Wheels?","l":"Early 1"},"122":{"t":"Close to Home","l":"Early 1"},"123":{"t":"What Can Float?","l":"Early 1"},"124":{"t":"What Goes Fast?","l":"Early 1"},"125":{"t":"What Goes Up High?","l":"Early 1"},"126":{"t":"What is in the Garden?","l":"Early 1"},"127":{"t":"What is Round?","l":"Early 1"},"128":{"t":"What Tastes Good?","l":"Early 1"},"129":{"t":"Dinosaur Days","l":"Early 1"},"130":{"t":"Half Each","l":"Early 1"},"131":{"t":"I Like to Paint","l":"Early 1"},"132":{"t":"In My Lunchbox","l":"Early 1"},"133":{"t":"Water to Ice","l":"Early 1"},"134":{"t":"What is in the Sky?","l":"Early 1"},"135":{"t":"Who Helps Me?","l":"Early 1"},"136":{"t":"Whose Tail is This?","l":"Early 1"},"137":{"t":"Collecting","l":"Early 1"},"138":{"t":"Endangered Animals","l":"Early 1"},"139":{"t":"Hats On Heads","l":"Early 1"},"140":{"t":"Heavy Or Light?","l":"Early 1"},"141":{"t":"High, Higher, Highest","l":"Early 1"},"142":{"t":"Pairs of Feet","l":"Early 1"},"143":{"t":"This or That?","l":"Early 1"},"144":{"t":"Where Do Animals Sleep?","l":"Early 1"},"145":{"t":"Hatching Eggs","l":"Early 2"},"146":{"t":"How do you Move?","l":"Early 2"},"147":{"t":"Mixing Paints","l":"Early 2"},"148":{"t":"No Bridge","l":"Early 2"},"149":{"t":"Pockets","l":"Early 2"},"150":{"t":"Rainbow Balloons","l":"Early 2"},"151":{"t":"The Weather Report","l":"Early 2"},"152":{"t":"We Forgot","l":"Early 2"},"153":{"t":"A Forest Fire","l":"Early 2"},"154":{"t":"Carry Me","l":"Early 2"},"155":{"t":"Charlie’s Boat","l":"Early 2"},"156":{"t":"Helping the Zookeeper","l":"Early 2"},"157":{"t":"I Can’t Whistle","l":"Early 2"},"158":{"t":"The Birthday Surprise","l":"Early 2"},"159":{"t":"What Have You Got?","l":"Early 2"},"160":{"t":"Which One Is It?","l":"Early 2"},"161":{"t":"All Kinds of Hair","l":"Early 2"},"162":{"t":"Everyone Reads","l":"Early 2"},"163":{"t":"Grandad’s Place","l":"Early 2"},"164":{"t":"Helpful Max Monkey","l":"Early 2"},"165":{"t":"Hot Air Balloons","l":"Early 2"},"166":{"t":"Missing Heads","l":"Early 2"},"167":{"t":"Shadows","l":"Early 2"},"168":{"t":"Slow Down!","l":"Early 2"},"169":{"t":"Big Machines","l":"Early 2"},"170":{"t":"Houses and Homes","l":"Early 2"},"171":{"t":"How Old Are You?","l":"Early 2"},"172":{"t":"Off To School","l":"Early 2"},"173":{"t":"Sets in Nature","l":"Early 2"},"174":{"t":"Things with Wings","l":"Early 2"},"175":{"t":"Volcanoes","l":"Early 2"},"176":{"t":"What Makes it Go?","l":"Early 2"},"177":{"t":"After Dark","l":"Early 2"},"178":{"t":"Animal Homes","l":"Early 2"},"179":{"t":"Making Milk","l":"Early 2"},"180":{"t":"Playground Games","l":"Early 2"},"181":{"t":"Super Spiders","l":"Early 2"},"182":{"t":"The Great Outdoors","l":"Early 2"},"183":{"t":"Top to Toe Counting","l":"Early 2"},"184":{"t":"What Could I Be?","l":"Early 2"},"185":{"t":"A Stormy Day","l":"Early 2"},"186":{"t":"Different Dogs","l":"Early 2"},"187":{"t":"Grow a Garden","l":"Early 2"},"188":{"t":"Making Tracks","l":"Early 2"},"189":{"t":"Move! Move! Move!","l":"Early 2"},"190":{"t":"On the Outside","l":"Early 2"},"191":{"t":"So Strong!","l":"Early 2"},"192":{"t":"Underground Explorers","l":"Early 2"},"193":{"t":"Brave Grace","l":"Early 3"},"194":{"t":"Buddy Likes to Ride","l":"Early 3"},"195":{"t":"Dirty Animals","l":"Early 3"},"196":{"t":"Fast and Noisy","l":"Early 3"},"197":{"t":"Go Left or Right","l":"Early 3"},"198":{"t":"Lots of Legs","l":"Early 3"},"199":{"t":"Our Tree House","l":"Early 3"},"200":{"t":"The Best Tail","l":"Early 3"},"201":{"t":"Careful Counting","l":"Early 3"},"202":{"t":"Don’t Smile!","l":"Early 3"},"203":{"t":"Feed the Ducks","l":"Early 3"},"204":{"t":"Our Family Band","l":"Early 3"},"205":{"t":"Robot at the Zoo","l":"Early 3"},"206":{"t":"Snack Time","l":"Early 3"},"207":{"t":"Time for a Swim","l":"Early 3"},"208":{"t":"Wiggly Tooth","l":"Early 3"},"209":{"t":"Magic Stone Soup","l":"Early 3"},"210":{"t":"Our Puppet Show","l":"Early 3"},"211":{"t":"The Hungry Boy","l":"Early 3"},"212":{"t":"The Mailbox Man","l":"Early 3"},"213":{"t":"Thirsty Baby Elephant","l":"Early 3"},"214":{"t":"Turtle is Lost","l":"Early 3"},"215":{"t":"Umbrellas Go Up","l":"Early 3"},"216":{"t":"Who Wins the Race?","l":"Early 3"},"217":{"t":"Animal Sizes","l":"Early 3"},"218":{"t":"Jobs People Do","l":"Early 3"},"219":{"t":"Making A Book","l":"Early 3"},"220":{"t":"Puppy School","l":"Early 3"},"221":{"t":"Push or Pull","l":"Early 3"},"222":{"t":"Teeth","l":"Early 3"},"223":{"t":"The Chocolate Factory","l":"Early 3"},"224":{"t":"T Rex","l":"Early 3"},"225":{"t":"Building Roads","l":"Early 3"},"226":{"t":"Dance, Dance, Dance!","l":"Early 3"},"227":{"t":"Life Cycle of a Plant","l":"Early 3"},"228":{"t":"Masks","l":"Early 3"},"229":{"t":"Road Rules","l":"Early 3"},"230":{"t":"What Is It Made Of?","l":"Early 3"},"231":{"t":"Wind","l":"Early 3"},"232":{"t":"Working Animals","l":"Early 3"},"233":{"t":"About Lighthouses","l":"Early 3"},"234":{"t":"Caterpillar to Butterfly","l":"Early 3"},"235":{"t":"Good Things from Trees","l":"Early 3"},"236":{"t":"Learn About Birds","l":"Early 3"},"237":{"t":"Learning to Swim","l":"Early 3"},"238":{"t":"Look in the Mirror","l":"Early 3"},"239":{"t":"Ringing Bells","l":"Early 3"},"240":{"t":"Water from Rain","l":"Early 3"},"241":{"t":"All By Myself","l":"Early 4"},"242":{"t":"Baby Elephant’s Trunk","l":"Early 4"},"243":{"t":"Breakfast at the Zoo","l":"Early 4"},"244":{"t":"Hide from Max Monkey","l":"Early 4"},"245":{"t":"Lost at the Zoo","l":"Early 4"},"246":{"t":"Mrs Snip Snap","l":"Early 4"},"247":{"t":"Once Upon a Time","l":"Early 4"},"248":{"t":"What Can You Read?","l":"Early 4"},"249":{"t":"A Week With My Aunt","l":"Early 4"},"250":{"t":"Animal Art","l":"Early 4"},"251":{"t":"Hare and Tortoise","l":"Early 4"},"252":{"t":"Musical Chairs","l":"Early 4"},"253":{"t":"Shadows on the Wall","l":"Early 4"},"254":{"t":"Shark and Crab","l":"Early 4"},"255":{"t":"Tug-of-War","l":"Early 4"},"256":{"t":"Why is a Bird a Bird?","l":"Early 4"},"257":{"t":"Bear Gets Stuck","l":"Early 4"},"258":{"t":"Charlie to the Rescue","l":"Early 4"},"259":{"t":"Dinner with Fox","l":"Early 4"},"260":{"t":"Don’t Cry Wolf","l":"Early 4"},"261":{"t":"Funny Races","l":"Early 4"},"262":{"t":"Jungle Fire","l":"Early 4"},"263":{"t":"Make a Scarecrow","l":"Early 4"},"264":{"t":"Seal on the Loose","l":"Early 4"},"265":{"t":"Discover Dinosaurs","l":"Early 4"},"266":{"t":"Inventions Help Us","l":"Early 4"},"267":{"t":"Making Honey","l":"Early 4"},"268":{"t":"Odd One Out","l":"Early 4"},"269":{"t":"Out in the Snow","l":"Early 4"},"270":{"t":"Patterns","l":"Early 4"},"271":{"t":"Perfect Pets","l":"Early 4"},"272":{"t":"Then and Now","l":"Early 4"},"273":{"t":"Animal Friends","l":"Early 4"},"274":{"t":"Fitness is Fun","l":"Early 4"},"275":{"t":"Icebergs","l":"Early 4"},"276":{"t":"Let’s Make A Volcano","l":"Early 4"},"277":{"t":"Living Underground","l":"Early 4"},"278":{"t":"Presto Pizza","l":"Early 4"},"279":{"t":"Simple Technology","l":"Early 4"},"280":{"t":"Tricky Tangrams","l":"Early 4"},"281":{"t":"Animal Defenses","l":"Early 4"},"282":{"t":"Book Art","l":"Early 4"},"283":{"t":"Bugs and Beetles","l":"Early 4"},"284":{"t":"From Tadpole to Frog","l":"Early 4"},"285":{"t":"Help Our Oceans","l":"Early 4"},"286":{"t":"Keeping Safe","l":"Early 4"},"287":{"t":"Polar Bear Survival","l":"Early 4"},"288":{"t":"The Moon","l":"Early 4"}},"dirs":{"00 Fundation 26字母":[],"01 Pre-Reading 虚构（粉色）":[],"02 Pre-Reading 非虚构（粉色）":[],"03 Emergent 虚构（洋红）":[],"04 Emergent 非虚构（洋红）":[],"05 Early 1 虚构（红色）":[],"06 Early 1 非虚构（红色）":[],"07 Early 2 虚构（黄色）":[],"08 Early 2 非虚构（黄色）":[],"09 Early 3 虚构（蓝色）":[],"10 Early 3 非虚构（蓝色）":["234_Early 3_42_Caterpillar to Butterfly.html","235_Early 3_43_Good Things from Trees.html","236_Early 3_44_Learn About Birds_review.html","237_Early 3_45_Learning to Swim.html","238_Early 3_46_Look in the Mirror.html","239_Early 3_47_Ringing Bells.html","240_Early 3_48_Water from Rain.html"],"11 Early 4 虚构（绿色）":[],"12 Early 4 非虚构（绿色）":[]},"num2page":{"234":{"dir":"10 Early 3 非虚构（蓝色）","file":"234_Early 3_42_Caterpillar to Butterfly.html"},"235":{"dir":"10 Early 3 非虚构（蓝色）","file":"235_Early 3_43_Good Things from Trees.html"},"236":{"dir":"10 Early 3 非虚构（蓝色）","file":"236_Early 3_44_Learn About Birds_review.html"},"237":{"dir":"10 Early 3 非虚构（蓝色）","file":"237_Early 3_45_Learning to Swim.html"},"238":{"dir":"10 Early 3 非虚构（蓝色）","file":"238_Early 3_46_Look in the Mirror.html"},"239":{"dir":"10 Early 3 非虚构（蓝色）","file":"239_Early 3_47_Ringing Bells.html"},"240":{"dir":"10 Early 3 非虚构（蓝色）","file":"240_Early 3_48_Water from Rain.html"}},"num2cover":{"234":"234_Caterpillar_to_Butterfly.webp","235":"235_Good_Things_from_Trees.webp","236":"236_Learn_About_Birds.webp","237":"237_Learning_to_Swim.webp","238":"238_Look_in_the_Mirror.webp","239":"239_Ringing_Bells.webp","240":"240_Water_from_Rain.webp"},"online":{"236_Early 3_44_Learn About Birds_review.html":"https://www.workbuddy.cn/space/d/UINsmYVRGCykOkkpUfgR8o","235_Early 3_43_Good Things from Trees.html":"https://www.workbuddy.cn/space/d/SWZFQQ0o4wZKXkR304IWwT","234_Early 3_42_Caterpillar to Butterfly.html":"https://www.workbuddy.cn/space/d/PFRWKgXK9WhDhMGab1s7Or"}};
 
+  /* ---------- 阅读打卡日历：按艾宾浩斯排班表展示当天书单 ---------- */
+  var RR = RR_DATA;
+  var BOOKS = RR.books, DIRS = RR.dirs, NUM2PAGE = RR.num2page, NUM2COVER = RR.num2cover, ONLINE = RR.online;
+  var TOTAL_BOOKS = 288, TOTAL_DAYS = 298;
+  var STORE_KEY = 'rocket_weekday_schedule_v1';
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function pad3(n){ return String(n).padStart(3,'0'); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function iso(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+  function fmtDate(d){ return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' 周'+'日一二三四五六'[d.getDay()]; }
+
+  /* 读取排班表页面写入的配置（同源 localStorage）；未打开过排班表时用默认起始日 */
+  var start = '2026-12-01', ops = [];
+  try{
+    var st = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if(st){
+      if(st.start) start = st.start;
+      if(Array.isArray(st.ops)) ops = st.ops.filter(function(o){
+        return o && Number.isInteger(o.k) && o.k >= 1 && (o.delta === 1 || o.delta === -1);
+      });
+      else if(Array.isArray(st.skips)) ops = st.skips.filter(function(k){
+        return Number.isInteger(k) && k >= 1;
+      }).map(function(k){ return {k:k, delta:1}; });
+    }
+  }catch(e){}
+  var sp = start.split('-').map(Number);
+  var base = new Date(sp[0], sp[1]-1, sp[2]);
+
+  /* 生成工作日序列，足够覆盖全部 298 个学习日及 +/− 调整 */
+  var WD = [], cur = new Date(base);
+  while(cur.getDay() === 0 || cur.getDay() === 6) cur.setDate(cur.getDate()+1);
+  while(WD.length < 800){
+    if(cur.getDay() >= 1 && cur.getDay() <= 5) WD.push(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()));
+    cur.setDate(cur.getDate()+1);
+  }
+  function netAt(k){ var n=0; for(var i=0;i<ops.length;i++) if(ops[i].k<=k) n+=ops[i].delta; return n; }
+  var date2day = {}, day2date = {};
+  for(var k=1;k<=TOTAL_DAYS;k++){
+    var idx = (k-1) + netAt(k);
+    if(idx < 0 || idx >= WD.length) continue;
+    var ds = iso(WD[idx]);
+    day2date[k] = WD[idx];
+    if(!(ds in date2day)) date2day[ds] = k;
+  }
+  document.getElementById('startDateLabel').textContent =
+    base.getFullYear()+'/'+ (base.getMonth()+1) +'/'+ base.getDate();
+
+  function tasksOf(d){
+    return { first: d <= TOTAL_BOOKS ? d : null,
+             second: (d-3 >= 1 && d-3 <= TOTAL_BOOKS) ? d-3 : null,
+             third: (d-10 >= 1 && d-10 <= TOTAL_BOOKS) ? d-10 : null };
+  }
+  function bookHtml(n){
+    var b = BOOKS[n], pg = NUM2PAGE[n], name = b ? b.t : ('第 '+n+' 本');
+    var left = '<span class="pbook-id">#'+pad3(n)+'</span>';
+    if(!pg) return left+'<span class="pbook-title">'+esc(name)+'</span>';
+    var href = 'RRR/'+encodeURIComponent(pg.dir)+'/'+encodeURIComponent(pg.file);
+    return '<a class="pbook-link" href="'+esc(href)+'" target="_blank" rel="noopener">#'+pad3(n)+' '+esc(name)+' ↗</a>';
+  }
+  function renderPlan(ds){
+    var box = document.getElementById('dayPlan'), k = date2day[ds];
+    if(!k){
+      box.innerHTML = '<div class="plan-empty">'+esc(ds)+' 没有排班<br><span>排班只在工作日进行，或已超出 298 个学习日</span></div>';
+      return;
+    }
+    var t = tasksOf(k), rows = [];
+    rows.push('<div class="plan-head"><b>'+fmtDate(day2date[k])+'</b><span>第 '+k+' 个学习日</span></div>');
+    [['新学',t.first,'t1'],['复习 ①',t.second,'t2'],['复习 ②',t.third,'t3']].forEach(function(r){
+      rows.push('<div class="plan-row"><span class="plan-tag '+r[2]+'">'+r[0]+'</span><span class="plan-books">'+
+        (r[1] ? bookHtml(r[1]) : '<span class="plan-none">—</span>')+'</span></div>');
+    });
+    box.innerHTML = rows.join('');
+  }
+
+  var now = new Date(), todayKey = iso(now);
   var view = new Date(now.getFullYear(), now.getMonth(), 1);
+  var scheduledKeys = Object.keys(date2day).sort();
+  var selKey = (todayKey in date2day) ? todayKey : (scheduledKeys[0] || '');
   var daysEl = document.getElementById('days');
   var titleEl = document.getElementById('calTitle');
-
-  function render(){
+  function renderCal(){
     var y = view.getFullYear(), m = view.getMonth();
-    titleEl.textContent = y + ' 年 ' + (m+1) + ' 月';
-    var first = new Date(y, m, 1).getDay();
-    var total = new Date(y, m+1, 0).getDate();
-    var html = '', litCount = 0;
+    titleEl.textContent = y+' 年 '+(m+1)+' 月';
+    var first = new Date(y,m,1).getDay(), total = new Date(y,m+1,0).getDate();
+    var html = '';
     for(var i=0;i<first;i++) html += '<div class="day out"></div>';
     for(var d=1;d<=total;d++){
-      var ds = y + '-' + pad(m+1) + '-' + pad(d);
-      var isToday = (ds === todayKey);
-      var lit = !!visited[ds];
-      if(lit) litCount++;
-      var future = new Date(y,m,d) > now;
-      var cls = 'day' + (isToday?' today':'') + (lit?' lit':'') + (future?' future':'');
-      html += '<div class="' + cls + '" data-date="' + ds + '"' + (lit?' title="这一天已点亮星星"':'') + '>'
-           +  '<span class="num">' + d + '</span>' + (lit?starSVG:'') + '</div>';
+      var ds = y+'-'+pad2(m+1)+'-'+pad2(d);
+      var has = (ds in date2day);
+      var cls = 'day'+(has?' scheduled':'')+(ds===selKey?' sel':'')+(ds===todayKey?' today':'');
+      html += '<div class="'+cls+'" data-date="'+ds+'"'+(has?' title="有排班，点击查看书单"':'')+'>'+
+              '<span class="num">'+d+'</span>'+(has?'<span class="dot"></span>':'')+'</div>';
     }
     daysEl.innerHTML = html;
-    document.getElementById('monthCount').textContent = litCount;
-    document.getElementById('totalCount').textContent = Object.keys(visited).filter(function(k){return visited[k];}).length;
+    renderPlan(selKey);
   }
-  document.getElementById('prevM').addEventListener('click', function(){ view.setMonth(view.getMonth()-1); render(); });
-  document.getElementById('nextM').addEventListener('click', function(){ view.setMonth(view.getMonth()+1); render(); });
-  render();
+  daysEl.addEventListener('click',function(ev){
+    var el = ev.target.closest('.day[data-date]');
+    if(!el) return;
+    selKey = el.getAttribute('data-date');
+    renderCal();
+  });
+  document.getElementById('prevM').addEventListener('click',function(){ view.setMonth(view.getMonth()-1); renderCal(); });
+  document.getElementById('nextM').addEventListener('click',function(){ view.setMonth(view.getMonth()+1); renderCal(); });
+  renderCal();
 
   /* ---------- 历史上的今天 ---------- */
   var WEEK = ['日','一','二','三','四','五','六'];
@@ -502,14 +594,12 @@ body{
   document.getElementById('quoteText').textContent = QUOTES[pick][0];
   document.getElementById('quoteAuthor').textContent = '—— ' + QUOTES[pick][1];
 
-  /* ---------- 书本卡片：按点击位置 3D 倾斜，保持 0.5 秒后跳转 ---------- */
-  var cards = document.querySelectorAll('.book-grid .card');
-  /* 卡片区横向滑动（通用）：一行 3 张，左右箭头切换，scroll-snap 对齐 */
+  /* ---------- 卡片区横向滑动（通用）：一行 3 张，左右箭头切换，scroll-snap 对齐 ---------- */
   function setupCarousel(gridId, prevId, nextId){
     var grid = document.getElementById(gridId);
     var prevBtn = document.getElementById(prevId);
     var nextBtn = document.getElementById(nextId);
-    if(!grid || !prevBtn || !nextBtn) return;
+    if(!grid || !prevBtn || !nextBtn) return function(){};
     function slideStep(){
       var c = grid.querySelector('.card');
       var w = c ? c.getBoundingClientRect().width : grid.clientWidth;
@@ -521,42 +611,76 @@ body{
       prevBtn.disabled = grid.scrollLeft <= 1;
       nextBtn.disabled = grid.scrollLeft >= maxScroll - 1;
     }
-    prevBtn.addEventListener('click', function(){ grid.scrollBy({left:-slideStep(), behavior:'smooth'}); });
-    nextBtn.addEventListener('click', function(){ grid.scrollBy({left:slideStep(), behavior:'smooth'}); });
-    grid.addEventListener('scroll', updateArrows, {passive:true});
+    prevBtn.addEventListener('click',function(){ grid.scrollBy({left:-slideStep(),behavior:'smooth'}); });
+    nextBtn.addEventListener('click',function(){ grid.scrollBy({left:slideStep(),behavior:'smooth'}); });
+    grid.addEventListener('scroll',updateArrows,{passive:true});
+    window.addEventListener('resize',updateArrows);
     updateArrows();
-    window.addEventListener('resize', updateArrows);
+    return updateArrows;
   }
-  setupCarousel('bookGrid','bookPrev','bookNext');
+  var updBook = setupCarousel('bookGrid','bookPrev','bookNext');
   setupCarousel('knowGrid','knowPrev','knowNext');
 
-  for(var i=0;i<cards.length;i++){
-    cards[i].addEventListener('click', function(ev){
-      var card = this;
+  /* ---------- Red Rocket Readers：按目录动态生成卡片 ---------- */
+  var dirSel = document.getElementById('dirSel'), bookGrid = document.getElementById('bookGrid');
+  var dirNames = Object.keys(DIRS);
+  dirSel.innerHTML = dirNames.map(function(d){
+    return '<option value="'+esc(d)+'">'+esc(d)+'（'+(DIRS[d]||[]).length+'）</option>';
+  }).join('');
+  var defaultDir = ('10 Early 3 非虚构（蓝色）' in DIRS) ? '10 Early 3 非虚构（蓝色）' :
+    (dirNames.filter(function(d){ return (DIRS[d]||[]).length; })[0] || dirNames[0]);
+  dirSel.value = defaultDir;
+  function renderBooks(){
+    var dir = dirSel.value || '';
+    var fs = (DIRS[dir]||[]).slice().sort().reverse();  /* 文件名从大到小 */
+    document.getElementById('bookCount').textContent = '共 '+fs.length+' 个页面';
+    if(!fs.length){
+      bookGrid.innerHTML = '<div class="emptybook">这个目录还没有复习页面<br><span>可先用「英语知识」里的学习手册</span></div>';
+      updBook();
+      return;
+    }
+    bookGrid.innerHTML = fs.map(function(f){
+      var m = f.match(/^(\d+)_/), n = m ? m[1] : '0';
+      var cover = NUM2COVER[n], b = BOOKS[n];
+      var title = b ? b.t : f.replace(/\.html$/i,'');
+      var href = 'RRR/'+encodeURIComponent(dir)+'/'+encodeURIComponent(f);
+      var on = ONLINE[f] || '';
+      return '<a class="card" href="'+esc(href)+'"'+(on?' data-online="'+esc(on)+'"':'')+
+        ' aria-label="打开 '+esc(title)+'">'+
+        (cover ? '<img src="covers/'+encodeURIComponent(cover)+'" alt="'+esc(title)+' 封面" loading="lazy">' :
+                 '<div class="nocover"><b>#'+pad3(+n)+'</b><span>'+esc(title)+'</span></div>')+
+        '<span class="card-tag">'+esc(title)+' →</span></a>';
+    }).join('');
+    updBook();
+  }
+  dirSel.addEventListener('change',renderBooks);
+  renderBooks();
+
+  /* 卡片点击（事件委托，兼容动态生成）：按点击位置 3D 倾斜，0.5 秒后跳转 */
+  document.querySelectorAll('.book-grid').forEach(function(grid){
+    grid.addEventListener('click',function(ev){
+      var card = ev.target.closest('.card');
+      if(!card || !grid.contains(card)) return;
       ev.preventDefault();
       if(card.dataset.tilting) return;
       card.dataset.tilting = '1';
       var r = card.getBoundingClientRect();
-      var w = r.width || card.offsetWidth || 1;
-      var h = r.height || card.offsetHeight || 1;
+      var w = r.width || card.offsetWidth || 1, h = r.height || card.offsetHeight || 1;
       var hasPoint = (ev.detail !== 0) || !!(ev.clientX || ev.clientY);
-      var px = hasPoint ? (ev.clientX - r.left) / w : 0.5;
-      var py = hasPoint ? (ev.clientY - r.top) / h : 0.5;
-      px = Math.max(0, Math.min(1, px));
-      py = Math.max(0, Math.min(1, py));
-      var rx = ((0.5 - py) * 16).toFixed(2);
-      var ry = ((px - 0.5) * 16).toFixed(2);
+      var px = hasPoint ? (ev.clientX-r.left)/w : 0.5, py = hasPoint ? (ev.clientY-r.top)/h : 0.5;
+      px = Math.max(0,Math.min(1,px)); py = Math.max(0,Math.min(1,py));
+      var rx = ((0.5-py)*16).toFixed(2), ry = ((px-0.5)*16).toFixed(2);
       card.style.transition = 'transform .12s ease-out, box-shadow .12s ease-out';
-      card.style.transform = 'perspective(1000px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(1.02)';
+      card.style.transform = 'perspective(1000px) rotateX('+rx+'deg) rotateY('+ry+'deg) scale(1.02)';
       card.style.boxShadow = '0 18px 40px rgba(91,66,160,.32), 0 0 0 4px rgba(255,214,110,.4)';
       card.style.zIndex = '5';
-      /* 本地/GitHub Pages 等正常托管走相对链接；资料库页面 CDN 相对路径失效，走线上节点 */
       var onLibCdn = location.protocol !== 'file:' && location.pathname.indexOf('/page/') === 0;
       var tOn = card.getAttribute('data-online');
       var target = onLibCdn ? (tOn || card.getAttribute('href')) : card.getAttribute('href');
       setTimeout(function(){ location.href = target; }, 500);
     });
-  }
+  });
+
 })();
 </script>
 </body>
