@@ -370,6 +370,11 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   var BOOKS = RR.books, DIRS = RR.dirs, NUM2PAGE = RR.num2page, NUM2COVER = RR.num2cover, ONLINE = RR.online;
   var TOTAL_BOOKS = 288, TOTAL_DAYS = 437;
   var STORE_KEY = 'rocket_weekday_schedule_v2';
+  /* 跨页打卡完成状态：绘本互动页点亮第X次后写入，这里按「书号+轮次」显示 😊 */
+  var DONE_KEY = 'rocket_book_done_v1';
+  function doneRead(){ try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch(e) { return {}; } }
+  var DONE_MAP = doneRead();
+  function bookDone(n, round){ return !!(DONE_MAP[n] && DONE_MAP[n][round]); }
   /* 2027 年法定节假日（国务院办公厅 2026-11-05 通知），周六与这些日子不排课 */
   var HOLIDAYS = ['2027-01-01','2027-01-02','2027-01-03',
     '2027-02-05','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-02-10','2027-02-11','2027-02-12','2027-02-13',
@@ -438,12 +443,13 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     var ok = function(x){ return x >= 1 && x <= TOTAL_BOOKS; };
     return { first: ok(f) ? f : null, second: second.filter(ok), third: third.filter(ok), fourth: fourth.filter(ok) };
   }
-  function bookHtml(n){
+  function bookHtml(n, round){
     var b = BOOKS[n], pg = NUM2PAGE[n], name = b ? b.t : ('第 '+n+' 本');
-    var left = '<span class="pbook-id">#'+pad3(n)+'</span>';
+    var smile = bookDone(n, round) ? ' 😊' : '';
+    var left = '<span class="pbook-id">#'+pad3(n)+smile+'</span>';
     if(!pg) return left+'<span class="pbook-title">'+esc(name)+'</span>';
     var href = 'RRR/'+encodeURIComponent(pg.dir)+'/'+encodeURIComponent(pg.file);
-    return '<a class="pbook-link" href="'+esc(href)+'" target="_blank" rel="noopener">#'+pad3(n)+' '+esc(name)+' ↗</a>';
+    return '<a class="pbook-link" href="'+esc(href)+'" target="_blank" rel="noopener">#'+pad3(n)+' '+esc(name)+' ↗'+smile+'</a>';
   }
   function renderPlan(ds){
     var box = document.getElementById('dayPlan'), k = date2day[ds];
@@ -454,13 +460,13 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     var t = tasksOf(k), rows = [];
     rows.push('<div class="plan-head"><b>'+fmtDate(day2date[k])+'</b><span>第 '+k+' 个学习日</span></div>');
     rows.push('<div class="plan-row"><span class="plan-tag t1">新学</span><span class="plan-books">'+
-      (t.first ? bookHtml(t.first) : '<span class="plan-none">—</span>')+'</span></div>');
+      (t.first ? bookHtml(t.first,1) : '<span class="plan-none">—</span>')+'</span></div>');
     rows.push('<div class="plan-row"><span class="plan-tag t2">第二次</span><span class="plan-books">'+
-      (t.second.length ? t.second.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
+      (t.second.length ? t.second.map(function(n){ return bookHtml(n,2); }).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
     rows.push('<div class="plan-row"><span class="plan-tag t3">第三次</span><span class="plan-books">'+
-      (t.third.length ? t.third.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
+      (t.third.length ? t.third.map(function(n){ return bookHtml(n,3); }).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
     rows.push('<div class="plan-row"><span class="plan-tag t4">第四次·二选一</span><span class="plan-books">'+
-      (t.fourth.length ? t.fourth.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
+      (t.fourth.length ? t.fourth.map(function(n){ return bookHtml(n,4); }).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
     box.innerHTML = rows.join('');
   }
 
@@ -495,6 +501,10 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   document.getElementById('prevM').addEventListener('click',function(){ view.setMonth(view.getMonth()-1); renderCal(); });
   document.getElementById('nextM').addEventListener('click',function(){ view.setMonth(view.getMonth()+1); renderCal(); });
   renderCal();
+  /* 绘本互动页点亮/取消打卡时，实时刷新日历书单上的笑脸 */
+  window.addEventListener('storage', function(e){
+    if(e && e.key === DONE_KEY){ DONE_MAP = doneRead(); renderPlan(selKey); }
+  });
 
   /* ---------- 今天该读哪一本：按当天排班生成绘本卡片 ---------- */
   function todayCardHtml(n, label, cls){
