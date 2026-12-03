@@ -125,7 +125,11 @@ header{text-align:center;padding:16px 8px 6px}
 .seg-pos{display:block;margin:10px auto 0;font-size:12pt;font-weight:800;color:var(--purple);min-width:110px;text-align:center}
 .seg-card .seg-t{font-size:12pt;font-weight:800;color:var(--purple);margin-bottom:8px}
 .seg-card .seg-en{font-size:26px;font-weight:900;line-height:1.7}
-.seg-card .seg-cn{font-size:12pt;color:var(--muted);font-weight:600;line-height:1.5;margin-top:4px}
+.seg-card .seg-cn{font-size:12pt;color:var(--muted);font-weight:600;line-height:1.5;margin-top:4px;display:none}
+body.show-seg-cn .seg-card .seg-cn{display:block}
+.seg-cn-toggle{display:block;margin:10px auto 0;border:1px solid var(--purple);background:#fff;color:var(--purple);border-radius:999px;padding:7px 18px;font-size:12pt;font-weight:800;cursor:pointer;transition:.15s}
+.seg-cn-toggle:hover{background:#f6f0ff}
+.seg-cn-toggle:active{transform:scale(.97)}
 
 .gloss-tok{cursor:pointer;border-bottom:1px dashed var(--purple);padding-bottom:1px;border-radius:3px}
 .gloss-tok:hover{background:#faf7ff}
@@ -448,6 +452,7 @@ header{text-align:center;padding:16px 8px 6px}
     <button class="slider-arrow" id="segNext" title="下一段">→</button>
   </div>
   <span class="seg-pos" id="segPos">第 1 / 8 段</span>
+  <button type="button" class="seg-cn-toggle" id="segCnToggle" aria-expanded="false" aria-controls="segTrack">👀 展示翻译</button>
   <div data-page-node-id="NHRXLOO3w73qjSxeWKNkek" class="keypoint"><b data-page-node-id="urJFPLBK5vsRB4yNZsovkX"><!--pnid:1FCKRwWDLv5SmnfkvfKfCf-->复习要点：</b>复习要点：读出"举例说明"的节奏——There are mirrors on... / They can see...；注意 look like / look back / at the back of 的连贯。</div>
   <button data-page-node-id="aKjzB945sJ0BPcRNF9inwB" class="done-btn" data-step="1"><!--pnid:XYlnvF0DFJduG8MfO8fRo2-->✓ 完成这一步</button>
 </div>
@@ -956,6 +961,12 @@ document.addEventListener('click',hideGlossCards);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')hideGlossCards();});
 /* 段落左右切换（通用函数 makeSlider 定义见第一步上方） */
 makeSlider('segView','segPrev','segPos','segNext',SEGS.length);
+/* 第二步中文翻译默认隐藏，点按钮再显示 */
+document.getElementById('segCnToggle').addEventListener('click',function(){
+  var on=document.body.classList.toggle('show-seg-cn');
+  this.textContent=on?'🙈 隐藏翻译':'👀 展示翻译';
+  this.setAttribute('aria-expanded',on?'true':'false');
+});
 /* ===== STEP3 合书复述（8 段横滑，点图片看句子） ===== */
 document.getElementById('storyTrack').innerHTML=SEGS.map((en,i)=>{
  return `<div class="seg-card" data-si="${i}">
