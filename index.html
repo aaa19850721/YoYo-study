@@ -90,6 +90,7 @@ body{
 .plan-tag.t1{background:#e9f6ee;color:#27865a}
 .plan-tag.t2{background:#fff2df;color:#b37716}
 .plan-tag.t3{background:#eee9ff;color:#6b4fc4}
+.plan-tag.t4{background:#dff3e9;color:#1f8059}
 .plan-books{line-height:1.7;word-break:break-word;color:#4c4465}
 .pbook-link{color:#4b3a8f;font-weight:700;text-decoration:none;border-bottom:1px dotted #b7a6e8}
 .pbook-link:hover{color:var(--purple)}
@@ -195,6 +196,7 @@ body{
 .today-flag.t1{background:#2ea66a}
 .today-flag.t2{background:#d68b1e}
 .today-flag.t3{background:#6b4fc4}
+.today-flag.t4{background:#2f9e6f}
 .today-card .card-tag{font-size:11.5px}
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;grid-template-rows:auto}
@@ -417,19 +419,21 @@ body{
   }
   readSchedule();
 
-  /* 与排班表一致的新规则：周一二三五学新书；周日复习本周 4 本；每本学 3 次 */
+  /* 与排班表一致：周一二三五学新书；周四/周日各复习 3 本；周一/周五补 1 本第四次复习 */
   function tasksOf(d){
     var w = Math.floor((d-1)/6), pos = (d-1)%6 + 1;
     var f = null;
     if(pos === 1) f = 4*w+1; else if(pos === 2) f = 4*w+2;
     else if(pos === 3) f = 4*w+3; else if(pos === 5) f = 4*w+4;
-    var second = [], third = [];
+    var second = [], third = [], fourth = [];
     if(pos === 2) second.push(4*w+1);
     if(pos === 3) second.push(4*w+2);
-    if(pos === 4){ second.push(4*w+3); third.push(4*(w-1)+4); }
-    if(pos === 6){ third.push(4*w+1,4*w+2,4*w+3); second.push(4*w+4); }
+    if(pos === 4){ second.push(4*w+3); third.push(4*w+1, 4*(w-1)+4); }
+    if(pos === 6){ second.push(4*w+4); third.push(4*w+2, 4*w+3); }
+    if(pos === 1 && w >= 1) fourth.push(4*w-3);
+    if(pos === 5 && w >= 1) fourth.push(4*w-1);
     var ok = function(x){ return x >= 1 && x <= TOTAL_BOOKS; };
-    return { first: ok(f) ? f : null, second: second.filter(ok), third: third.filter(ok) };
+    return { first: ok(f) ? f : null, second: second.filter(ok), third: third.filter(ok), fourth: fourth.filter(ok) };
   }
   function bookHtml(n){
     var b = BOOKS[n], pg = NUM2PAGE[n], name = b ? b.t : ('第 '+n+' 本');
@@ -452,6 +456,8 @@ body{
       (t.second.length ? t.second.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
     rows.push('<div class="plan-row"><span class="plan-tag t3">第三次</span><span class="plan-books">'+
       (t.third.length ? t.third.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
+    rows.push('<div class="plan-row"><span class="plan-tag t4">第四次</span><span class="plan-books">'+
+      (t.fourth.length ? t.fourth.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
     box.innerHTML = rows.join('');
   }
 
@@ -518,6 +524,7 @@ body{
     if(t.first) list.push([t.first,'新学','t1']);
     t.second.forEach(function(n){ list.push([n,'第二次','t2']); });
     t.third.forEach(function(n){ list.push([n,'第三次','t3']); });
+    t.fourth.forEach(function(n){ list.push([n,'第四次','t4']); });
     document.getElementById('todaySub').textContent = '共 '+list.length+' 本';
     box.innerHTML = list.map(function(x){ return todayCardHtml(x[0],x[1],x[2]); }).join('');
     if(typeof updToday === 'function') updToday();

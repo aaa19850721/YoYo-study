@@ -69,6 +69,7 @@ body{
 .trace-item.s1{border-left:4px solid var(--purple)}
 .trace-item.s2{border-left:4px solid var(--blue)}
 .trace-item.s3{border-left:4px solid var(--orange)}
+.trace-item.s4{border-left:4px solid #2f9e6f}
 .err{color:#d33;font-size:12.5px;margin-top:8px;display:none}
 
 .tablewrap{overflow:auto;max-height:none}
@@ -94,7 +95,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 .adjbtn.act{background:#fff3d6;border-color:#ffd98a;color:#a96c00}
 .adjbtn.minus.act{background:#ffe8d6;border-color:#f0a868;color:#a33d00}
 .tag{display:inline-block;min-width:62px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12.5px;color:#fff;margin:1px 2px}
-.tag.t1{background:var(--purple)}.tag.t2{background:var(--blue)}.tag.t3{background:var(--orange)}
+.tag.t1{background:var(--purple)}.tag.t2{background:var(--blue)}.tag.t3{background:var(--orange)}.tag.t4{background:#2f9e6f}
 .dash{color:#c9c3d6}
 .cnt{font-weight:900;color:var(--purple-d)}
 .off{color:#c2611a;font-size:11.5px;font-weight:700}
@@ -125,7 +126,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
 
   <div class="hero">
     <h1>🚀 红火箭 288 本 · 艾宾浩斯排班表（周计划版）</h1>
-    <p>周一至周五每天一本新绘本，每本在新学后的第 1 / 2 / 4～6 个学习日各学一次；<b>周日集中复习本周 4 本</b>，周六与法定节假日不排课。</p>
+    <p>周一、二、三、五每天一本新绘本；<b>周四、周日各复习 3 本</b>，且每天既有新学也有复习；周六与法定节假日不排课。</p>
   </div>
 
   <div class="card">
@@ -138,7 +139,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
       <span class="pill p1">第 1 个学习日</span>新学（第一次）→
       <span class="pill p2">第 2 个学习日</span>紧接着复习（第二次）→
       <span class="pill p3">第 4～6 个学习日</span>之间挑一天复习（第三次）。<br>
-      <b>每周节奏：</b>周一、二、三、五各学 1 本新书 + 复习 1 本；周四复习 2 本（含上周一本的第三次）；周日一次性复习本周学的 4 本（前三本的第三次 + 周五那本的第二遍）。<br>
+      <b>每周节奏：</b>周一、二、三、五各学 1 本新书；周四复习 3 本（周三新书的第二次 + 本周一新书与上周五金书的第三次）；周日复习 3 本（周五新书的第二次 + 本周二、三新书的第三次）。周一、周五再各补 1 本旧书的<b>第四次复习</b>（周一学的书在下周一、周三学的书在下周五），让每天都有新学 + 复习。<br>
       <b>休息日：</b>周六、法定节假日（已内置 2027 年安排）自动跳过，不占用学习日。
       <span class="tip"><b>「+ / −」怎么用：</b>某个学习日呦呦没空，点该行最前面的「+」——这一天及之后的所有排班都顺延一个学习日（周末和节假日自动跳过）；点「−」则相反。只影响当天及以后，可多次点击、相互抵消。记录保存在本机，刷新不丢；误点可用「撤销一次操作」或「清除全部调整」恢复。</span>
     </div>
@@ -169,7 +170,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
     <div class="err" id="err"></div>
     <div class="stats">
       <div class="stat"><div class="v">288</div><div class="k">绘本总本数</div></div>
-      <div class="stat"><div class="v">864</div><div class="k">总学习次数（每本 3 次）</div></div>
+      <div class="stat"><div class="v">1007</div><div class="k">总学习次数（3 次 + 补充第 4 次）</div></div>
       <div class="stat"><div class="v" id="dayStat">436</div><div class="k">学习日总数（72 周 + 收尾）</div></div>
       <div class="stat"><div class="v" id="endStat">—</div><div class="k">预计完成日期</div></div>
       <div class="stat"><div class="v" id="skipStat">0</div><div class="k">净调整天数（+1 / −1）</div></div>
@@ -192,13 +193,14 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
             <th>第一次（新书）</th>
             <th>第二次（次日）</th>
             <th>第三次（第 4～6 个）</th>
+            <th>第四次（补充）</th>
             <th>当日合计</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
-    <div class="foot">编号 #001～#288 对应全量 288 本绘本。「—」表示当天没有该轮次任务。周六和法定节假日不排课。「+ / −」调整记录保存在本机浏览器 localStorage，换设备不会同步。</div>
+    <div class="foot">编号 #001～#288 对应全量 288 本绘本。「—」表示当天没有该轮次任务。第四次为补充复习（仅周一、周三新学的书有），用来让周一、周五也有复习任务。周六和法定节假日不排课。「+ / −」调整记录保存在本机浏览器 localStorage，换设备不会同步。</div>
   </div>
 
 </div>
@@ -257,15 +259,16 @@ function dateStr(k){
   const d = dateOf(k);
   return d ? fmt(d) : '—';
 }
-/* 单本书的三次学习日（学习日序号，1-based） */
+/* 单本书的学习日（学习日序号，1-based）：周一/周三新学的书多一次第四轮补充复习 */
 function bookTrace(n){
   const w = Math.floor((n-1)/4), r = (n-1)%4;
   const d1 = [6*w+1, 6*w+2, 6*w+3, 6*w+5][r];
   const d2 = d1 + 1;
-  const d3 = (r <= 2) ? 6*w+6 : 6*(w+1)+4;
-  return [d1, d2, d3];
+  const d3 = [6*w+4, 6*w+6, 6*w+6, 6*w+10][r];
+  const d4 = (r === 0) ? 6*(w+1)+1 : (r === 2) ? 6*(w+1)+5 : null;
+  return [d1, d2, d3, d4];
 }
-/* 某天的任务：first=新书编号或null；second/third=书编号数组 */
+/* 某天的任务：first=新书编号或null；second/third/fourth=书编号数组 */
 function tasks(d){
   const w = Math.floor((d-1)/6), pos = (d-1)%6 + 1;
   let first = null;
@@ -273,13 +276,15 @@ function tasks(d){
   else if(pos === 2) first = 4*w+2;
   else if(pos === 3) first = 4*w+3;
   else if(pos === 5) first = 4*w+4;
-  const second = [], third = [];
+  const second = [], third = [], fourth = [];
   if(pos === 2) second.push(4*w+1);
   if(pos === 3) second.push(4*w+2);
-  if(pos === 4){ second.push(4*w+3); third.push(4*(w-1)+4); }
-  if(pos === 6){ third.push(4*w+1, 4*w+2, 4*w+3); second.push(4*w+4); }
+  if(pos === 4){ second.push(4*w+3); third.push(4*w+1, 4*(w-1)+4); }
+  if(pos === 6){ second.push(4*w+4); third.push(4*w+2, 4*w+3); }
+  if(pos === 1 && w >= 1) fourth.push(4*w-3);
+  if(pos === 5 && w >= 1) fourth.push(4*w-1);
   const ok = x => x >= 1 && x <= TOTAL_BOOKS;
-  return { day:d, first:ok(first) ? first : null, second:second.filter(ok), third:third.filter(ok) };
+  return { day:d, first:ok(first) ? first : null, second:second.filter(ok), third:third.filter(ok), fourth:fourth.filter(ok) };
 }
 function tags(list, cls){
   return list.length ? list.map(n => '<span class="tag '+cls+'">#'+pad(n)+'</span>').join('') : '<span class="dash">—</span>';
@@ -308,7 +313,7 @@ function renderTable(){
   const rows = [];
   for(let d = 1; d <= TOTAL_DAYS; d++){
     const t = tasks(d);
-    const cnt = (t.first ? 1 : 0) + t.second.length + t.third.length;
+    const cnt = (t.first ? 1 : 0) + t.second.length + t.third.length + t.fourth.length;
     const net = netAt(d);
     const dt = dateOf(d);
     const offNote = dt && isOff(dt) ? '<span class="off">休息日</span>' : '';
@@ -322,6 +327,7 @@ function renderTable(){
       '<td>' + (t.first ? '<span class="tag t1">#'+pad(t.first)+'</span>' : '<span class="dash">—</span>') + '</td>' +
       '<td>' + tags(t.second,'t2') + '</td>' +
       '<td>' + tags(t.third,'t3') + '</td>' +
+      '<td>' + tags(t.fourth,'t4') + '</td>' +
       '<td class="cnt">' + cnt + '</td>' +
     '</tr>');
   }
@@ -367,7 +373,8 @@ function traceBook(){
     {s:2, d:ds[1], t:'第二次 · 次日复习'},
     {s:3, d:ds[2], t:'第三次 · 第 4～6 个学习日'}
   ];
-  $('trace').innerHTML = '<div style="font-weight:900;color:var(--purple-d);font-size:14px">绘本 #' + pad(n) + ' 的三次学习安排</div>' +
+  if(ds[3] !== null) list.push({s:4, d:ds[3], t:'第四次 · 补充复习'});
+  $('trace').innerHTML = '<div style="font-weight:900;color:var(--purple-d);font-size:14px">绘本 #' + pad(n) + ' 的学习安排</div>' +
     '<div class="trace-row">' + list.map(x =>
       '<div class="trace-item s' + x.s + '"><div class="n">' + x.t + '</div>' +
       '<div class="b">第 ' + x.d + ' 个学习日</div>' +
