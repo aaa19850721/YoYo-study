@@ -711,6 +711,15 @@ const FRAMES=[
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="goodthings_trees_review_v1";
+const BOOK_NO = 235;
+/* ===== 跨页打卡共享：点亮第X次 → 排班表/首页显示 😊 ===== */
+const DONE_KEY = 'rocket_book_done_v1';
+function doneRead(){ try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch(e) { return {}; } }
+function doneWrite(m){ try { localStorage.setItem(DONE_KEY, JSON.stringify(m)); } catch(e) {} }
+function doneSet(n,t,v){ const m=doneRead(); if(!m[n]) m[n]={}; if(v) m[n][t]=true; else delete m[n][t]; doneWrite(m); }
+function doneClearBook(n){ const m=doneRead(); delete m[n]; doneWrite(m); }
+function syncDoneFromState(){ const m=doneRead(); if(!m[BOOK_NO]) m[BOOK_NO]={}; [1,2,3,4].forEach(function(t){ if(state.days[t]) m[BOOK_NO][t]=true; }); doneWrite(m); }
+
 let state=JSON.parse(localStorage.getItem(LS)||"{}");
 state.steps=state.steps||{};state.days=state.days||{};
 /* v4 迁移：打卡节点由 1/3/7/14 天改为 1/4/11 天，保留已点亮的记录 */
@@ -721,6 +730,7 @@ function migrateDays(){
  delete state.days[14];
 }
 migrateDays();
+syncDoneFromState();
 state.record=state.record||{times:0,retell:0};state.wrongs=state.wrongs||{};state.mastery=state.mastery||{};
 state.quizzes=state.quizzes||[];
 /* 旧存档步骤编号迁移：原 step2=合书复述(现6)、step3=用词造句(现4) */
@@ -1442,7 +1452,7 @@ document.querySelectorAll('.stepper-btn').forEach(b=>b.onclick=()=>{
 renderRecord();
 document.querySelectorAll('.day-chip').forEach(c=>{
  c.classList.toggle('on',!!state.days[c.dataset.day]);
- c.onclick=()=>{const d=c.dataset.day;state.days[d]=!state.days[d];c.classList.toggle('on',!!state.days[d]);save();};
+ c.onclick=()=>{const d=c.dataset.day;state.days[d]=!state.days[d];c.classList.toggle('on',!!state.days[d]);doneSet(BOOK_NO,d,!!state.days[d]);save();};
 });
 
 /* ===== 待复习清单 ===== */
@@ -1502,6 +1512,7 @@ renderWrongs();
 document.getElementById('resetAll').onclick=async()=>{
  if(!confirm('确定清除本书所有复习记录吗？本机和文件里本课的这一行都会删除。'))return;
  localStorage.removeItem(LS);
+ doneClearBook(BOOK_NO);
  if(fileHandle){try{await removeLessonRow(fileHandle);}catch(e){}}
  location.reload();
 };
@@ -1590,6 +1601,7 @@ function mergeRowIntoState(row){
  state.record=state.record||{times:0,retell:0};state.wrongs=state.wrongs||{};state.mastery=state.mastery||{};
  state.quizzes=state.quizzes||[];state.wordMemo=state.wordMemo||{};state.phMemo=state.phMemo||{};state.pzMemo=state.pzMemo||{};state.gxMemo=state.gxMemo||{};state.fillAnswers=state.fillAnswers||{};
  migrateDays();
+ syncDoneFromState();
  localStorage.setItem(LS,JSON.stringify(state));
  if(row && row.rate!=null){try{localStorage.setItem(LS+'_rate',row.rate);}catch(e){}}
 }
