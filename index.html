@@ -256,7 +256,7 @@ body{
       <div class="panel-head">
         <h2>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2zm0 2.3 6.8 3.7L12 11.7 5.2 8 12 4.3zM4.8 9.4l6.2 3.4v6.6l-6.2-3.4V9.4zm8.4 10V12.8l6.2-3.4v6.6l-6.2 3.4z"/></svg>
-          今天该读哪一本
+          <span id="todayTitle">今天该读哪一本</span>
         </h2>
         <span class="sub" id="todaySub"></span>
       </div>
@@ -460,7 +460,7 @@ body{
     var el = ev.target.closest('.day[data-date]');
     if(!el) return;
     selKey = el.getAttribute('data-date');
-    renderCal();
+    renderCal(); renderToday();
   });
   document.getElementById('prevM').addEventListener('click',function(){ view.setMonth(view.getMonth()-1); renderCal(); });
   document.getElementById('nextM').addEventListener('click',function(){ view.setMonth(view.getMonth()+1); renderCal(); });
@@ -481,13 +481,15 @@ body{
       (href ? '</a>' : '</div>');
   }
   function renderToday(){
-    var tk = iso(new Date()), k = date2day[tk];
+    /* 跟随日历选中的日期；未选中时用今天 */
+    var tk = selKey || iso(new Date()), nowKey = iso(new Date()), k = date2day[tk];
     var box = document.getElementById('todayGrid');
+    document.getElementById('todayTitle').textContent = (tk === nowKey) ? '今天该读哪一本' : '这天该读哪一本';
     document.getElementById('todayDate').textContent =
-      tk.replace(/-/g,'/')+' · '+(k ? '第 '+k+' 个学习日' : '今天不排班');
+      tk.replace(/-/g,'/')+' · '+(k ? '第 '+k+' 个学习日' : '这天不排班');
     if(!k){
       document.getElementById('todaySub').textContent = '';
-      box.innerHTML = '<div class="today-none">今天看看别的吧！</div>';
+      box.innerHTML = '<div class="today-none">'+(tk === nowKey ? '今天看看别的吧！' : '这天没有安排，看看别的吧！')+'</div>';
       if(typeof updToday === 'function') updToday();
       return;
     }
@@ -706,7 +708,7 @@ body{
   var updToday = setupCarousel('todayGrid','todayPrev','todayNext');
   renderToday();
 
-  /* 同步排班：重新读取排班表写入的 localStorage，刷新日历与今日书单 */
+  /* 同步排班：重新读取排班表写入的 localStorage，刷新日历与所选日期书单 */
   document.getElementById('syncSched').addEventListener('click', function(){
     var btn = this;
     btn.classList.add('busy'); btn.textContent = '↻ 读取中…';
@@ -714,9 +716,17 @@ body{
       readSchedule();
       todayKey = iso(new Date());
       var keys = Object.keys(date2day).sort();
-      selKey = (todayKey in date2day) ? todayKey : (keys[0] || '');
-      var n = new Date();
-      view = new Date(n.getFullYear(), n.getMonth(), 1);
+      /* 同步排班后仍停留在原来选中的日期；该日期失效时才回退到今天/首个排班日 */
+      var focusKey = (selKey in date2day) ? selKey :
+        ((todayKey in date2day) ? todayKey : (keys[0] || ''));
+      selKey = focusKey;
+      if(focusKey){
+        var fp = focusKey.split('-').map(Number);
+        view = new Date(fp[0], fp[1]-1, 1);
+      }else{
+        var n = new Date();
+        view = new Date(n.getFullYear(), n.getMonth(), 1);
+      }
       renderCal(); renderToday();
       btn.classList.remove('busy'); btn.textContent = '✅ 已同步';
       setTimeout(function(){ btn.textContent = '↻ 同步排班'; }, 1600);
