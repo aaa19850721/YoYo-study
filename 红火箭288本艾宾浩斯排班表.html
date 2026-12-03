@@ -51,7 +51,7 @@ body{
 .field button.ghost:hover{background:#f3edff}
 .rule{padding:0 18px 16px;font-size:13px;color:#5f5974;line-height:1.9}
 .rule .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:800;color:#fff;margin:0 2px}
-.p1{background:var(--purple)}.p2{background:var(--blue)}.p3{background:var(--orange)}
+.p1{background:var(--purple)}.p2{background:var(--blue)}.p3{background:var(--orange)}.p4{background:#2f9e6f}
 .rule .tip{display:block;margin-top:8px;padding:8px 11px;background:#fff8e8;border:1px solid #ffe3a8;border-radius:10px;color:#8a5a00}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:0 18px 18px}
@@ -151,7 +151,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
       <span class="pill p1">第 1 个学习日</span>新学（第一次）→
       <span class="pill p2">第 2 个学习日</span>紧接着复习（第二次）→
       <span class="pill p3">第 4～6 个学习日</span>之间挑一天复习（第三次）。<br>
-      <b>每周节奏：</b>周一、二、三、五各学 1 本新书；周四复习 3 本（周三新书的第二次 + 本周一新书与上周五金书的第三次）；周日复习 3 本（周五新书的第二次 + 本周二、三新书的第三次）。周一、周五再各补 1 本旧书的<b>第四次复习</b>（周一学的书在下周一、周三学的书在下周五），让每天都有新学 + 复习。<br>
+      <b>每周节奏：</b>周一、二、三、五各学 1 本新书；周四复习 3 本（周三新书的第二次 + 本周一新书与上周五金书的第三次）；周日复习 3 本（周五新书的第二次 + 本周二、三新书的第三次）。周一、周五再各补一组旧书的<b>第四次复习</b>（如 <span class="pill p4">#001/#002</span> 表示两本里任选一本复习），让每天都有新学 + 复习。<br>
       <b>休息日：</b>周六、法定节假日（已内置 2027 年安排）自动跳过，不占用学习日。
       <span class="tip"><b>「+ / −」怎么用：</b>某个学习日呦呦没空，点该行最前面的「+」——这一天及之后的所有排班都顺延一个学习日（周末和节假日自动跳过）；点「−」则相反。只影响当天及以后，可多次点击、相互抵消。记录保存在本机，刷新不丢；误点可用「撤销一次操作」或「清除全部调整」恢复。</span>
     </div>
@@ -165,8 +165,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
         <button type="button" id="btnSaveStart">💾 保存起始日</button>
       </div>
       <div class="field">
-        <label for="dayInput">查某个学习日（1～436）</label>
-        <input type="number" id="dayInput" min="1" max="436" placeholder="例如 6" style="width:110px">
+        <label for="dayInput">查某个学习日（1～437）</label>
+        <input type="number" id="dayInput" min="1" max="437" placeholder="例如 6" style="width:110px">
       </div>
       <div class="field"><button id="btnDay">查看这天</button></div>
       <div class="field"><button id="btnAll" class="ghost">显示全部</button></div>
@@ -182,8 +182,8 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
     <div class="err" id="err"></div>
     <div class="stats">
       <div class="stat"><div class="v">288</div><div class="k">绘本总本数</div></div>
-      <div class="stat"><div class="v">1007</div><div class="k">总学习次数（3 次 + 补充第 4 次）</div></div>
-      <div class="stat"><div class="v" id="dayStat">436</div><div class="k">学习日总数（72 周 + 收尾）</div></div>
+      <div class="stat"><div class="v">1152</div><div class="k">总学习次数（288 本 × 4 次）</div></div>
+      <div class="stat"><div class="v" id="dayStat">437</div><div class="k">学习日总数（72 周 + 收尾）</div></div>
       <div class="stat"><div class="v" id="endStat">—</div><div class="k">预计完成日期</div></div>
       <div class="stat"><div class="v" id="skipStat">0</div><div class="k">净调整天数（+1 / −1）</div></div>
     </div>
@@ -193,7 +193,7 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
   <div class="card">
     <div class="card-h">
       <h2>每日排班明细</h2>
-      <span class="sub" id="tableSub">共 436 个学习日 · 周六与节假日不排课</span>
+      <span class="sub" id="tableSub">共 437 个学习日 · 周六与节假日不排课</span>
     </div>
     <div class="tablewrap">
       <table>
@@ -212,14 +212,14 @@ tbody tr:nth-child(even):hover{background:#fbf8ff}
         <tbody id="tbody"></tbody>
       </table>
     </div>
-    <div class="foot">编号 #001～#288 对应全量 288 本绘本。「—」表示当天没有该轮次任务。第四次为补充复习（仅周一、周三新学的书有），用来让周一、周五也有复习任务。周六和法定节假日不排课。「+ / −」调整记录保存在本机浏览器 localStorage，换设备不会同步。</div>
+    <div class="foot">编号 #001～#288 对应全量 288 本绘本，每本学 4 次。「—」表示当天没有该轮次任务。第四次为补充复习，同一格里的 <b>#001/#002</b> 表示两本里任选一本复习即可。周六和法定节假日不排课。「+ / −」调整记录保存在本机浏览器 localStorage，换设备不会同步。</div>
   </div>
 
 </div>
 
 <script>
 const TOTAL_BOOKS = 288;
-const TOTAL_DAYS  = 436;   // 72 周 × 6 个学习日 + 收尾 4 天
+const TOTAL_DAYS  = 437;   // 72 周 × 6 个学习日 + 收尾 5 天（末两本第四次在第 437 天）
 const EXTRA_DAYS  = 1200;
 const STORE_KEY   = 'rocket_weekday_schedule_v2';
 const $ = id => document.getElementById(id);
@@ -271,13 +271,14 @@ function dateStr(k){
   const d = dateOf(k);
   return d ? fmt(d) : '—';
 }
-/* 单本书的学习日（学习日序号，1-based）：周一/周三新学的书多一次第四轮补充复习 */
+/* 单本书的学习日（学习日序号，1-based）：每本都有第四轮补充复习，同一天两本二选一 */
 function bookTrace(n){
   const w = Math.floor((n-1)/4), r = (n-1)%4;
   const d1 = [6*w+1, 6*w+2, 6*w+3, 6*w+5][r];
   const d2 = d1 + 1;
   const d3 = [6*w+4, 6*w+6, 6*w+6, 6*w+10][r];
-  const d4 = (r === 0) ? 6*(w+1)+1 : (r === 2) ? 6*(w+1)+5 : null;
+  /* 周一/周二新书 → 下周一；周三/周五新书 → 下周五（与另一本配对，二选一） */
+  const d4 = (r <= 1) ? 6*(w+1)+1 : 6*(w+1)+5;
   return [d1, d2, d3, d4];
 }
 /* 某天的任务：first=新书编号或null；second/third/fourth=书编号数组 */
@@ -293,13 +294,18 @@ function tasks(d){
   if(pos === 3) second.push(4*w+2);
   if(pos === 4){ second.push(4*w+3); third.push(4*w+1, 4*(w-1)+4); }
   if(pos === 6){ second.push(4*w+4); third.push(4*w+2, 4*w+3); }
-  if(pos === 1 && w >= 1) fourth.push(4*w-3);
-  if(pos === 5 && w >= 1) fourth.push(4*w-1);
+  /* 第四次：下周一从「上周一/周二新书」里选一本，下周五从「上周三/周五新书」里选一本（二选一） */
+  if(pos === 1 && w >= 1) fourth.push(4*w-3, 4*w-2);
+  if(pos === 5 && w >= 1) fourth.push(4*w-1, 4*w);
   const ok = x => x >= 1 && x <= TOTAL_BOOKS;
   return { day:d, first:ok(first) ? first : null, second:second.filter(ok), third:third.filter(ok), fourth:fourth.filter(ok) };
 }
 function tags(list, cls){
   return list.length ? list.map(n => '<span class="tag '+cls+'">#'+pad(n)+'</span>').join('') : '<span class="dash">—</span>';
+}
+/* 第四次为二选一：同一天的两本合并成一个 #001/#002 标签 */
+function fourthTags(list, cls){
+  return list.length ? '<span class="tag '+cls+'">'+list.map(n => '#'+pad(n)).join('/')+'</span>' : '<span class="dash">—</span>';
 }
 function saveState(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify({start:$('startDate').value, ops:ops})); }catch(e){}
@@ -339,7 +345,7 @@ function renderTable(){
       '<td>' + (t.first ? '<span class="tag t1">#'+pad(t.first)+'</span>' : '<span class="dash">—</span>') + '</td>' +
       '<td>' + tags(t.second,'t2') + '</td>' +
       '<td>' + tags(t.third,'t3') + '</td>' +
-      '<td>' + tags(t.fourth,'t4') + '</td>' +
+      '<td>' + fourthTags(t.fourth,'t4') + '</td>' +
       '<td class="cnt">' + cnt + '</td>' +
     '</tr>');
   }
