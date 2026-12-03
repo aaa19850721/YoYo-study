@@ -90,7 +90,7 @@ body{
 .plan-tag.t1{background:#e9f6ee;color:#27865a}
 .plan-tag.t2{background:#fff2df;color:#b37716}
 .plan-tag.t3{background:#eee9ff;color:#6b4fc4}
-.plan-tag.t4{background:#dff3e9;color:#1f8059}
+.plan-tag.t4{background:#dff3e9;color:#1f8059;min-width:130px}
 .plan-books{line-height:1.7;word-break:break-word;color:#4c4465}
 .pbook-link{color:#4b3a8f;font-weight:700;text-decoration:none;border-bottom:1px dotted #b7a6e8}
 .pbook-link:hover{color:var(--purple)}
@@ -368,7 +368,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   /* ---------- 阅读打卡日历：按艾宾浩斯排班表展示当天书单 ---------- */
   var RR = RR_DATA;
   var BOOKS = RR.books, DIRS = RR.dirs, NUM2PAGE = RR.num2page, NUM2COVER = RR.num2cover, ONLINE = RR.online;
-  var TOTAL_BOOKS = 288, TOTAL_DAYS = 436;
+  var TOTAL_BOOKS = 288, TOTAL_DAYS = 437;
   var STORE_KEY = 'rocket_weekday_schedule_v2';
   /* 2027 年法定节假日（国务院办公厅 2026-11-05 通知），周六与这些日子不排课 */
   var HOLIDAYS = ['2027-01-01','2027-01-02','2027-01-03',
@@ -421,7 +421,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   }
   readSchedule();
 
-  /* 与排班表一致：周一二三五学新书；周四/周日各复习 3 本；周一/周五补 1 本第四次复习 */
+  /* 与排班表一致：周一二三五学新书；周四/周日各复习 3 本；周一/周五补 2 本第四次（二选一） */
   function tasksOf(d){
     var w = Math.floor((d-1)/6), pos = (d-1)%6 + 1;
     var f = null;
@@ -432,8 +432,9 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     if(pos === 3) second.push(4*w+2);
     if(pos === 4){ second.push(4*w+3); third.push(4*w+1, 4*(w-1)+4); }
     if(pos === 6){ second.push(4*w+4); third.push(4*w+2, 4*w+3); }
-    if(pos === 1 && w >= 1) fourth.push(4*w-3);
-    if(pos === 5 && w >= 1) fourth.push(4*w-1);
+    /* 第四次：下周一「上周一/周二」二选一，下周五「上周三/周五」二选一，两本都显示供选择 */
+    if(pos === 1 && w >= 1) fourth.push(4*w-3, 4*w-2);
+    if(pos === 5 && w >= 1) fourth.push(4*w-1, 4*w);
     var ok = function(x){ return x >= 1 && x <= TOTAL_BOOKS; };
     return { first: ok(f) ? f : null, second: second.filter(ok), third: third.filter(ok), fourth: fourth.filter(ok) };
   }
@@ -447,7 +448,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   function renderPlan(ds){
     var box = document.getElementById('dayPlan'), k = date2day[ds];
     if(!k){
-      box.innerHTML = '<div class="plan-empty">'+esc(ds)+' 没有排班<br><span>周六与法定节假日不排课，或已超出 436 个学习日</span></div>';
+      box.innerHTML = '<div class="plan-empty">'+esc(ds)+' 没有排班<br><span>周六与法定节假日不排课，或已超出 437 个学习日</span></div>';
       return;
     }
     var t = tasksOf(k), rows = [];
@@ -458,7 +459,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
       (t.second.length ? t.second.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
     rows.push('<div class="plan-row"><span class="plan-tag t3">第三次</span><span class="plan-books">'+
       (t.third.length ? t.third.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
-    rows.push('<div class="plan-row"><span class="plan-tag t4">第四次</span><span class="plan-books">'+
+    rows.push('<div class="plan-row"><span class="plan-tag t4">第四次·二选一</span><span class="plan-books">'+
       (t.fourth.length ? t.fourth.map(bookHtml).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
     box.innerHTML = rows.join('');
   }
@@ -527,7 +528,8 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     t.second.forEach(function(n){ list.push([n,'第二次','t2']); });
     t.third.forEach(function(n){ list.push([n,'第三次','t3']); });
     t.fourth.forEach(function(n){ list.push([n,'第四次','t4']); });
-    document.getElementById('todaySub').textContent = '共 '+list.length+' 本';
+    document.getElementById('todaySub').textContent =
+      '共 '+list.length+' 本'+(t.fourth.length ? ' · 第四次两本任选其一' : '');
     box.innerHTML = list.map(function(x){ return todayCardHtml(x[0],x[1],x[2]); }).join('');
     if(typeof updToday === 'function') updToday();
   }
@@ -772,7 +774,12 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   dirSel.value = defaultDir;
   function renderBooks(){
     var dir = dirSel.value || '';
-    var fs = (DIRS[dir]||[]).slice().sort().reverse();  /* 文件名从大到小 */
+    /* 文件名从小到大（前导编号按数值比较，避免 "9" 排到 "234" 之后） */
+    var fs = (DIRS[dir]||[]).slice().sort(function(a,b){
+      var na = parseInt((a.match(/^(\d+)/)||[])[1],10), nb = parseInt((b.match(/^(\d+)/)||[])[1],10);
+      if(!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
     document.getElementById('bookCount').textContent = '共 '+fs.length+' 个页面';
     if(!fs.length){
       bookGrid.innerHTML = '<div class="emptybook">这个目录还没有复习页面<br><span>可先用「英语知识」里的学习手册</span></div>';
