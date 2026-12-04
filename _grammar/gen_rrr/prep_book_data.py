@@ -73,7 +73,14 @@ for r in rows:
     all_sents = []
     for b in blocks:
         for i, en in enumerate(b["en"]):
-            cn = b["cn"][i] if i < len(b["cn"]) else (ipa_cn(en.split()[0])[1] if en.split() else "")
+            # 译文可能把多个英文句合并成一句，导致中文句数少于英文句数；
+            # 越界时用本行最后一句中文兜底，保证每个英文句都有对照中文。
+            if i < len(b["cn"]):
+                cn = b["cn"][i]
+            elif b["cn"]:
+                cn = b["cn"][-1]
+            else:
+                cn = ipa_cn(en.split()[0])[1] if en.split() else ""
             all_sents.append({"en": en, "cn": cn})
 
     keys = [fix(w.strip()) for w in str(r[2] or "").split(",") if w.strip()]
