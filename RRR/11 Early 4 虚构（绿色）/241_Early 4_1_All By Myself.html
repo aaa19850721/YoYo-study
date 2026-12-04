@@ -837,7 +837,7 @@ function segTexts(){
  return ["Dad said to Tom, \"Let me help you sail your boat in the lake. \"'No, I want to sail it here all by myself,\" said Tom.","\"Could I help you build your hut in the tree?\" asked Dad \"Please let me build it here all by myself,\" said Tom.","\"Do you want me to help you to feed your pet rabbit today?\" said Dad. \"Not today\" said Tom. \"He just likes me to feed him all by myself.\"","\"Would you like some help to hit your red ball?\" asked Dad. \"No, I can do good hits like this one all by myself,' Tom said.","Dad said, \"I could help you catch a fish with your rod today. \"Please let me catch a big one all by myself,\" said Tom.","\"Would you like me to help you when you ride your bike?\" Dad asked. \"No, I don't want help.","I can ride it fast all by myself,\" said Tom.","\"I would like to help you fly your kite,\" said Dad. \"Look!","I can make it fly up high all by myself,\" said Tom.","\"Could you help me please, Dad?\" shouted Tom. \"I do want some help.","Help!\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

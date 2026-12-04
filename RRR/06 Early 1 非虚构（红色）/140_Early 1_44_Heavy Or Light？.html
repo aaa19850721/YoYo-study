@@ -647,7 +647,7 @@ const CORE=[{"w":"a","ipa":"/ə/","cn":"一个（不定冠词）","use":"A plane
 const KEY=[{"w":"heavy","ipa":"/ˈhevi/","cn":"重的","e":"","use":""},{"w":"light","ipa":"/laɪt/","cn":"轻的；明亮的","e":"","use":""},{"w":"plane","ipa":"/pleɪn/","cn":"飞机","e":"","use":""},{"w":"kite","ipa":"/kaɪt/","cn":"风筝","e":"","use":""},{"w":"rock","ipa":"/rɒk/","cn":"岩石；石头","e":"","use":""},{"w":"feather","ipa":"/ˈfeðə/","cn":"羽毛","e":"","use":""},{"w":"elephant","ipa":"/ˈelɪfənt/","cn":"大象","e":"","use":""},{"w":"mouse","ipa":"/maʊs/","cn":"老鼠","e":"","use":""}];
 const ANIMALS=[{"w":"plane","ipa":"/pleɪn/","cn":"飞机","e":"","cs":"飞机"},{"w":"kite","ipa":"/kaɪt/","cn":"风筝","e":"","cs":"风筝"},{"w":"rock","ipa":"/rɒk/","cn":"岩石；石头","e":"","cs":"岩石；石头"},{"w":"feather","ipa":"/ˈfeðə/","cn":"羽毛","e":"","cs":"羽毛"},{"w":"elephant","ipa":"/ˈelɪfənt/","cn":"大象","e":"","cs":"大象"},{"w":"mouse","ipa":"/maʊs/","cn":"老鼠","e":"","cs":"老鼠"},{"w":"rocket","ipa":"/ˈrɒkɪt/","cn":"火箭","e":"","cs":"火箭"},{"w":"balloon","ipa":"/bəˈluːn/","cn":"气球","e":"","cs":"气球"},{"w":"whale","ipa":"/weɪl/","cn":"鲸","e":"","cs":"鲸"},{"w":"shell","ipa":"/ʃel/","cn":"贝壳；外壳","e":"","cs":"贝壳；外壳"},{"w":"ship","ipa":"/ʃɪp/","cn":"轮船","e":"","cs":"轮船"},{"w":"canoe","ipa":"/kəˈnuː/","cn":"独木舟","e":"","cs":"独木舟"}];
 const PHRASES=[];
-const SENTS=[{"en":"A plane is heavy, but a kite is light.","cn":"飞机很重，但风筝很轻。","e":""},{"en":"A rock is heavy, but a feather is light.","cn":"石头很重，但羽毛很轻。","e":""},{"en":"An elephant is heavy, but a mouse is light.","cn":"大象很重，但老鼠很轻。","e":""},{"en":"A rocket is heavy, but a balloon is light","cn":"火箭很重，但气球很轻。","e":""},{"en":"A whale is heavy. but a shell is light.","cn":"鲸鱼很重，但贝壳很轻。","e":""},{"en":"A ship is heavy, but a canoe is light.","cn":"轮船很重，但独木舟很轻。","e":""},{"en":"A train is heavy, but smoke is light","cn":"火车很重，但烟很轻。","e":""},{"en":"A tree is heavy, but a leaf is light.","cn":"树很重，但树叶很轻。","e":""}];
+const SENTS=[{"en":"A plane is heavy, but a kite is light.","cn":"飞机很重，但风筝很轻。","e":""},{"en":"A rock is heavy, but a feather is light.","cn":"石头很重，但羽毛很轻。","e":""},{"en":"An elephant is heavy, but a mouse is light.","cn":"大象很重，但老鼠很轻。","e":""},{"en":"A rocket is heavy, but a balloon is light.","cn":"火箭很重，但气球很轻。","e":""},{"en":"A whale is heavy. but a shell is light.","cn":"鲸鱼很重，但贝壳很轻。","e":""},{"en":"A ship is heavy, but a canoe is light.","cn":"轮船很重，但独木舟很轻。","e":""},{"en":"A train is heavy, but smoke is light.","cn":"火车很重，但烟很轻。","e":""},{"en":"A tree is heavy, but a leaf is light.","cn":"树很重，但树叶很轻。","e":""}];
 const PAGE_IMGS=["pages_140/p01.webp","pages_140/p02.webp","pages_140/p03.webp","pages_140/p04.webp","pages_140/p05.webp","pages_140/p06.webp","pages_140/p07.webp","pages_140/p08.webp","pages_140/p09.webp","pages_140/p10.webp","pages_140/p11.webp","pages_140/p12.webp","pages_140/p13.webp","pages_140/p14.webp","pages_140/p15.webp"];
 const FRAMES=[{"sent":"A plane is heavy, but a kite is light.","knock":"A","opts":["A","an","dog"],"cn":"一个（不定冠词）","src":"Key Words"},{"sent":"An elephant is heavy, but a mouse is light.","knock":"An","opts":["An","dog","fast"],"cn":"一个（用于元音音素开头的词前）","src":"Key Words"},{"sent":"A plane is heavy, but a kite is light.","knock":"is","opts":["is","an","dog"],"cn":"我","src":"Key Words"},{"sent":"A plane is heavy, but a kite is light.","knock":"but","opts":["but","an","dog"],"cn":"但是","src":"Key Words"},{"sent":"A plane is heavy, but a kite is light.","knock":"heavy","opts":["heavy","rock","feather"],"cn":"重的","src":"词汇表"},{"sent":"A plane is heavy, but a kite is light.","knock":"light","opts":["light","rock","feather"],"cn":"轻的；明亮的","src":"词汇表"},{"sent":"A plane is heavy, but a kite is light.","knock":"plane","opts":["plane","rock","feather"],"cn":"飞机","src":"词汇表"},{"sent":"A plane is heavy, but a kite is light.","knock":"kite","opts":["kite","rock","feather"],"cn":"风筝","src":"词汇表"},{"sent":"A rock is heavy, but a feather is light.","knock":"rock","opts":["rock","plane","kite"],"cn":"岩石；石头","src":"词汇表"},{"sent":"A rock is heavy, but a feather is light.","knock":"feather","opts":["feather","plane","kite"],"cn":"羽毛","src":"词汇表"},{"sent":"An elephant is heavy, but a mouse is light.","knock":"elephant","opts":["elephant","plane","kite"],"cn":"大象","src":"词汇表"},{"sent":"An elephant is heavy, but a mouse is light.","knock":"mouse","opts":["mouse","plane","kite"],"cn":"老鼠","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["A plane is heavy, but a kite is light.","A rock is heavy, but a feather is light.","An elephant is heavy, but a mouse is light.","A rocket is heavy, but a balloon is light","A whale is heavy. but a shell is light.","A ship is heavy, but a canoe is light.","A train is heavy, but smoke is light","A tree is heavy, but a leaf is light."];
+ return ["A plane is heavy, but a kite is light.","A rock is heavy, but a feather is light.","An elephant is heavy, but a mouse is light.","A rocket is heavy, but a balloon is light.","A whale is heavy. but a shell is light.","A ship is heavy, but a canoe is light.","A train is heavy, but smoke is light.","A tree is heavy, but a leaf is light."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ea /e/","letter":"ea","ipa":"/e/","cat":"字母组合与音标","sub":"","examples":["heavy","feather"],"notes":[],"count":2}];
+const PHONICS=[{"name":"ea /e/","letter":"ea","ipa":"/e/","cat":"音标","sub":"","examples":["heavy","feather"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

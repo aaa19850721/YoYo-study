@@ -837,7 +837,7 @@ function segTexts(){
  return ["Jack made a mailbox for the fireman.","It was a red fire engine with a ladder on the side.","Then Jack made a mailbox for a fisherman.","It was a silver fish with a big mouth and tail.","Jack made a mailbox for the school bus driver.","It was a yellow bus with lots of windows and wheels.","Then Jack made a mailbox for a racing car driver.","It was a green racing car.","Jack made a mailbox for a pilot.","It was a blue helicopter with a big rotor on top.","Then Jack made a mailbox for a farmer.","It was a red tractor with big wheels.","Jack made a mailbox for the zookeeper.","It was a crocodile with a long tail.","Jack makes more and more mailboxes.","He is The Mailbox Man!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

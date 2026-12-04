@@ -837,7 +837,7 @@ function segTexts(){
  return ["I can run as fast as you can.","I can jump as high as you can.","I can yell as loud as you can.","I can hit as far as you can.","I can dig as deep as you can.","I can whisper as quietly as you can.","I can blow as hard as you can.","Pop!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"igh /aɪ/","letter":"igh","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["high","light","night"],"notes":["部分为常见词"],"count":3},{"name":"bl /bl/","letter":"bl","ipa":"/bl/","cat":"字母组合与音标","sub":"","examples":["blow","blue","black"],"notes":["部分为常见词"],"count":3},{"name":"qu /kw/","letter":"qu","ipa":"/kw/","cat":"字母组合与音标","sub":"","examples":["quietly","queen","quick"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"igh /aɪ/","letter":"igh","ipa":"/aɪ/","cat":"音标","sub":"","examples":["high","light","night"],"notes":["部分为常见词"],"count":3},{"name":"bl /bl/","letter":"bl","ipa":"/bl/","cat":"音标","sub":"","examples":["blow","blue","black"],"notes":["部分为常见词"],"count":3},{"name":"qu /kw/","letter":"qu","ipa":"/kw/","cat":"音标","sub":"","examples":["quietly","queen","quick"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"as high as","cn":"和……一样高","full":"I can jump as high as you can.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

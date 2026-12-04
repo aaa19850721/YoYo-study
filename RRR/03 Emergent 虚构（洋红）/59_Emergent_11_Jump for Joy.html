@@ -647,9 +647,9 @@ const CORE=[{"w":"can","ipa":"/kæn/","cn":"能；会；可以","use":"kangaroo 
 const KEY=[{"w":"jump","ipa":"/dʒʌmp/","cn":"跳；跳跃","e":"","use":""},{"w":"kangaroo","ipa":"/ˌkæŋɡəˈruː/","cn":"袋鼠","e":"","use":""},{"w":"cat","ipa":"/kæt/","cn":"猫","e":"","use":""},{"w":"seal","ipa":"/siːl/","cn":"海豹","e":"","use":""},{"w":"lion","ipa":"/ˈlaɪən/","cn":"狮子","e":"","use":""},{"w":"whale","ipa":"/weɪl/","cn":"鲸","e":"","use":""},{"w":"horse","ipa":"/hɔːs/","cn":"马","e":"","use":""},{"w":"dog","ipa":"/dɒɡ/","cn":"狗","e":"","use":""}];
 const ANIMALS=[{"w":"kangaroo","ipa":"/ˌkæŋɡəˈruː/","cn":"袋鼠","e":"","cs":"袋鼠"},{"w":"cat","ipa":"/kæt/","cn":"猫","e":"","cs":"猫"},{"w":"seal","ipa":"/siːl/","cn":"海豹","e":"","cs":"海豹"},{"w":"lion","ipa":"/ˈlaɪən/","cn":"狮子","e":"","cs":"狮子"},{"w":"whale","ipa":"/weɪl/","cn":"鲸","e":"","cs":"鲸"},{"w":"horse","ipa":"/hɔːs/","cn":"马","e":"","cs":"马"},{"w":"dog","ipa":"/dɒɡ/","cn":"狗","e":"","cs":"狗"},{"w":"joy","ipa":"/dʒɔɪ/","cn":"欢乐；高兴","e":"","cs":"欢乐；高兴"}];
 const PHRASES=[];
-const SENTS=[{"en":"A kangaroo can jump.","cn":"袋鼠会跳。","e":""},{"en":"A cat can jump.","cn":"猫会跳。","e":""},{"en":"A seal can jump.","cn":"海豹会跳。","e":""},{"en":"A lion can jump","cn":"狮子可以跳跃","e":""},{"en":"A whale can jump","cn":"鲸鱼会跳跃","e":""},{"en":"A horse can jump.","cn":"马会跳。","e":""},{"en":"A dog can jump","cn":"狗会跳","e":""},{"en":"I can jump, too.","cn":"我也会跳。","e":""}];
+const SENTS=[{"en":"A kangaroo can jump.","cn":"袋鼠会跳。","e":""},{"en":"A cat can jump.","cn":"猫会跳。","e":""},{"en":"A seal can jump.","cn":"海豹会跳。","e":""},{"en":"A lion can jump.","cn":"狮子可以跳跃","e":""},{"en":"A whale can jump.","cn":"鲸鱼会跳跃","e":""},{"en":"A horse can jump.","cn":"马会跳。","e":""},{"en":"A dog can jump.","cn":"狗会跳","e":""},{"en":"I can jump, too.","cn":"我也会跳。","e":""}];
 const PAGE_IMGS=["pages_59/p01.webp","pages_59/p02.webp","pages_59/p03.webp","pages_59/p04.webp","pages_59/p05.webp","pages_59/p06.webp","pages_59/p07.webp","pages_59/p08.webp","pages_59/p09.webp","pages_59/p10.webp","pages_59/p11.webp","pages_59/p12.webp","pages_59/p13.webp","pages_59/p14.webp","pages_59/p15.webp"];
-const FRAMES=[{"sent":"A kangaroo can jump.","knock":"can","opts":["can","too","cat"],"cn":"能；会；可以","src":"Key Words"},{"sent":"A kangaroo can jump.","knock":"jump","opts":["jump","too","cat"],"cn":"跳；跳跃","src":"Key Words"},{"sent":"I can jump, too.","knock":"too","opts":["too","cat","seal"],"cn":"也；太","src":"Key Words"},{"sent":"A kangaroo can jump.","knock":"kangaroo","opts":["kangaroo","seal","lion"],"cn":"袋鼠","src":"词汇表"},{"sent":"A cat can jump.","knock":"cat","opts":["cat","seal","lion"],"cn":"猫","src":"词汇表"},{"sent":"A seal can jump.","knock":"seal","opts":["seal","kangaroo","cat"],"cn":"海豹","src":"词汇表"},{"sent":"A lion can jump","knock":"lion","opts":["lion","kangaroo","cat"],"cn":"狮子","src":"词汇表"},{"sent":"A whale can jump","knock":"whale","opts":["whale","kangaroo","cat"],"cn":"鲸","src":"词汇表"},{"sent":"A horse can jump.","knock":"horse","opts":["horse","kangaroo","cat"],"cn":"马","src":"词汇表"},{"sent":"A dog can jump","knock":"dog","opts":["dog","cat","seal"],"cn":"狗","src":"词汇表"}];
+const FRAMES=[{"sent":"A kangaroo can jump.","knock":"can","opts":["can","too","cat"],"cn":"能；会；可以","src":"Key Words"},{"sent":"A kangaroo can jump.","knock":"jump","opts":["jump","too","cat"],"cn":"跳；跳跃","src":"Key Words"},{"sent":"I can jump, too.","knock":"too","opts":["too","cat","seal"],"cn":"也；太","src":"Key Words"},{"sent":"A kangaroo can jump.","knock":"kangaroo","opts":["kangaroo","seal","lion"],"cn":"袋鼠","src":"词汇表"},{"sent":"A cat can jump.","knock":"cat","opts":["cat","seal","lion"],"cn":"猫","src":"词汇表"},{"sent":"A seal can jump.","knock":"seal","opts":["seal","kangaroo","cat"],"cn":"海豹","src":"词汇表"},{"sent":"A lion can jump.","knock":"lion","opts":["lion","kangaroo","cat"],"cn":"狮子","src":"词汇表"},{"sent":"A whale can jump.","knock":"whale","opts":["whale","kangaroo","cat"],"cn":"鲸","src":"词汇表"},{"sent":"A horse can jump.","knock":"horse","opts":["horse","kangaroo","cat"],"cn":"马","src":"词汇表"},{"sent":"A dog can jump.","knock":"dog","opts":["dog","cat","seal"],"cn":"狗","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="jump_for_joy_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["A kangaroo can jump.","A cat can jump.","A seal can jump.","A lion can jump","A whale can jump","A horse can jump.","A dog can jump","I can jump, too."];
+ return ["A kangaroo can jump.","A cat can jump.","A seal can jump.","A lion can jump.","A whale can jump.","A horse can jump.","A dog can jump.","I can jump, too."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"i /aɪ/","letter":"i","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["lion","tiger","spider"],"notes":["部分为常见词"],"count":3},{"name":"oy /ɔɪ/","letter":"oy","ipa":"/ɔɪ/","cat":"字母组合与音标","sub":"","examples":["joy","boy","toy"],"notes":["部分为常见词"],"count":3},{"name":"j /dʒ/","letter":"j","ipa":"/dʒ/","cat":"字母组合与音标","sub":"","examples":["jump","jam","juice"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"i /aɪ/","letter":"i","ipa":"/aɪ/","cat":"音标","sub":"","examples":["lion","tiger","spider"],"notes":["部分为常见词"],"count":3},{"name":"oy /ɔɪ/","letter":"oy","ipa":"/ɔɪ/","cat":"音标","sub":"","examples":["joy","boy","toy"],"notes":["部分为常见词"],"count":3},{"name":"j /dʒ/","letter":"j","ipa":"/dʒ/","cat":"音标","sub":"","examples":["jump","jam","juice"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

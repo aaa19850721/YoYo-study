@@ -837,7 +837,7 @@ function segTexts(){
  return ["The animals went to hide from Max Monkey. '1, 2, 3, 4, 5, 6, 7, 8, 9, 10.' \"Here I come to find you, shouted Max Monkey. \"Where are you hiding?\"","\"I will get up in this tree to look for Elephant,\" said Max Monkey. \"I have found you, Elephant,' shouted Max Monkey. \"Your trunk is sticking out.\"","\"Where is Tiger?\" said Max Monkey. \"I will get up on this hill to look for him.' Monkey shouted \"Come out, Tiger.","I can see your tail sticking out.\"","\"Where is Parrot?\" said Max Monkey. \"I will get on this branch to find him.\" Monkey shouted, \"Come out, Parrot.","I can see your feathers sticking out.'","\"I will get on this log to look for Giraffe,' said Max Monkey. \"Come out, Giraffe,' shouted Max Monkey. \"Your neck is sticking out.\"","\"Where is Hippo?\" said Max Monkey. \"I will look in the water.\" \"I have found you, Hippo,\" shouted Max Monkey. \"Your nose is sticking out.\"","Monkey said, \"I will get on this rock to look for Turtle.\" \"I can't find Turtle,' said Max Monkey. \"Where is he hiding?\"","\"I am down here,\" said Turtle. \"I am the winner!\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"词尾 -ing /ɪŋ/","letter":"词尾 -ing","ipa":"/ɪŋ/","cat":"字母组合与音标","sub":"","examples":["hiding","sticking"],"notes":[],"count":2}];
+const PHONICS=[{"name":"词尾 -ing /ɪŋ/","letter":"词尾 -ing","ipa":"/ɪŋ/","cat":"音标","sub":"","examples":["hiding","sticking"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"come to","cn":"来到","full":"The animals went to hide from Max Monkey. '1, 2, 3, 4, 5, 6, 7, 8, 9, 10.' \"Here I come to find you, shouted Max Monkey. \"Where are you hiding?\"","e":"🔗"},{"p":"get up","cn":"起床","full":"\"I will get up in this tree to look for Elephant,\" said Max Monkey. \"I have found you, Elephant,' shouted Max Monkey. \"Your trunk is sticking out.\"","e":"🔗"},{"p":"get on","cn":"上车","full":"\"Where is Parrot?\" said Max Monkey. \"I will get on this branch to find him.\" Monkey shouted, \"Come out, Parrot.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

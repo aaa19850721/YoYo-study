@@ -837,7 +837,7 @@ function segTexts(){
  return ["Underground homes：Some animals make their homes under the ground.","Moles live in holes.","They are safe there from other animals that want to catch them.","Rabbits：Rabbits live in homes that are under the ground.","They dig holes that are called burrows.","They come out to find food.","Baby rabbits keep safe and warm in their burrows.","Birds：Some birds dig burrows, too.","They make nests in tunnels.","Their eggs and chicks are Safe under the ground.","Bears：Bears live in caves in the cold winter when there is snow on the ground.","Motherand cub Their cubs keep warm in caves, and they come out in the spring.","Worms and ants：Worms live in tunnels under the ground.","Ants and other insects make nests there, too.","They dig into the earth.","Hungry birds can't see them down there.","Foxes and wolves：Foxes and wolves make their homes in holes called dens. fox cubs Their little cubs keep out of bad weather underground.","Mice and rats：Rats and mice dig holes underground to live in.","They are safe there from hungry cats and dogs and birds.","Meercats：Underground homes are not too hot or too cold.","Do you know more animals that live underground?"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

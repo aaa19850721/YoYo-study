@@ -647,9 +647,9 @@ const CORE=[{"w":"Cc Pp Rr","ipa":"","cn":"Cc Pp Rr","use":"Cc Pp Rr"}];
 const KEY=[{"w":"P","ipa":"","cn":"painting","e":"","use":"painting"},{"w":"R","ipa":"","cn":"reading","e":"","use":"reading"},{"w":"G","ipa":"","cn":"gardening","e":"","use":"gardening"},{"w":"W","ipa":"","cn":"walking","e":"","use":"walking"},{"w":"P","ipa":"","cn":"playing","e":"","use":"playing"},{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"cooking"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"singing"},{"w":"D","ipa":"","cn":"dancing","e":"","use":"dancing"}];
 const ANIMALS=[{"w":"game","ipa":"/ɡeɪm/","cn":"游戏；比赛","e":"","cs":"游戏；比赛"}];
 const PHRASES=[];
-const SENTS=[{"en":"P is for painting.","cn":"P代表绘画。","e":""},{"en":"R is for reading and r is for riding.","cn":"R 代表阅读，r 代表骑行。","e":""},{"en":"G is for gardening and g is for game.","cn":"G代表园艺，g代表游戏。","e":""},{"en":"W is for walking.","cn":"W 代表步行。","e":""},{"en":"P is for playing","cn":"P 代表玩耍（playing）","e":""},{"en":"C is for cooking","cn":"C 代表烹饪","e":""},{"en":"S is for singing and s is for swimming.","cn":"S代表唱歌（singing），S也代表游泳（swimming）。","e":""},{"en":"D is for dancing.","cn":"D 代表舞蹈。","e":""}];
+const SENTS=[{"en":"P is for painting.","cn":"P代表绘画。","e":""},{"en":"R is for reading and r is for riding.","cn":"R 代表阅读，r 代表骑行。","e":""},{"en":"G is for gardening and g is for game.","cn":"G代表园艺，g代表游戏。","e":""},{"en":"W is for walking.","cn":"W 代表步行。","e":""},{"en":"P is for playing.","cn":"P 代表玩耍","e":""},{"en":"C is for cooking.","cn":"C 代表烹饪","e":""},{"en":"S is for singing and s is for swimming.","cn":"S代表唱歌，S也代表游泳。","e":""},{"en":"D is for dancing.","cn":"D 代表舞蹈。","e":""}];
 const PAGE_IMGS=["pages_47/p01.webp","pages_47/p02.webp","pages_47/p03.webp","pages_47/p04.webp","pages_47/p05.webp","pages_47/p06.webp","pages_47/p07.webp","pages_47/p08.webp","pages_47/p09.webp","pages_47/p10.webp","pages_47/p11.webp","pages_47/p12.webp","pages_47/p13.webp","pages_47/p14.webp","pages_47/p15.webp"];
-const FRAMES=[{"sent":"P is for painting.","knock":"P","opts":["P","R","G"],"cn":"P","src":"词汇表"},{"sent":"R is for reading and r is for riding.","knock":"R","opts":["R","P","G"],"cn":"R","src":"词汇表"},{"sent":"G is for gardening and g is for game.","knock":"G","opts":["G","P","R"],"cn":"G","src":"词汇表"},{"sent":"W is for walking.","knock":"W","opts":["W","P","R"],"cn":"W","src":"词汇表"},{"sent":"C is for cooking","knock":"C","opts":["C","P","R"],"cn":"字母 C/c","src":"词汇表"},{"sent":"S is for singing and s is for swimming.","knock":"S","opts":["S","P","R"],"cn":"字母 S/s","src":"词汇表"},{"sent":"D is for dancing.","knock":"D","opts":["D","P","R"],"cn":"D","src":"词汇表"}];
+const FRAMES=[{"sent":"P is for painting.","knock":"P","opts":["P","R","G"],"cn":"P","src":"词汇表"},{"sent":"R is for reading and r is for riding.","knock":"R","opts":["R","P","G"],"cn":"R","src":"词汇表"},{"sent":"G is for gardening and g is for game.","knock":"G","opts":["G","P","R"],"cn":"G","src":"词汇表"},{"sent":"W is for walking.","knock":"W","opts":["W","P","R"],"cn":"W","src":"词汇表"},{"sent":"C is for cooking.","knock":"C","opts":["C","P","R"],"cn":"字母 C/c","src":"词汇表"},{"sent":"S is for singing and s is for swimming.","knock":"S","opts":["S","P","R"],"cn":"字母 S/s","src":"词汇表"},{"sent":"D is for dancing.","knock":"D","opts":["D","P","R"],"cn":"D","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="things_to_do_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["P is for painting.","R is for reading and r is for riding.","G is for gardening and g is for game.","W is for walking.","P is for playing","C is for cooking","S is for singing and s is for swimming.","D is for dancing."];
+ return ["P is for painting.","R is for reading and r is for riding.","G is for gardening and g is for game.","W is for walking.","P is for playing.","C is for cooking.","S is for singing and s is for swimming.","D is for dancing."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

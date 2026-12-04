@@ -837,7 +837,7 @@ function segTexts(){
  return ["Keeping fit：There are lots of things you can do to keep fit.","You need good food to give you energy.","You need exercise to keep your body healthy.","A machine：Your body works just like a big machine.","What do cars and planes need to make them go?","People need healthy food to help them to work and play sport.","Food：Some things are good to eat.","This food will give your body a lot of energy.","Some food is not so good.","You don't get much energy from bad food.","Muscles：Your body has more than six hundred muscles!","They make your body move.","Your muscles will all grow bigger and stronger when you exercise them.","Running and jumping：People have to run and jump in some games.","What muscles do you think they use most?","Swimming：Some people like to swim to keep fit.","What muscles do you think they use most?","Fun：There are lots of other ways to keep fit.","You could take a dog for a walk or a run.","You could make a kite fly.","You can keep fit and have good fun, too!","Sleep：A healthy body needs rest.","How much sleep do you think you need?"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"-ing /ɪŋ/","letter":"-ing","ipa":"/ɪŋ/","cat":"字母组合与音标","sub":"","examples":["running","swimming"],"notes":[],"count":2}];
+const PHONICS=[{"name":"-ing /ɪŋ/","letter":"-ing","ipa":"/ɪŋ/","cat":"音标","sub":"","examples":["running","swimming"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"be good to","cn":"对……好","full":"","e":"🔗"},{"p":"how much","cn":"多少","full":"How much sleep do you think you need?","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

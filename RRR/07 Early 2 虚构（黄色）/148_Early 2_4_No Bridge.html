@@ -837,7 +837,7 @@ function segTexts(){
  return ["Can the kangaroo cross over the river? \"yes, I will hop over, said the kangaroo.","Can the turtle cross over the river? \"Yes, I will swim over, said the turtle.","Can the duck \" cross over the river? \"yes, I will fly over,' said the duck.","Can the horse cross over the river? \"Yes, I will jump over, said the horse.","Can the monkey cross over the river? \"Yes, I will swing over, said the monkey.","Can the crocodile cross over the river? \"Yes, I will float over said the crocodile.","Can the tiger cross over the river? \"Yes, I will walk over on this log,\" said the tiger.","\"No, Tiger, you can't cross over,\" said the crocodile Splash!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

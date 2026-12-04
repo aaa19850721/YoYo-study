@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">6</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">2</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">3</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -837,7 +837,7 @@ function segTexts(){
  return ["What made the tracks in the snow?","Penguins made the tracks in the snow.","What made that track in the sand?","A bird made that track in the sand.","What made that track on the beach?","A crab made that track on the beach.","What made that track in the snow?","A polar bear made that track in the snow.","What made the tracks in the water?","Ducks made the tracks in the water.","What made that track on the beach?","A turtle made that track on the beach.","What made that track in the snow?","A tiger made that track in the snow.","What made that track on the floor?","A puppy made that track on the floor!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"oo /ɔː/","letter":"oo","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["floor"],"notes":["部分为常见词：book","look"],"count":1}];
+const PHONICS=[{"name":"短元音 a","letter":"短元音 a","ipa":"","cat":"短元音","sub":"a","examples":["sand","crab"],"notes":[],"count":2},{"name":"oo /ɔː/","letter":"oo","ipa":"/ɔː/","cat":"音标","sub":"","examples":["floor"],"notes":["部分为常见词：book","look"],"count":1}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

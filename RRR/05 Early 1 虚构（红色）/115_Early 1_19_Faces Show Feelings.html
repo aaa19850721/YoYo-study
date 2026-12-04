@@ -837,7 +837,7 @@ function segTexts(){
  return ["Look at the kitten.","This girl has a happy face.","Look at the clock!","This boy has a sleepy face.","Look at the dress!","This girl has a sad face.","Look at his tooth!","This boy has a surprised face.","Look at the book!","This girl has a frightened face.","Look at the mirror!","This boy has an face.","Look at the flowers!","This girl has a face.","Look at his tongue!","This boy has a funny face!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

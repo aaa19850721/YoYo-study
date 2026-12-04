@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">4</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">0</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">4</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -837,7 +837,7 @@ function segTexts(){
  return ["We like fishing.","We like fishing in the lake.","We like fishing in the boat.","We like fishing in the waves.","We like fishing in the stream.","We like fishing in the river.","We like fishing in the pools.","We like fishing in the sea!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[];
+const PHONICS=[{"name":"词尾 -ing","letter":"词尾 -ing","ipa":"","cat":"词尾变化","sub":"","examples":["fishing"],"notes":[],"count":1}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

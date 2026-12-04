@@ -647,9 +647,9 @@ const CORE=[{"w":"ais","ipa":"","cn":"ais","use":"ais"},{"w":"too","ipa":"/tuː/
 const KEY=[{"w":"fun","ipa":"/fʌn/","cn":"乐趣；有趣的事","e":"","use":""},{"w":"clown","ipa":"/klaʊn/","cn":"小丑","e":"","use":""},{"w":"story","ipa":"/ˈstɔːri/","cn":"故事","e":"","use":""},{"w":"behamor","ipa":"","cn":"behamor","e":"","use":""},{"w":"game","ipa":"/ɡeɪm/","cn":"游戏；比赛","e":"","use":""},{"w":"swing","ipa":"/swɪŋ/","cn":"秋千","e":"","use":""},{"w":"dance","ipa":"/dɑːns/","cn":"跳舞","e":"","use":""},{"w":"rollercoaster","ipa":"/ˈrəʊləkəʊstə/","cn":"过山车","e":"","use":""}];
 const ANIMALS=[{"w":"clown","ipa":"/klaʊn/","cn":"小丑","e":"","cs":"小丑"},{"w":"story","ipa":"/ˈstɔːri/","cn":"故事","e":"","cs":"故事"},{"w":"game","ipa":"/ɡeɪm/","cn":"游戏；比赛","e":"","cs":"游戏；比赛"},{"w":"swing","ipa":"/swɪŋ/","cn":"秋千","e":"","cs":"秋千"},{"w":"dance","ipa":"/dɑːns/","cn":"跳舞","e":"","cs":"跳舞"},{"w":"rollercoaster","ipa":"/ˈrəʊləkəʊstə/","cn":"过山车","e":"","cs":"过山车"},{"w":"bike","ipa":"/baɪk/","cn":"自行车","e":"","cs":"自行车"},{"w":"ride","ipa":"/raɪd/","cn":"骑；乘","e":"","cs":"骑；乘"},{"w":"party","ipa":"/ˈpɑːti/","cn":"聚会；派对","e":"","cs":"聚会；派对"}];
 const PHRASES=[];
-const SENTS=[{"en":"A clown is fun.","cn":"小丑很有趣。","e":""},{"en":"A story is fun.","cn":"故事很有趣。","e":""},{"en":"A game is fun.","cn":"游戏很有趣。","e":""},{"en":"A swing is fun.","cn":"荡秋千很有趣。","e":""},{"en":"A dance is fun.","cn":"跳舞很有趣。","e":""},{"en":"A rollercoaster is fun.","cn":"坐过山车很有趣。","e":""},{"en":"A bike ride is fun","cn":"骑自行车很有趣","e":""},{"en":"A party is fun, too!","cn":"派对也很有趣！","e":""}];
+const SENTS=[{"en":"A clown is fun.","cn":"小丑很有趣。","e":""},{"en":"A story is fun.","cn":"故事很有趣。","e":""},{"en":"A game is fun.","cn":"游戏很有趣。","e":""},{"en":"A swing is fun.","cn":"荡秋千很有趣。","e":""},{"en":"A dance is fun.","cn":"跳舞很有趣。","e":""},{"en":"A rollercoaster is fun.","cn":"坐过山车很有趣。","e":""},{"en":"A bike ride is fun.","cn":"骑自行车很有趣","e":""},{"en":"A party is fun, too!","cn":"派对也很有趣！","e":""}];
 const PAGE_IMGS=["pages_78/p01.webp","pages_78/p02.webp","pages_78/p03.webp","pages_78/p04.webp","pages_78/p05.webp","pages_78/p06.webp","pages_78/p07.webp","pages_78/p08.webp","pages_78/p09.webp","pages_78/p10.webp","pages_78/p11.webp","pages_78/p12.webp","pages_78/p13.webp","pages_78/p14.webp","pages_78/p15.webp"];
-const FRAMES=[{"sent":"A party is fun, too!","knock":"too","opts":["too","ais","clown"],"cn":"也；太","src":"Key Words"},{"sent":"A clown is fun.","knock":"fun","opts":["fun","story","behamor"],"cn":"乐趣；有趣的事","src":"词汇表"},{"sent":"A clown is fun.","knock":"clown","opts":["clown","story","behamor"],"cn":"小丑","src":"词汇表"},{"sent":"A story is fun.","knock":"story","opts":["story","clown","behamor"],"cn":"故事","src":"词汇表"},{"sent":"A game is fun.","knock":"game","opts":["game","clown","story"],"cn":"游戏；比赛","src":"词汇表"},{"sent":"A swing is fun.","knock":"swing","opts":["swing","clown","story"],"cn":"秋千","src":"词汇表"},{"sent":"A dance is fun.","knock":"dance","opts":["dance","clown","story"],"cn":"跳舞","src":"词汇表"},{"sent":"A bike ride is fun","knock":"ride","opts":["ride","clown","story"],"cn":"骑；乘","src":"本课新单词"},{"sent":"A party is fun, too!","knock":"party","opts":["party","clown","story"],"cn":"聚会；派对","src":"本课新单词"}];
+const FRAMES=[{"sent":"A party is fun, too!","knock":"too","opts":["too","ais","clown"],"cn":"也；太","src":"Key Words"},{"sent":"A clown is fun.","knock":"fun","opts":["fun","story","behamor"],"cn":"乐趣；有趣的事","src":"词汇表"},{"sent":"A clown is fun.","knock":"clown","opts":["clown","story","behamor"],"cn":"小丑","src":"词汇表"},{"sent":"A story is fun.","knock":"story","opts":["story","clown","behamor"],"cn":"故事","src":"词汇表"},{"sent":"A game is fun.","knock":"game","opts":["game","clown","story"],"cn":"游戏；比赛","src":"词汇表"},{"sent":"A swing is fun.","knock":"swing","opts":["swing","clown","story"],"cn":"秋千","src":"词汇表"},{"sent":"A dance is fun.","knock":"dance","opts":["dance","clown","story"],"cn":"跳舞","src":"词汇表"},{"sent":"A bike ride is fun.","knock":"ride","opts":["ride","clown","story"],"cn":"骑；乘","src":"本课新单词"},{"sent":"A party is fun, too!","knock":"party","opts":["party","clown","story"],"cn":"聚会；派对","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="what_is_fun_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["A clown is fun.","A story is fun.","A game is fun.","A swing is fun.","A dance is fun.","A rollercoaster is fun.","A bike ride is fun","A party is fun, too!"];
+ return ["A clown is fun.","A story is fun.","A game is fun.","A swing is fun.","A dance is fun.","A rollercoaster is fun.","A bike ride is fun.","A party is fun, too!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"u /ʌ/","letter":"u","ipa":"/ʌ/","cat":"字母组合与音标","sub":"","examples":["fun","sun","bus"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"u /ʌ/","letter":"u","ipa":"/ʌ/","cat":"音标","sub":"","examples":["fun","sun","bus"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

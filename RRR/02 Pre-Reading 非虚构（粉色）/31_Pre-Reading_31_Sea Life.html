@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">8</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">3</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">4</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">5</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,7 +647,7 @@ const CORE=[{"w":"Ee Ff Pp Ww","ipa":"","cn":"Ee Ff Pp Ww","use":"Ee Ff Pp Ww"}]
 const KEY=[{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"crab"},{"w":"D","ipa":"","cn":"dolphin","e":"","use":"dolphin"},{"w":"E","ipa":"/iː/","cn":"字母 E/e","e":"","use":"eel"},{"w":"F","ipa":"/ef/","cn":"字母 F/f","e":"","use":"fish"},{"w":"O","ipa":"","cn":"octopus","e":"","use":"octopus"},{"w":"P","ipa":"","cn":"penguin","e":"","use":"penguin"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"seal"},{"w":"W","ipa":"","cn":"whale","e":"","use":"whale"}];
 const ANIMALS=[{"w":"crab","ipa":"/kræb/","cn":"螃蟹","e":"","cs":"螃蟹"},{"w":"dolphin","ipa":"/ˈdɒlfɪn/","cn":"海豚","e":"","cs":"海豚"},{"w":"eel","ipa":"/iːl/","cn":"鳗鱼","e":"","cs":"鳗鱼"},{"w":"fish","ipa":"/fɪʃ/","cn":"鱼","e":"","cs":"鱼"},{"w":"octopus","ipa":"/ˈɒktəpəs/","cn":"章鱼","e":"","cs":"章鱼"},{"w":"penguin","ipa":"/ˈpeŋɡwɪn/","cn":"企鹅","e":"","cs":"企鹅"},{"w":"seal","ipa":"/siːl/","cn":"海豹","e":"","cs":"海豹"},{"w":"whale","ipa":"/weɪl/","cn":"鲸","e":"","cs":"鲸"}];
 const PHRASES=[];
-const SENTS=[{"en":"C is for crab.","cn":"C代表螃蟹（crab）。","e":""},{"en":"D is for dolphin.","cn":"D 代表海豚。","e":""},{"en":"E is for eel.","cn":"E代表鳗鱼（eel）。","e":""},{"en":"F is for fish.","cn":"F代表鱼。","e":""},{"en":"O is for octopus.","cn":"O代表章鱼。","e":""},{"en":"P is for penguin.","cn":"P 代表企鹅。","e":""},{"en":"S is for seal.","cn":"S代表海豹。","e":""},{"en":"W is for whale.","cn":"W代表鲸鱼。","e":""}];
+const SENTS=[{"en":"C is for crab.","cn":"C代表螃蟹。","e":""},{"en":"D is for dolphin.","cn":"D 代表海豚。","e":""},{"en":"E is for eel.","cn":"E代表鳗鱼。","e":""},{"en":"F is for fish.","cn":"F代表鱼。","e":""},{"en":"O is for octopus.","cn":"O代表章鱼。","e":""},{"en":"P is for penguin.","cn":"P 代表企鹅。","e":""},{"en":"S is for seal.","cn":"S代表海豹。","e":""},{"en":"W is for whale.","cn":"W代表鲸鱼。","e":""}];
 const PAGE_IMGS=["pages_31/p01.webp","pages_31/p02.webp","pages_31/p03.webp","pages_31/p04.webp","pages_31/p05.webp","pages_31/p06.webp","pages_31/p07.webp","pages_31/p08.webp","pages_31/p09.webp","pages_31/p10.webp","pages_31/p11.webp","pages_31/p12.webp","pages_31/p13.webp","pages_31/p14.webp","pages_31/p15.webp"];
 const FRAMES=[{"sent":"C is for crab.","knock":"C","opts":["C","D","E"],"cn":"字母 C/c","src":"词汇表"},{"sent":"D is for dolphin.","knock":"D","opts":["D","C","E"],"cn":"D","src":"词汇表"},{"sent":"E is for eel.","knock":"E","opts":["E","C","D"],"cn":"字母 E/e","src":"词汇表"},{"sent":"F is for fish.","knock":"F","opts":["F","C","D"],"cn":"字母 F/f","src":"词汇表"},{"sent":"O is for octopus.","knock":"O","opts":["O","C","D"],"cn":"O","src":"词汇表"},{"sent":"P is for penguin.","knock":"P","opts":["P","C","D"],"cn":"P","src":"词汇表"},{"sent":"S is for seal.","knock":"S","opts":["S","C","D"],"cn":"字母 S/s","src":"词汇表"},{"sent":"W is for whale.","knock":"W","opts":["W","C","D"],"cn":"W","src":"词汇表"},{"sent":"C is for crab.","knock":"crab","opts":["crab","dolphin","eel"],"cn":"螃蟹","src":"本课新单词"},{"sent":"D is for dolphin.","knock":"dolphin","opts":["dolphin","crab","eel"],"cn":"海豚","src":"本课新单词"},{"sent":"E is for eel.","knock":"eel","opts":["eel","crab","dolphin"],"cn":"鳗鱼","src":"本课新单词"},{"sent":"F is for fish.","knock":"fish","opts":["fish","crab","dolphin"],"cn":"鱼","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -837,7 +837,7 @@ function segTexts(){
  return ["C is for crab.","D is for dolphin.","E is for eel.","F is for fish.","O is for octopus.","P is for penguin.","S is for seal.","W is for whale."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"短元音 i /ɪ/","letter":"短元音 i","ipa":"/ɪ/","cat":"字母组合与音标","sub":"","examples":["fish","six","big"],"notes":["部分为常见词"],"count":3},{"name":"ph /f/","letter":"ph","ipa":"/f/","cat":"字母组合与音标","sub":"","examples":["dolphin","phone","photo"],"notes":["部分为常见词"],"count":3},{"name":"ng /ŋ/","letter":"ng","ipa":"/ŋ/","cat":"字母组合与音标","sub":"","examples":["penguin","sing","long"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"短元音 i /ɪ/","letter":"短元音 i","ipa":"/ɪ/","cat":"音标","sub":"","examples":["fish","six","big"],"notes":["部分为常见词"],"count":3},{"name":"ph /f/","letter":"ph","ipa":"/f/","cat":"音标","sub":"","examples":["dolphin","phone","photo"],"notes":["部分为常见词"],"count":3},{"name":"ng /ŋ/","letter":"ng","ipa":"/ŋ/","cat":"音标","sub":"","examples":["penguin","sing","long"],"notes":["部分为常见词"],"count":3},{"name":"cr 辅音连缀","letter":"cr 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["crab","cry","cream"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

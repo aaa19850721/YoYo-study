@@ -837,7 +837,7 @@ function segTexts(){
  return ["The elephants got dirty.","They were not happy. \"We don't like mud\" they said. \"We will get clean like this.\" Squirt, squirt, squirt!","The birds got dirty.","They were not happy. \"We hate mud,\" said the birds. \"We can get clean like this.\" Splash, splash, splash!","The monkeys got dirty They were not happy. \"We don't like mud,\" they said \"We will get clean like this.' Scratch, scratch, scratch!","The cats got dirty.","They were not happy. \"We hate mud,\" said the cats. \"We can get clean like this.' Lick, lick, lick!","The crocodiles got dirty.","They were not happy. \"We don't like mud,\" they said. \"We will get clean like this.\" Swim, swim, swim!","The dogs got dirty.","They were not happy \"We hate mud,\" said the dogs. \"We can get clean like this.","Shake, shake, shake!","The horses got dirty.","They were not happy. \"We don't like mud,\" they said. \"We will get clean like this.' Roll, roll, roll!","The pigs got very dirty. \"We love mud,\" said the pigs. \"We are very happy!\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"scr /skr/","letter":"scr","ipa":"/skr/","cat":"字母组合与音标","sub":"","examples":["scratch","scream"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"scr /skr/","letter":"scr","ipa":"/skr/","cat":"音标","sub":"","examples":["scratch","scream"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

@@ -837,7 +837,7 @@ function segTexts(){
  return ["Look at the motorbike going fast.","Look at the horse going fast.","Look at the fire engine going fast.","Look at the racing car going fast.","Look at the rocket going fast.","Look at the police car going fast.","Look at the shark going fast.","Go, go, go!","Look at the boat going very  fast!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"oo /ʊ/","letter":"oo","ipa":"/ʊ/","cat":"字母组合与音标","sub":"","examples":["look","book","good"],"notes":["部分为常见词"],"count":3},{"name":"c /s/","letter":"c","ipa":"/s/","cat":"字母组合与音标","sub":"","examples":["police","city","ice"],"notes":["部分为常见词"],"count":3},{"name":"-ing /ɪŋ/","letter":"-ing","ipa":"/ɪŋ/","cat":"字母组合与音标","sub":"","examples":["racing","going","singing"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"oo /ʊ/","letter":"oo","ipa":"/ʊ/","cat":"音标","sub":"","examples":["look","book","good"],"notes":["部分为常见词"],"count":3},{"name":"c /s/","letter":"c","ipa":"/s/","cat":"音标","sub":"","examples":["police","city","ice"],"notes":["部分为常见词"],"count":3},{"name":"-ing /ɪŋ/","letter":"-ing","ipa":"/ɪŋ/","cat":"音标","sub":"","examples":["racing","going","singing"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"look at","cn":"看","full":"Look at the motorbike going fast.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

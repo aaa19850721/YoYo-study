@@ -837,7 +837,7 @@ function segTexts(){
  return ["\"See me slide,\" said the snail. \"I can slide, too,\" said the snake. \"See!","I can slide faster than you.'","\"See me climb,\" said the spider. \"I can climb, too, said the cat. \"See!","I can climb higher than you.'","\"See me hop,\" said the rabbit \"I can hop, too,\" said the kangaroo. \"See!","I can hop faster than you.\"","'See me dive,\" said the dolphin \"I can dive, too,\" said the whale. \"See!","I can dive deeper than you.","\"See me fly\" said the butterfly. \"I can fly, too,\" Said the bird. \"See!","I can fly higher than you.'","\"See me swing, Said the girl. \"I can swing, too,\" said the monkey. \"See!","I can swing higher than you.","\"See me jump, said the horse. this log.\" \"I can jump over i \"I can jump, too,\" said the frog. \"I can jump and hop.","Seel!\"","\"I can jump and hop,\" said the frog. \"I can swim and dive, too.","Seel!\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

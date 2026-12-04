@@ -837,7 +837,7 @@ function segTexts(){
  return ["Slow down!","You are going too fast on your bike.","You will fall off!","Slow down!","You are going too fast on your skates.","Don't go so fast!","You are going too fast on your scooter.","You will fall off!","Slow down!","You are going too fast on your skis.","Look out!","Slow down!","You are going too fast on your skateboard.","Slow down!","You will crash!","Look out!","You are going too fast on your trolley.","Slow down!","Don't go so fast!","You are going too fast on your snowboard.","Slow down!","You are going to crash!","Look out!","Crash!","You went too fast!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

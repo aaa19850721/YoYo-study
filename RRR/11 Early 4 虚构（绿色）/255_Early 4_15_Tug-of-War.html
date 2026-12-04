@@ -837,7 +837,7 @@ function segTexts(){
  return ["The wild animals said, \"Look how strong we are!\" The farm animals said, \"We are as strong as you. \"Let's have a tug-of-war!","We will see who is stronger,\" they said.","The animals got a long rope.","They tied a knot in the middle of the rope.","They made two lines on the ground.","Horse and Bull and Pig pulled hard at one end of the rope.","Rabbit and Bear and Deer pulled hard at the other end They were the same.","Cow and Sheep came to pull the rope with the farm animals.","Snake and Lizard pulled the rope with the wild animals.","They were the same.","The farm birds came to help pull on the rope.","Goose and Hen and Duck pulled as hard as they could.","The wild birds came to help pull on the rope.","Hawk and Owl and Eagle all pulled as hard as they could.","The animals all pulled as hard as they could, but they were the same.","Then Mouse ran to help the wild animals pull.","He pulled very hard.","Mouse helped the wild animals to pull the farm animals over the line.","They fell onto the ground. \"You are stronger than we are,\" they said.","The farm animals said, \"Mouse is the strongest animal of all.\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"kn /n/","letter":"kn","ipa":"/n/","cat":"字母组合与音标","sub":"","examples":["knot","know"],"notes":["部分为常见词"],"count":2},{"name":"-ed /d/","letter":"-ed","ipa":"/d/","cat":"字母组合与音标","sub":"","examples":["pulled","tied"],"notes":[],"count":2}];
+const PHONICS=[{"name":"kn /n/","letter":"kn","ipa":"/n/","cat":"音标","sub":"","examples":["knot","know"],"notes":["部分为常见词"],"count":2},{"name":"-ed /d/","letter":"-ed","ipa":"/d/","cat":"音标","sub":"","examples":["pulled","tied"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"in the middle of","cn":"在……中间","full":"They tied a knot in the middle of the rope.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

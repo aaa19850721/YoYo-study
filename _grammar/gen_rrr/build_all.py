@@ -60,13 +60,22 @@ def parse_new_words(cell):
     return out
 
 def parse_phonics(cell):
-    """解析「1、oy /ɔɪ/：pointing、boy、toy（部分为常见词）」为标准 PHONICS 卡片结构。"""
+    """解析拼读列为标准 PHONICS 卡片。兼容两种格式：
+       ① 带音标：1、oy /ɔɪ/：pointing、boy、toy（部分为常见词）
+       ② 无音标：1、词尾 -ing：fishing  /  1、短元音 a：cat、fast（部分为常见词）
+    """
     cards = []
     for line in str(cell or "").split("\n"):
         line = line.strip()
-        m = re.match(r"^\d+[、.]\s*(.+?)\s+(/[^/]+/)\s*[：:]\s*(.+)$", line)
+        # 拆出「序号、规则名 [音标]：例词（备注）」
+        m = re.match(r"^\d+[、.]\s*(.+?)\s*[：:]\s*(.+)$", line)
         if not m: continue
-        letter, ipa, rest = m.group(1).strip(), m.group(2), m.group(3).strip()
+        head, rest = m.group(1).strip(), m.group(2).strip()
+        # 从规则名里剥离音标（若有）
+        ipa_m = re.search(r"(/[^/]+/)\s*$", head)
+        ipa = ipa_m.group(1) if ipa_m else ""
+        letter = head[:ipa_m.start()].strip() if ipa_m else head
+        # 规则名内嵌括号备注（如「词尾 -s（三单）」）保留在 letter 展示，备注另记
         notes = []
         nm = re.search(r"（([^）]*)）\s*$", rest)
         if nm:
@@ -74,8 +83,18 @@ def parse_phonics(cell):
             rest = rest[:nm.start()].strip()
         examples = [w.strip() for w in re.split(r"[、,，]", rest) if w.strip() and w.strip() != "—"]
         if not examples: continue
-        cards.append({"name": letter + " " + ipa, "letter": letter, "ipa": ipa,
-                      "cat": "字母组合与音标", "sub": "", "examples": examples,
+        # 分类：有音标=字母组合与音标；否则按规则名归类
+        if ipa:
+            cat, sub = "音标", ""
+        elif "短元音" in letter:
+            cat, sub = "短元音", letter.replace("短元音", "").strip()
+        elif "词尾" in letter or re.search(r"[-/]?\w+$", letter):
+            cat, sub = "词尾变化", ""
+        else:
+            cat, sub = "拼读规则", ""
+        name = (letter + " " + ipa).strip() if ipa else letter
+        cards.append({"name": name, "letter": letter, "ipa": ipa,
+                      "cat": cat, "sub": sub, "examples": examples,
                       "notes": notes, "count": len(examples)})
     return cards
 
@@ -157,7 +176,9 @@ def build_ndata(d):
     for w in nouns:
         ipa, cn = ipa_cn(w)
         ANIMALS.append({"w":w,"ipa":ipa,"cn":cn or w,"e":"","cs":cn or w})
-    # SENTS / SEGS
+    # SENTS 与 SEGS 都是每句一段（xlsx 正文一行一句，通常 8 段）
+    # 模板默认 cnOf(i)=SENTS.slice(2i,2i+2) 是为 237 精修页（15句→8段）写的；
+    # 新页每句一段，需在 build() 里把 cnOf 换成 SENTS[i].cn，否则后半段翻译为空
     SENTS = [{"en":s["en"],"cn":s["cn"],"e":""} for s in all_sents]
     SEGS = [s["en"] for s in all_sents]
     # PHRASES / GLOSS
@@ -232,6 +253,9 @@ def build(num):
     s = s.replace("{{DATA_QPIC}}", js(nd["QPIC"]))
     s = s.replace("{{DATA_PAGE_IMGS}}", js(["pages_%d/p%02d.webp"%(num,k) for k in range(1,16)]))
     s = s.replace("{{SEG_TEXTS}}", js(nd["SEGS"]))
+    # 新页每句一段，cnOf 应取第 i 句中文；模板默认按 2 句取段是 237 精修页专用
+    s = s.replace("function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}",
+                  "function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}")
     # meta
     topic = TOPIC.get(str(num), d["title"])
     s = s.replace("{{TITLE}}", d["title"]).replace("{{ICON}}", "📘")

@@ -647,7 +647,7 @@ const CORE=[{"w":"can","ipa":"/kæn/","cn":"能；会；可以","use":"\"We can 
 const KEY=[{"w":"hop","ipa":"/hɒp/","cn":"单脚跳；蹦跳","e":"","use":""},{"w":"hoppity","ipa":"","cn":"hoppity","e":"","use":""},{"w":"written","ipa":"","cn":"written","e":"","use":""},{"w":"bypamholden","ipa":"","cn":"bypamholden","e":"","use":""},{"w":"illustrated","ipa":"","cn":"illustrated","e":"","use":""},{"w":"by","ipa":"/baɪ/","cn":"由；被；乘（车船等）","e":"","use":""},{"w":"sandra","ipa":"/ˈsændrə/","cn":"桑德拉（人名）","e":"","use":""},{"w":"morris","ipa":"/ˈmɒrɪs/","cn":"莫里斯（姓氏）","e":"","use":""}];
 const ANIMALS=[{"w":"rabbit","ipa":"/ˈræbɪt/","cn":"兔子","e":"","cs":"兔子"},{"w":"penguin","ipa":"/ˈpeŋɡwɪn/","cn":"企鹅","e":"","cs":"企鹅"},{"w":"grasshopper","ipa":"/ˈɡrɑːsˌhɒpə/","cn":"蚱蜢；蚂蚱","e":"","cs":"蚱蜢；蚂蚱"},{"w":"bird","ipa":"/bɜːd/","cn":"鸟","e":"","cs":"鸟"},{"w":"kangaroo","ipa":"/ˌkæŋɡəˈruː/","cn":"袋鼠","e":"","cs":"袋鼠"},{"w":"child","ipa":"/tʃaɪld/","cn":"孩子；儿童","e":"","cs":"孩子；儿童"},{"w":"pam","ipa":"/pæm/","cn":"帕姆（人名）","e":"","cs":"帕姆（人名）"},{"w":"holden","ipa":"/ˈhəʊldən/","cn":"霍尔登（姓氏）","e":"","cs":"霍尔登（姓氏）"},{"w":"sandra","ipa":"/ˈsændrə/","cn":"桑德拉（人名）","e":"","cs":"桑德拉（人名）"},{"w":"morris","ipa":"/ˈmɒrɪs/","cn":"莫里斯（姓氏）","e":"","cs":"莫里斯（姓氏）"}];
 const PHRASES=[];
-const SENTS=[{"en":"\"We can hop, said the frogs.","cn":"“我们可以跳，”青蛙们说。","e":""},{"en":"\"We can hop, said the rabbits.","cn":"“我们可以蹦跶，”兔子们说。","e":""},{"en":"\"We can hop,\" said the penguins","cn":"“我们可以蹦跶。","e":""},{"en":"\"We can hop\" said the grasshoppers.","cn":"“我们会跳。","e":""},{"en":"\"We can hop,' said the birds.","cn":"“我们可以蹦跶，”小鸟们说。","e":""},{"en":"\"We can hop,' said the kangaroos.","cn":"“我们可以跳。","e":""},{"en":"\"We can hop, said the children","cn":"“我们可以蹦跶，”孩子们说。","e":""},{"en":"Hop!","cn":"跳","e":""}];
+const SENTS=[{"en":"\"We can hop, said the frogs.","cn":"“我们可以跳，”青蛙们说。","e":""},{"en":"\"We can hop, said the rabbits.","cn":"“我们可以蹦跶，”兔子们说。","e":""},{"en":"\"We can hop,\" said the penguins.","cn":"“我们可以蹦跶。","e":""},{"en":"\"We can hop\" said the grasshoppers.","cn":"“我们会跳。","e":""},{"en":"\"We can hop,' said the birds.","cn":"“我们可以蹦跶，”小鸟们说。","e":""},{"en":"\"We can hop,' said the kangaroos.","cn":"“我们可以跳。","e":""},{"en":"\"We can hop, said the children.","cn":"“我们可以蹦跶，”孩子们说。","e":""},{"en":"Hop!","cn":"跳","e":""}];
 const PAGE_IMGS=["pages_51/p01.webp","pages_51/p02.webp","pages_51/p03.webp","pages_51/p04.webp","pages_51/p05.webp","pages_51/p06.webp","pages_51/p07.webp","pages_51/p08.webp","pages_51/p09.webp","pages_51/p10.webp","pages_51/p11.webp","pages_51/p12.webp","pages_51/p13.webp","pages_51/p14.webp","pages_51/p15.webp"];
 const FRAMES=[{"sent":"\"We can hop, said the frogs.","knock":"can","opts":["can","hoppity","written"],"cn":"能；会；可以","src":"Key Words"},{"sent":"\"We can hop, said the frogs.","knock":"We","opts":["We","by","sandra"],"cn":"我们","src":"Key Words"},{"sent":"\"We can hop, said the frogs.","knock":"the","opts":["the","hoppity","written"],"cn":"定冠词，指已提到或双方都知道的事物","src":"Key Words"},{"sent":"\"We can hop, said the frogs.","knock":"said","opts":["said","hoppity","written"],"cn":"said","src":"Key Words"},{"sent":"\"We can hop, said the frogs.","knock":"hop","opts":["hop","hoppity","written"],"cn":"单脚跳；蹦跳","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["\"We can hop, said the frogs.","\"We can hop, said the rabbits.","\"We can hop,\" said the penguins","\"We can hop\" said the grasshoppers.","\"We can hop,' said the birds.","\"We can hop,' said the kangaroos.","\"We can hop, said the children","Hop!"];
+ return ["\"We can hop, said the frogs.","\"We can hop, said the rabbits.","\"We can hop,\" said the penguins.","\"We can hop\" said the grasshoppers.","\"We can hop,' said the birds.","\"We can hop,' said the kangaroos.","\"We can hop, said the children.","Hop!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"o /ɒ/","letter":"o","ipa":"/ɒ/","cat":"字母组合与音标","sub":"","examples":["hop","dog","box"],"notes":["部分为常见词"],"count":3},{"name":"a /æ/","letter":"a","ipa":"/æ/","cat":"字母组合与音标","sub":"","examples":["can","cat","bag"],"notes":["部分为常见词"],"count":3},{"name":"ch /tʃ/","letter":"ch","ipa":"/tʃ/","cat":"字母组合与音标","sub":"","examples":["children","chair","cheese"],"notes":["部分为常见词"],"count":3},{"name":"-pp- /p/","letter":"-pp-","ipa":"/p/","cat":"字母组合与音标","sub":"","examples":["hoppity","happy","apple"],"notes":["部分为常见词"],"count":3},{"name":"-s /s/","letter":"-s","ipa":"/s/","cat":"字母组合与音标","sub":"","examples":["rabbits","penguins","cats"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"o /ɒ/","letter":"o","ipa":"/ɒ/","cat":"音标","sub":"","examples":["hop","dog","box"],"notes":["部分为常见词"],"count":3},{"name":"a /æ/","letter":"a","ipa":"/æ/","cat":"音标","sub":"","examples":["can","cat","bag"],"notes":["部分为常见词"],"count":3},{"name":"ch /tʃ/","letter":"ch","ipa":"/tʃ/","cat":"音标","sub":"","examples":["children","chair","cheese"],"notes":["部分为常见词"],"count":3},{"name":"-pp- /p/","letter":"-pp-","ipa":"/p/","cat":"音标","sub":"","examples":["hoppity","happy","apple"],"notes":["部分为常见词"],"count":3},{"name":"-s /s/","letter":"-s","ipa":"/s/","cat":"音标","sub":"","examples":["rabbits","penguins","cats"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

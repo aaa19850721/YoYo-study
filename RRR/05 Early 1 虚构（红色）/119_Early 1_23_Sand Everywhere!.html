@@ -837,7 +837,7 @@ function segTexts(){
  return ["At the beach I got sand in my ears.","Some sand got into my eyes.","At the beach I got sand in my nose.","Some sand got into my mouth.","At the beach I got sand in my clothes.","Some sand got into my hair.","At the beach I got sand in my bucket.","I made a big sandcastle."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"air /eə/","letter":"air","ipa":"/eə/","cat":"字母组合与音标","sub":"","examples":["hair","chair","pair"],"notes":["部分为常见词"],"count":3},{"name":"nd /nd/","letter":"nd","ipa":"/nd/","cat":"字母组合与音标","sub":"","examples":["sand","hand","wind"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"air /eə/","letter":"air","ipa":"/eə/","cat":"音标","sub":"","examples":["hair","chair","pair"],"notes":["部分为常见词"],"count":3},{"name":"nd /nd/","letter":"nd","ipa":"/nd/","cat":"音标","sub":"","examples":["sand","hand","wind"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

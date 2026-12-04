@@ -837,7 +837,7 @@ function segTexts(){
  return ["Can the horses go fast?","Can the dogs go fast?","Can the donkeys go fast?","Can the pigs go fast?","Can the camels go fast?","Can the birds go fast?","Can the crabs go fast?","Can the frogs go fast?"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"cr /kr/","letter":"cr","ipa":"/kr/","cat":"字母组合与音标","sub":"","examples":["crabs","crocodile"],"notes":["部分为常见词"],"count":2},{"name":"ey /i/","letter":"ey","ipa":"/i/","cat":"字母组合与音标","sub":"","examples":["donkeys","monkeys"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -s /z/","letter":"词尾 -s","ipa":"/z/","cat":"字母组合与音标","sub":"","examples":["dogs","pigs"],"notes":[],"count":2}];
+const PHONICS=[{"name":"cr /kr/","letter":"cr","ipa":"/kr/","cat":"音标","sub":"","examples":["crabs","crocodile"],"notes":["部分为常见词"],"count":2},{"name":"ey /i/","letter":"ey","ipa":"/i/","cat":"音标","sub":"","examples":["donkeys","monkeys"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -s /z/","letter":"词尾 -s","ipa":"/z/","cat":"音标","sub":"","examples":["dogs","pigs"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

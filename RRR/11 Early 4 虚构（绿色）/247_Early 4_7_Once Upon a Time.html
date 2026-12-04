@@ -837,7 +837,7 @@ function segTexts(){
  return ["We like the story about the gingerbread man and the hungry fox.","Run,run, as fast as you can.","T,You can't catch me, I'm the gingerbread man.","We like the story about the three little pigs and the big bad wolf.","I'll huff and I'll puff and I'll blow your house down!","We like the story about Goldilocks and the three bears.","Who's been eating my pOrridge?","We like the story about Little Red Riding Hood and the big bad wolf.","But Grandma, what big teeth you have!","We like the story about Jack and the beanstalk Fee, Fi, Fo, Fvm!","We like the story about the three billy goats Gruff and the ugly troll.","Who's that going trip-trap Over my bridge?","We like the story about Snow White and the seven dwarfs.","Hi ho, hi ho, It's off to work we go.","And they all lived happily ever after.","We like story time!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"bl 连缀 /bl/","letter":"bl 连缀","ipa":"/bl/","cat":"字母组合与音标","sub":"","examples":["blow","blue"],"notes":["部分为常见词"],"count":2},{"name":"tch /tʃ/","letter":"tch","ipa":"/tʃ/","cat":"字母组合与音标","sub":"","examples":["catch","watch"],"notes":["部分为常见词"],"count":2},{"name":"-ed /d/","letter":"-ed","ipa":"/d/","cat":"字母组合与音标","sub":"","examples":["lived","loved"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"bl 连缀 /bl/","letter":"bl 连缀","ipa":"/bl/","cat":"音标","sub":"","examples":["blow","blue"],"notes":["部分为常见词"],"count":2},{"name":"tch /tʃ/","letter":"tch","ipa":"/tʃ/","cat":"音标","sub":"","examples":["catch","watch"],"notes":["部分为常见词"],"count":2},{"name":"-ed /d/","letter":"-ed","ipa":"/d/","cat":"音标","sub":"","examples":["lived","loved"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"as fast as","cn":"和……一样快","full":"Run,run, as fast as you can.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

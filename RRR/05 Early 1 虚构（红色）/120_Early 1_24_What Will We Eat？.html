@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">6</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">0</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">1</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">7</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,7 +647,7 @@ const CORE=[{"w":"are","ipa":"","cn":"are","use":"\"We are going"},{"w":"said","
 const KEY=[{"w":"going","ipa":"","cn":"going","e":"","use":""},{"w":"eat","ipa":"/iːt/","cn":"吃","e":"","use":""},{"w":"boris","ipa":"","cn":"boris","e":"","use":""},{"w":"pixie","ipa":"","cn":"pixie","e":"","use":""},{"w":"hay","ipa":"/heɪ/","cn":"干草","e":"","use":""},{"w":"cows","ipa":"/kaʊ/","cn":"奶牛；母牛","e":"","use":""},{"w":"carrots","ipa":"/ˈkærət/","cn":"胡萝卜","e":"","use":""},{"w":"rabbits","ipa":"/ˈræbɪt/","cn":"兔子","e":"","use":""}];
 const ANIMALS=[{"w":"hay","ipa":"/heɪ/","cn":"干草","e":"","cs":"干草"},{"w":"carrot","ipa":"/ˈkærət/","cn":"胡萝卜","e":"","cs":"胡萝卜"},{"w":"leaf","ipa":"/liːf/","cn":"叶子","e":"","cs":"叶子"},{"w":"meat","ipa":"/miːt/","cn":"肉","e":"","cs":"肉"},{"w":"fish","ipa":"/fɪʃ/","cn":"鱼","e":"","cs":"鱼"},{"w":"banana","ipa":"/bəˈnɑːnə/","cn":"香蕉","e":"","cs":"香蕉"},{"w":"bone","ipa":"/bəʊn/","cn":"骨头","e":"","cs":"骨头"},{"w":"vegetable","ipa":"/ˈvedʒtəbl/","cn":"蔬菜","e":"","cs":"蔬菜"},{"w":"cow","ipa":"/kaʊ/","cn":"奶牛；母牛","e":"","cs":"奶牛；母牛"},{"w":"rabbit","ipa":"/ˈræbɪt/","cn":"兔子","e":"","cs":"兔子"},{"w":"giraffe","ipa":"/dʒəˈrɑːf/","cn":"长颈鹿","e":"","cs":"长颈鹿"},{"w":"tiger","ipa":"/ˈtaɪɡə/","cn":"老虎","e":"","cs":"老虎"}];
 const PHRASES=[{"p":"be going to","cn":"打算；将要","full":"","e":"🔗"}];
-const SENTS=[{"en":"\"We are going to have some hay to eat,\" said the cows.","cn":"“我们要吃点干草。","e":""},{"en":"\"We are going to have some carrots to eat,\" said the rabbits.","cn":"“我们要吃点胡萝卜。","e":""},{"en":"\"We are going to have some leaves to eat\" said the giraffes.","cn":"“我们要吃点树叶。","e":""},{"en":"\"We are going to have some meat to eat,\" said the tigers.","cn":"“我们有肉吃了。","e":""},{"en":"\"We are going to have some fish to eat,\" said the seals.","cn":"“我们要吃点鱼。","e":""},{"en":"\"We are going to have some bananas to eat\" said the monkeys.","cn":"“我们要吃点香蕉。","e":""},{"en":"\"We are going to have some bones to eat,\" said the dogs","cn":"“我们马上就要有骨头吃了，”狗们说。","e":""},{"en":"\"We are going to have some vegetables to eat,' said the hippos.","cn":"“我们要吃点蔬菜。","e":""}];
+const SENTS=[{"en":"\"We are going to have some hay to eat,\" said the cows.","cn":"“我们要吃点干草。","e":""},{"en":"\"We are going to have some carrots to eat,\" said the rabbits.","cn":"“我们要吃点胡萝卜。","e":""},{"en":"\"We are going to have some leaves to eat\" said the giraffes.","cn":"“我们要吃点树叶。","e":""},{"en":"\"We are going to have some meat to eat,\" said the tigers.","cn":"“我们有肉吃了。","e":""},{"en":"\"We are going to have some fish to eat,\" said the seals.","cn":"“我们要吃点鱼。","e":""},{"en":"\"We are going to have some bananas to eat\" said the monkeys.","cn":"“我们要吃点香蕉。","e":""},{"en":"\"We are going to have some bones to eat,\" said the dogs.","cn":"“我们马上就要有骨头吃了，”狗们说。","e":""},{"en":"\"We are going to have some vegetables to eat,' said the hippos.","cn":"“我们要吃点蔬菜。","e":""}];
 const PAGE_IMGS=["pages_120/p01.webp","pages_120/p02.webp","pages_120/p03.webp","pages_120/p04.webp","pages_120/p05.webp","pages_120/p06.webp","pages_120/p07.webp","pages_120/p08.webp","pages_120/p09.webp","pages_120/p10.webp","pages_120/p11.webp","pages_120/p12.webp","pages_120/p13.webp","pages_120/p14.webp","pages_120/p15.webp"];
 const FRAMES=[{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"are","opts":["are","boris","pixie"],"cn":"are","src":"Key Words"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"said","opts":["said","boris","pixie"],"cn":"said","src":"Key Words"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"have","opts":["have","boris","pixie"],"cn":"有；拥有","src":"Key Words"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"going","opts":["going","boris","pixie"],"cn":"going","src":"Key Words"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"We","opts":["We","boris","pixie"],"cn":"我们","src":"Key Words"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"eat","opts":["eat","boris","pixie"],"cn":"吃","src":"Key Words"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"to","opts":["to","boris","pixie"],"cn":"到；向","src":"Key Words"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"some","opts":["some","boris","pixie"],"cn":"一些","src":"Key Words"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"hay","opts":["hay","boris","pixie"],"cn":"干草","src":"词汇表"},{"sent":"\"We are going to have some hay to eat,\" said the cows.","knock":"cows","opts":["cows","boris","pixie"],"cn":"奶牛；母牛","src":"词汇表"},{"sent":"\"We are going to have some carrots to eat,\" said the rabbits.","knock":"carrots","opts":["carrots","boris","pixie"],"cn":"胡萝卜","src":"词汇表"},{"sent":"\"We are going to have some carrots to eat,\" said the rabbits.","knock":"rabbits","opts":["rabbits","boris","pixie"],"cn":"兔子","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["\"We are going to have some hay to eat,\" said the cows.","\"We are going to have some carrots to eat,\" said the rabbits.","\"We are going to have some leaves to eat\" said the giraffes.","\"We are going to have some meat to eat,\" said the tigers.","\"We are going to have some fish to eat,\" said the seals.","\"We are going to have some bananas to eat\" said the monkeys.","\"We are going to have some bones to eat,\" said the dogs","\"We are going to have some vegetables to eat,' said the hippos."];
+ return ["\"We are going to have some hay to eat,\" said the cows.","\"We are going to have some carrots to eat,\" said the rabbits.","\"We are going to have some leaves to eat\" said the giraffes.","\"We are going to have some meat to eat,\" said the tigers.","\"We are going to have some fish to eat,\" said the seals.","\"We are going to have some bananas to eat\" said the monkeys.","\"We are going to have some bones to eat,\" said the dogs.","\"We are going to have some vegetables to eat,' said the hippos."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[];
+const PHONICS=[{"name":"词尾 s","letter":"词尾 s","ipa":"","cat":"词尾变化","sub":"","examples":["cows","dogs","bananas"],"notes":[],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"be going to","cn":"打算；将要","full":"","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

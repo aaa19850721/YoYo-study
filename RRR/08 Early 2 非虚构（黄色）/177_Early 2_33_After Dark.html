@@ -837,7 +837,7 @@ function segTexts(){
  return ["Some animals sleep all day.","They come out of their homes at night.","Hungry mice come out of their holes at night.","They are looking for something to eat.","Hungry owls fly out of the trees at night.","They look for something to catch and eat.","Hungry bats fly out of their caves at night.","They are looking for food and drink.","Hungry hedgehogs come out at night.","They look for something to eat and drink.","Hungry crocodiles come out of the water at night.","They are looking for something to catch and eat.","Hungry opossums come out of the trees in the night.","They look for food and drink.","Hungry tigers come out of the jungle at night.","They look for something to catch and eat.","Grrr!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"y 结尾 /aɪ/","letter":"y 结尾","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["fly"],"notes":["部分为常见词：my","sky"],"count":1}];
+const PHONICS=[{"name":"y 结尾 /aɪ/","letter":"y 结尾","ipa":"/aɪ/","cat":"音标","sub":"","examples":["fly"],"notes":["部分为常见词：my","sky"],"count":1}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"come out of","cn":"从……出来","full":"They come out of their homes at night.","e":"🔗"},{"p":"come out","cn":"出来；出现","full":"They come out of their homes at night.","e":"🔗"},{"p":"look for","cn":"寻找","full":"They look for something to catch and eat.","e":"🔗"},{"p":"look for food","cn":"寻找食物","full":"They look for food and drink.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

@@ -837,7 +837,7 @@ function segTexts(){
  return ["At the zoo we saw some hungry monkeys.","We gave them some bananas to eat.","Gobble, gobble, gobble!","Then we saw some hungry seals.","We gave them some fish to eat.","Gobble, gobble!","We saw some hungry zebras We gave them some hay to eat.","Gobble, gobble!","Then we saw some hungry elephants.","We gave them some vegetables to eat.","Gobble, gobble, gobble!","We saw some hungry parrots.","We gave them some seeds to eat.","Gobble, gobble, gobble!","Then we saw some hungry bears.","We gave them some bread to eat.","Gobble, gobble!","We saw some hungry lions and some hungry tigers.","Roar!","Roar!","Roar!","Roar!","Roar!","They gave us a fright!","Roar!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ea /e/","letter":"ea","ipa":"/e/","cat":"字母组合与音标","sub":"","examples":["bread","head"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"ea /e/","letter":"ea","ipa":"/e/","cat":"音标","sub":"","examples":["bread","head"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

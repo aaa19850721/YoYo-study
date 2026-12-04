@@ -647,7 +647,7 @@ const CORE=[{"w":"Ee Nn Tt Ss","ipa":"","cn":"Ee Nn Tt Ss","use":"Ee Nn Tt Ss"}]
 const KEY=[{"w":"O","ipa":"","cn":"one","e":"","use":"one"},{"w":"T","ipa":"/tiː/","cn":"字母 T/t","e":"","use":"two"},{"w":"F","ipa":"/ef/","cn":"字母 F/f","e":"","use":"four"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"six"},{"w":"E","ipa":"/iː/","cn":"字母 E/e","e":"","use":"eight"},{"w":"N","ipa":"/en/","cn":"字母 N/n","e":"","use":"nine"},{"w":"T","ipa":"/tiː/","cn":"字母 T/t","e":"","use":"ten"},{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"counting"}];
 const ANIMALS=[{"w":"number","ipa":"/ˈnʌmbə/","cn":"数字；号码","e":"","cs":"数字；号码"}];
 const PHRASES=[];
-const SENTS=[{"en":"O is for one.","cn":"O 代表 1。","e":""},{"en":"T is for two and t is for three.","cn":"T代表2，t代表3。","e":""},{"en":"F is for four and f is for five.","cn":"F代表4，f代表5。","e":""},{"en":"S is for six and s is for seven.","cn":"S代表6，s代表7。","e":""},{"en":"E is for eight.","cn":"E代表8。","e":""},{"en":"N is for nine and n is for numbers.","cn":"N代表9，n代表数字。","e":""},{"en":"T is for ten.","cn":"T代表10。","e":""},{"en":"C is for counting.","cn":"C 代表计数（counting）。","e":""}];
+const SENTS=[{"en":"O is for one.","cn":"O 代表1。","e":""},{"en":"T is for two and t is for three.","cn":"T代表2，t代表3。","e":""},{"en":"F is for four and f is for five.","cn":"F代表4，f代表5。","e":""},{"en":"S is for six and s is for seven.","cn":"S代表6，s代表7。","e":""},{"en":"E is for eight.","cn":"E代表8。","e":""},{"en":"N is for nine and n is for numbers.","cn":"N代表9，n代表数字。","e":""},{"en":"T is for ten.","cn":"T代表10。","e":""},{"en":"C is for counting.","cn":"C 代表计数。","e":""}];
 const PAGE_IMGS=["pages_45/p01.webp","pages_45/p02.webp","pages_45/p03.webp","pages_45/p04.webp","pages_45/p05.webp","pages_45/p06.webp","pages_45/p07.webp","pages_45/p08.webp","pages_45/p09.webp","pages_45/p10.webp","pages_45/p11.webp","pages_45/p12.webp","pages_45/p13.webp","pages_45/p14.webp","pages_45/p15.webp"];
 const FRAMES=[{"sent":"O is for one.","knock":"O","opts":["O","T","F"],"cn":"O","src":"词汇表"},{"sent":"T is for two and t is for three.","knock":"T","opts":["T","O","F"],"cn":"字母 T/t","src":"词汇表"},{"sent":"F is for four and f is for five.","knock":"F","opts":["F","O","T"],"cn":"字母 F/f","src":"词汇表"},{"sent":"S is for six and s is for seven.","knock":"S","opts":["S","O","T"],"cn":"字母 S/s","src":"词汇表"},{"sent":"E is for eight.","knock":"E","opts":["E","O","T"],"cn":"字母 E/e","src":"词汇表"},{"sent":"N is for nine and n is for numbers.","knock":"N","opts":["N","O","T"],"cn":"字母 N/n","src":"词汇表"},{"sent":"C is for counting.","knock":"C","opts":["C","O","T"],"cn":"字母 C/c","src":"词汇表"},{"sent":"O is for one.","knock":"one","opts":["one","number","count"],"cn":"一；一个","src":"本课新单词"},{"sent":"T is for two and t is for three.","knock":"two","opts":["two","number","count"],"cn":"二；两个","src":"本课新单词"},{"sent":"T is for two and t is for three.","knock":"three","opts":["three","number","count"],"cn":"三；三个","src":"本课新单词"},{"sent":"F is for four and f is for five.","knock":"four","opts":["four","number","count"],"cn":"四；四个","src":"本课新单词"},{"sent":"F is for four and f is for five.","knock":"five","opts":["five","number","count"],"cn":"五；五个","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -837,7 +837,7 @@ function segTexts(){
  return ["O is for one.","T is for two and t is for three.","F is for four and f is for five.","S is for six and s is for seven.","E is for eight.","N is for nine and n is for numbers.","T is for ten.","C is for counting."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"o /ʌ/","letter":"o","ipa":"/ʌ/","cat":"字母组合与音标","sub":"","examples":["one","son","love"],"notes":["部分为常见词"],"count":3},{"name":"i_e /aɪ/","letter":"i_e","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["five","nine","bike"],"notes":["部分为常见词"],"count":3},{"name":"eigh /eɪ/","letter":"eigh","ipa":"/eɪ/","cat":"字母组合与音标","sub":"","examples":["eight","weigh","neighbour"],"notes":["部分为常见词"],"count":3},{"name":"our /ɔː/","letter":"our","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["four","your","pour"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"o /ʌ/","letter":"o","ipa":"/ʌ/","cat":"音标","sub":"","examples":["one","son","love"],"notes":["部分为常见词"],"count":3},{"name":"i_e /aɪ/","letter":"i_e","ipa":"/aɪ/","cat":"音标","sub":"","examples":["five","nine","bike"],"notes":["部分为常见词"],"count":3},{"name":"eigh /eɪ/","letter":"eigh","ipa":"/eɪ/","cat":"音标","sub":"","examples":["eight","weigh","neighbour"],"notes":["部分为常见词"],"count":3},{"name":"our /ɔː/","letter":"our","ipa":"/ɔː/","cat":"音标","sub":"","examples":["four","your","pour"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

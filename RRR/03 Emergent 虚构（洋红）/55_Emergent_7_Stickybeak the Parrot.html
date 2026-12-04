@@ -837,7 +837,7 @@ function segTexts(){
  return ["He likes to fly a lot.","He likes to climb a lot.","He likes to eat a lot.","He likes to drink a lot.","He likes to sing a lot.","He likes to swing a lot.","He likes to scratch a lot.","He likes to talk a lot.","Hello, hello."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"o /ɒ/","letter":"o","ipa":"/ɒ/","cat":"字母组合与音标","sub":"","examples":["lot","dog","box"],"notes":["部分为常见词"],"count":3},{"name":"y /aɪ/","letter":"y","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["fly","sky","my"],"notes":["部分为常见词"],"count":3},{"name":"-ng /ŋ/","letter":"-ng","ipa":"/ŋ/","cat":"字母组合与音标","sub":"","examples":["sing","king","ring"],"notes":["部分为常见词"],"count":3},{"name":"tch /tʃ/","letter":"tch","ipa":"/tʃ/","cat":"字母组合与音标","sub":"","examples":["scratch","watch","catch"],"notes":["部分为常见词"],"count":3},{"name":"dr /dr/","letter":"dr","ipa":"/dr/","cat":"字母组合与音标","sub":"","examples":["drink","dress","drum"],"notes":["部分为常见词"],"count":3},{"name":"sw /sw/","letter":"sw","ipa":"/sw/","cat":"字母组合与音标","sub":"","examples":["swing","swim","sweet"],"notes":["部分为常见词"],"count":3},{"name":"mb /m/","letter":"mb","ipa":"/m/","cat":"字母组合与音标","sub":"","examples":["climb","lamb","comb"],"notes":["部分为常见词"],"count":3},{"name":"alk /ɔːk/","letter":"alk","ipa":"/ɔːk/","cat":"字母组合与音标","sub":"","examples":["talk","walk","chalk"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"o /ɒ/","letter":"o","ipa":"/ɒ/","cat":"音标","sub":"","examples":["lot","dog","box"],"notes":["部分为常见词"],"count":3},{"name":"y /aɪ/","letter":"y","ipa":"/aɪ/","cat":"音标","sub":"","examples":["fly","sky","my"],"notes":["部分为常见词"],"count":3},{"name":"-ng /ŋ/","letter":"-ng","ipa":"/ŋ/","cat":"音标","sub":"","examples":["sing","king","ring"],"notes":["部分为常见词"],"count":3},{"name":"tch /tʃ/","letter":"tch","ipa":"/tʃ/","cat":"音标","sub":"","examples":["scratch","watch","catch"],"notes":["部分为常见词"],"count":3},{"name":"dr /dr/","letter":"dr","ipa":"/dr/","cat":"音标","sub":"","examples":["drink","dress","drum"],"notes":["部分为常见词"],"count":3},{"name":"sw /sw/","letter":"sw","ipa":"/sw/","cat":"音标","sub":"","examples":["swing","swim","sweet"],"notes":["部分为常见词"],"count":3},{"name":"mb /m/","letter":"mb","ipa":"/m/","cat":"音标","sub":"","examples":["climb","lamb","comb"],"notes":["部分为常见词"],"count":3},{"name":"alk /ɔːk/","letter":"alk","ipa":"/ɔːk/","cat":"音标","sub":"","examples":["talk","walk","chalk"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

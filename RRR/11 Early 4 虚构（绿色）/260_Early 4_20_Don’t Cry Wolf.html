@@ -837,7 +837,7 @@ function segTexts(){
  return ["This boy had a job to do.","He looked after five sheep.","What could he do all day?","He was not happy.","One day the boy called to some people for help. \"Help!","There is a wolf!\" The people ran fast to help him.","The people looked and looked for a wolf, but they could not find one.","Soon they went away.","After they left, the boy was happy. \"That was fun,\" he said 'All those people looked for a wolf, but there was no wolf here!\"","The next time he called, \"Wolf!","Wolf!","Help!\" the people ran to help him again.","They could not find a wolf but they saw that the boy was happy.","They said that they would not help him again, and they went away.","One day a hungry wolf did come to get a sheep!","The boy called and called for help but no people came.","The wolf took one sheep away!","The boy was not happy.","He only had four sheep left!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

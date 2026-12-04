@@ -647,7 +647,7 @@ const CORE=[{"w":"a","ipa":"/ə/","cn":"一个（不定冠词）","use":"in a po
 const KEY=[{"w":"cook","ipa":"/kʊk/","cn":"烹调；做饭","e":"","use":""},{"w":"pot","ipa":"/pɒt/","cn":"锅；壶","e":"","use":""},{"w":"oven","ipa":"/ˈʌvn/","cn":"烤箱，烤炉","e":"","use":""},{"w":"stove","ipa":"/stəʊv/","cn":"炉子，火炉","e":"","use":""},{"w":"frying","ipa":"","cn":"frying","e":"","use":""},{"w":"pan","ipa":"/pæn/","cn":"平底锅","e":"","use":""},{"w":"microwave","ipa":"/ˈmaɪkrəʊweɪv/","cn":"微波炉","e":"","use":""},{"w":"toaster","ipa":"/ˈtəʊstə/","cn":"烤面包机","e":"","use":""}];
 const ANIMALS=[{"w":"pot","ipa":"/pɒt/","cn":"锅；壶","e":"","cs":"锅；壶"},{"w":"oven","ipa":"/ˈʌvn/","cn":"烤箱，烤炉","e":"","cs":"烤箱，烤炉"},{"w":"stove","ipa":"/stəʊv/","cn":"炉子，火炉","e":"","cs":"炉子，火炉"},{"w":"pan","ipa":"/pæn/","cn":"平底锅","e":"","cs":"平底锅"},{"w":"microwave","ipa":"/ˈmaɪkrəʊweɪv/","cn":"微波炉","e":"","cs":"微波炉"},{"w":"toaster","ipa":"/ˈtəʊstə/","cn":"烤面包机","e":"","cs":"烤面包机"},{"w":"fire","ipa":"/ˈfaɪə/","cn":"火；火灾","e":"","cs":"火；火灾"},{"w":"barbecue","ipa":"/ˈbɑːbɪkjuː/","cn":"烧烤架；烧烤","e":"","cs":"烧烤架；烧烤"}];
 const PHRASES=[];
-const SENTS=[{"en":"We can cook in a pot.","cn":"我们可以在锅里烹饪。","e":""},{"en":"We can cook in the oven.","cn":"我们可以在烤箱里烹饪。","e":""},{"en":"We can cook on the stove.","cn":"我们可以在炉灶上做饭。","e":""},{"en":"We can cook in a frying pan.","cn":"我们可以在煎锅里烹饪。","e":""},{"en":"We can cook in the microwave","cn":"我们可以在微波炉里做饭。","e":""},{"en":"We can cook in a toaster.","cn":"我们可以在烤面包机里做饭。","e":""},{"en":"We can cook on a fire.","cn":"我们可以在火上做饭。","e":""},{"en":"We can cook on a barbecue.","cn":"我们可以在烧烤架上烹饪。","e":""}];
+const SENTS=[{"en":"We can cook in a pot.","cn":"我们可以在锅里烹饪。","e":""},{"en":"We can cook in the oven.","cn":"我们可以在烤箱里烹饪。","e":""},{"en":"We can cook on the stove.","cn":"我们可以在炉灶上做饭。","e":""},{"en":"We can cook in a frying pan.","cn":"我们可以在煎锅里烹饪。","e":""},{"en":"We can cook in the microwave.","cn":"我们可以在微波炉里做饭。","e":""},{"en":"We can cook in a toaster.","cn":"我们可以在烤面包机里做饭。","e":""},{"en":"We can cook on a fire.","cn":"我们可以在火上做饭。","e":""},{"en":"We can cook on a barbecue.","cn":"我们可以在烧烤架上烹饪。","e":""}];
 const PAGE_IMGS=["pages_83/p01.webp","pages_83/p02.webp","pages_83/p03.webp","pages_83/p04.webp","pages_83/p05.webp","pages_83/p06.webp","pages_83/p07.webp","pages_83/p08.webp","pages_83/p09.webp","pages_83/p10.webp","pages_83/p11.webp","pages_83/p12.webp","pages_83/p13.webp","pages_83/p14.webp","pages_83/p15.webp"];
 const FRAMES=[{"sent":"We can cook in a pot.","knock":"a","opts":["a","on","the"],"cn":"一个（不定冠词）","src":"Key Words"},{"sent":"We can cook in a pot.","knock":"can","opts":["can","on","the"],"cn":"能；会；可以","src":"Key Words"},{"sent":"We can cook in a pot.","knock":"in","opts":["in","on","the"],"cn":"进入；在里面","src":"Key Words"},{"sent":"We can cook on the stove.","knock":"on","opts":["on","a","in"],"cn":"在…上面","src":"Key Words"},{"sent":"We can cook in the oven.","knock":"the","opts":["the","a","on"],"cn":"定冠词，指已提到或双方都知道的事物","src":"Key Words"},{"sent":"We can cook in a pot.","knock":"We","opts":["We","on","the"],"cn":"我们","src":"Key Words"},{"sent":"We can cook in a pot.","knock":"cook","opts":["cook","oven","stove"],"cn":"烹调；做饭","src":"词汇表"},{"sent":"We can cook in a pot.","knock":"pot","opts":["pot","oven","stove"],"cn":"锅；壶","src":"词汇表"},{"sent":"We can cook in the oven.","knock":"oven","opts":["oven","pot","stove"],"cn":"烤箱，烤炉","src":"词汇表"},{"sent":"We can cook on the stove.","knock":"stove","opts":["stove","pot","oven"],"cn":"炉子，火炉","src":"词汇表"},{"sent":"We can cook in a frying pan.","knock":"frying","opts":["frying","pot","oven"],"cn":"frying","src":"词汇表"},{"sent":"We can cook in a frying pan.","knock":"pan","opts":["pan","pot","oven"],"cn":"平底锅","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["We can cook in a pot.","We can cook in the oven.","We can cook on the stove.","We can cook in a frying pan.","We can cook in the microwave","We can cook in a toaster.","We can cook on a fire.","We can cook on a barbecue."];
+ return ["We can cook in a pot.","We can cook in the oven.","We can cook on the stove.","We can cook in a frying pan.","We can cook in the microwave.","We can cook in a toaster.","We can cook on a fire.","We can cook on a barbecue."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"st /st/","letter":"st","ipa":"/st/","cat":"字母组合与音标","sub":"","examples":["stove","stop","star"],"notes":["部分为常见词"],"count":3},{"name":"fr /fr/","letter":"fr","ipa":"/fr/","cat":"字母组合与音标","sub":"","examples":["frying","frog","friend"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"st /st/","letter":"st","ipa":"/st/","cat":"音标","sub":"","examples":["stove","stop","star"],"notes":["部分为常见词"],"count":3},{"name":"fr /fr/","letter":"fr","ipa":"/fr/","cat":"音标","sub":"","examples":["frying","frog","friend"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

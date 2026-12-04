@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">9</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">3</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">5</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">3</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,7 +647,7 @@ const CORE=[{"w":"Bb Ee Ff Hh Nn Mm Ww","ipa":"","cn":"Bb Ee Ff Hh Nn Mm Ww","us
 const KEY=[{"w":"N","ipa":"/en/","cn":"字母 N/n","e":"","use":"nest"},{"w":"M","ipa":"/em/","cn":"字母 M/m","e":"","use":"mother"},{"w":"E","ipa":"/iː/","cn":"字母 E/e","e":"","use":"eggs"},{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"crack"},{"w":"H","ipa":"/eɪtʃ/","cn":"字母 H/h","e":"","use":"hatch"},{"w":"B","ipa":"","cn":"beaks","e":"","use":"beaks"},{"w":"W","ipa":"","cn":"worm","e":"","use":"worm"},{"w":"F","ipa":"/ef/","cn":"字母 F/f","e":"","use":"feathers"}];
 const ANIMALS=[{"w":"nest","ipa":"/nest/","cn":"鸟窝；巢","e":"","cs":"鸟窝；巢"},{"w":"mother","ipa":"/ˈmʌðə(r)/","cn":"妈妈；母亲","e":"","cs":"妈妈；母亲"},{"w":"egg","ipa":"/eɡ/","cn":"蛋；鸡蛋","e":"","cs":"蛋；鸡蛋"},{"w":"beak","ipa":"/biːk/","cn":"（鸟的）喙；鸟嘴","e":"","cs":"（鸟的）喙；鸟嘴"},{"w":"worm","ipa":"/wɜːm/","cn":"虫；蠕虫","e":"","cs":"虫；蠕虫"},{"w":"feather","ipa":"/ˈfeðə/","cn":"羽毛","e":"","cs":"羽毛"}];
 const PHRASES=[];
-const SENTS=[{"en":"N is for nest.","cn":"N代表“巢”。","e":""},{"en":"M is for mother.","cn":"M代表妈妈。","e":""},{"en":"E is for eggs.","cn":"E代表鸡蛋。","e":""},{"en":"C is for crack.","cn":"C代表裂纹。","e":""},{"en":"H is for hatch.","cn":"H 代表孵化（hatch）。","e":""},{"en":"B is for beaks.","cn":"B代表喙（beaks）。","e":""},{"en":"W is for worm.","cn":"W代表蠕虫。","e":""},{"en":"F is for feathers and f is for fly!","cn":"F 代表羽毛，F 也代表飞翔！","e":""}];
+const SENTS=[{"en":"N is for nest.","cn":"N代表“巢”。","e":""},{"en":"M is for mother.","cn":"M代表妈妈。","e":""},{"en":"E is for eggs.","cn":"E代表鸡蛋。","e":""},{"en":"C is for crack.","cn":"C代表裂纹。","e":""},{"en":"H is for hatch.","cn":"H 代表孵化。","e":""},{"en":"B is for beaks.","cn":"B代表喙。","e":""},{"en":"W is for worm.","cn":"W代表蠕虫。","e":""},{"en":"F is for feathers and f is for fly!","cn":"F 代表羽毛，F 也代表飞翔！","e":""}];
 const PAGE_IMGS=["pages_34/p01.webp","pages_34/p02.webp","pages_34/p03.webp","pages_34/p04.webp","pages_34/p05.webp","pages_34/p06.webp","pages_34/p07.webp","pages_34/p08.webp","pages_34/p09.webp","pages_34/p10.webp","pages_34/p11.webp","pages_34/p12.webp","pages_34/p13.webp","pages_34/p14.webp","pages_34/p15.webp"];
 const FRAMES=[{"sent":"N is for nest.","knock":"N","opts":["N","M","E"],"cn":"字母 N/n","src":"词汇表"},{"sent":"M is for mother.","knock":"M","opts":["M","N","E"],"cn":"字母 M/m","src":"词汇表"},{"sent":"E is for eggs.","knock":"E","opts":["E","N","M"],"cn":"字母 E/e","src":"词汇表"},{"sent":"C is for crack.","knock":"C","opts":["C","N","M"],"cn":"字母 C/c","src":"词汇表"},{"sent":"H is for hatch.","knock":"H","opts":["H","N","M"],"cn":"字母 H/h","src":"词汇表"},{"sent":"B is for beaks.","knock":"B","opts":["B","N","M"],"cn":"B","src":"词汇表"},{"sent":"W is for worm.","knock":"W","opts":["W","N","M"],"cn":"W","src":"词汇表"},{"sent":"F is for feathers and f is for fly!","knock":"F","opts":["F","N","M"],"cn":"字母 F/f","src":"词汇表"},{"sent":"N is for nest.","knock":"nest","opts":["nest","mother","egg"],"cn":"鸟窝；巢","src":"本课新单词"},{"sent":"M is for mother.","knock":"mother","opts":["mother","nest","egg"],"cn":"妈妈；母亲","src":"本课新单词"},{"sent":"W is for worm.","knock":"worm","opts":["worm","nest","mother"],"cn":"虫；蠕虫","src":"本课新单词"},{"sent":"C is for crack.","knock":"crack","opts":["crack","nest","mother"],"cn":"破裂；裂开","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -837,7 +837,7 @@ function segTexts(){
  return ["N is for nest.","M is for mother.","E is for eggs.","C is for crack.","H is for hatch.","B is for beaks.","W is for worm.","F is for feathers and f is for fly!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"短元音 e /e/","letter":"短元音 e","ipa":"/e/","cat":"字母组合与音标","sub":"","examples":["eggs","nest","hen"],"notes":["部分为常见词"],"count":3},{"name":"er /ə/","letter":"er","ipa":"/ə/","cat":"字母组合与音标","sub":"","examples":["feathers","mother","tiger"],"notes":["部分为常见词"],"count":3},{"name":"ck /k/","letter":"ck","ipa":"/k/","cat":"字母组合与音标","sub":"","examples":["crack","duck","black"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"短元音 e /e/","letter":"短元音 e","ipa":"/e/","cat":"音标","sub":"","examples":["eggs","nest","hen"],"notes":["部分为常见词"],"count":3},{"name":"er /ə/","letter":"er","ipa":"/ə/","cat":"音标","sub":"","examples":["feathers","mother","tiger"],"notes":["部分为常见词"],"count":3},{"name":"ck /k/","letter":"ck","ipa":"/k/","cat":"音标","sub":"","examples":["crack","duck","black"],"notes":["部分为常见词"],"count":3},{"name":"fl 辅音连缀","letter":"fl 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["fly","flower","flag"],"notes":["部分为常见词"],"count":3},{"name":"st 辅音连缀","letter":"st 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["nest","star","stop"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

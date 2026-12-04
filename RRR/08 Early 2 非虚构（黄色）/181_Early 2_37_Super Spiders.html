@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">8</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">3</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">4</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">5</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -837,7 +837,7 @@ function segTexts(){
  return ["Spiders live all over the world Some spiders live in trees and gardens.","All spiders have eight legs They can jump and climb and run fast.","Some spiders make webs to catch insects.","The webs are sticky.","Some spiders have six eyes.","Some have eight eyes.","Some spiders are red or black or brown.","Some spiders are white or green or orange.","Some spiders are hairy like this one.","It is as big as your hand.","All baby spiders come out of eggs.","Some mother spiders make nests for the baby spiders.","Birds like to eat spiders.","The spiders have to hide from hungry birds!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"or /ɜː/","letter":"or","ipa":"/ɜː/","cat":"字母组合与音标","sub":"","examples":["world"],"notes":["部分为常见词：word","work"],"count":1}];
+const PHONICS=[{"name":"or /ɜː/","letter":"or","ipa":"/ɜː/","cat":"音标","sub":"","examples":["world"],"notes":["部分为常见词：word","work"],"count":1},{"name":"短元音 e","letter":"短元音 e","ipa":"","cat":"短元音","sub":"e","examples":["red","eggs"],"notes":[],"count":2},{"name":"短元音 i","letter":"短元音 i","ipa":"","cat":"短元音","sub":"i","examples":["six","insect"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"all over the world","cn":"全世界","full":"Spiders live all over the world Some spiders live in trees and gardens.","e":"🔗"},{"p":"as big as","cn":"和……一样大","full":"It is as big as your hand.","e":"🔗"},{"p":"come out of","cn":"从……出来","full":"All baby spiders come out of eggs.","e":"🔗"},{"p":"have to","cn":"不得不","full":"The spiders have to hide from hungry birds!","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

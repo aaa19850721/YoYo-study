@@ -647,9 +647,9 @@ const CORE=[{"w":"like","ipa":"/laɪk/","cn":"喜欢","use":"I like the"},{"w":"
 const KEY=[{"w":"sun","ipa":"/sʌn/","cn":"太阳","e":"","use":""},{"w":"wind","ipa":"/wɪnd/","cn":"风","e":"","use":""},{"w":"clouds","ipa":"/klaʊd/","cn":"云","e":"","use":""},{"w":"snow","ipa":"/snəʊ/","cn":"雪","e":"","use":""},{"w":"rain","ipa":"/reɪn/","cn":"雨；雨水","e":"","use":""},{"w":"rainbow","ipa":"/ˈreɪnbəʊ/","cn":"彩虹","e":"","use":""},{"w":"lightning","ipa":"/ˈlaɪtnɪŋ/","cn":"闪电","e":"","use":""},{"w":"thunder","ipa":"/ˈθʌndə/","cn":"雷；雷声","e":"","use":""}];
 const ANIMALS=[{"w":"weather","ipa":"/ˈweðə/","cn":"天气","e":"","cs":"天气"},{"w":"sun","ipa":"/sʌn/","cn":"太阳","e":"","cs":"太阳"},{"w":"wind","ipa":"/wɪnd/","cn":"风","e":"","cs":"风"},{"w":"cloud","ipa":"/klaʊd/","cn":"云","e":"","cs":"云"},{"w":"snow","ipa":"/snəʊ/","cn":"雪","e":"","cs":"雪"},{"w":"rain","ipa":"/reɪn/","cn":"雨；雨水","e":"","cs":"雨；雨水"},{"w":"rainbow","ipa":"/ˈreɪnbəʊ/","cn":"彩虹","e":"","cs":"彩虹"},{"w":"lightning","ipa":"/ˈlaɪtnɪŋ/","cn":"闪电","e":"","cs":"闪电"},{"w":"thunder","ipa":"/ˈθʌndə/","cn":"雷；雷声","e":"","cs":"雷；雷声"}];
 const PHRASES=[];
-const SENTS=[{"en":"I like the sun.","cn":"我喜欢阳光。","e":""},{"en":"I like the wind","cn":"我喜欢风","e":""},{"en":"I like the clouds.","cn":"我喜欢云。","e":""},{"en":"I like the snow.","cn":"我喜欢雪。","e":""},{"en":"I like the rain.","cn":"我喜欢下雨。","e":""},{"en":"I like the rainbow.","cn":"我喜欢彩虹。","e":""},{"en":"I like the lightning.","cn":"我喜欢闪电。","e":""},{"en":"I like the thunder!","cn":"我喜欢雷声！","e":""}];
+const SENTS=[{"en":"I like the sun.","cn":"我喜欢阳光。","e":""},{"en":"I like the wind.","cn":"我喜欢风","e":""},{"en":"I like the clouds.","cn":"我喜欢云。","e":""},{"en":"I like the snow.","cn":"我喜欢雪。","e":""},{"en":"I like the rain.","cn":"我喜欢下雨。","e":""},{"en":"I like the rainbow.","cn":"我喜欢彩虹。","e":""},{"en":"I like the lightning.","cn":"我喜欢闪电。","e":""},{"en":"I like the thunder!","cn":"我喜欢雷声！","e":""}];
 const PAGE_IMGS=["pages_70/p01.webp","pages_70/p02.webp","pages_70/p03.webp","pages_70/p04.webp","pages_70/p05.webp","pages_70/p06.webp","pages_70/p07.webp","pages_70/p08.webp","pages_70/p09.webp","pages_70/p10.webp","pages_70/p11.webp","pages_70/p12.webp","pages_70/p13.webp","pages_70/p14.webp","pages_70/p15.webp"];
-const FRAMES=[{"sent":"I like the sun.","knock":"like","opts":["like","wind","clouds"],"cn":"喜欢","src":"Key Words"},{"sent":"I like the sun.","knock":"the","opts":["the","wind","clouds"],"cn":"定冠词，指已提到或双方都知道的事物","src":"Key Words"},{"sent":"I like the sun.","knock":"sun","opts":["sun","wind","clouds"],"cn":"太阳","src":"词汇表"},{"sent":"I like the wind","knock":"wind","opts":["wind","sun","clouds"],"cn":"风","src":"词汇表"},{"sent":"I like the clouds.","knock":"clouds","opts":["clouds","sun","wind"],"cn":"云","src":"词汇表"},{"sent":"I like the snow.","knock":"snow","opts":["snow","sun","wind"],"cn":"雪","src":"词汇表"},{"sent":"I like the rain.","knock":"rain","opts":["rain","sun","wind"],"cn":"雨；雨水","src":"词汇表"},{"sent":"I like the rainbow.","knock":"rainbow","opts":["rainbow","sun","wind"],"cn":"彩虹","src":"词汇表"},{"sent":"I like the lightning.","knock":"lightning","opts":["lightning","clouds","rainbow"],"cn":"闪电","src":"词汇表"},{"sent":"I like the thunder!","knock":"thunder","opts":["thunder","sun","wind"],"cn":"雷；雷声","src":"词汇表"}];
+const FRAMES=[{"sent":"I like the sun.","knock":"like","opts":["like","wind","clouds"],"cn":"喜欢","src":"Key Words"},{"sent":"I like the sun.","knock":"the","opts":["the","wind","clouds"],"cn":"定冠词，指已提到或双方都知道的事物","src":"Key Words"},{"sent":"I like the sun.","knock":"sun","opts":["sun","wind","clouds"],"cn":"太阳","src":"词汇表"},{"sent":"I like the wind.","knock":"wind","opts":["wind","sun","clouds"],"cn":"风","src":"词汇表"},{"sent":"I like the clouds.","knock":"clouds","opts":["clouds","sun","wind"],"cn":"云","src":"词汇表"},{"sent":"I like the snow.","knock":"snow","opts":["snow","sun","wind"],"cn":"雪","src":"词汇表"},{"sent":"I like the rain.","knock":"rain","opts":["rain","sun","wind"],"cn":"雨；雨水","src":"词汇表"},{"sent":"I like the rainbow.","knock":"rainbow","opts":["rainbow","sun","wind"],"cn":"彩虹","src":"词汇表"},{"sent":"I like the lightning.","knock":"lightning","opts":["lightning","clouds","rainbow"],"cn":"闪电","src":"词汇表"},{"sent":"I like the thunder!","knock":"thunder","opts":["thunder","sun","wind"],"cn":"雷；雷声","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="our_weather_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["I like the sun.","I like the wind","I like the clouds.","I like the snow.","I like the rain.","I like the rainbow.","I like the lightning.","I like the thunder!"];
+ return ["I like the sun.","I like the wind.","I like the clouds.","I like the snow.","I like the rain.","I like the rainbow.","I like the lightning.","I like the thunder!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"nd /nd/","letter":"nd","ipa":"/nd/","cat":"字母组合与音标","sub":"","examples":["wind","hand"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"nd /nd/","letter":"nd","ipa":"/nd/","cat":"音标","sub":"","examples":["wind","hand"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

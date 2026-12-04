@@ -647,7 +647,7 @@ const CORE=[{"w":"Kk Pp Rr Tt Uu Mm Ss","ipa":"","cn":"Kk Pp Rr Tt Uu Mm Ss","us
 const KEY=[{"w":"P","ipa":"","cn":"park","e":"","use":"park"},{"w":"M","ipa":"/em/","cn":"字母 M/m","e":"","use":"merry-go-round"},{"w":"R","ipa":"","cn":"ropes","e":"","use":"ropes"},{"w":"T","ipa":"/tiː/","cn":"字母 T/t","e":"","use":"tunnel"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"swing"},{"w":"L","ipa":"/el/","cn":"字母 L/l","e":"","use":"ladder"},{"w":"K","ipa":"","cn":"kite","e":"","use":"kite"}];
 const ANIMALS=[{"w":"park","ipa":"/pɑːk/","cn":"公园","e":"","cs":"公园"},{"w":"merry-go-round","ipa":"/ˈmeri ɡəʊ raʊnd/","cn":"旋转木马","e":"","cs":"旋转木马"},{"w":"rope","ipa":"/rəʊp/","cn":"绳子","e":"","cs":"绳子"},{"w":"tunnel","ipa":"/ˈtʌnl/","cn":"隧道","e":"","cs":"隧道"},{"w":"swing","ipa":"/swɪŋ/","cn":"秋千","e":"","cs":"秋千"},{"w":"ladder","ipa":"/ˈlædə/","cn":"梯子","e":"","cs":"梯子"},{"w":"kite","ipa":"/kaɪt/","cn":"风筝","e":"","cs":"风筝"},{"w":"umbrella","ipa":"/ʌmˈbrelə/","cn":"雨伞；伞","e":"","cs":"雨伞；伞"}];
 const PHRASES=[];
-const SENTS=[{"en":"P is for park.","cn":"P 代表停车。","e":""},{"en":"M is for merry-go-round.","cn":"M代表旋转木马。","e":""},{"en":"R is for ropes.","cn":"R代表绳索。","e":""},{"en":"T is for tunnel.","cn":"T代表隧道。","e":""},{"en":"S is for swing.","cn":"S 代表秋千。","e":""},{"en":"L is for ladder.","cn":"L代表梯子（ladder）。","e":""},{"en":"K is for kite.","cn":"K代表风筝（kite）。","e":""},{"en":"u is for umbrella.","cn":"u代表雨伞（umbrella）。","e":""}];
+const SENTS=[{"en":"P is for park.","cn":"P 代表公园。","e":""},{"en":"M is for merry-go-round.","cn":"M代表旋转木马。","e":""},{"en":"R is for ropes.","cn":"R代表绳索。","e":""},{"en":"T is for tunnel.","cn":"T代表隧道。","e":""},{"en":"S is for swing.","cn":"S 代表秋千。","e":""},{"en":"L is for ladder.","cn":"L代表梯子。","e":""},{"en":"K is for kite.","cn":"K代表风筝。","e":""},{"en":"u is for umbrella.","cn":"u代表雨伞。","e":""}];
 const PAGE_IMGS=["pages_35/p01.webp","pages_35/p02.webp","pages_35/p03.webp","pages_35/p04.webp","pages_35/p05.webp","pages_35/p06.webp","pages_35/p07.webp","pages_35/p08.webp","pages_35/p09.webp","pages_35/p10.webp","pages_35/p11.webp","pages_35/p12.webp","pages_35/p13.webp","pages_35/p14.webp","pages_35/p15.webp"];
 const FRAMES=[{"sent":"P is for park.","knock":"P","opts":["P","M","R"],"cn":"P","src":"词汇表"},{"sent":"M is for merry-go-round.","knock":"M","opts":["M","P","R"],"cn":"字母 M/m","src":"词汇表"},{"sent":"R is for ropes.","knock":"R","opts":["R","P","M"],"cn":"R","src":"词汇表"},{"sent":"T is for tunnel.","knock":"T","opts":["T","P","M"],"cn":"字母 T/t","src":"词汇表"},{"sent":"S is for swing.","knock":"S","opts":["S","P","M"],"cn":"字母 S/s","src":"词汇表"},{"sent":"L is for ladder.","knock":"L","opts":["L","P","M"],"cn":"字母 L/l","src":"词汇表"},{"sent":"K is for kite.","knock":"K","opts":["K","P","M"],"cn":"K","src":"词汇表"},{"sent":"P is for park.","knock":"park","opts":["park","rope","tunnel"],"cn":"公园","src":"本课新单词"},{"sent":"T is for tunnel.","knock":"tunnel","opts":["tunnel","park","rope"],"cn":"隧道","src":"本课新单词"},{"sent":"S is for swing.","knock":"swing","opts":["swing","park","rope"],"cn":"秋千","src":"本课新单词"},{"sent":"L is for ladder.","knock":"ladder","opts":["ladder","park","rope"],"cn":"梯子","src":"本课新单词"},{"sent":"K is for kite.","knock":"kite","opts":["kite","park","rope"],"cn":"风筝","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -837,7 +837,7 @@ function segTexts(){
  return ["P is for park.","M is for merry-go-round.","R is for ropes.","T is for tunnel.","S is for swing.","L is for ladder.","K is for kite.","u is for umbrella."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ar /ɑː/","letter":"ar","ipa":"/ɑː/","cat":"字母组合与音标","sub":"","examples":["park","car","star"],"notes":["部分为常见词"],"count":3},{"name":"k /k/","letter":"k","ipa":"/k/","cat":"字母组合与音标","sub":"","examples":["kite","key","kid"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"ar /ɑː/","letter":"ar","ipa":"/ɑː/","cat":"音标","sub":"","examples":["park","car","star"],"notes":["部分为常见词"],"count":3},{"name":"k /k/","letter":"k","ipa":"/k/","cat":"音标","sub":"","examples":["kite","key","kid"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

@@ -837,7 +837,7 @@ function segTexts(){
  return ["Round and around：The moon is far away in space.","It is round like a big ball.","The moon goes around the Earth.","Night and day：On some nights, we can see the moon in the sky.","On some days, we can see the moon in the sky, too.","We always see the same side of the moon.","Light and shadow：We can see the moon because the sun lights it up.","Sometimes the sun does not light up all of the moon.","It only lights up half of the moon or a quarter of the moon.","Sometimes it makes the moon look small.","Mountains and craters：The moon is made of rocks and dust.","There are high mountains on the moon.","There are holes called craters there, too.","The craters were made when big rocks crashed into the moon.","No air：There is no air on the moon.","Sometimes it can be very hot there.","It can be very cold on the moon, too.","People, animals and plants cannot live there.","Astronauts：Astronauts have been to the moon.","They went there in spaceships.","The astronauts took rocks back to Earth.","The rocks helped us to find out more about the moon.","Robot helpers：One day, people could live on the moon.","Robots would help them make air and water.","Robots would help them make homes and grow food, too.","A moon home：What would it be like to live on the moon?","Would you like to live there?"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ight /aɪt/","letter":"ight","ipa":"/aɪt/","cat":"字母组合与音标","sub":"","examples":["night","light"],"notes":[],"count":2},{"name":"all /ɔːl/","letter":"all","ipa":"/ɔːl/","cat":"字母组合与音标","sub":"","examples":["all","always"],"notes":[],"count":2},{"name":"辅音连缀 cr /kr/","letter":"辅音连缀 cr","ipa":"/kr/","cat":"字母组合与音标","sub":"","examples":["craters","crashed；sp /sp/：space","spaceships"],"notes":[],"count":3}];
+const PHONICS=[{"name":"ight /aɪt/","letter":"ight","ipa":"/aɪt/","cat":"音标","sub":"","examples":["night","light"],"notes":[],"count":2},{"name":"all /ɔːl/","letter":"all","ipa":"/ɔːl/","cat":"音标","sub":"","examples":["all","always"],"notes":[],"count":2},{"name":"辅音连缀 cr /kr/","letter":"辅音连缀 cr","ipa":"/kr/","cat":"音标","sub":"","examples":["craters","crashed；sp /sp/：space","spaceships"],"notes":[],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

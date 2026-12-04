@@ -837,7 +837,7 @@ function segTexts(){
  return ["Charlie went to the lake to sail his boat.","It went sailing away on the lake.","The lake went into a little stream.","Charlie's boat went sailing into the little stream.","The little stream went into a big stream.","Charlie's boat went sailing into the big stream.","The big stream went into a little river.","Charlie's boat went sailing into the little river.","The little river went into a big river.","Charlie's boat went sailing into the big river.","The big river went into the sea.","Charlie's boat went sailing into the sea.","Charlie's boat went sailing away on the sea.","Hurray!","Charlie's boat went sailing to a beach.","Hurray!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"str /str/","letter":"str","ipa":"/str/","cat":"字母组合与音标","sub":"","examples":["stream","street"],"notes":["部分为常见词"],"count":2},{"name":"ing /ɪŋ/","letter":"ing","ipa":"/ɪŋ/","cat":"字母组合与音标","sub":"","examples":["sailing","going"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"str /str/","letter":"str","ipa":"/str/","cat":"音标","sub":"","examples":["stream","street"],"notes":["部分为常见词"],"count":2},{"name":"ing /ɪŋ/","letter":"ing","ipa":"/ɪŋ/","cat":"音标","sub":"","examples":["sailing","going"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

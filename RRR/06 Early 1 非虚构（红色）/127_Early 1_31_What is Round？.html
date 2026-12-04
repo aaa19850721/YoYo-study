@@ -837,7 +837,7 @@ function segTexts(){
  return ["Oranges are round like the sun.","Marbles are round like the sun.","Buttons are round like the sun.","Wheels are round like the sun.","Balls are round like the sun.","Clocks are round like the sun.","Planets are round like the sun.","The world is round like the sun, too."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

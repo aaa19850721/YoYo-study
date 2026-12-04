@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">6</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">0</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">5</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,7 +647,7 @@ const CORE=[{"w":"fast","ipa":"/fɑːst/","cn":"快的；迅速的","use":"goes 
 const KEY=[{"w":"fast","ipa":"/fɑːst/","cn":"快的；迅速的","e":"","use":""},{"w":"fly","ipa":"/flaɪ/","cn":"飞；飞行","e":"","use":""},{"w":"ambulance","ipa":"/ˈæmbjələns/","cn":"救护车","e":"","use":""},{"w":"lion","ipa":"/ˈlaɪən/","cn":"狮子","e":"","use":""},{"w":"run","ipa":"/rʌn/","cn":"跑；奔跑","e":"","use":""},{"w":"eagle","ipa":"/ˈiːɡl/","cn":"鹰","e":"","use":""},{"w":"fire","ipa":"/ˈfaɪə/","cn":"火；火灾","e":"","use":""},{"w":"engine","ipa":"/ˈendʒɪn/","cn":"发动机；引擎","e":"","use":""}];
 const ANIMALS=[{"w":"lion","ipa":"/ˈlaɪən/","cn":"狮子","e":"","cs":"狮子"},{"w":"eagle","ipa":"/ˈiːɡl/","cn":"鹰","e":"","cs":"鹰"},{"w":"fire","ipa":"/ˈfaɪə/","cn":"火；火灾","e":"","cs":"火；火灾"},{"w":"engine","ipa":"/ˈendʒɪn/","cn":"发动机；引擎","e":"","cs":"发动机；引擎"},{"w":"whale","ipa":"/weɪl/","cn":"鲸","e":"","cs":"鲸"},{"w":"ostrich","ipa":"/ˈɒstrɪtʃ/","cn":"鸵鸟","e":"","cs":"鸵鸟"},{"w":"plane","ipa":"/pleɪn/","cn":"飞机","e":"","cs":"飞机"},{"w":"ambulance","ipa":"/ˈæmbjələns/","cn":"救护车","e":"","cs":"救护车"},{"w":"rocket","ipa":"/ˈrɒkɪt/","cn":"火箭","e":"","cs":"火箭"}];
 const PHRASES=[];
-const SENTS=[{"en":"A lion goes fast.","cn":"狮子跑得快。","e":""},{"en":"It can run fast.","cn":"它能跑得很快。","e":""},{"en":"An eagle goes fast.","cn":"鹰飞得快。","e":""},{"en":"It can fly fast.","cn":"它能飞得很快。","e":""},{"en":"A fire engine goes fast.","cn":"消防车开得快。","e":""},{"en":"It can drive fast.","cn":"它能开得很快。","e":""},{"en":"A whale goes fast.","cn":"鲸鱼游得快。","e":""},{"en":"It can swim fast.","cn":"它能游得很快。","e":""},{"en":"An ostrich goes fast.","cn":"鸵鸟跑得快。","e":""},{"en":"It can run fast.","cn":"它能跑得很快。","e":""},{"en":"A plane goes fast.","cn":"飞机飞得快。","e":""},{"en":"It can fly fast.","cn":"它能飞得很快。","e":""},{"en":"An ambulance goes fast.","cn":"救护车开得快。","e":""},{"en":"It can drive fast ambulance","cn":"它能开得很快。","e":""},{"en":"A rocket goes fast.","cn":"火箭飞得快。","e":""},{"en":"It can fly very fast!","cn":"它能飞得非常快！","e":""}];
+const SENTS=[{"en":"A lion goes fast.","cn":"狮子跑得快。","e":""},{"en":"It can run fast.","cn":"它能跑得很快。","e":""},{"en":"An eagle goes fast.","cn":"鹰飞得快。","e":""},{"en":"It can fly fast.","cn":"它能飞得很快。","e":""},{"en":"A fire engine goes fast.","cn":"消防车开得快。","e":""},{"en":"It can drive fast.","cn":"它能开得很快。","e":""},{"en":"A whale goes fast.","cn":"鲸鱼游得快。","e":""},{"en":"It can swim fast.","cn":"它能游得很快。","e":""},{"en":"An ostrich goes fast.","cn":"鸵鸟跑得快。","e":""},{"en":"It can run fast.","cn":"它能跑得很快。","e":""},{"en":"A plane goes fast.","cn":"飞机飞得快。","e":""},{"en":"It can fly fast.","cn":"它能飞得很快。","e":""},{"en":"An ambulance goes fast.","cn":"救护车开得快。","e":""},{"en":"It can drive fast ambulance.","cn":"它能开得很快。","e":""},{"en":"A rocket goes fast.","cn":"火箭飞得快。","e":""},{"en":"It can fly very fast!","cn":"它能飞得非常快！","e":""}];
 const PAGE_IMGS=["pages_124/p01.webp","pages_124/p02.webp","pages_124/p03.webp","pages_124/p04.webp","pages_124/p05.webp","pages_124/p06.webp","pages_124/p07.webp","pages_124/p08.webp","pages_124/p09.webp","pages_124/p10.webp","pages_124/p11.webp","pages_124/p12.webp","pages_124/p13.webp","pages_124/p14.webp","pages_124/p15.webp"];
 const FRAMES=[{"sent":"A lion goes fast.","knock":"fast","opts":["fast","very","can"],"cn":"快的；迅速的","src":"Key Words"},{"sent":"It can fly very fast!","knock":"very","opts":["very","goes","go"],"cn":"非常；很","src":"Key Words"},{"sent":"A lion goes fast.","knock":"goes","opts":["goes","very","can"],"cn":"goes","src":"Key Words"},{"sent":"It can run fast.","knock":"can","opts":["can","very","goes"],"cn":"能；会；可以","src":"Key Words"},{"sent":"It can fly fast.","knock":"fly","opts":["fly","lion","run"],"cn":"飞；飞行","src":"词汇表"},{"sent":"An ambulance goes fast.","knock":"ambulance","opts":["ambulance","eagle","engine"],"cn":"救护车","src":"词汇表"},{"sent":"A lion goes fast.","knock":"lion","opts":["lion","fly","run"],"cn":"狮子","src":"词汇表"},{"sent":"It can run fast.","knock":"run","opts":["run","fly","lion"],"cn":"跑；奔跑","src":"词汇表"},{"sent":"An eagle goes fast.","knock":"eagle","opts":["eagle","fly","ambulance"],"cn":"鹰","src":"词汇表"},{"sent":"A fire engine goes fast.","knock":"fire","opts":["fire","fly","lion"],"cn":"火；火灾","src":"词汇表"},{"sent":"A fire engine goes fast.","knock":"engine","opts":["engine","fly","ambulance"],"cn":"发动机；引擎","src":"词汇表"},{"sent":"An ostrich goes fast.","knock":"ostrich","opts":["ostrich","eagle","engine"],"cn":"鸵鸟","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["A lion goes fast.","It can run fast.","An eagle goes fast.","It can fly fast.","A fire engine goes fast.","It can drive fast.","A whale goes fast.","It can swim fast.","An ostrich goes fast.","It can run fast.","A plane goes fast.","It can fly fast.","An ambulance goes fast.","It can drive fast ambulance","A rocket goes fast.","It can fly very fast!"];
+ return ["A lion goes fast.","It can run fast.","An eagle goes fast.","It can fly fast.","A fire engine goes fast.","It can drive fast.","A whale goes fast.","It can swim fast.","An ostrich goes fast.","It can run fast.","A plane goes fast.","It can fly fast.","An ambulance goes fast.","It can drive fast ambulance.","A rocket goes fast.","It can fly very fast!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[];
+const PHONICS=[{"name":"词尾 es","letter":"词尾 es","ipa":"","cat":"词尾变化","sub":"","examples":["goes","boxes","watches"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

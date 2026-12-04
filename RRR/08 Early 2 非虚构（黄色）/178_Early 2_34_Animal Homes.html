@@ -837,7 +837,7 @@ function segTexts(){
  return ["Who lives in that river?","Hippos and fish and crocodiles live in there.","Who has a home in that cave?","Bats and spiders and bears live in there.","Who lives in that pond?","Swans and frogs and ducks live there.","Who has a home in that jungle?","Monkeys and tigers and snakes live in there.","Who lives in the snow and ice?","Polar bears and penguins live in the snow and ice.","Who has a home up in the trees?","Squirrels and birds and opossums live up there.","Who lives in the sea?","Seals and whales and fish live in there.","Dolphins live in the sea, too.","Splash!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

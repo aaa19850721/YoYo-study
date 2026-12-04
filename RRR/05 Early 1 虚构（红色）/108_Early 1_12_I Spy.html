@@ -837,7 +837,7 @@ function segTexts(){
  return ["I spy with my little eye something beginning with e.","I see some eggs.","I spy with my little eye something beginning with f.","I see some feet.","I spy with my little eye something beginning with t.","I see some tails.","I spy with my little eye something beginning with l.","I see some legs.","I spy with my little eye something beginning with h.","I see some heads.","I spy with my little eye something beginning with b.","I see some backs.","I spy with my little eye something beginning with t.","I see some teeth.","We see some crocodiles.","Snap!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"sn /sn/","letter":"sn","ipa":"/sn/","cat":"字母组合与音标","sub":"","examples":["snap","snake","snow"],"notes":["部分为常见词"],"count":3},{"name":"cr /kr/","letter":"cr","ipa":"/kr/","cat":"字母组合与音标","sub":"","examples":["crocodiles","crab","cry"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"sn /sn/","letter":"sn","ipa":"/sn/","cat":"音标","sub":"","examples":["snap","snake","snow"],"notes":["部分为常见词"],"count":3},{"name":"cr /kr/","letter":"cr","ipa":"/kr/","cat":"音标","sub":"","examples":["crocodiles","crab","cry"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

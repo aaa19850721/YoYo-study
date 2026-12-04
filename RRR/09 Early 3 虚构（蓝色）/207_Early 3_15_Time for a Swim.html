@@ -837,7 +837,7 @@ function segTexts(){
  return ["We went to the river to have a swim. \"I swim here,\" said Hippo. \"I swim in this river, too, said Turtle.","We didn't swim there!","We went to have a swim in the sea. \"I swim here,\" said Octopus. \"I swim in the sea, too,\" said Dolphin.","We didn't swim there!","We went to the lake to have a swim. \"I swim here,\" said Beaver. \"I swim in this lake, too, said Swan.","We didn't swim there!","We went to have a swim at the beach. \"I swim here,\" said Fish \"I swim at this beach, too,\" said Crab.","We didn't swim there!","We went to the stream to have a swim. \"I swim here,\" said Duck. \"I swim in this stream, too, said Eel.","We didn't swim there!","We went to have a swim in the pond. \"I swim here,\" said Frog. \"I swim in this pond, too, said Goose.","We didn't swim there!","We went to the pool to have a swim. \"I swim in this pool,\" said the boy. \"I swim here, too,\" said the girl. \"Come in for a swim in the pool.\"","We had a swim in the pool.","It was cool.","Splash!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

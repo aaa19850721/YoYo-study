@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">5</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">0</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">1</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">7</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,9 +647,9 @@ const CORE=[{"w":"big","ipa":"/bɪɡ/","cn":"大的","use":"a big tail"},{"w":"h
 const KEY=[{"w":"tail","ipa":"/teɪl/","cn":"尾巴","e":"","use":""},{"w":"long","ipa":"/lɒŋ/","cn":"长的","e":"","use":""},{"w":"whale","ipa":"/weɪl/","cn":"鲸","e":"","use":""},{"w":"big","ipa":"/bɪɡ/","cn":"大的","e":"","use":""},{"w":"rabbit","ipa":"/ˈræbɪt/","cn":"兔子","e":"","use":""},{"w":"little","ipa":"/ˈlɪtl/","cn":"小的；幼小的","e":"","use":""},{"w":"kangaroo","ipa":"/ˌkæŋɡəˈruː/","cn":"袋鼠","e":"","use":""},{"w":"peacock","ipa":"/ˈpiːkɒk/","cn":"孔雀","e":"","use":""}];
 const ANIMALS=[{"w":"whale","ipa":"/weɪl/","cn":"鲸","e":"","cs":"鲸"},{"w":"rabbit","ipa":"/ˈræbɪt/","cn":"兔子","e":"","cs":"兔子"},{"w":"pig","ipa":"/pɪɡ/","cn":"猪","e":"","cs":"猪"},{"w":"kangaroo","ipa":"/ˌkæŋɡəˈruː/","cn":"袋鼠","e":"","cs":"袋鼠"},{"w":"peacock","ipa":"/ˈpiːkɒk/","cn":"孔雀","e":"","cs":"孔雀"},{"w":"monkey","ipa":"/ˈmʌŋki/","cn":"猴子","e":"","cs":"猴子"},{"w":"snake","ipa":"/sneɪk/","cn":"蛇","e":"","cs":"蛇"},{"w":"tiger","ipa":"/ˈtaɪɡə/","cn":"老虎","e":"","cs":"老虎"},{"w":"tail","ipa":"/teɪl/","cn":"尾巴","e":"","cs":"尾巴"}];
 const PHRASES=[{"p":"like this","cn":"像这样","full":"","e":"🔗"}];
-const SENTS=[{"en":"A whale has a big tail like this","cn":"鲸鱼有这样的尾巴。","e":""},{"en":"A rabbit has a little tail like this.","cn":"兔子有这样的尾巴。","e":""},{"en":"A pig has a little tail like this.","cn":"猪有这样的尾巴。","e":""},{"en":"A kangaroo has a big tail like this.","cn":"袋鼠有这样的尾巴。","e":""},{"en":"A peacock has a beautiful tail like this.","cn":"孔雀有这样美丽的尾巴。","e":""},{"en":"A monkey has a long tail like this.","cn":"猴子有这样的尾巴。","e":""},{"en":"A snake has a long long tail like this.","cn":"蛇有这样长长的尾巴。","e":""},{"en":"A tiger has a long tail, too.","cn":"老虎也有一条长尾巴。","e":""},{"en":"Grrr!","cn":"嗷呜！","e":""}];
+const SENTS=[{"en":"A whale has a big tail like this.","cn":"鲸鱼有这样的尾巴。","e":""},{"en":"A rabbit has a little tail like this.","cn":"兔子有这样的尾巴。","e":""},{"en":"A pig has a little tail like this.","cn":"猪有这样的尾巴。","e":""},{"en":"A kangaroo has a big tail like this.","cn":"袋鼠有这样的尾巴。","e":""},{"en":"A peacock has a beautiful tail like this.","cn":"孔雀有这样美丽的尾巴。","e":""},{"en":"A monkey has a long tail like this.","cn":"猴子有这样的尾巴。","e":""},{"en":"A snake has a long long tail like this.","cn":"蛇有这样长长的尾巴。","e":""},{"en":"A tiger has a long tail, too.","cn":"老虎也有一条长尾巴。","e":""},{"en":"Grrr!","cn":"嗷呜！","e":""}];
 const PAGE_IMGS=["pages_136/p01.webp","pages_136/p02.webp","pages_136/p03.webp","pages_136/p04.webp","pages_136/p05.webp","pages_136/p06.webp","pages_136/p07.webp","pages_136/p08.webp","pages_136/p09.webp","pages_136/p10.webp","pages_136/p11.webp","pages_136/p12.webp","pages_136/p13.webp","pages_136/p14.webp","pages_136/p15.webp"];
-const FRAMES=[{"sent":"A whale has a big tail like this","knock":"big","opts":["big","little","long"],"cn":"大的","src":"Key Words"},{"sent":"A whale has a big tail like this","knock":"has","opts":["has","little","long"],"cn":"has","src":"Key Words"},{"sent":"A whale has a big tail like this","knock":"like","opts":["like","little","long"],"cn":"喜欢","src":"Key Words"},{"sent":"A rabbit has a little tail like this.","knock":"little","opts":["little","big","long"],"cn":"小的；幼小的","src":"Key Words"},{"sent":"A whale has a big tail like this","knock":"this","opts":["this","little","long"],"cn":"这个；这","src":"Key Words"},{"sent":"A whale has a big tail like this","knock":"tail","opts":["tail","long","rabbit"],"cn":"尾巴","src":"词汇表"},{"sent":"A monkey has a long tail like this.","knock":"long","opts":["long","whale","big"],"cn":"长的","src":"词汇表"},{"sent":"A whale has a big tail like this","knock":"whale","opts":["whale","long","rabbit"],"cn":"鲸","src":"词汇表"},{"sent":"A rabbit has a little tail like this.","knock":"rabbit","opts":["rabbit","long","whale"],"cn":"兔子","src":"词汇表"},{"sent":"A kangaroo has a big tail like this.","knock":"kangaroo","opts":["kangaroo","long","whale"],"cn":"袋鼠","src":"词汇表"},{"sent":"A peacock has a beautiful tail like this.","knock":"peacock","opts":["peacock","long","whale"],"cn":"孔雀","src":"词汇表"},{"sent":"Grrr!","knock":"Grrr","opts":["Grrr","peacock","long"],"cn":"（老虎等动物）吼叫声，呜呜；咕噜声（拟声词）","src":"本课新单词"}];
+const FRAMES=[{"sent":"A whale has a big tail like this.","knock":"big","opts":["big","little","long"],"cn":"大的","src":"Key Words"},{"sent":"A whale has a big tail like this.","knock":"has","opts":["has","little","long"],"cn":"has","src":"Key Words"},{"sent":"A whale has a big tail like this.","knock":"like","opts":["like","little","long"],"cn":"喜欢","src":"Key Words"},{"sent":"A rabbit has a little tail like this.","knock":"little","opts":["little","big","long"],"cn":"小的；幼小的","src":"Key Words"},{"sent":"A whale has a big tail like this.","knock":"this","opts":["this","little","long"],"cn":"这个；这","src":"Key Words"},{"sent":"A whale has a big tail like this.","knock":"tail","opts":["tail","long","rabbit"],"cn":"尾巴","src":"词汇表"},{"sent":"A monkey has a long tail like this.","knock":"long","opts":["long","whale","big"],"cn":"长的","src":"词汇表"},{"sent":"A whale has a big tail like this.","knock":"whale","opts":["whale","long","rabbit"],"cn":"鲸","src":"词汇表"},{"sent":"A rabbit has a little tail like this.","knock":"rabbit","opts":["rabbit","long","whale"],"cn":"兔子","src":"词汇表"},{"sent":"A kangaroo has a big tail like this.","knock":"kangaroo","opts":["kangaroo","long","whale"],"cn":"袋鼠","src":"词汇表"},{"sent":"A peacock has a beautiful tail like this.","knock":"peacock","opts":["peacock","long","whale"],"cn":"孔雀","src":"词汇表"},{"sent":"Grrr!","knock":"Grrr","opts":["Grrr","peacock","long"],"cn":"（老虎等动物）吼叫声，呜呜；咕噜声（拟声词）","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="whose_tail_is_this_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["A whale has a big tail like this","A rabbit has a little tail like this.","A pig has a little tail like this.","A kangaroo has a big tail like this.","A peacock has a beautiful tail like this.","A monkey has a long tail like this.","A snake has a long long tail like this.","A tiger has a long tail, too.","Grrr!"];
+ return ["A whale has a big tail like this.","A rabbit has a little tail like this.","A pig has a little tail like this.","A kangaroo has a big tail like this.","A peacock has a beautiful tail like this.","A monkey has a long tail like this.","A snake has a long long tail like this.","A tiger has a long tail, too.","Grrr!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,9 +1046,9 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[];
+const PHONICS=[{"name":"词尾 -le","letter":"词尾 -le","ipa":"","cat":"词尾变化","sub":"","examples":["little","apple"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
-const PHRASE_CARDS=[{"p":"like this","cn":"像这样","full":"A whale has a big tail like this","e":"🔗"}];
+const PHRASE_CARDS=[{"p":"like this","cn":"像这样","full":"A whale has a big tail like this.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */
 const GRAMMAR=[{"t":"have / has 表拥有","tag":"have","body":"课文例句：<b>A whale has a big tail.</b>"},{"t":"不定冠词 a 的用法","tag":"不定冠词","body":"课文例句：<b>辅音音素前用 a</b>"},{"t":"形容词重复表强调","tag":"形容词重复表强调","body":"课文例句：<b>a long long tail</b>"},{"t":"副词 too 的位置","tag":"副词","body":"课文例句：<b>放在句末，前面加逗号</b>"},{"t":"介词短语 like this 作方式状语","tag":"介词短语","body":"课文例句：<b>像这样</b>"},{"t":"可数名词单数前用 a","tag":"可数名词单数前用","body":"课文例句：<b>a tail、a pig</b>"},{"t":"Whose 引导的特殊疑问句","tag":"Whose","body":"课文例句：<b>Whose tail is this?</b>"}];
 function pcard(w,i){

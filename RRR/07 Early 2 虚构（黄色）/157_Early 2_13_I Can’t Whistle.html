@@ -837,7 +837,7 @@ function segTexts(){
  return ["\"I can whistle,\" said the train \"I whistle at the cars.","Can you whistle like me?\" \"No, I can't whistle, said Tom.","\"I can whistle,\" said the wind. \"I whistle in the trees.","Can you whistle?\" \"No, I can't,\" said Tom.","\"I can whistle,\" said the bird. 'I whistle at the cat.","Can you whistle like me?\" \"No, I can't,\" said Tom.","\"I can whistle, said the coach. \"I whistle to the players.' \"I can't whistle,\" said Tom.","\"I whistle to my dog,\" said the farmer. \"Can you whistle like me?\" \"No, I can't,\" said Tom.","\"I can whistle,\" said the kettle. \"I whistle in the kitchen.\" \"I can't whistle,\" said Tom.","\"I can whistle,\" said Dad. \"Look!","You can whistle like this, too.\"","\"Yes, I can,\" said Tom. \"Now I can whistle!\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">7</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">2</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">4</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">5</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,9 +647,9 @@ const CORE=[{"w":"Aa Pp Ff Ll Tt Yy Rr Ss","ipa":"","cn":"Aa Pp Ff Ll Tt Yy Rr S
 const KEY=[{"w":"T","ipa":"/tiː/","cn":"字母 T/t","e":"","use":"tree"},{"w":"R","ipa":"","cn":"rain","e":"","use":"rain"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"sun"},{"w":"F","ipa":"/ef/","cn":"字母 F/f","e":"","use":"flowers"},{"w":"L","ipa":"/el/","cn":"字母 L/l","e":"","use":"leaves"},{"w":"A","ipa":"/ə/","cn":"一个（不定冠词）","e":"","use":"apples"},{"w":"P","ipa":"","cn":"pick","e":"","use":"pick"},{"w":"Y","ipa":"","cn":"yum","e":"","use":"yum"}];
 const ANIMALS=[{"w":"tree","ipa":"/triː/","cn":"树","e":"","cs":"树"},{"w":"rain","ipa":"/reɪn/","cn":"雨；雨水","e":"","cs":"雨；雨水"},{"w":"sun","ipa":"/sʌn/","cn":"太阳","e":"","cs":"太阳"},{"w":"flower","ipa":"/ˈflaʊə/","cn":"花","e":"","cs":"花"},{"w":"leaf","ipa":"/liːf/","cn":"叶子","e":"","cs":"叶子"},{"w":"apple","ipa":"/ˈæpl/","cn":"苹果","e":"","cs":"苹果"}];
 const PHRASES=[];
-const SENTS=[{"en":"T is for tree.","cn":"T代表树（tree）。","e":""},{"en":"R is for rain.","cn":"R代表雨（rain）。","e":""},{"en":"S is for sun.","cn":"S 代表太阳（sun）。","e":""},{"en":"F is for flowers.","cn":"F 代表鲜花。","e":""},{"en":"L is for leaves.","cn":"L 代表叶子。","e":""},{"en":"A is for apples","cn":"A 代表苹果","e":""},{"en":"P is for pick.","cn":"P 代表“挑选”（pick）。","e":""},{"en":"Y is for yum!","cn":"Y 代表美味！","e":""}];
+const SENTS=[{"en":"T is for tree.","cn":"T代表树。","e":""},{"en":"R is for rain.","cn":"R代表雨。","e":""},{"en":"S is for sun.","cn":"S 代表太阳。","e":""},{"en":"F is for flowers.","cn":"F 代表鲜花。","e":""},{"en":"L is for leaves.","cn":"L 代表叶子。","e":""},{"en":"A is for apples.","cn":"A 代表苹果","e":""},{"en":"P is for pick.","cn":"P 代表“挑选”。","e":""},{"en":"Y is for yum!","cn":"Y 代表美味！","e":""}];
 const PAGE_IMGS=["pages_33/p01.webp","pages_33/p02.webp","pages_33/p03.webp","pages_33/p04.webp","pages_33/p05.webp","pages_33/p06.webp","pages_33/p07.webp","pages_33/p08.webp","pages_33/p09.webp","pages_33/p10.webp","pages_33/p11.webp","pages_33/p12.webp","pages_33/p13.webp","pages_33/p14.webp","pages_33/p15.webp"];
-const FRAMES=[{"sent":"T is for tree.","knock":"T","opts":["T","R","S"],"cn":"字母 T/t","src":"词汇表"},{"sent":"R is for rain.","knock":"R","opts":["R","T","S"],"cn":"R","src":"词汇表"},{"sent":"S is for sun.","knock":"S","opts":["S","T","R"],"cn":"字母 S/s","src":"词汇表"},{"sent":"F is for flowers.","knock":"F","opts":["F","T","R"],"cn":"字母 F/f","src":"词汇表"},{"sent":"L is for leaves.","knock":"L","opts":["L","T","R"],"cn":"字母 L/l","src":"词汇表"},{"sent":"A is for apples","knock":"A","opts":["A","T","R"],"cn":"一个（不定冠词）","src":"词汇表"},{"sent":"P is for pick.","knock":"P","opts":["P","T","R"],"cn":"P","src":"词汇表"},{"sent":"Y is for yum!","knock":"Y","opts":["Y","T","R"],"cn":"Y","src":"词汇表"},{"sent":"T is for tree.","knock":"tree","opts":["tree","rain","sun"],"cn":"树","src":"本课新单词"},{"sent":"R is for rain.","knock":"rain","opts":["rain","tree","sun"],"cn":"雨；雨水","src":"本课新单词"},{"sent":"S is for sun.","knock":"sun","opts":["sun","tree","rain"],"cn":"太阳","src":"本课新单词"},{"sent":"P is for pick.","knock":"pick","opts":["pick","tree","rain"],"cn":"采摘；挑选","src":"本课新单词"}];
+const FRAMES=[{"sent":"T is for tree.","knock":"T","opts":["T","R","S"],"cn":"字母 T/t","src":"词汇表"},{"sent":"R is for rain.","knock":"R","opts":["R","T","S"],"cn":"R","src":"词汇表"},{"sent":"S is for sun.","knock":"S","opts":["S","T","R"],"cn":"字母 S/s","src":"词汇表"},{"sent":"F is for flowers.","knock":"F","opts":["F","T","R"],"cn":"字母 F/f","src":"词汇表"},{"sent":"L is for leaves.","knock":"L","opts":["L","T","R"],"cn":"字母 L/l","src":"词汇表"},{"sent":"A is for apples.","knock":"A","opts":["A","T","R"],"cn":"一个（不定冠词）","src":"词汇表"},{"sent":"P is for pick.","knock":"P","opts":["P","T","R"],"cn":"P","src":"词汇表"},{"sent":"Y is for yum!","knock":"Y","opts":["Y","T","R"],"cn":"Y","src":"词汇表"},{"sent":"T is for tree.","knock":"tree","opts":["tree","rain","sun"],"cn":"树","src":"本课新单词"},{"sent":"R is for rain.","knock":"rain","opts":["rain","tree","sun"],"cn":"雨；雨水","src":"本课新单词"},{"sent":"S is for sun.","knock":"sun","opts":["sun","tree","rain"],"cn":"太阳","src":"本课新单词"},{"sent":"P is for pick.","knock":"pick","opts":["pick","tree","rain"],"cn":"采摘；挑选","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="an_apple_tree_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["T is for tree.","R is for rain.","S is for sun.","F is for flowers.","L is for leaves.","A is for apples","P is for pick.","Y is for yum!"];
+ return ["T is for tree.","R is for rain.","S is for sun.","F is for flowers.","L is for leaves.","A is for apples.","P is for pick.","Y is for yum!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ai /eɪ/","letter":"ai","ipa":"/eɪ/","cat":"字母组合与音标","sub":"","examples":["rain","train","wait"],"notes":["部分为常见词"],"count":3},{"name":"y /j/","letter":"y","ipa":"/j/","cat":"字母组合与音标","sub":"","examples":["yum","yes","yellow"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"ai /eɪ/","letter":"ai","ipa":"/eɪ/","cat":"音标","sub":"","examples":["rain","train","wait"],"notes":["部分为常见词"],"count":3},{"name":"fl 辅音连缀","letter":"fl 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["flowers","fly","flag"],"notes":["部分为常见词"],"count":3},{"name":"pl 辅音连缀","letter":"pl 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["apples","plane","play"],"notes":["部分为常见词"],"count":3},{"name":"y /j/","letter":"y","ipa":"/j/","cat":"音标","sub":"","examples":["yum","yes","yellow"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

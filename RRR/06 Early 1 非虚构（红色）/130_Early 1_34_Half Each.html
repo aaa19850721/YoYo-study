@@ -837,7 +837,7 @@ function segTexts(){
  return ["I have a big apple.","You can have half of my apple.","I have a big pie You can have half of my pie.","I have a big banana.","You can have half of my banana.","I have a big carrot You can have half of my carrot.","I have a big orange You can have half of my orange.","I have a big sandwich.","You can have half of my sandwich.","I have a big drink.","You can have half of my drink.","I have a big muffin.","You can have half of my muffin.","Yum!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ie /aɪ/","letter":"ie","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["pie","tie","lie"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"ie /aɪ/","letter":"ie","ipa":"/aɪ/","cat":"音标","sub":"","examples":["pie","tie","lie"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

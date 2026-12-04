@@ -837,7 +837,7 @@ function segTexts(){
  return ["Who has no legs? \"I have no legs,' said Mr Snail. \"I can slide with no legs.'","Who has two legs? \"I have two legs,\" Said Mr Bird. \"I can hop with my two legs.\"","Who else has two legs? \"I have two legs,\" said Mr Duck. \"I can swim with my two legs.","Who has four legs? \"I have four legs,\" said Mr Mouse. \"I can run with my four legs.\"","Who has six legs? \"I have six legs,\" said Mr Ant. \"I can walk with my six legs.\"","Who else has six legs? \"I have six legs,\" said Mr Grasshopper \"I can jump with my six legs.\"","Who has eight legs? \"I have eight legs,\" said Mr Spider. \"I can climb with my eight legs.\"","Who has the most legs? \"I have the most legs,\" said Mr Caterpillar."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"-er /ə/","letter":"-er","ipa":"/ə/","cat":"字母组合与音标","sub":"","examples":["spider","grasshopper"],"notes":[],"count":2}];
+const PHONICS=[{"name":"-er /ə/","letter":"-er","ipa":"/ə/","cat":"音标","sub":"","examples":["spider","grasshopper"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

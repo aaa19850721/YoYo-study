@@ -647,9 +647,9 @@ const CORE=[{"w":"at","ipa":"/ət/","cn":"在（某地/某时）；朝","use":"L
 const KEY=[{"w":"tail","ipa":"/teɪl/","cn":"尾巴","e":"","use":""},{"w":"blindfold","ipa":"/ˈblaɪndfəʊld/","cn":"眼罩；蒙眼布","e":"","use":""},{"w":"boy","ipa":"/bɔɪ/","cn":"男孩","e":"","use":""},{"w":"girl","ipa":"/ɡɜːl/","cn":"女孩","e":"","use":""},{"w":"phone","ipa":"/fəʊn/","cn":"电话","e":"","use":""},{"w":"donkey","ipa":"/ˈdɒŋki/","cn":"驴","e":"","use":""},{"w":"dad","ipa":"/dæd/","cn":"爸爸","e":"","use":""}];
 const ANIMALS=[{"w":"tail","ipa":"/teɪl/","cn":"尾巴","e":"","cs":"尾巴"},{"w":"blindfold","ipa":"/ˈblaɪndfəʊld/","cn":"眼罩；蒙眼布","e":"","cs":"眼罩；蒙眼布"},{"w":"boy","ipa":"/bɔɪ/","cn":"男孩","e":"","cs":"男孩"},{"w":"girl","ipa":"/ɡɜːl/","cn":"女孩","e":"","cs":"女孩"},{"w":"phone","ipa":"/fəʊn/","cn":"电话","e":"","cs":"电话"},{"w":"dad","ipa":"/dæd/","cn":"爸爸","e":"","cs":"爸爸"},{"w":"donkey","ipa":"/ˈdɒŋki/","cn":"驴","e":"","cs":"驴"}];
 const PHRASES=[{"p":"look at","cn":"看","full":"","e":"🔗"}];
-const SENTS=[{"en":"Look at the tail","cn":"查看","e":""},{"en":"Look at the blindfold.","cn":"看看这个眼罩。","e":""},{"en":"Look at the boy.","cn":"看看这个男孩。","e":""},{"en":"Look at the girl.","cn":"看看那个女孩。","e":""},{"en":"Look at the tail.","cn":"看看尾巴。","e":""},{"en":"Look at the phone","cn":"看手机","e":""},{"en":"Look at the donkey","cn":"看看这头驴子。","e":""},{"en":"Look at Dad!","cn":"看看爸爸！","e":""}];
+const SENTS=[{"en":"Look at the tail.","cn":"查看","e":""},{"en":"Look at the blindfold.","cn":"看看这个眼罩。","e":""},{"en":"Look at the boy.","cn":"看看这个男孩。","e":""},{"en":"Look at the girl.","cn":"看看那个女孩。","e":""},{"en":"Look at the tail.","cn":"看看尾巴。","e":""},{"en":"Look at the phone.","cn":"看手机","e":""},{"en":"Look at the donkey.","cn":"看看这头驴子。","e":""},{"en":"Look at Dad!","cn":"看看爸爸！","e":""}];
 const PAGE_IMGS=["pages_67/p01.webp","pages_67/p02.webp","pages_67/p03.webp","pages_67/p04.webp","pages_67/p05.webp","pages_67/p06.webp","pages_67/p07.webp","pages_67/p08.webp","pages_67/p09.webp","pages_67/p10.webp","pages_67/p11.webp","pages_67/p12.webp","pages_67/p13.webp","pages_67/p14.webp","pages_67/p15.webp"];
-const FRAMES=[{"sent":"Look at the tail","knock":"at","opts":["at","boy","girl"],"cn":"在（某地/某时）；朝","src":"Key Words"},{"sent":"Look at the tail","knock":"Look","opts":["Look","boy","girl"],"cn":"看","src":"Key Words"},{"sent":"Look at the tail","knock":"the","opts":["the","boy","girl"],"cn":"定冠词，指已提到或双方都知道的事物","src":"Key Words"},{"sent":"Look at the tail","knock":"tail","opts":["tail","boy","girl"],"cn":"尾巴","src":"词汇表"},{"sent":"Look at the blindfold.","knock":"blindfold","opts":["blindfold","phone","donkey"],"cn":"眼罩；蒙眼布","src":"词汇表"},{"sent":"Look at the boy.","knock":"boy","opts":["boy","tail","girl"],"cn":"男孩","src":"词汇表"},{"sent":"Look at the girl.","knock":"girl","opts":["girl","tail","boy"],"cn":"女孩","src":"词汇表"},{"sent":"Look at the phone","knock":"phone","opts":["phone","tail","blindfold"],"cn":"电话","src":"词汇表"},{"sent":"Look at the donkey","knock":"donkey","opts":["donkey","tail","blindfold"],"cn":"驴","src":"词汇表"},{"sent":"Look at Dad!","knock":"Dad","opts":["Dad","tail","boy"],"cn":"爸爸","src":"词汇表"}];
+const FRAMES=[{"sent":"Look at the tail.","knock":"at","opts":["at","boy","girl"],"cn":"在（某地/某时）；朝","src":"Key Words"},{"sent":"Look at the tail.","knock":"Look","opts":["Look","boy","girl"],"cn":"看","src":"Key Words"},{"sent":"Look at the tail.","knock":"the","opts":["the","boy","girl"],"cn":"定冠词，指已提到或双方都知道的事物","src":"Key Words"},{"sent":"Look at the tail.","knock":"tail","opts":["tail","boy","girl"],"cn":"尾巴","src":"词汇表"},{"sent":"Look at the blindfold.","knock":"blindfold","opts":["blindfold","phone","donkey"],"cn":"眼罩；蒙眼布","src":"词汇表"},{"sent":"Look at the boy.","knock":"boy","opts":["boy","tail","girl"],"cn":"男孩","src":"词汇表"},{"sent":"Look at the girl.","knock":"girl","opts":["girl","tail","boy"],"cn":"女孩","src":"词汇表"},{"sent":"Look at the phone.","knock":"phone","opts":["phone","tail","blindfold"],"cn":"电话","src":"词汇表"},{"sent":"Look at the donkey.","knock":"donkey","opts":["donkey","tail","blindfold"],"cn":"驴","src":"词汇表"},{"sent":"Look at Dad!","knock":"Dad","opts":["Dad","tail","boy"],"cn":"爸爸","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="donkey_s_tail_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["Look at the tail","Look at the blindfold.","Look at the boy.","Look at the girl.","Look at the tail.","Look at the phone","Look at the donkey","Look at Dad!"];
+ return ["Look at the tail.","Look at the blindfold.","Look at the boy.","Look at the girl.","Look at the tail.","Look at the phone.","Look at the donkey.","Look at Dad!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,9 +1046,9 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"oy /ɔɪ/","letter":"oy","ipa":"/ɔɪ/","cat":"字母组合与音标","sub":"","examples":["boy","toy"],"notes":["部分为常见词"],"count":2},{"name":"ey /i/","letter":"ey","ipa":"/i/","cat":"字母组合与音标","sub":"","examples":["donkey","monkey"],"notes":["部分为常见词"],"count":2},{"name":"bl /bl/","letter":"bl","ipa":"/bl/","cat":"字母组合与音标","sub":"","examples":["blindfold","blue"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"oy /ɔɪ/","letter":"oy","ipa":"/ɔɪ/","cat":"音标","sub":"","examples":["boy","toy"],"notes":["部分为常见词"],"count":2},{"name":"ey /i/","letter":"ey","ipa":"/i/","cat":"音标","sub":"","examples":["donkey","monkey"],"notes":["部分为常见词"],"count":2},{"name":"bl /bl/","letter":"bl","ipa":"/bl/","cat":"音标","sub":"","examples":["blindfold","blue"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
-const PHRASE_CARDS=[{"p":"look at","cn":"看","full":"Look at the tail","e":"🔗"}];
+const PHRASE_CARDS=[{"p":"look at","cn":"看","full":"Look at the tail.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */
 const GRAMMAR=[{"t":"祈使句的主语 you 通常省略（Look at the girl.）","tag":"祈使句的主语","body":"结合课文体会这个语法点的用法。"},{"t":"固定搭配 look at","tag":"固定搭配","body":"课文例句：<b>Look at the boy.</b>"},{"t":"专有名词 Dad 首字母大写，前面不加 the（Look at Dad!）","tag":"专有名词","body":"结合课文体会这个语法点的用法。"},{"t":"名词所有格 's","tag":"名词所有格","body":"课文例句：<b>donkey's tail</b>"},{"t":"感叹号表达强烈的语气（Look at Dad!）","tag":"感叹号表达强烈的语气（Look","body":"结合课文体会这个语法点的用法。"}];
 function pcard(w,i){

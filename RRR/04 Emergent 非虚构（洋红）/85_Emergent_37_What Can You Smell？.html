@@ -647,9 +647,9 @@ const CORE=[{"w":"can","ipa":"/kæn/","cn":"能；会；可以","use":"I can sme
 const KEY=[{"w":"smell","ipa":"/smel/","cn":"闻，嗅；闻起来","e":"","use":""},{"w":"flowers","ipa":"/ˈflaʊə/","cn":"花","e":"","use":""},{"w":"smoke","ipa":"/sməʊk/","cn":"烟","e":"","use":""},{"w":"soup","ipa":"/suːp/","cn":"汤","e":"","use":""},{"w":"pigs","ipa":"/pɪɡ/","cn":"猪","e":"","use":""},{"w":"soap","ipa":"/səʊp/","cn":"肥皂","e":"","use":""},{"w":"strawberries","ipa":"","cn":"strawberries","e":"","use":""},{"w":"paints","ipa":"/peɪnt/","cn":"绘画；用颜料画","e":"","use":""}];
 const ANIMALS=[{"w":"flower","ipa":"/ˈflaʊə/","cn":"花","e":"","cs":"花"},{"w":"smoke","ipa":"/sməʊk/","cn":"烟","e":"","cs":"烟"},{"w":"soup","ipa":"/suːp/","cn":"汤","e":"","cs":"汤"},{"w":"pig","ipa":"/pɪɡ/","cn":"猪","e":"","cs":"猪"},{"w":"soap","ipa":"/səʊp/","cn":"肥皂","e":"","cs":"肥皂"},{"w":"strawberry","ipa":"/ˈstrɔːbəri/","cn":"草莓","e":"","cs":"草莓"},{"w":"paint","ipa":"/peɪnt/","cn":"绘画；用颜料画","e":"","cs":"绘画；用颜料画"},{"w":"sausage","ipa":"/ˈsɒsɪdʒ/","cn":"香肠","e":"","cs":"香肠"}];
 const PHRASES=[];
-const SENTS=[{"en":"I can smell the flowers.","cn":"我能闻到花香。","e":""},{"en":"I can smell the smoke","cn":"我能闻到烟味。","e":""},{"en":"I can smell the soup.","cn":"我能闻到汤的味道。","e":""},{"en":"I can smell the pigs.","cn":"我能闻到猪的味道。","e":""},{"en":"I can smell the soap.","cn":"我能闻到肥皂的味道。","e":""},{"en":"I can smell the strawberries","cn":"我能闻到草莓的味道","e":""},{"en":"I can smell the paints.","cn":"我能闻到油漆的味道。","e":""},{"en":"I can smell the Sausages.","cn":"我能闻到香肠的味道。","e":""},{"en":"Yum!","cn":"太美味了！","e":""}];
+const SENTS=[{"en":"I can smell the flowers.","cn":"我能闻到花香。","e":""},{"en":"I can smell the smoke.","cn":"我能闻到烟味。","e":""},{"en":"I can smell the soup.","cn":"我能闻到汤的味道。","e":""},{"en":"I can smell the pigs.","cn":"我能闻到猪的味道。","e":""},{"en":"I can smell the soap.","cn":"我能闻到肥皂的味道。","e":""},{"en":"I can smell the strawberries.","cn":"我能闻到草莓的味道","e":""},{"en":"I can smell the paints.","cn":"我能闻到油漆的味道。","e":""},{"en":"I can smell the Sausages.","cn":"我能闻到香肠的味道。","e":""},{"en":"Yum!","cn":"太美味了！","e":""}];
 const PAGE_IMGS=["pages_85/p01.webp","pages_85/p02.webp","pages_85/p03.webp","pages_85/p04.webp","pages_85/p05.webp","pages_85/p06.webp","pages_85/p07.webp","pages_85/p08.webp","pages_85/p09.webp","pages_85/p10.webp","pages_85/p11.webp","pages_85/p12.webp","pages_85/p13.webp","pages_85/p14.webp","pages_85/p15.webp"];
-const FRAMES=[{"sent":"I can smell the flowers.","knock":"can","opts":["can","you","smoke"],"cn":"能；会；可以","src":"Key Words"},{"sent":"I can smell the flowers.","knock":"the","opts":["the","you","smoke"],"cn":"定冠词，指已提到或双方都知道的事物","src":"Key Words"},{"sent":"I can smell the flowers.","knock":"smell","opts":["smell","smoke","soup"],"cn":"闻，嗅；闻起来","src":"词汇表"},{"sent":"I can smell the flowers.","knock":"flowers","opts":["flowers","smoke","soup"],"cn":"花","src":"词汇表"},{"sent":"I can smell the smoke","knock":"smoke","opts":["smoke","flowers","soup"],"cn":"烟","src":"词汇表"},{"sent":"I can smell the soup.","knock":"soup","opts":["soup","flowers","smoke"],"cn":"汤","src":"词汇表"},{"sent":"I can smell the pigs.","knock":"pigs","opts":["pigs","flowers","smoke"],"cn":"猪","src":"词汇表"},{"sent":"I can smell the soap.","knock":"soap","opts":["soap","flowers","smoke"],"cn":"肥皂","src":"词汇表"},{"sent":"I can smell the paints.","knock":"paints","opts":["paints","flowers","smoke"],"cn":"绘画；用颜料画","src":"词汇表"}];
+const FRAMES=[{"sent":"I can smell the flowers.","knock":"can","opts":["can","you","smoke"],"cn":"能；会；可以","src":"Key Words"},{"sent":"I can smell the flowers.","knock":"the","opts":["the","you","smoke"],"cn":"定冠词，指已提到或双方都知道的事物","src":"Key Words"},{"sent":"I can smell the flowers.","knock":"smell","opts":["smell","smoke","soup"],"cn":"闻，嗅；闻起来","src":"词汇表"},{"sent":"I can smell the flowers.","knock":"flowers","opts":["flowers","smoke","soup"],"cn":"花","src":"词汇表"},{"sent":"I can smell the smoke.","knock":"smoke","opts":["smoke","flowers","soup"],"cn":"烟","src":"词汇表"},{"sent":"I can smell the soup.","knock":"soup","opts":["soup","flowers","smoke"],"cn":"汤","src":"词汇表"},{"sent":"I can smell the pigs.","knock":"pigs","opts":["pigs","flowers","smoke"],"cn":"猪","src":"词汇表"},{"sent":"I can smell the soap.","knock":"soap","opts":["soap","flowers","smoke"],"cn":"肥皂","src":"词汇表"},{"sent":"I can smell the paints.","knock":"paints","opts":["paints","flowers","smoke"],"cn":"绘画；用颜料画","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="what_can_you_smell_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["I can smell the flowers.","I can smell the smoke","I can smell the soup.","I can smell the pigs.","I can smell the soap.","I can smell the strawberries","I can smell the paints.","I can smell the Sausages.","Yum!"];
+ return ["I can smell the flowers.","I can smell the smoke.","I can smell the soup.","I can smell the pigs.","I can smell the soap.","I can smell the strawberries.","I can smell the paints.","I can smell the Sausages.","Yum!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"sm /sm/","letter":"sm","ipa":"/sm/","cat":"字母组合与音标","sub":"","examples":["smell","small","smile"],"notes":["部分为常见词"],"count":3},{"name":"词尾 s /z/","letter":"词尾 s","ipa":"/z/","cat":"字母组合与音标","sub":"","examples":["flowers","pigs","paints"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"sm /sm/","letter":"sm","ipa":"/sm/","cat":"音标","sub":"","examples":["smell","small","smile"],"notes":["部分为常见词"],"count":3},{"name":"词尾 s /z/","letter":"词尾 s","ipa":"/z/","cat":"音标","sub":"","examples":["flowers","pigs","paints"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

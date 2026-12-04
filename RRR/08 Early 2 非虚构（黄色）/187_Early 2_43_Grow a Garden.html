@@ -837,7 +837,7 @@ function segTexts(){
  return ["We help to dig our garden.","We dig with our spades.","Then we put seeds in our garden.","We make holes for the seeds.","We have a hose to put water on the garden.","The water helps the garden to grow.","Then we make a scarecrow.","It makes the birds go away.","Shoo!","We see the sun shine on the garden.","The sun helps the garden to grow.","We take away the weeds in the garden.","We put them in a wheelbarrow.","We pick the vegetables from our garden.","We put them in a basket.","Then we eat the vegetables from our garden.","Yum!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
