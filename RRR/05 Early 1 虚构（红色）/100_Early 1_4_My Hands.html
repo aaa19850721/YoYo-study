@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be good for":{"ipa":"","pos":"phr. 短语","mean":"对……有益"},"look at":{"ipa":"","pos":"phr. 短语","mean":"看"},"are":{"ipa":"","pos":"word 单词","mean":"are"},"for":{"ipa":"/fɔː(r)/","pos":"介 单词","mean":"为了；给（介词）"},"good":{"ipa":"/ɡʊd/","pos":"形 单词","mean":"好的"},"my":{"ipa":"/maɪ/","pos":"代 单词","mean":"我的"}};
+const GLOSS={"be good for":{"ipa":"/biː/ /ɡʊd/ /fɔː(r)/","pos":"phr. v. 动词短语","mean":"对……有益"},"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"clapping":{"ipa":"/klæp/","pos":"v. 动词","mean":"拍手，鼓掌"},"drawing":{"ipa":"/ˈdrɔːɪŋ/","pos":"n. 名词","mean":"图画；素描"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"hands":{"ipa":"/hænd/","pos":"n. 名词","mean":"手"},"holding":{"ipa":"/həʊld/","pos":"v. 动词","mean":"拿着，握住"},"lifting":{"ipa":"/lɪft/","pos":"v. 动词","mean":"举起，抬起"},"pointing":{"ipa":"/pɔɪnt/","pos":"v. 动词","mean":"指，指向"},"touching":{"ipa":"/tʌtʃ/","pos":"v. 动词","mean":"触摸，碰"},"waving":{"ipa":"/weɪv/","pos":"n. 名词","mean":"波浪；海浪"},"writing":{"ipa":"/raɪt/","pos":"v. 动词","mean":"写；写作"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

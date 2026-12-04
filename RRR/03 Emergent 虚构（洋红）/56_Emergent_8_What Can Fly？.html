@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"aa":{"ipa":"","pos":"word 单词","mean":"aa"},"and":{"ipa":"/ænd/","pos":"连 单词","mean":"和；并且（连词）"},"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"}};
+const GLOSS={"bat":{"ipa":"/bæt/","pos":"n. 名词","mean":"蝙蝠；球棒"},"bee":{"ipa":"/biː/","pos":"n. 名词","mean":"蜜蜂"},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"butterfly":{"ipa":"/ˈbʌtəflaɪ/","pos":"n. 名词","mean":"蝴蝶"},"duck":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机"},"sting":{"ipa":"/stɪŋ/","pos":"v. 动词","mean":"蜇；刺"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

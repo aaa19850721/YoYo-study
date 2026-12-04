@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be ready for": {"ipa": "", "pos": "phr. 短语", "mean": "为……准备好"}, "just": {"ipa": "/dʒʌst/", "pos": "word 单词", "mean": "刚刚；正好；只是"}, "know": {"ipa": "/nəʊ/", "pos": "word 单词", "mean": "知道；懂得"}, "make": {"ipa": "/meɪk/", "pos": "word 单词", "mean": "制作；做"}, "off": {"ipa": "/ɒf/", "pos": "word 单词", "mean": "离开；起飞（lift off 起飞）"}, "put": {"ipa": "/pʊt/", "pos": "word 单词", "mean": "放"}, "sent": {"ipa": "", "pos": "word 单词", "mean": "sent"}, "then": {"ipa": "/ðen/", "pos": "word 单词", "mean": "然后；那时"}, "they": {"ipa": "/ðeɪ/", "pos": "word 单词", "mean": "他们；她们；它们"}};
+const GLOSS={"be ready for":{"ipa":"/biː/ /ˈredi/ /fɔː(r)/","pos":"phr. 短语","mean":"为……准备好"},"just":{"ipa":"/dʒʌst/","pos":"adv. 副词","mean":"刚刚；正好；只是"},"know":{"ipa":"/nəʊ/","pos":"v. 动词","mean":"知道；懂得"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"off":{"ipa":"/ɒf/","pos":"adv. 副词","mean":"离开；起飞（lift off 起飞）"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"sent":{"ipa":"/send/","pos":"v. 动词","mean":"sent"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"they":{"ipa":"/ðeɪ/","pos":"word 单词","mean":"他们；她们；它们"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

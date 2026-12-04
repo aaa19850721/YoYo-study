@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be made from": {"ipa": "", "pos": "phr. 短语", "mean": "由……制成"}, "be made into": {"ipa": "", "pos": "phr. 短语", "mean": "被制成"}, "be made of": {"ipa": "", "pos": "phr. 短语", "mean": "由……制成"}, "grow": {"ipa": "/ɡrəʊ/", "pos": "word 单词", "mean": "生长；种植"}, "thing": {"ipa": "/θɪŋ/", "pos": "word 单词", "mean": "东西；事情"}, "people": {"ipa": "/ˈpiːpl/", "pos": "word 单词", "mean": "人们（person 的复数）"}, "put": {"ipa": "/pʊt/", "pos": "word 单词", "mean": "放"}, "their": {"ipa": "/ðeə/", "pos": "word 单词", "mean": "他（她、它）们的（形容词性物主代词）"}, "made": {"ipa": "", "pos": "word 单词", "mean": "made"}, "or": {"ipa": "/ɔː(r)/", "pos": "word 单词", "mean": "或者；还是"}, "use": {"ipa": "/juːz/", "pos": "word 单词", "mean": "使用；利用"}};
+const GLOSS={"be made from":{"ipa":"/biː/ /frɒm/","pos":"phr. 短语","mean":"由……制成"},"be made into":{"ipa":"/biː/ /ˈɪntuː/","pos":"phr. 短语","mean":"被制成"},"be made of":{"ipa":"/biː/ /ɒv/","pos":"phr. 短语","mean":"由……制成"},"grow":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植"},"thing":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"their":{"ipa":"/ðeə/","pos":"word 单词","mean":"他（她、它）们的（形容词性物主代词）"},"made":{"ipa":"/meɪk/","pos":"v. 动词","mean":"made"},"or":{"ipa":"/ɔː(r)/","pos":"word 单词","mean":"或者；还是"},"use":{"ipa":"/juːz/","pos":"v. 动词","mean":"使用；利用"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

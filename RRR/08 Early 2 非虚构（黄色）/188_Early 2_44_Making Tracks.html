@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"made":{"ipa":"","pos":"word 单词","mean":"made"},"making":{"ipa":"","pos":"word 单词","mean":"making"},"what":{"ipa":"/wɒt/","pos":"代 单词","mean":"什么"},"that":{"ipa":"/ðæt/","pos":"代 单词","mean":"那；那个"},"track":{"ipa":"/træk/","pos":"名 单词","mean":"足迹；痕迹"},"tracks":{"ipa":"/træk/","pos":"word 单词","mean":"足迹；痕迹"},"on":{"ipa":"/ɒn/","pos":"介 单词","mean":"在…上面"}};
+const GLOSS={"beach":{"ipa":"/biːtʃ/","pos":"n. 名词","mean":"海滩"},"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"crab":{"ipa":"/kræb/","pos":"n. 名词","mean":"螃蟹"},"ducks":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"floor":{"ipa":"/flɔː/","pos":"n. 名词","mean":"地板；楼层"},"penguins":{"ipa":"/ˈpeŋɡwɪn/","pos":"n. 名词","mean":"企鹅"},"polar":{"ipa":"/ˈpəʊlə(r)/","pos":"adj. 形容词","mean":"极地的；北极的"},"puppy":{"ipa":"/ˈpʌpi/","pos":"n. 名词","mean":"小狗，幼犬"},"sand":{"ipa":"/sænd/","pos":"n. 名词","mean":"沙；沙子"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"track":{"ipa":"/træk/","pos":"n. 名词","mean":"足迹；痕迹"},"tracks":{"ipa":"/træk/","pos":"n. 名词","mean":"足迹；痕迹"},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

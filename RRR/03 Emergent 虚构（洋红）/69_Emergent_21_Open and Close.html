@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"and":{"ipa":"/ænd/","pos":"连 单词","mean":"和；并且（连词）"},"this":{"ipa":"/ðɪs/","pos":"代 单词","mean":"这个；这"},"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"}};
+const GLOSS={"book":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本"},"box":{"ipa":"/bɒks/","pos":"n. 名词","mean":"盒子；箱子"},"cage":{"ipa":"/keɪdʒ/","pos":"n. 名词","mean":"笼子"},"close":{"ipa":"/kləʊz/","pos":"v. 动词","mean":"关闭"},"door":{"ipa":"/dɔː(r)/","pos":"n. 名词","mean":"门"},"gate":{"ipa":"/ɡeɪt/","pos":"n. 名词","mean":"大门"},"mouth":{"ipa":"/maʊθ/","pos":"n. 名词","mean":"嘴"},"open":{"ipa":"/ˈəʊpən/","pos":"v. 动词","mean":"打开"},"umbrella":{"ipa":"/ʌmˈbrelə/","pos":"n. 名词","mean":"雨伞；伞"},"window":{"ipa":"/ˈwɪndəʊ/","pos":"n. 名词","mean":"窗户"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

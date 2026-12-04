@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"help": {"ipa": "/help/", "pos": "word 单词", "mean": "救命（呼救，感叹词）；帮助"}, "make": {"ipa": "/meɪk/", "pos": "word 单词", "mean": "制作；做"}, "new": {"ipa": "/njuː/", "pos": "word 单词", "mean": "新的"}, "people": {"ipa": "/ˈpiːpl/", "pos": "word 单词", "mean": "人们（person 的复数）"}, "take": {"ipa": "/teɪk/", "pos": "word 单词", "mean": "拿；带去"}, "thing": {"ipa": "/θɪŋ/", "pos": "word 单词", "mean": "东西；事情"}, "us": {"ipa": "/ʌs/", "pos": "word 单词", "mean": "我们（宾格）"}, "work": {"ipa": "/wɜːk/", "pos": "word 单词", "mean": "工作；劳动"}};
+const GLOSS={"help":{"ipa":"/help/","pos":"word 单词","mean":"救命（呼救，感叹词）；帮助"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"new":{"ipa":"/njuː/","pos":"adj. 形容词","mean":"新的"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"thing":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情"},"us":{"ipa":"/ʌs/","pos":"word 单词","mean":"我们（宾格）"},"work":{"ipa":"/wɜːk/","pos":"n. 名词","mean":"工作；劳动"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

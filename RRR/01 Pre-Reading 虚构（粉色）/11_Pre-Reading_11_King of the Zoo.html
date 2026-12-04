@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Cc Bb Ee Zz":{"ipa":"","pos":"word 单词","mean":"Cc Bb Ee Zz"}};
+const GLOSS={"bat":{"ipa":"/bæt/","pos":"n. 名词","mean":"蝙蝠；球棒"},"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"camel":{"ipa":"/ˈkæml/","pos":"n. 名词","mean":"骆驼"},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"eagle":{"ipa":"/ˈiːɡl/","pos":"n. 名词","mean":"鹰"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"lion":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子"},"lizard":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴"},"parrot":{"ipa":"/ˈpærət/","pos":"n. 名词","mean":"鹦鹉"},"penguin":{"ipa":"/ˈpeŋɡwɪn/","pos":"n. 名词","mean":"企鹅"},"seal":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹"},"snake":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"},"zebra":{"ipa":"/ˈzebrə/","pos":"n. 名词","mean":"斑马"},"zoo":{"ipa":"/zuː/","pos":"n. 名词","mean":"动物园"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"},"go":{"ipa":"/ɡəʊ/","pos":"动 单词","mean":"去；走"},"up":{"ipa":"/ʌp/","pos":"副 单词","mean":"向上；在上面"},"look":{"ipa":"/lʊk/","pos":"动 单词","mean":"看"}};
+const GLOSS={"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"hoop":{"ipa":"/huːp/","pos":"n. 名词","mean":"环；圈（铁环玩具）"},"jack-in-the-box":{"ipa":"/ˌdʒæk ɪn ðə ˈbɒks/","pos":"n. 名词","mean":"玩偶盒（开盖弹出小人的玩具）"},"kite":{"ipa":"/kaɪt/","pos":"n. 名词","mean":"风筝"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"puppet":{"ipa":"/ˈpʌpɪt/","pos":"n. 名词","mean":"木偶"},"racing":{"ipa":"/ˈreɪsɪŋ/","pos":"adj. 形容词","mean":"赛车的（用于名词前，如 racing car 赛车）"},"skateboard":{"ipa":"/ˈskeɪtbɔːd/","pos":"n. 名词","mean":"滑板"},"top":{"ipa":"/tɒp/","pos":"n. 名词","mean":"顶部；陀螺"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"yo-yo":{"ipa":"/ˈjəʊ jəʊ/","pos":"n. 名词","mean":"悠悠球"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

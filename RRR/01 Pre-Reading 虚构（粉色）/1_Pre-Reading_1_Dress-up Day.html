@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Dd Ff Jj Kk Ll Pp Qq Ss":{"ipa":"","pos":"word 单词","mean":"Dd Ff Jj Kk Ll Pp Qq Ss"}};
+const GLOSS={"dinosaur":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙"},"farmer":{"ipa":"/ˈfɑːmə(r)/","pos":"n. 名词","mean":"农民；农场主"},"juggler":{"ipa":"/ˈdʒʌɡlə(r)/","pos":"n. 名词","mean":"玩杂耍的人；杂技演员"},"king":{"ipa":"/kɪŋ/","pos":"n. 名词","mean":"国王"},"lion":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子"},"pirate":{"ipa":"/ˈpaɪrət/","pos":"n. 名词","mean":"海盗"},"queen":{"ipa":"/kwiːn/","pos":"n. 名词","mean":"女王；王后"},"sailor":{"ipa":"/ˈseɪlə(r)/","pos":"n. 名词","mean":"水手；海员"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

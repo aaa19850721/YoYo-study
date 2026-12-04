@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"good":{"ipa":"/ɡʊd/","pos":"形 单词","mean":"好的"},"they":{"ipa":"/ðeɪ/","pos":"代 单词","mean":"他们；她们；它们"},"like":{"ipa":"/laɪk/","pos":"动 单词","mean":"喜欢"},"it":{"ipa":"/ɪt/","pos":"代 单词","mean":"它"},"eat":{"ipa":"/iːt/","pos":"动 单词","mean":"吃"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"}};
+const GLOSS={"apples":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果"},"birthday":{"ipa":"/ˈbɜːθdeɪ/","pos":"n. 名词","mean":"生日"},"cake":{"ipa":"/keɪk/","pos":"n. 名词","mean":"蛋糕"},"corn":{"ipa":"/kɔːn/","pos":"n. 名词","mean":"玉米"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"eggs":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"grapes":{"ipa":"/ɡreɪp/","pos":"n. 名词","mean":"葡萄"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"oranges":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"pasta":{"ipa":"/ˈpæstə/","pos":"n. 名词","mean":"意大利面食"},"taste":{"ipa":"/teɪst/","pos":"n. 名词","mean":"味道"},"tastes":{"ipa":"/teɪst/","pos":"n. 名词","mean":"味道"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"watermelon":{"ipa":"/ˈwɔːtəmelən/","pos":"n. 名词","mean":"西瓜"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

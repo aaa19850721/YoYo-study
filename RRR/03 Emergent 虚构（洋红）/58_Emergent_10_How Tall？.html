@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"iis":{"ipa":"","pos":"word 单词","mean":"iis"},"too":{"ipa":"/tuː/","pos":"副 单词","mean":"也；太"},"man":{"ipa":"/mæn/","pos":"名 单词","mean":"男人；人"},"am":{"ipa":"","pos":"word 单词","mean":"am"}};
+const GLOSS={"crane":{"ipa":"/kreɪn/","pos":"n. 名词","mean":"起重机；鹤"},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿"},"lighthouse":{"ipa":"/ˈlaɪthaʊs/","pos":"n. 名词","mean":"灯塔"},"man":{"ipa":"/mæn/","pos":"n. 名词","mean":"男人；人"},"tall":{"ipa":"/tɔːl/","pos":"adj. 形容词","mean":"高的"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"tower":{"ipa":"/ˈtaʊə/","pos":"n. 名词","mean":"塔"},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"windmill":{"ipa":"/ˈwɪndmɪl/","pos":"n. 名词","mean":"风车"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

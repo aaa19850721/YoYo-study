@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"ago":{"ipa":"","pos":"word 单词","mean":"ago"},"is":{"ipa":"/aɪ/","pos":"word 单词","mean":"我"},"going":{"ipa":"","pos":"word 单词","mean":"going"}};
+const GLOSS={"bike":{"ipa":"/baɪk/","pos":"n. 名词","mean":"自行车"},"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船"},"bus":{"ipa":"/bʌs/","pos":"n. 名词","mean":"公共汽车"},"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"helicopter":{"ipa":"/ˈhelɪkɒptə/","pos":"n. 名词","mean":"直升机"},"past":{"ipa":"/pɑːst/","pos":"adv. 副词","mean":"经过；过去"},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机"},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车"},"truck":{"ipa":"/trʌk/","pos":"n. 名词","mean":"卡车"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

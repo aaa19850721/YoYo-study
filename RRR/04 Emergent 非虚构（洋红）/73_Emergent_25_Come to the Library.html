@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"to":{"ipa":"/tuː/","pos":"介 单词","mean":"到；向"},"you":{"ipa":"/juː/","pos":"代 单词","mean":"你；你们"},"come":{"ipa":"/kʌm/","pos":"动 单词","mean":"来"}};
+const GLOSS={"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"desert":{"ipa":"/ˈdezət/","pos":"n. 名词","mean":"沙漠"},"dinosaurs":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙"},"jungle":{"ipa":"/ˈdʒʌŋɡl/","pos":"n. 名词","mean":"丛林；密林"},"read":{"ipa":"/riːd/","pos":"v. 动词","mean":"阅读；读书"},"roar":{"ipa":"/rɔː/","pos":"v. 动词","mean":"吼叫；咆哮"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"space":{"ipa":"/speɪs/","pos":"n. 名词","mean":"太空；空间"},"weather":{"ipa":"/ˈweðə/","pos":"n. 名词","mean":"天气"},"world":{"ipa":"/wɜːld/","pos":"n. 名词","mean":"世界"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

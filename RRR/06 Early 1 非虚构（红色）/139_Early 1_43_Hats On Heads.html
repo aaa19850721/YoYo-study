@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"like this":{"ipa":"","pos":"phr. 短语","mean":"像这样"},"a":{"ipa":"/ə/","pos":"冠 单词","mean":"一个（不定冠词）"},"has":{"ipa":"","pos":"word 单词","mean":"has"},"this":{"ipa":"/ðɪs/","pos":"代 单词","mean":"这个；这"},"like":{"ipa":"/laɪk/","pos":"动 单词","mean":"喜欢"},"hat":{"ipa":"/hæt/","pos":"名 单词","mean":"帽子"},"one":{"ipa":"/wʌn/","pos":"数 单词","mean":"一；一个"}};
+const GLOSS={"like this":{"ipa":"/laɪk/ /ðɪs/","pos":"phr. 短语","mean":"像这样"},"beekeeper":{"ipa":"/ˈbiːkiːpə(r)/","pos":"n. 名词","mean":"养蜂人"},"clown":{"ipa":"/klaʊn/","pos":"n. 名词","mean":"小丑"},"coach":{"ipa":"/kəʊtʃ/","pos":"n. 名词","mean":"教练"},"cook":{"ipa":"/kʊk/","pos":"v. 动词","mean":"烹调；做饭"},"cowboy":{"ipa":"/ˈkaʊbɔɪ/","pos":"n. 名词","mean":"牛仔；牧牛人"},"fireman":{"ipa":"/ˈfaɪəmən/","pos":"n. 名词","mean":"消防员"},"hat":{"ipa":"/hæt/","pos":"n. 名词","mean":"帽子"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"policeman":{"ipa":"/pəˈliːsmən/","pos":"n. 名词","mean":"男警察"},"swimmer":{"ipa":"/ˈswɪmə(r)/","pos":"n. 名词","mean":"游泳者；游泳的人"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

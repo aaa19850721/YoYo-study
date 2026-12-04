@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"as high as":{"ipa":"","pos":"phr. 短语","mean":"和……一样高"},"as":{"ipa":"/æz/","pos":"连 单词","mean":"像……一样；如同（比较结构用词）"},"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"},"fast":{"ipa":"/fɑːst/","pos":"形 单词","mean":"快的；迅速的"},"i":{"ipa":"/aɪ/","pos":"代 单词","mean":"我"},"jump":{"ipa":"/dʒʌmp/","pos":"动 单词","mean":"跳；跳跃"},"you":{"ipa":"/juː/","pos":"代 单词","mean":"你；你们"},"run":{"ipa":"/rʌn/","pos":"动 单词","mean":"跑；奔跑"}};
+const GLOSS={"as high as":{"ipa":"/æz/ /haɪ/ /æz/","pos":"phr. 短语","mean":"和……一样高"},"blow":{"ipa":"/bləʊ/","pos":"v. 动词","mean":"吹；刮"},"deep":{"ipa":"/diːp/","pos":"adj. 形容词","mean":"深的"},"dig":{"ipa":"/dɪɡ/","pos":"v. 动词","mean":"挖，掘"},"far":{"ipa":"/fɑː/","pos":"adj. 形容词","mean":"远的"},"fast":{"ipa":"/fɑːst/","pos":"adj. 形容词","mean":"快的；迅速的"},"hard":{"ipa":"/hɑːd/","pos":"adj. 形容词","mean":"硬的；困难的"},"high":{"ipa":"/haɪ/","pos":"adj. 形容词","mean":"高的"},"hit":{"ipa":"/hɪt/","pos":"v. 动词","mean":"打；击打"},"jump":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"loud":{"ipa":"/laʊd/","pos":"adj. 形容词","mean":"大声的，响亮的"},"quietly":{"ipa":"/ˈkwaɪətli/","pos":"adv. 副词","mean":"安静地，轻轻地"},"run":{"ipa":"/rʌn/","pos":"v. 动词","mean":"跑；奔跑"},"whisper":{"ipa":"/ˈwɪspə/","pos":"v. 动词","mean":"低声说，耳语"},"yell":{"ipa":"/jel/","pos":"v. 动词","mean":"大喊，叫喊"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

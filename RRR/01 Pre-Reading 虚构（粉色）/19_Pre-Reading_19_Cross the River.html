@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Cc Mm Tt":{"ipa":"","pos":"word 单词","mean":"Cc Mm Tt"}};
+const GLOSS={"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"duck":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠"},"monkey":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

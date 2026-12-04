@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"are":{"ipa":"","pos":"word 单词","mean":"are"},"big":{"ipa":"/bɪɡ/","pos":"形 单词","mean":"大的"},"in":{"ipa":"/ɪn/","pos":"副 单词","mean":"进入；在里面"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"too":{"ipa":"/tuː/","pos":"副 单词","mean":"也；太"},"some":{"ipa":"/sʌm/","pos":"限定 单词","mean":"一些"}};
+const GLOSS={"bears":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"danger":{"ipa":"/ˈdeɪndʒə(r)/","pos":"n. 名词","mean":"危险"},"eagles":{"ipa":"/ˈiːɡl/","pos":"n. 名词","mean":"鹰"},"elephants":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"gorillas":{"ipa":"/ɡəˈrɪlə/","pos":"n. 名词","mean":"大猩猩"},"kinds":{"ipa":"/kaɪnd/","pos":"n. 名词","mean":"种类"},"lions":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"tigers":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"turtles":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

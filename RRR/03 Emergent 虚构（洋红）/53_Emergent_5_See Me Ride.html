@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"like":{"ipa":"/laɪk/","pos":"动 单词","mean":"喜欢"},"this":{"ipa":"/ðɪs/","pos":"代 单词","mean":"这个；这"},"to":{"ipa":"/tuː/","pos":"介 单词","mean":"到；向"},"me":{"ipa":"/miː/","pos":"代 单词","mean":"我（宾格）"},"see":{"ipa":"/siː/","pos":"动 单词","mean":"看见"},"on":{"ipa":"/ɒn/","pos":"介 单词","mean":"在…上面"}};
+const GLOSS={"bike":{"ipa":"/baɪk/","pos":"n. 名词","mean":"自行车"},"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机"},"ride":{"ipa":"/raɪd/","pos":"v. 动词","mean":"骑；乘"},"rocket":{"ipa":"/ˈrɒkɪt/","pos":"n. 名词","mean":"火箭"},"shoulder":{"ipa":"/ˈʃəʊldə/","pos":"n. 名词","mean":"肩膀"},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

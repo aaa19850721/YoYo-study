@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"big":{"ipa":"/bɪɡ/","pos":"形 单词","mean":"大的"},"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"},"have":{"ipa":"/hæv/","pos":"动 单词","mean":"有；拥有"},"my":{"ipa":"/maɪ/","pos":"代 单词","mean":"我的"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"you":{"ipa":"/juː/","pos":"代 单词","mean":"你；你们"}};
+const GLOSS={"apple":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果"},"banana":{"ipa":"/bəˈnɑːnə/","pos":"n. 名词","mean":"香蕉"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"carrot":{"ipa":"/ˈkærət/","pos":"n. 名词","mean":"胡萝卜"},"drink":{"ipa":"/drɪŋk/","pos":"v. 动词","mean":"喝；饮"},"half":{"ipa":"/hɑːf/","pos":"n. 名词","mean":"一半"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"muffin":{"ipa":"/ˈmʌfɪn/","pos":"n. 名词","mean":"玛芬蛋糕；松饼"},"orange":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"pie":{"ipa":"/paɪ/","pos":"n. 名词","mean":"馅饼，派"},"sandwich":{"ipa":"/ˈsænwɪdʒ/","pos":"n. 名词","mean":"三明治"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

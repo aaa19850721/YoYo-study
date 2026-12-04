@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"very":{"ipa":"/ˈveri/","pos":"副 单词","mean":"非常；很"},"this":{"ipa":"/ðɪs/","pos":"代 单词","mean":"这个；这"}};
+const GLOSS={"dough":{"ipa":"/dəʊ/","pos":"n. 名词","mean":"面团"},"feels":{"ipa":"/fiːl/","pos":"v. 动词","mean":"感觉；摸起来"},"glue":{"ipa":"/ɡluː/","pos":"n. 名词","mean":"胶水"},"honey":{"ipa":"/ˈhʌni/","pos":"n. 名词","mean":"蜂蜜"},"juice":{"ipa":"/dʒuːs/","pos":"n. 名词","mean":"果汁"},"mud":{"ipa":"/mʌd/","pos":"n. 名词","mean":"泥；泥浆"},"orange":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"paint":{"ipa":"/peɪnt/","pos":"v. 动词","mean":"绘画；用颜料画"},"spider":{"ipa":"/ˈspaɪdə/","pos":"n. 名词","mean":"蜘蛛"},"sticky":{"ipa":"/ˈstɪki/","pos":"adj. 形容词","mean":"黏的；黏性的"},"toothpaste":{"ipa":"/ˈtuːθpeɪst/","pos":"n. 名词","mean":"牙膏"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"web":{"ipa":"/web/","pos":"n. 名词","mean":"蜘蛛网；网"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

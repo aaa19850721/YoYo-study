@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a pair of":{"ipa":"","pos":"phr. 短语","mean":"一双"},"feet":{"ipa":"","pos":"word 单词","mean":"feet"},"with":{"ipa":"/wɪð/","pos":"介 单词","mean":"和……一起；用（工具）"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"see":{"ipa":"/siː/","pos":"动 单词","mean":"看见"},"some":{"ipa":"/sʌm/","pos":"限定 单词","mean":"一些"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"}};
+const GLOSS={"a pair of":{"ipa":"/ə/ /peə/ /ɒv/","pos":"phr. 名词短语","mean":"一双"},"bare":{"ipa":"/beə(r)/","pos":"adj. 形容词","mean":"赤裸的；光秃的"},"boots":{"ipa":"/buːt/","pos":"n. 名词","mean":"靴子"},"dancing":{"ipa":"/dɑːns/","pos":"v. 动词","mean":"跳舞"},"pair":{"ipa":"/peə/","pos":"n. 名词","mean":"一双，一对"},"sandals":{"ipa":"/ˈsændl/","pos":"n. 名词","mean":"凉鞋"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"shoes":{"ipa":"/ʃuː/","pos":"n. 名词","mean":"鞋，鞋子"},"slippers":{"ipa":"/ˈslɪpə(r)/","pos":"n. 名词","mean":"拖鞋"},"socks":{"ipa":"/sɒk/","pos":"n. 名词","mean":"短袜"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

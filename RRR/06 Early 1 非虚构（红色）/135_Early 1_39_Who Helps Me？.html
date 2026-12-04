@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"at":{"ipa":"/ət/","pos":"介 单词","mean":"在（某地/某时）；朝"},"helps":{"ipa":"/help/","pos":"word 单词","mean":"救命（呼救，感叹词）；帮助"},"me":{"ipa":"/miː/","pos":"代 单词","mean":"我（宾格）"},"my":{"ipa":"/maɪ/","pos":"代 单词","mean":"我的"},"on":{"ipa":"/ɒn/","pos":"介 单词","mean":"在…上面"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"with":{"ipa":"/wɪð/","pos":"介 单词","mean":"和……一起；用（工具）"}};
+const GLOSS={"books":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本"},"bus":{"ipa":"/bʌs/","pos":"n. 名词","mean":"公共汽车"},"coach":{"ipa":"/kəʊtʃ/","pos":"n. 名词","mean":"教练"},"dentist":{"ipa":"/ˈdentɪst/","pos":"n. 名词","mean":"牙医"},"doctor":{"ipa":"/ˈdɒktə(r)/","pos":"n. 名词","mean":"医生"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"driver":{"ipa":"/ˈdraɪvə/","pos":"n. 名词","mean":"司机；驾驶员"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"hospital":{"ipa":"/ˈhɒspɪtl/","pos":"n. 名词","mean":"医院"},"librarian":{"ipa":"/laɪˈbreəriən/","pos":"n. 名词","mean":"图书管理员"},"policeman":{"ipa":"/pəˈliːsmən/","pos":"n. 名词","mean":"男警察"},"school":{"ipa":"/skuːl/","pos":"n. 名词","mean":"学校"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"sport":{"ipa":"/spɔːt/","pos":"n. 名词","mean":"体育运动"},"teacher":{"ipa":"/ˈtiːtʃə/","pos":"n. 名词","mean":"老师"},"vet":{"ipa":"/vet/","pos":"n. 名词","mean":"兽医"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

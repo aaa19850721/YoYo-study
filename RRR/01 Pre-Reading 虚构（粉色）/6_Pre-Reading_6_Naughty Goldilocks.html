@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Bb Cc Pp Rr Ww Ss":{"ipa":"","pos":"word 单词","mean":"Bb Cc Pp Rr Ww Ss"}};
+const GLOSS={"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"bears":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"door":{"ipa":"/dɔː(r)/","pos":"n. 名词","mean":"门"},"father":{"ipa":"/ˈfɑːðə(r)/","pos":"n. 名词","mean":"爸爸；父亲"},"growl":{"ipa":"/ɡraʊl/","pos":"v. 动词","mean":"咆哮；低声吼叫"},"porridge":{"ipa":"/ˈpɒrɪdʒ/","pos":"n. 名词","mean":"粥；麦片粥"},"run":{"ipa":"/rʌn/","pos":"v. 动词","mean":"跑；奔跑"},"sleep":{"ipa":"/sliːp/","pos":"v. 动词","mean":"睡觉；入睡"},"walk":{"ipa":"/wɔːk/","pos":"v. 动词","mean":"走路；散步"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

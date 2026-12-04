@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"said":{"ipa":"","pos":"word 单词","mean":"said"}};
+const GLOSS={"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"frogs":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙"},"grasshoppers":{"ipa":"/ˈɡrɑːsˌhɒpə/","pos":"n. 名词","mean":"蚱蜢；蚂蚱"},"hop":{"ipa":"/hɒp/","pos":"v. 动词","mean":"单脚跳；蹦跳"},"kangaroos":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠"},"penguins":{"ipa":"/ˈpeŋɡwɪn/","pos":"n. 名词","mean":"企鹅"},"rabbits":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

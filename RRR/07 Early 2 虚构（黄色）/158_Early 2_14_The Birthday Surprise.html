@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"down":{"ipa":"/daʊn/","pos":"副 单词","mean":"向下；在下面"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"out":{"ipa":"/aʊt/","pos":"副 单词","mean":"出去；在外；熄灭"},"what":{"ipa":"/wɒt/","pos":"代 单词","mean":"什么"},"she":{"ipa":"/ʃiː/","pos":"代 单词","mean":"她"},"went":{"ipa":"","pos":"word 单词","mean":"went"},"over":{"ipa":"/ˈəʊvə/","pos":"介 单词","mean":"在……上方；越过"}};
+const GLOSS={"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"birthday":{"ipa":"/ˈbɜːθdeɪ/","pos":"n. 名词","mean":"生日"},"door":{"ipa":"/dɔː(r)/","pos":"n. 名词","mean":"门"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"fence":{"ipa":"/fens/","pos":"n. 名词","mean":"栅栏；篱笆"},"followed":{"ipa":"/ˈfɒləʊ/","pos":"v. 动词","mean":"跟随；跟着"},"gate":{"ipa":"/ɡeɪt/","pos":"n. 名词","mean":"大门"},"grace":{"ipa":"/ɡreɪs/","pos":"n. 名词","mean":"格蕾丝（人名）"},"happy":{"ipa":"/ˈhæpi/","pos":"adj. 形容词","mean":"高兴的；幸福的"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"path":{"ipa":"/pɑːθ/","pos":"n. 名词","mean":"小路；小径"},"shed":{"ipa":"/ʃed/","pos":"n. 名词","mean":"棚屋；小屋"},"steps":{"ipa":"/step/","pos":"n. 名词","mean":"台阶；脚步"},"string":{"ipa":"/strɪŋ/","pos":"n. 名词","mean":"线；细绳"},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

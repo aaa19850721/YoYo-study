@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Ss":{"ipa":"","pos":"word 单词","mean":"Ss"}};
+const GLOSS={"bee":{"ipa":"/biː/","pos":"n. 名词","mean":"蜜蜂"},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"birthday":{"ipa":"/ˈbɜːθdeɪ/","pos":"n. 名词","mean":"生日"},"cake":{"ipa":"/keɪk/","pos":"n. 名词","mean":"蛋糕"},"clown":{"ipa":"/klaʊn/","pos":"n. 名词","mean":"小丑"},"cow":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛"},"ladybug":{"ipa":"/ˈleɪdɪbʌɡ/","pos":"n. 名词","mean":"瓢虫"},"snowman":{"ipa":"/ˈsnəʊmæn/","pos":"n. 名词","mean":"雪人"},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

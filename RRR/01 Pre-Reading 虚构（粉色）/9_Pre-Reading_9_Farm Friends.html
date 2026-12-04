@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Bb Cc Dd Ff Gg Hh Pp Rr":{"ipa":"","pos":"word 单词","mean":"Bb Cc Dd Ff Gg Hh Pp Rr"}};
+const GLOSS={"bees":{"ipa":"/biː/","pos":"v. 动词","mean":"是（动词 be）"},"bull":{"ipa":"/bʊl/","pos":"n. 名词","mean":"公牛"},"calf":{"ipa":"/kɑːf/","pos":"n. 名词","mean":"小牛；牛犊"},"cow":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"duck":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"farm":{"ipa":"/fɑːm/","pos":"n. 名词","mean":"农场；饲养场"},"farmer":{"ipa":"/ˈfɑːmə(r)/","pos":"n. 名词","mean":"农民；农场主"},"goat":{"ipa":"/ɡəʊt/","pos":"n. 名词","mean":"山羊"},"goose":{"ipa":"/ɡuːs/","pos":"n. 名词","mean":"鹅"},"hen":{"ipa":"/hen/","pos":"n. 名词","mean":"母鸡"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"pig":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪"},"pony":{"ipa":"/ˈpəʊni/","pos":"n. 名词","mean":"小马；矮种马"},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

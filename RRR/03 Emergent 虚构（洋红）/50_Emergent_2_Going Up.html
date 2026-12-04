@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"go up":{"ipa":"","pos":"phr. 短语","mean":"上升"},"go down":{"ipa":"","pos":"phr. 短语","mean":"下降"},"go":{"ipa":"/ɡəʊ/","pos":"动 单词","mean":"去；走"},"i":{"ipa":"/aɪ/","pos":"代 单词","mean":"我"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"up":{"ipa":"/ʌp/","pos":"副 单词","mean":"向上；在上面"},"down":{"ipa":"/daʊn/","pos":"副 单词","mean":"向下；在下面"}};
+const GLOSS={"go up":{"ipa":"/ɡəʊ/ /ʌp/","pos":"phr. v. 动词短语","mean":"上升"},"go down":{"ipa":"/ɡəʊ/ /daʊn/","pos":"phr. v. 动词短语","mean":"下降"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"hill":{"ipa":"/hɪl/","pos":"n. 名词","mean":"小山；山丘"},"ladder":{"ipa":"/ˈlædə/","pos":"n. 名词","mean":"梯子"},"mountain":{"ipa":"/ˈmaʊntən/","pos":"n. 名词","mean":"山；高山"},"rope":{"ipa":"/rəʊp/","pos":"n. 名词","mean":"绳子"},"slide":{"ipa":"/slaɪd/","pos":"n. 名词","mean":"滑梯；滑道"},"steps":{"ipa":"/step/","pos":"n. 名词","mean":"台阶；脚步"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"wall":{"ipa":"/wɔːl/","pos":"n. 名词","mean":"墙；墙壁"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

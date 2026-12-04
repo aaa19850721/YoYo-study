@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Cc Ee Dd Hh Pp Bb":{"ipa":"","pos":"word 单词","mean":"Cc Ee Dd Hh Pp Bb"}};
+const GLOSS={"bike":{"ipa":"/baɪk/","pos":"n. 名词","mean":"自行车"},"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船"},"camel":{"ipa":"/ˈkæml/","pos":"n. 名词","mean":"骆驼"},"canoe":{"ipa":"/kəˈnuː/","pos":"n. 名词","mean":"独木舟"},"donkey":{"ipa":"/ˈdɒŋki/","pos":"n. 名词","mean":"驴"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"helicopter":{"ipa":"/ˈhelɪkɒptə/","pos":"n. 名词","mean":"直升机"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机"},"scooter":{"ipa":"/ˈskuːtə/","pos":"n. 名词","mean":"滑板车；小型摩托车"},"skateboard":{"ipa":"/ˈskeɪtbɔːd/","pos":"n. 名词","mean":"滑板"},"skis":{"ipa":"/skiː/","pos":"n. 名词","mean":"滑雪板；滑雪橇"},"surfboard":{"ipa":"/ˈsɜːfbɔːd/","pos":"n. 名词","mean":"冲浪板"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

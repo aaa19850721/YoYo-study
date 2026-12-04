@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Aa Ff Ll Bb Nn Ww Xx":{"ipa":"","pos":"word 单词","mean":"Aa Ff Ll Bb Nn Ww Xx"}};
+const GLOSS={"arm":{"ipa":"/ɑːm/","pos":"n. 名词","mean":"手臂；胳膊"},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"foot":{"ipa":"/fʊt/","pos":"n. 名词","mean":"脚；足"},"leg":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿"},"neck":{"ipa":"/nek/","pos":"n. 名词","mean":"脖子；颈"},"wing":{"ipa":"/wɪŋ/","pos":"n. 名词","mean":"翅膀；翼"},"x-rays":{"ipa":"/ˈeks reɪ/","pos":"n. 名词","mean":"X 光；X 光片"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

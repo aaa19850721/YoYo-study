@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"at the top of": {"ipa": "", "pos": "phr. 短语", "mean": "在……顶部"}, "at night": {"ipa": "", "pos": "phr. 短语", "mean": "在晚上"}, "away": {"ipa": "/əˈweɪ/", "pos": "word 单词", "mean": "离开；远离"}, "help": {"ipa": "/help/", "pos": "word 单词", "mean": "救命（呼救，感叹词）；帮助"}, "keep": {"ipa": "/kiːp/", "pos": "word 单词", "mean": "保持；保存"}, "people": {"ipa": "/ˈpiːpl/", "pos": "word 单词", "mean": "人们（person 的复数）"}, "their": {"ipa": "/ðeə/", "pos": "word 单词", "mean": "他（她、它）们的（形容词性物主代词）"}, "they": {"ipa": "/ðeɪ/", "pos": "word 单词", "mean": "他们；她们；它们"}, "top": {"ipa": "/tɒp/", "pos": "word 单词", "mean": "顶部；陀螺"}, "work": {"ipa": "/wɜːk/", "pos": "word 单词", "mean": "工作；劳动"}};
+const GLOSS={"at the top of":{"ipa":"/ət/ /ðə/ /tɒp/ /ɒv/","pos":"phr. 短语","mean":"在……顶部"},"at night":{"ipa":"/ət/ /naɪt/","pos":"phr. 短语","mean":"在晚上"},"away":{"ipa":"/əˈweɪ/","pos":"adv. 副词","mean":"离开；远离"},"help":{"ipa":"/help/","pos":"word 单词","mean":"救命（呼救，感叹词）；帮助"},"keep":{"ipa":"/kiːp/","pos":"v. 动词","mean":"保持；保存"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"their":{"ipa":"/ðeə/","pos":"word 单词","mean":"他（她、它）们的（形容词性物主代词）"},"they":{"ipa":"/ðeɪ/","pos":"word 单词","mean":"他们；她们；它们"},"top":{"ipa":"/tɒp/","pos":"n. 名词","mean":"顶部；陀螺"},"work":{"ipa":"/wɜːk/","pos":"n. 名词","mean":"工作；劳动"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

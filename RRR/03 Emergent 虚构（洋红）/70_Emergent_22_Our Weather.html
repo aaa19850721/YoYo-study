@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"like":{"ipa":"/laɪk/","pos":"动 单词","mean":"喜欢"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"}};
+const GLOSS={"clouds":{"ipa":"/klaʊd/","pos":"n. 名词","mean":"云"},"lightning":{"ipa":"/ˈlaɪtnɪŋ/","pos":"n. 名词","mean":"闪电"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"rain":{"ipa":"/reɪn/","pos":"n. 名词","mean":"雨；雨水"},"rainbow":{"ipa":"/ˈreɪnbəʊ/","pos":"n. 名词","mean":"彩虹"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"thunder":{"ipa":"/ˈθʌndə/","pos":"n. 名词","mean":"雷；雷声"},"wind":{"ipa":"/wɪnd/","pos":"n. 名词","mean":"风"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

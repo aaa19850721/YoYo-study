@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"do":{"ipa":"/duː/","pos":"助动 单词","mean":"（助动词，构成疑问句和否定句）；做"},"dog":{"ipa":"/dɒɡ/","pos":"名 单词","mean":"狗"},"they":{"ipa":"/ðeɪ/","pos":"代 单词","mean":"他们；她们；它们"},"what":{"ipa":"/wɒt/","pos":"代 单词","mean":"什么"},"have":{"ipa":"/hæv/","pos":"动 单词","mean":"有；拥有"},"people":{"ipa":"/ˈpiːpl/","pos":"名 单词","mean":"人们（person 的复数）"},"out":{"ipa":"/aʊt/","pos":"副 单词","mean":"出去；在外；熄灭"}};
+const GLOSS={"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"clothes":{"ipa":"/kləʊðz/","pos":"n. 名词","mean":"衣服"},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"feathers":{"ipa":"/ˈfeðə/","pos":"n. 名词","mean":"羽毛"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"fur":{"ipa":"/fɜː/","pos":"n. 名词","mean":"（动物的）软毛；皮毛"},"hair":{"ipa":"/heə/","pos":"n. 名词","mean":"头发"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"hedgehogs":{"ipa":"/ˈhedʒhɒg/","pos":"n. 名词","mean":"刺猬"},"outside":{"ipa":"/ˌaʊtˈsaɪd/","pos":"n. 名词","mean":"外面"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"prickles":{"ipa":"/ˈprɪkl/","pos":"n. 名词","mean":"（动植物身上的）刺"},"rabbits":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"},"scales":{"ipa":"/skeɪl/","pos":"n. 名词","mean":"鳞片"},"sheep":{"ipa":"/ʃiːp/","pos":"n. 名词","mean":"绵羊"},"shells":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"snails":{"ipa":"/sneɪl/","pos":"n. 名词","mean":"蜗牛"},"wool":{"ipa":"/wʊl/","pos":"n. 名词","mean":"羊毛"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

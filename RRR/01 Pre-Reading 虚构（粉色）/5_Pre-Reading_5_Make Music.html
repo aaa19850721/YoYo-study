@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Gg Mm Pp Ss Tt Vv Dd Ww":{"ipa":"","pos":"word 单词","mean":"Gg Mm Pp Ss Tt Vv Dd Ww"}};
+const GLOSS={"drum":{"ipa":"/drʌm/","pos":"n. 名词","mean":"鼓"},"guitar":{"ipa":"/ɡɪˈtɑː(r)/","pos":"n. 名词","mean":"吉他"},"music":{"ipa":"/ˈmjuːzɪk/","pos":"n. 名词","mean":"音乐"},"piano":{"ipa":"/piˈænəʊ/","pos":"n. 名词","mean":"钢琴"},"singing":{"ipa":"/sɪŋ/","pos":"v. 动词","mean":"唱歌；演唱"},"trumpet":{"ipa":"/ˈtrʌmpɪt/","pos":"n. 名词","mean":"小号；喇叭"},"violin":{"ipa":"/ˌvaɪəˈlɪn/","pos":"n. 名词","mean":"小提琴"},"whistle":{"ipa":"/ˈwɪsl/","pos":"n. 名词","mean":"哨子；汽笛"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

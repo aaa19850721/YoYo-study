@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"you":{"ipa":"/juː/","pos":"代 单词","mean":"你；你们"}};
+const GLOSS={"flowers":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"paints":{"ipa":"/peɪnt/","pos":"v. 动词","mean":"绘画；用颜料画"},"pigs":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪"},"sausages":{"ipa":"/ˈsɒsɪdʒ/","pos":"n. 名词","mean":"香肠"},"smell":{"ipa":"/smel/","pos":"v. 动词","mean":"闻，嗅；闻起来"},"smoke":{"ipa":"/sməʊk/","pos":"n. 名词","mean":"烟"},"soap":{"ipa":"/səʊp/","pos":"n. 名词","mean":"肥皂"},"soup":{"ipa":"/suːp/","pos":"n. 名词","mean":"汤"},"strawberries":{"ipa":"/ˈstrɔːbəri/","pos":"n. 名词","mean":"草莓"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
