@@ -20,8 +20,11 @@ if not args:
     print("用法: python smoke_test.py <书号...>|all [--shot]"); sys.exit(2)
 
 if args[0] == "all":
-    nums = [int(os.path.basename(p)[:3]) for p in glob.glob(os.path.join(BASE,"RRR","*","*.html"))
-            if os.path.basename(p)[:3].isdigit()]
+    # 书号是一到三位数字（如 1_xxx.html / 100_xxx.html），按首个下划线前的数字提取
+    nums = []
+    for p in glob.glob(os.path.join(BASE, "RRR", "*", "*.html")):
+        head = os.path.basename(p).split("_", 1)[0]
+        if head.isdigit(): nums.append(int(head))
     nums = sorted(set(nums))
 else:
     nums = [int(a) for a in args]
