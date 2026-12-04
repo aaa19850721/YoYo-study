@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"like":{"ipa":"/laɪk/","pos":"动 单词","mean":"喜欢"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"to":{"ipa":"/tuː/","pos":"介 单词","mean":"到；向"},"will":{"ipa":"/wɪl/","pos":"助动 单词","mean":"将要（助动词，表将来）"},"with":{"ipa":"/wɪð/","pos":"介 单词","mean":"和……一起；用（工具）"}};
+const GLOSS={"black":{"ipa":"/blæk/","pos":"adj. 形容词","mean":"黑色的"},"blue":{"ipa":"/bluː/","pos":"adj. 形容词","mean":"蓝色的"},"butterfly":{"ipa":"/ˈbʌtəflaɪ/","pos":"n. 名词","mean":"蝴蝶"},"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车"},"flower":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"forest":{"ipa":"/ˈfɒrɪst/","pos":"n. 名词","mean":"森林"},"green":{"ipa":"/ɡriːn/","pos":"adj. 形容词","mean":"绿色的"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"night":{"ipa":"/naɪt/","pos":"n. 名词","mean":"夜晚"},"orange":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"paint":{"ipa":"/peɪnt/","pos":"v. 动词","mean":"绘画；用颜料画"},"racing":{"ipa":"/ˈreɪsɪŋ/","pos":"adj. 形容词","mean":"赛车的（用于名词前，如 racing car 赛车）"},"rainbow":{"ipa":"/ˈreɪnbəʊ/","pos":"n. 名词","mean":"彩虹"},"red":{"ipa":"/red/","pos":"adj. 形容词","mean":"红色的"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"snowman":{"ipa":"/ˈsnəʊmæn/","pos":"n. 名词","mean":"雪人"},"white":{"ipa":"/waɪt/","pos":"adj. 形容词","mean":"白色的"},"yellow":{"ipa":"/ˈjeləʊ/","pos":"adj. 形容词","mean":"黄色的"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

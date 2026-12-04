@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"all over the world": {"ipa": "", "pos": "phr. 短语", "mean": "全世界"}, "as": {"ipa": "/æz/", "pos": "word 单词", "mean": "像……一样；如同（比较结构用词）"}, "called": {"ipa": "", "pos": "word 单词", "mean": "called"}, "love": {"ipa": "/lʌv/", "pos": "word 单词", "mean": "爱；喜爱"}, "of": {"ipa": "/ɒv/", "pos": "word 单词", "mean": "……的（表示所属、数量等）"}, "or": {"ipa": "/ɔː(r)/", "pos": "word 单词", "mean": "或者；还是"}, "people": {"ipa": "/ˈpiːpl/", "pos": "word 单词", "mean": "人们（person 的复数）"}, "their": {"ipa": "/ðeə/", "pos": "word 单词", "mean": "他（她、它）们的（形容词性物主代词）"}, "want": {"ipa": "/wɒnt/", "pos": "word 单词", "mean": "想要"}};
+const GLOSS={"all over the world":{"ipa":"/ɔːl/ /ˈəʊvə/ /ðə/ /wɜːld/","pos":"phr. 短语","mean":"全世界"},"as":{"ipa":"/æz/","pos":"word 单词","mean":"像……一样；如同（比较结构用词）"},"called":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"called"},"love":{"ipa":"/lʌv/","pos":"v. 动词","mean":"爱；喜爱"},"of":{"ipa":"/ɒv/","pos":"word 单词","mean":"……的（表示所属、数量等）"},"or":{"ipa":"/ɔː(r)/","pos":"word 单词","mean":"或者；还是"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"their":{"ipa":"/ðeə/","pos":"word 单词","mean":"他（她、它）们的（形容词性物主代词）"},"want":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

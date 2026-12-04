@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Ww Ff Hh Nn Rr Ss Dd":{"ipa":"","pos":"word 单词","mean":"Ww Ff Hh Nn Rr Ss Dd"}};
+const GLOSS={"blow":{"ipa":"/bləʊ/","pos":"v. 动词","mean":"吹；刮"},"door":{"ipa":"/dɔː(r)/","pos":"n. 名词","mean":"门"},"fire":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾"},"house":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子"},"roof":{"ipa":"/ruːf/","pos":"n. 名词","mean":"屋顶"},"wolf":{"ipa":"/wʊlf/","pos":"n. 名词","mean":"狼"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

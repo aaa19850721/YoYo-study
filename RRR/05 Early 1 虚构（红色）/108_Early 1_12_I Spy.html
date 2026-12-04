@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"i":{"ipa":"/aɪ/","pos":"代 单词","mean":"我"},"little":{"ipa":"/ˈlɪtl/","pos":"形 单词","mean":"小的；幼小的"},"my":{"ipa":"/maɪ/","pos":"代 单词","mean":"我的"},"with":{"ipa":"/wɪð/","pos":"介 单词","mean":"和……一起；用（工具）"},"something":{"ipa":"/ˈsʌmθɪŋ/","pos":"代 单词","mean":"某事；某物"},"see":{"ipa":"/siː/","pos":"动 单词","mean":"看见"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"},"some":{"ipa":"/sʌm/","pos":"限定 单词","mean":"一些"}};
+const GLOSS={"backs":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"beginning":{"ipa":"/bɪˈɡɪn/","pos":"v. 动词","mean":"开始"},"crocodiles":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"eggs":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋"},"eye":{"ipa":"/aɪ/","pos":"n. 名词","mean":"眼睛"},"heads":{"ipa":"/hed/","pos":"n. 名词","mean":"头"},"legs":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"spy":{"ipa":"/spaɪ/","pos":"v. 动词","mean":"发现，窥见（I spy 游戏：找）"},"tails":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

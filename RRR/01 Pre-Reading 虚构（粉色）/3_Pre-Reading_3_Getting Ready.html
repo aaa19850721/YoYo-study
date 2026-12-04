@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Hh Jj Pp Zz Bb Ss":{"ipa":"","pos":"word 单词","mean":"Hh Jj Pp Zz Bb Ss"}};
+const GLOSS={"bath":{"ipa":"/bɑːθ/","pos":"n. 名词","mean":"洗澡；浴缸"},"boots":{"ipa":"/buːt/","pos":"n. 名词","mean":"靴子"},"hat":{"ipa":"/hæt/","pos":"n. 名词","mean":"帽子"},"jacket":{"ipa":"/ˈdʒækɪt/","pos":"n. 名词","mean":"夹克衫；短上衣"},"pants":{"ipa":"/pænts/","pos":"n. 名词","mean":"裤子"},"socks":{"ipa":"/sɒk/","pos":"n. 名词","mean":"短袜"},"umbrella":{"ipa":"/ʌmˈbrelə/","pos":"n. 名词","mean":"雨伞；伞"},"zip":{"ipa":"/zɪp/","pos":"n. 名词","mean":"拉链"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

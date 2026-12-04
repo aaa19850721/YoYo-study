@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Cc Gg Pp Tt Hh Kk Ss":{"ipa":"","pos":"word 单词","mean":"Cc Gg Pp Tt Hh Kk Ss"}};
+const GLOSS={"catch":{"ipa":"/kætʃ/","pos":"v. 动词","mean":"接住；抓住"},"fun":{"ipa":"/fʌn/","pos":"n. 名词","mean":"乐趣；有趣的事"},"game":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛"},"hit":{"ipa":"/hɪt/","pos":"v. 动词","mean":"打；击打"},"kick":{"ipa":"/kɪk/","pos":"v. 动词","mean":"踢"},"pull":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖"},"skip":{"ipa":"/skɪp/","pos":"v. 动词","mean":"跳绳；跳过"},"team":{"ipa":"/tiːm/","pos":"n. 名词","mean":"队；团队"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

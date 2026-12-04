@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be made of":{"ipa":"","pos":"phr. 短语","mean":"由……制成"},"an":{"ipa":"/ən/","pos":"冠 单词","mean":"一个（用于元音音素开头的词前）"},"is":{"ipa":"/aɪ/","pos":"word 单词","mean":"我"},"it":{"ipa":"/ɪt/","pos":"代 单词","mean":"它"},"made":{"ipa":"","pos":"word 单词","mean":"made"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"see":{"ipa":"/siː/","pos":"动 单词","mean":"看见"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"}};
+const GLOSS={"be made of":{"ipa":"/biː/ /ɒv/","pos":"phr. v. 动词短语","mean":"由……制成"},"cold":{"ipa":"/kəʊld/","pos":"adj. 形容词","mean":"冷的；寒冷的"},"frost":{"ipa":"/frɒst/","pos":"n. 名词","mean":"霜"},"glacier":{"ipa":"/ˈɡleɪsiə(r)/","pos":"n. 名词","mean":"冰川"},"hail":{"ipa":"/heɪl/","pos":"n. 名词","mean":"冰雹"},"house":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子"},"ice":{"ipa":"/aɪs/","pos":"n. 名词","mean":"冰"},"iceberg":{"ipa":"/ˈaɪsbɜːɡ/","pos":"n. 名词","mean":"冰山"},"igloo":{"ipa":"/ˈɪɡluː/","pos":"n. 名词","mean":"冰屋"},"rain":{"ipa":"/reɪn/","pos":"n. 名词","mean":"雨；雨水"},"river":{"ipa":"/ˈrɪvə(r)/","pos":"n. 名词","mean":"河；江"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"snowman":{"ipa":"/ˈsnəʊmæn/","pos":"n. 名词","mean":"雪人"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

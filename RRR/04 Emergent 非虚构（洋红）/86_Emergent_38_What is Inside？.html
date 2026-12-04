@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"look for":{"ipa":"","pos":"phr. 短语","mean":"寻找"},"for":{"ipa":"/fɔː(r)/","pos":"介 单词","mean":"为了；给（介词）"},"look":{"ipa":"/lʊk/","pos":"动 单词","mean":"看"},"in":{"ipa":"/ɪn/","pos":"副 单词","mean":"进入；在里面"},"this":{"ipa":"/ðɪs/","pos":"代 单词","mean":"这个；这"}};
+const GLOSS={"look for":{"ipa":"/lʊk/ /fɔː(r)/","pos":"phr. v. 动词短语","mean":"寻找"},"apple":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果"},"cheese":{"ipa":"/tʃiːz/","pos":"n. 名词","mean":"奶酪；芝士"},"coconut":{"ipa":"/ˈkəʊkənʌt/","pos":"n. 名词","mean":"椰子"},"corn":{"ipa":"/kɔːn/","pos":"n. 名词","mean":"玉米"},"husk":{"ipa":"/hʌsk/","pos":"n. 名词","mean":"（玉米等的）外皮，壳"},"juice":{"ipa":"/dʒuːs/","pos":"n. 名词","mean":"果汁"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"meat":{"ipa":"/miːt/","pos":"n. 名词","mean":"肉"},"milk":{"ipa":"/mɪlk/","pos":"n. 名词","mean":"牛奶"},"nuts":{"ipa":"/nʌt/","pos":"n. 名词","mean":"坚果"},"orange":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"peach":{"ipa":"/piːtʃ/","pos":"n. 名词","mean":"桃子"},"pie":{"ipa":"/paɪ/","pos":"n. 名词","mean":"馅饼，派"},"pips":{"ipa":"/pɪp/","pos":"n. 名词","mean":"（水果的）籽，核"},"sandwich":{"ipa":"/ˈsænwɪdʒ/","pos":"n. 名词","mean":"三明治"},"shell":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"stone":{"ipa":"/stəʊn/","pos":"n. 名词","mean":"石头；（桃等的）核"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

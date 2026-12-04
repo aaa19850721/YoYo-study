@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"am":{"ipa":"","pos":"word 单词","mean":"am"},"big":{"ipa":"/bɪɡ/","pos":"形 单词","mean":"大的"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"said":{"ipa":"","pos":"word 单词","mean":"said"}};
+const GLOSS={"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"dinosaur":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"gorilla":{"ipa":"/ɡəˈrɪlə/","pos":"n. 名词","mean":"大猩猩"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"whale":{"ipa":"/weɪl/","pos":"n. 名词","mean":"鲸"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"come down": {"ipa": "", "pos": "phr. 短语", "mean": "下来"}, "again": {"ipa": "/əˈɡen/", "pos": "word 单词", "mean": "再一次；又一次"}, "make": {"ipa": "/meɪk/", "pos": "word 单词", "mean": "制作；做"}, "them": {"ipa": "/ðem/", "pos": "word 单词", "mean": "他（她、它）们（宾格）"}, "thing": {"ipa": "/θɪŋ/", "pos": "word 单词", "mean": "东西；事情"}, "with": {"ipa": "/wɪð/", "pos": "word 单词", "mean": "和……一起；用（工具）"}, "their": {"ipa": "/ðeə/", "pos": "word 单词", "mean": "他（她、它）们的（形容词性物主代词）"}, "move": {"ipa": "/muːv/", "pos": "word 单词", "mean": "移动；搬动"}, "or": {"ipa": "/ɔː(r)/", "pos": "word 单词", "mean": "或者；还是"}};
+const GLOSS={"come down":{"ipa":"/kʌm/ /daʊn/","pos":"phr. 短语","mean":"下来"},"again":{"ipa":"/əˈɡen/","pos":"adv. 副词","mean":"再一次；又一次"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"them":{"ipa":"/ðem/","pos":"word 单词","mean":"他（她、它）们（宾格）"},"thing":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情"},"with":{"ipa":"/wɪð/","pos":"word 单词","mean":"和……一起；用（工具）"},"their":{"ipa":"/ðeə/","pos":"word 单词","mean":"他（她、它）们的（形容词性物主代词）"},"move":{"ipa":"/muːv/","pos":"v. 动词","mean":"移动；搬动"},"or":{"ipa":"/ɔː(r)/","pos":"word 单词","mean":"或者；还是"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

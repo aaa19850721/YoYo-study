@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Aa Ee Pp Bb Cc Mm Dd":{"ipa":"","pos":"word 单词","mean":"Aa Ee Pp Bb Cc Mm Dd"}};
+const GLOSS={"alligators":{"ipa":"/ˈælɪɡeɪtə/","pos":"n. 名词","mean":"短吻鳄"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"cats":{"ipa":"/kæt/","pos":"n. 名词","mean":"猫"},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"elephants":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"horses":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"monkeys":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"pigs":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

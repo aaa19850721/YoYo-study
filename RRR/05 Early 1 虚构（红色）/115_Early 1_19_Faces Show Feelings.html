@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"look at":{"ipa":"","pos":"phr. 短语","mean":"看"},"an":{"ipa":"/ən/","pos":"冠 单词","mean":"一个（用于元音音素开头的词前）"},"at":{"ipa":"/ət/","pos":"介 单词","mean":"在（某地/某时）；朝"},"boy":{"ipa":"/bɔɪ/","pos":"名 单词","mean":"男孩"},"his":{"ipa":"/hɪz/","pos":"代 单词","mean":"他的"},"look":{"ipa":"/lʊk/","pos":"动 单词","mean":"看"},"has":{"ipa":"","pos":"word 单词","mean":"has"}};
+const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"book":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本"},"boy":{"ipa":"/bɔɪ/","pos":"n. 名词","mean":"男孩"},"clock":{"ipa":"/klɒk/","pos":"n. 名词","mean":"钟"},"dress":{"ipa":"/dres/","pos":"n. 名词","mean":"连衣裙"},"face":{"ipa":"/feɪs/","pos":"n. 名词","mean":"脸"},"flowers":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"frightened":{"ipa":"/ˈfraɪtnd/","pos":"adj. 形容词","mean":"害怕的，受惊的"},"funny":{"ipa":"/ˈfʌni/","pos":"adj. 形容词","mean":"滑稽的，好笑的"},"girl":{"ipa":"/ɡɜːl/","pos":"n. 名词","mean":"女孩"},"happy":{"ipa":"/ˈhæpi/","pos":"adj. 形容词","mean":"高兴的；幸福的"},"kitten":{"ipa":"/ˈkɪtn/","pos":"n. 名词","mean":"小猫"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"mirror":{"ipa":"/ˈmɪrə/","pos":"n. 名词","mean":"镜子"},"sad":{"ipa":"/sæd/","pos":"adj. 形容词","mean":"悲伤的；难过的"},"sleepy":{"ipa":"/ˈsliːpi/","pos":"adj. 形容词","mean":"困的，想睡的"},"surprised":{"ipa":"/səˈpraɪzd/","pos":"adj. 形容词","mean":"惊讶的"},"tongue":{"ipa":"/tʌŋ/","pos":"n. 名词","mean":"舌头"},"tooth":{"ipa":"/tuːθ/","pos":"n. 名词","mean":"牙齿"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

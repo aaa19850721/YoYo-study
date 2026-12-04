@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"good":{"ipa":"/ɡʊd/","pos":"形 单词","mean":"好的"},"here":{"ipa":"/hɪə/","pos":"副 单词","mean":"这里，在这里"},"is":{"ipa":"/aɪ/","pos":"word 单词","mean":"我"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"}};
+const GLOSS={"bad":{"ipa":"/bæd/","pos":"adj. 形容词","mean":"坏的，不好的"},"basket":{"ipa":"/ˈbɑːskɪt/","pos":"n. 名词","mean":"篮子"},"blanket":{"ipa":"/ˈblæŋkɪt/","pos":"n. 名词","mean":"毯子"},"drink":{"ipa":"/drɪŋk/","pos":"v. 动词","mean":"喝；饮"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"here":{"ipa":"/hɪə/","pos":"adv. 副词","mean":"这里，在这里"},"rain":{"ipa":"/reɪn/","pos":"n. 名词","mean":"雨；雨水"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"umbrella":{"ipa":"/ʌmˈbrelə/","pos":"n. 名词","mean":"雨伞；伞"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

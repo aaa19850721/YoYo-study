@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"like":{"ipa":"/laɪk/","pos":"动 单词","mean":"喜欢"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"yes":{"ipa":"/jes/","pos":"叹 单词","mean":"是的；好的（表示同意的感叹词）"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"}};
+const GLOSS={"cheese":{"ipa":"/tʃiːz/","pos":"n. 名词","mean":"奶酪；芝士"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"fruit":{"ipa":"/fruːt/","pos":"n. 名词","mean":"水果"},"juice":{"ipa":"/dʒuːs/","pos":"n. 名词","mean":"果汁"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"meat":{"ipa":"/miːt/","pos":"n. 名词","mean":"肉"},"rice":{"ipa":"/raɪs/","pos":"n. 名词","mean":"米饭；大米"},"salad":{"ipa":"/ˈsæləd/","pos":"n. 名词","mean":"沙拉；凉拌菜"},"taste":{"ipa":"/teɪst/","pos":"n. 名词","mean":"味道"},"vegetables":{"ipa":"/ˈvedʒtəbl/","pos":"n. 名词","mean":"蔬菜"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

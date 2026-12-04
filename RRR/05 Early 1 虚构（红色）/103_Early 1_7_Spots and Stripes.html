@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"said":{"ipa":"","pos":"word 单词","mean":"said"},"too":{"ipa":"/tuː/","pos":"副 单词","mean":"也；太"},"have":{"ipa":"/hæv/","pos":"动 单词","mean":"有；拥有"},"and":{"ipa":"/ænd/","pos":"连 单词","mean":"和；并且（连词）"},"look":{"ipa":"/lʊk/","pos":"动 单词","mean":"看"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"point":{"ipa":"/pɔɪnt/","pos":"动 单词","mean":"指，指向"},"say":{"ipa":"/seɪ/","pos":"动 单词","mean":"说"}};
+const GLOSS={"bees":{"ipa":"/biː/","pos":"v. 动词","mean":"是（动词 be）"},"butterflies":{"ipa":"/ˈbʌtəflaɪ/","pos":"n. 名词","mean":"蝴蝶"},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"ladybugs":{"ipa":"/ˈleɪdɪbʌɡ/","pos":"n. 名词","mean":"瓢虫"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"snakes":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"spots":{"ipa":"/spɒt/","pos":"n. 名词","mean":"斑点；地点"},"stripes":{"ipa":"/straɪp/","pos":"n. 名词","mean":"条纹"},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"zebras":{"ipa":"/ˈzebrə/","pos":"n. 名词","mean":"斑马"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

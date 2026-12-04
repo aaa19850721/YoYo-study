@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"this":{"ipa":"/ðɪs/","pos":"代 单词","mean":"这个；这"},"yes":{"ipa":"/jes/","pos":"叹 单词","mean":"是的；好的（表示同意的感叹词）"},"make":{"ipa":"/meɪk/","pos":"动 单词","mean":"制作；做"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"old":{"ipa":"/əʊld/","pos":"形 单词","mean":"老的；旧的"},"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"},"out":{"ipa":"/aʊt/","pos":"副 单词","mean":"出去；在外；熄灭"},"no":{"ipa":"/nəʊ/","pos":"叹 单词","mean":"不；不行（表示否定的回答）"}};
+const GLOSS={"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"hats":{"ipa":"/hæt/","pos":"n. 名词","mean":"帽子"},"junk":{"ipa":"/dʒʌŋk/","pos":"n. 名词","mean":"旧杂物；废旧物品"},"kites":{"ipa":"/kaɪt/","pos":"n. 名词","mean":"风筝"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"masks":{"ipa":"/mɑːsk/","pos":"n. 名词","mean":"面具；口罩"},"more":{"ipa":"/mɔː/","pos":"det. 限定词","mean":"更多的"},"old":{"ipa":"/əʊld/","pos":"adj. 形容词","mean":"老的；旧的"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"pictures":{"ipa":"/ˈpɪktʃə/","pos":"n. 名词","mean":"图画；照片"},"planes":{"ipa":"/plæn/","pos":"v. 动词","mean":"计划；打算"},"puppets":{"ipa":"/ˈpʌpɪt/","pos":"n. 名词","mean":"木偶"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

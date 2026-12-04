@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"look at":{"ipa":"","pos":"phr. 短语","mean":"看"},"aat":{"ipa":"","pos":"word 单词","mean":"aat"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"this":{"ipa":"/ðɪs/","pos":"代 单词","mean":"这个；这"},"look":{"ipa":"/lʊk/","pos":"动 单词","mean":"看"}};
+const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"donkey":{"ipa":"/ˈdɒŋki/","pos":"n. 名词","mean":"驴"},"ears":{"ipa":"/ɪə/","pos":"n. 名词","mean":"耳朵"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"hippo":{"ipa":"/ˈhɪpəʊ/","pos":"n. 名词","mean":"河马"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"monkey":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"mouse":{"ipa":"/maʊs/","pos":"n. 名词","mean":"老鼠"},"pig":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪"},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

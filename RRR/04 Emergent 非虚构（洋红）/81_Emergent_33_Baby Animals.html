@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a":{"ipa":"/ə/","pos":"冠 单词","mean":"一个（不定冠词）"},"baby":{"ipa":"/ˈbeɪbi/","pos":"名 单词","mean":"婴儿；宝宝"},"is":{"ipa":"/aɪ/","pos":"word 单词","mean":"我"}};
+const GLOSS={"baby":{"ipa":"/ˈbeɪbi/","pos":"n. 名词","mean":"婴儿；宝宝"},"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"calf":{"ipa":"/kɑːf/","pos":"n. 名词","mean":"小牛；牛犊"},"cat":{"ipa":"/kæt/","pos":"n. 名词","mean":"猫"},"chicken":{"ipa":"/ˈtʃɪkɪn/","pos":"n. 名词","mean":"小鸡；鸡肉"},"cow":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛"},"cub":{"ipa":"/kʌb/","pos":"n. 名词","mean":"幼兽（狮、熊等的幼崽）"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"duck":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"duckling":{"ipa":"/ˈdʌklɪŋ/","pos":"n. 名词","mean":"小鸭，雏鸭"},"foal":{"ipa":"/fəʊl/","pos":"n. 名词","mean":"小马驹"},"hen":{"ipa":"/hen/","pos":"n. 名词","mean":"母鸡"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"kitten":{"ipa":"/ˈkɪtn/","pos":"n. 名词","mean":"小猫"},"lamb":{"ipa":"/læm/","pos":"n. 名词","mean":"羔羊，小羊"},"puppy":{"ipa":"/ˈpʌpi/","pos":"n. 名词","mean":"小狗，幼犬"},"sheep":{"ipa":"/ʃiːp/","pos":"n. 名词","mean":"绵羊"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

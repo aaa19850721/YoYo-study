@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a":{"ipa":"/ə/","pos":"冠 单词","mean":"一个（不定冠词）"},"is":{"ipa":"/aɪ/","pos":"word 单词","mean":"我"},"very":{"ipa":"/ˈveri/","pos":"副 单词","mean":"非常；很"}};
+const GLOSS={"band":{"ipa":"/bænd/","pos":"n. 名词","mean":"乐队"},"bulldozer":{"ipa":"/ˈbʊldəʊzə/","pos":"n. 名词","mean":"推土机"},"drum":{"ipa":"/drʌm/","pos":"n. 名词","mean":"鼓"},"fire":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾"},"helicopter":{"ipa":"/ˈhelɪkɒptə/","pos":"n. 名词","mean":"直升机"},"noisy":{"ipa":"/ˈnɔɪzi/","pos":"adj. 形容词","mean":"吵闹的；喧闹的"},"storm":{"ipa":"/stɔːm/","pos":"n. 名词","mean":"暴风雨；风暴"},"truck":{"ipa":"/trʌk/","pos":"n. 名词","mean":"卡车"},"trumpet":{"ipa":"/ˈtrʌmpɪt/","pos":"n. 名词","mean":"小号；喇叭"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"waterfall":{"ipa":"/ˈwɔːtəfɔːl/","pos":"n. 名词","mean":"瀑布"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

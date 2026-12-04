@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Gg Ss Rr Bb":{"ipa":"","pos":"word 单词","mean":"Gg Ss Rr Bb"}};
+const GLOSS={"basketball":{"ipa":"/ˈbɑːskɪtbɔːl/","pos":"n. 名词","mean":"篮球（运动）"},"biking":{"ipa":"/baɪk/","pos":"n. 名词","mean":"自行车"},"golf":{"ipa":"/ɡɒlf/","pos":"n. 名词","mean":"高尔夫球（运动）"},"race":{"ipa":"/reɪs/","pos":"n. 名词","mean":"赛跑；比赛"},"running":{"ipa":"/rʌn/","pos":"v. 动词","mean":"跑；奔跑"},"skateboarding":{"ipa":"/ˈskeɪtbɔːd/","pos":"n. 名词","mean":"滑板"},"skiing":{"ipa":"/skiː/","pos":"n. 名词","mean":"滑雪板；滑雪橇"},"surfing":{"ipa":"/sɜːf/","pos":"v. 动词","mean":"冲浪"},"swimming":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"table":{"ipa":"/ˈteɪbl/","pos":"n. 名词","mean":"桌子"},"team":{"ipa":"/tiːm/","pos":"n. 名词","mean":"队；团队"},"tennis":{"ipa":"/ˈtenɪs/","pos":"n. 名词","mean":"网球（运动）"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

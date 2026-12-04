@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"go up":{"ipa":"","pos":"phr. 短语","mean":"上升"},"and":{"ipa":"/ænd/","pos":"连 单词","mean":"和；并且（连词）"},"go":{"ipa":"/ɡəʊ/","pos":"动 单词","mean":"去；走"},"i":{"ipa":"/aɪ/","pos":"代 单词","mean":"我"},"too":{"ipa":"/tuː/","pos":"副 单词","mean":"也；太"},"down":{"ipa":"/daʊn/","pos":"副 单词","mean":"向下；在下面"},"up":{"ipa":"/ʌp/","pos":"副 单词","mean":"向上；在上面"}};
+const GLOSS={"go up":{"ipa":"/ɡəʊ/ /ʌp/","pos":"phr. v. 动词短语","mean":"上升"},"dolphins":{"ipa":"/ˈdɒlfɪn/","pos":"n. 名词","mean":"海豚"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"escalators":{"ipa":"/ˈeskəleɪtə/","pos":"n. 名词","mean":"自动扶梯"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"helicopters":{"ipa":"/ˈhelɪkɒptə/","pos":"n. 名词","mean":"直升机"},"kites":{"ipa":"/kaɪt/","pos":"n. 名词","mean":"风筝"},"planes":{"ipa":"/plæn/","pos":"v. 动词","mean":"计划；打算"},"see-saws":{"ipa":"/ˈsiːsɔː/","pos":"n. 名词","mean":"跷跷板"},"swings":{"ipa":"/swɪŋ/","pos":"n. 名词","mean":"秋千"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"yo-yos":{"ipa":"/ˈjəʊ jəʊ/","pos":"n. 名词","mean":"悠悠球"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

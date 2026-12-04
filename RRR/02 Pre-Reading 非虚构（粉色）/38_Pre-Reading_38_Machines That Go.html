@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Bb Pp Tt Mm Dd":{"ipa":"","pos":"word 单词","mean":"Bb Pp Tt Mm Dd"}};
+const GLOSS={"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船"},"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车"},"digger":{"ipa":"/ˈdɪɡə/","pos":"n. 名词","mean":"挖掘机；挖掘者"},"helicopter":{"ipa":"/ˈhelɪkɒptə/","pos":"n. 名词","mean":"直升机"},"motorcycle":{"ipa":"/ˈməʊtəsaɪkl/","pos":"n. 名词","mean":"摩托车"},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机"},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车"},"van":{"ipa":"/væn/","pos":"n. 名词","mean":"厢式货车；面包车"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

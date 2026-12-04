@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"at":{"ipa":"/ət/","pos":"介 单词","mean":"在（某地/某时）；朝"},"see":{"ipa":"/siː/","pos":"动 单词","mean":"看见"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"}};
+const GLOSS={"beach":{"ipa":"/biːtʃ/","pos":"n. 名词","mean":"海滩"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"boats":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船"},"crabs":{"ipa":"/kræb/","pos":"n. 名词","mean":"螃蟹"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"rocks":{"ipa":"/rɒk/","pos":"n. 名词","mean":"岩石；石头"},"sand":{"ipa":"/sænd/","pos":"n. 名词","mean":"沙；沙子"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"shells":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"waves":{"ipa":"/weɪv/","pos":"n. 名词","mean":"波浪；海浪"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

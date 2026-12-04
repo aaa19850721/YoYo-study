@@ -186,12 +186,11 @@ def build_ndata(d):
     for line in d["phrases_raw"].split("\n"):
         m = re.match(r"^\d+[、.]\s*(.+?)（\d+）(?:（(.+?)）)?$", line.strip())
         if m: PHRASES.append({"p":m.group(1).strip(),"cn":(m.group(2) or "").strip(),"full":"","e":"🔗"})
-    GLOSS = {}
-    for ph in PHRASES:
-        GLOSS[ph["p"]] = {"ipa":"","pos":"phr. 短语","mean":ph["cn"]}
-    for w in keys:
-        ipa, cn = ipa_cn(w)
-        if w not in GLOSS: GLOSS[w] = {"ipa":ipa,"pos":(pos_of(w) or "word")+" 单词","mean":cn or w}
+    # GLOSS：从正文实词 + 固定搭配构建，规范对齐 237 精修页（rrr-step2-gloss-card 技能）
+    # 旧逻辑把 key_words（字母列表 Dd Ff Jj）当词条，生成 ipa 为空的垃圾数据，导致浮动卡片失效。
+    from build_gloss import build_gloss as _build_gloss
+    phrases_for_gloss = [(ph["p"], ph["cn"]) for ph in PHRASES]
+    GLOSS = _build_gloss(SEGS, WORD_INDEX, POS_MAP, phrases_for_gloss)
     # QPIC
     QPIC = {}
     for w in keys + [x["w"] for x in KEY] + [x["w"] for x in ANIMALS]:

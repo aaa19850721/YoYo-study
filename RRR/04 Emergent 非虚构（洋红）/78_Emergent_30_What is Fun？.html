@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"ais":{"ipa":"","pos":"word 单词","mean":"ais"},"too":{"ipa":"/tuː/","pos":"副 单词","mean":"也；太"}};
+const GLOSS={"bike":{"ipa":"/baɪk/","pos":"n. 名词","mean":"自行车"},"clown":{"ipa":"/klaʊn/","pos":"n. 名词","mean":"小丑"},"dance":{"ipa":"/dɑːns/","pos":"v. 动词","mean":"跳舞"},"fun":{"ipa":"/fʌn/","pos":"n. 名词","mean":"乐趣；有趣的事"},"game":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛"},"party":{"ipa":"/ˈpɑːti/","pos":"n. 名词","mean":"聚会；派对"},"ride":{"ipa":"/raɪd/","pos":"v. 动词","mean":"骑；乘"},"rollercoaster":{"ipa":"/ˈrəʊləkəʊstə/","pos":"n. 名词","mean":"过山车"},"story":{"ipa":"/ˈstɔːri/","pos":"n. 名词","mean":"故事"},"swing":{"ipa":"/swɪŋ/","pos":"n. 名词","mean":"秋千"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"is":{"ipa":"/aɪ/","pos":"word 单词","mean":"我"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"too":{"ipa":"/tuː/","pos":"副 单词","mean":"也；太"}};
+const GLOSS={"candle":{"ipa":"/ˈkændl/","pos":"n. 名词","mean":"蜡烛"},"fire":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾"},"hot":{"ipa":"/hɒt/","pos":"adj. 形容词","mean":"热的；辣的"},"match":{"ipa":"/mætʃ/","pos":"n. 名词","mean":"火柴；比赛"},"soup":{"ipa":"/suːp/","pos":"n. 名词","mean":"汤"},"stove":{"ipa":"/stəʊv/","pos":"n. 名词","mean":"炉子，火炉"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"toast":{"ipa":"/təʊst/","pos":"n. 名词","mean":"烤面包片，吐司"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"volcano":{"ipa":"/vɒlˈkeɪnəʊ/","pos":"n. 名词","mean":"火山"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

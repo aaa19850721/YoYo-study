@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"Bb Ff Ll Pp Ww Dd Rr Ss":{"ipa":"","pos":"word 单词","mean":"Bb Ff Ll Pp Ww Dd Rr Ss"}};
+const GLOSS={"bees":{"ipa":"/biː/","pos":"v. 动词","mean":"是（动词 be）"},"dirt":{"ipa":"/dɜːt/","pos":"n. 名词","mean":"泥土；灰尘"},"flower":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"leaves":{"ipa":"/liːv/","pos":"v. 动词","mean":"离开；留下"},"plant":{"ipa":"/plɑːnt/","pos":"n. 名词","mean":"植物"},"roots":{"ipa":"/ruːt/","pos":"n. 名词","mean":"根"},"seeds":{"ipa":"/siːd/","pos":"n. 名词","mean":"种子"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

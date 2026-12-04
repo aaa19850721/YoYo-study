@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"put on":{"ipa":"","pos":"phr. 短语","mean":"穿上"},"be ready to":{"ipa":"","pos":"phr. 短语","mean":"准备好做"},"are":{"ipa":"","pos":"word 单词","mean":"are"},"go":{"ipa":"/ɡəʊ/","pos":"动 单词","mean":"去；走"},"off":{"ipa":"/ɒf/","pos":"副 单词","mean":"离开；起飞（lift off 起飞）"},"ready":{"ipa":"/ˈredi/","pos":"形 单词","mean":"准备好的"},"put":{"ipa":"/pʊt/","pos":"动 单词","mean":"放"},"on":{"ipa":"/ɒn/","pos":"介 单词","mean":"在…上面"},"our":{"ipa":"/ˈaʊə/","pos":"代 单词","mean":"我们的（形容词性物主代词）"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"}};
+const GLOSS={"put on":{"ipa":"/pʊt/ /ɒn/","pos":"phr. v. 动词短语","mean":"穿上"},"be ready to":{"ipa":"/biː/ /ˈredi/ /tuː/","pos":"phr. v. 动词短语","mean":"准备好做"},"belts":{"ipa":"/belt/","pos":"n. 名词","mean":"带子；腰带"},"boots":{"ipa":"/buːt/","pos":"n. 名词","mean":"靴子"},"gloves":{"ipa":"/ɡlʌv/","pos":"n. 名词","mean":"手套"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"helmets":{"ipa":"/ˈhelmɪt/","pos":"n. 名词","mean":"头盔"},"lift":{"ipa":"/lɪft/","pos":"v. 动词","mean":"举起，抬起"},"off":{"ipa":"/ɒf/","pos":"adv. 副词","mean":"离开；起飞（lift off 起飞）"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"ready":{"ipa":"/ˈredi/","pos":"adj. 形容词","mean":"准备好的"},"safety":{"ipa":"/ˈseɪfti/","pos":"n. 名词","mean":"安全"},"space":{"ipa":"/speɪs/","pos":"n. 名词","mean":"太空；空间"},"suits":{"ipa":"/suːt/","pos":"n. 名词","mean":"套装；（太空）服"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

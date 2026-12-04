@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"look at":{"ipa":"","pos":"phr. 短语","mean":"看"},"down":{"ipa":"/daʊn/","pos":"副 单词","mean":"向下；在下面"},"from":{"ipa":"/frɒm/","pos":"介 单词","mean":"从……；来自"},"he":{"ipa":"/hiː/","pos":"代 单词","mean":"他"},"his":{"ipa":"/hɪz/","pos":"代 单词","mean":"他的"},"in":{"ipa":"/ɪn/","pos":"副 单词","mean":"进入；在里面"},"is":{"ipa":"/aɪ/","pos":"word 单词","mean":"我"},"up":{"ipa":"/ʌp/","pos":"副 单词","mean":"向上；在上面"},"going":{"ipa":"","pos":"word 单词","mean":"going"}};
+const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"bananas":{"ipa":"/bəˈnɑːnə/","pos":"n. 名词","mean":"香蕉"},"climbing":{"ipa":"/klaɪm/","pos":"v. 动词","mean":"爬；攀爬"},"coming":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"eating":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"hiding":{"ipa":"/haɪd/","pos":"v. 动词","mean":"躲藏，隐藏"},"scratching":{"ipa":"/skrætʃ/","pos":"v. 动词","mean":"抓；挠"},"sitting":{"ipa":"/sɪt/","pos":"v. 动词","mean":"坐"},"swinging":{"ipa":"/swɪŋ/","pos":"n. 名词","mean":"秋千"},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

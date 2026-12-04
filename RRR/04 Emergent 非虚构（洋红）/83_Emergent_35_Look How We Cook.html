@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a":{"ipa":"/ə/","pos":"冠 单词","mean":"一个（不定冠词）"},"can":{"ipa":"/kæn/","pos":"情态 单词","mean":"能；会；可以"},"in":{"ipa":"/ɪn/","pos":"副 单词","mean":"进入；在里面"},"on":{"ipa":"/ɒn/","pos":"介 单词","mean":"在…上面"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"we":{"ipa":"/wiː/","pos":"代 单词","mean":"我们"}};
+const GLOSS={"barbecue":{"ipa":"/ˈbɑːbɪkjuː/","pos":"n. 名词","mean":"烧烤架；烧烤"},"cook":{"ipa":"/kʊk/","pos":"v. 动词","mean":"烹调；做饭"},"fire":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾"},"frying":{"ipa":"/fraɪ/","pos":"v. 动词","mean":"油炸，油煎"},"microwave":{"ipa":"/ˈmaɪkrəʊweɪv/","pos":"n. 名词","mean":"微波炉"},"oven":{"ipa":"/ˈʌvn/","pos":"n. 名词","mean":"烤箱，烤炉"},"pan":{"ipa":"/pæn/","pos":"n. 名词","mean":"平底锅"},"pot":{"ipa":"/pɒt/","pos":"n. 名词","mean":"锅；壶"},"stove":{"ipa":"/stəʊv/","pos":"n. 名词","mean":"炉子，火炉"},"toaster":{"ipa":"/ˈtəʊstə/","pos":"n. 名词","mean":"烤面包机"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

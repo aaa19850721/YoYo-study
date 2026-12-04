@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a":{"ipa":"/ə/","pos":"冠 单词","mean":"一个（不定冠词）"},"and":{"ipa":"/ænd/","pos":"连 单词","mean":"和；并且（连词）"},"go":{"ipa":"/ɡəʊ/","pos":"动 单词","mean":"去；走"},"goes":{"ipa":"","pos":"word 单词","mean":"goes"},"too":{"ipa":"/tuː/","pos":"副 单词","mean":"也；太"}};
+const GLOSS={"ball":{"ipa":"/bɔːl/","pos":"n. 名词","mean":"球"},"fan":{"ipa":"/fæn/","pos":"n. 名词","mean":"风扇；扇子"},"goes":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"hoop":{"ipa":"/huːp/","pos":"n. 名词","mean":"环；圈（铁环玩具）"},"merry-go-round":{"ipa":"/ˈmeri ɡəʊ raʊnd/","pos":"n. 名词","mean":"旋转木马"},"rope":{"ipa":"/rəʊp/","pos":"n. 名词","mean":"绳子"},"round":{"ipa":"/raʊnd/","pos":"adv. 副词","mean":"环绕；在周围"},"skipping":{"ipa":"/skɪp/","pos":"v. 动词","mean":"跳绳；跳过"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"top":{"ipa":"/tɒp/","pos":"n. 名词","mean":"顶部；陀螺"},"wheel":{"ipa":"/wiːl/","pos":"n. 名词","mean":"轮子"},"windmill":{"ipa":"/ˈwɪndmɪl/","pos":"n. 名词","mean":"风车"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"are":{"ipa":"","pos":"word 单词","mean":"are"},"eislike":{"ipa":"","pos":"word 单词","mean":"eislike"},"the":{"ipa":"/ðə/","pos":"冠 单词","mean":"定冠词，指已提到或双方都知道的事物"},"too":{"ipa":"/tuː/","pos":"副 单词","mean":"也；太"}};
+const GLOSS={"balls":{"ipa":"/bɔːl/","pos":"n. 名词","mean":"球"},"buttons":{"ipa":"/ˈbʌtn/","pos":"n. 名词","mean":"纽扣；按钮"},"clocks":{"ipa":"/klɒk/","pos":"n. 名词","mean":"钟"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"marbles":{"ipa":"/ˈmɑːbl/","pos":"n. 名词","mean":"弹珠；玻璃球"},"oranges":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"planets":{"ipa":"/ˈplænɪt/","pos":"n. 名词","mean":"行星"},"round":{"ipa":"/raʊnd/","pos":"adv. 副词","mean":"环绕；在周围"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"wheels":{"ipa":"/wiːl/","pos":"n. 名词","mean":"轮子"},"world":{"ipa":"/wɜːld/","pos":"n. 名词","mean":"世界"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

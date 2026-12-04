@@ -866,7 +866,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a lot of":{"ipa":"","pos":"phr. 短语","mean":"许多"},"cars":{"ipa":"/kɑː/","pos":"word 单词","mean":"小汽车"},"like":{"ipa":"/laɪk/","pos":"动 单词","mean":"喜欢"},"lot":{"ipa":"/lɒt/","pos":"名 单词","mean":"许多（a lot of）"},"of":{"ipa":"/ɒv/","pos":"介 单词","mean":"……的（表示所属、数量等）"},"to":{"ipa":"/tuː/","pos":"介 单词","mean":"到；向"},"some":{"ipa":"/sʌm/","pos":"限定 单词","mean":"一些"}};
+const GLOSS={"a lot of":{"ipa":"/ə/ /lɒt/ /ɒv/","pos":"phr. 名词短语","mean":"许多"},"coins":{"ipa":"/kɔɪn/","pos":"n. 名词","mean":"硬币"},"collect":{"ipa":"/kəˈlekt/","pos":"v. 动词","mean":"收集；收藏"},"collecting":{"ipa":"/kəˈlekt/","pos":"v. 动词","mean":"收集；收藏"},"dolls":{"ipa":"/dɒl/","pos":"n. 名词","mean":"玩具娃娃"},"jewels":{"ipa":"/ˈdʒuːəl/","pos":"n. 名词","mean":"宝石；珠宝"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"lot":{"ipa":"/lɒt/","pos":"n. 名词","mean":"许多（a lot of）"},"marbles":{"ipa":"/ˈmɑːbl/","pos":"n. 名词","mean":"弹珠；玻璃球"},"medals":{"ipa":"/ˈmedl/","pos":"n. 名词","mean":"奖牌；勋章"},"model":{"ipa":"/ˈmɒdl/","pos":"n. 名词","mean":"模型；模范"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"shells":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"stamps":{"ipa":"/stæmp/","pos":"n. 名词","mean":"邮票；印章"},"trains":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
