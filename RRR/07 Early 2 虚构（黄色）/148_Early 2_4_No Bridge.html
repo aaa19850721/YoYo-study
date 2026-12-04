@@ -1052,13 +1052,14 @@ const PHRASE_CARDS=[{"p":"jump over","cn":"跳过","full":"Can the horse cross o
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */
 const GRAMMAR=[{"t":"can 引导的一般疑问句","tag":"can","body":"课文例句：<b>Can the kangaroo cross over the river? 回答 Yes, I will.</b>"},{"t":"can't 是 cannot 的缩写","tag":"can't","body":"课文例句：<b>you can't cross over</b>"},{"t":"will + 动词原形表将来","tag":"will","body":"课文例句：<b>I will hop over.</b>"},{"t":"主语变化不影响 will","tag":"主语变化不影响","body":"课文例句：<b>I will hop over、you will fly over</b>"},{"t":"介词 over 表越过、到对面","tag":"介词","body":"课文例句：<b>cross over、hop over、fly over</b>"},{"t":"介词 on 表位置","tag":"介词","body":"课文例句：<b>on this log</b>"},{"t":"定冠词 the 特指","tag":"定冠词","body":"课文例句：<b>the river、the kangaroo</b>"},{"t":"名词单数前用 the","tag":"名词单数前用","body":"课文例句：<b>the turtle、the duck</b>"},{"t":"直接引语用引号，said 引出说话人","tag":"直接引语用引号，said","body":"结合课文体会这个语法点的用法。"}];
 function pcard(w,i){
+ const catLine=w.sub?escV(w.cat)+" · "+escV(w.sub):escV(w.cat);
  const exHtml=w.examples.map(e=>`<span class="pex" data-psay="${escV(e)}">${escV(e)}</span>`).join("");
  const noteHtml=w.notes.length?`<div class="wrow"><span class="wlab ex">备注</span><span class="wval">${escV(w.notes.join("；"))}</span></div>`:"";
  return `
  <div class="wscene"><div class="wcard" data-pi="${i}">
   <div class="wface front">
     <div class="wring"><div class="ww pletter">${escV(w.letter)}</div><div class="wi">${escV(w.ipa)}</div></div>
-    <div class="wabbr">${escV(w.cat)} · ${escV(w.sub)}</div>
+    <div class="wabbr">${catLine}</div>
     <div class="wplay" data-psay="${escV(w.examples.slice(0,3).join(", "))}"><span>🔊</span>例词发音</div>
     <div class="wmemo" data-pw="${escV(w.name)}">
       <span class="wm" data-m="know">会</span><span class="wm" data-m="half">半熟</span><span class="wm" data-m="forget">忘了</span>
@@ -1068,7 +1069,7 @@ function pcard(w,i){
   <div class="wface wback">
     <div class="winner">
       <div class="wbhead"><div class="wbword">${escV(w.name)}</div><div class="wbipa">拼读&nbsp;&nbsp;${escV(w.ipa)}</div></div>
-      <div class="wrow"><span class="wlab">分类</span><span class="wval">${escV(w.cat)} · ${escV(w.sub)}</span></div>
+      <div class="wrow"><span class="wlab">分类</span><span class="wval">${catLine}</span></div>
       <div class="wrow"><span class="wlab ex">例词</span><span class="wval">${exHtml}</span></div>
       ${noteHtml}
       <div class="wrow"><span class="wlab cnt">课文</span><span class="wval">在全部读本正文中累计出现 ${w.count} 次（本课重点练习）</span></div>

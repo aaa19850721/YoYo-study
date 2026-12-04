@@ -1052,13 +1052,14 @@ const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */
 const GRAMMAR=[{"t":"情态动词 can 的疑问句","tag":"情态动词","body":"课文例句：<b>Can you make hats?</b>"},{"t":"can 的简略回答","tag":"can","body":"课文例句：<b>Yes, we can. / No, we can't.</b>"},{"t":"make ... out of ...","tag":"make","body":"课文例句：<b>make kites out of junk</b>"},{"t":"指示代词 this + 单数名词","tag":"指示代词","body":"课文例句：<b>这堆旧破烂</b>"},{"t":"形容词 old 作定语，放在名词前（old junk）","tag":"形容词","body":"结合课文体会这个语法点的用法。"},{"t":"more 表示“更多的”，后面接名词（more old junk）","tag":"more","body":"结合课文体会这个语法点的用法。"}];
 function pcard(w,i){
+ const catLine=w.sub?escV(w.cat)+" · "+escV(w.sub):escV(w.cat);
  const exHtml=w.examples.map(e=>`<span class="pex" data-psay="${escV(e)}">${escV(e)}</span>`).join("");
  const noteHtml=w.notes.length?`<div class="wrow"><span class="wlab ex">备注</span><span class="wval">${escV(w.notes.join("；"))}</span></div>`:"";
  return `
  <div class="wscene"><div class="wcard" data-pi="${i}">
   <div class="wface front">
     <div class="wring"><div class="ww pletter">${escV(w.letter)}</div><div class="wi">${escV(w.ipa)}</div></div>
-    <div class="wabbr">${escV(w.cat)} · ${escV(w.sub)}</div>
+    <div class="wabbr">${catLine}</div>
     <div class="wplay" data-psay="${escV(w.examples.slice(0,3).join(", "))}"><span>🔊</span>例词发音</div>
     <div class="wmemo" data-pw="${escV(w.name)}">
       <span class="wm" data-m="know">会</span><span class="wm" data-m="half">半熟</span><span class="wm" data-m="forget">忘了</span>
@@ -1068,7 +1069,7 @@ function pcard(w,i){
   <div class="wface wback">
     <div class="winner">
       <div class="wbhead"><div class="wbword">${escV(w.name)}</div><div class="wbipa">拼读&nbsp;&nbsp;${escV(w.ipa)}</div></div>
-      <div class="wrow"><span class="wlab">分类</span><span class="wval">${escV(w.cat)} · ${escV(w.sub)}</span></div>
+      <div class="wrow"><span class="wlab">分类</span><span class="wval">${catLine}</span></div>
       <div class="wrow"><span class="wlab ex">例词</span><span class="wval">${exHtml}</span></div>
       ${noteHtml}
       <div class="wrow"><span class="wlab cnt">课文</span><span class="wval">在全部读本正文中累计出现 ${w.count} 次（本课重点练习）</span></div>
