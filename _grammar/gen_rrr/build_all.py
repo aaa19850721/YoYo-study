@@ -143,8 +143,16 @@ def build_ndata(d):
         if not w: continue
         ipa, cn = ipa_cn(w)
         KEY.append({"w":w,"ipa":ipa,"cn":cn or en.strip() or w,"e":"","use":en.strip()})
-    # ANIMALS 名词
-    nouns = d["words_by_pos"].get("名词", [])[:12]
+    # ANIMALS 词卡池：优先名词；字母书/动作书没有名词时按动词→形容词→其他实词兜底
+    def clean_w(w):
+        return re.sub(r"（\d+）\s*$", "", str(w)).strip()
+    nouns = []
+    for pos in ["名词", "动词", "形容词", "副词", "其他"]:
+        cand = [clean_w(w) for w in d["words_by_pos"].get(pos, [])]
+        cand = [w for w in cand if w and w not in nouns]
+        if cand:
+            nouns = cand[:12]
+            break
     ANIMALS = []
     for w in nouns:
         ipa, cn = ipa_cn(w)
@@ -236,15 +244,16 @@ def build(num):
     kwstr = "、".join(x["w"] for x in nd["CORE"][:8])
     newstr = "、".join(x["word"] for x in nd["NEWWORDS"][:7])
     gramstr = "、".join(g["t"] for g in nd["GRAMMAR"][:3])
+    # 模板里每段 keypoint 已带 <b>复习要点：</b>/<b>学习要点：</b> 标签，这里只写正文，避免标签重复
     kps = {
-      0:"复习要点：复习时故意遮住文字制造适度难度，逼大脑靠声音和图回忆。留意讲「%s」的重点句型。"%topic,
-      1:"学习要点：读出课文的顺序感和节奏，按主题一段一段连贯读，注意 Key Words（%s）在句中的连贯。"%kwstr,
-      2:"学习要点：本课新词围绕「%s」：%s。点卡片听发音、翻面看中文和例句，先读准再记牢。"%(topic,newstr or "见词卡"),
-      3:"说明：本课新增自然拼读内容，点卡片翻面看分类和例词，试着用拼读规则读出来。",
-      4:"学习要点：短语是现成的表达块，整块记整块用。展开例句看它们在课文里的真实用法。",
-      5:"学习要点：这一课重点看 %s 等语法点——结合课文例句体会用法。"%(gramstr or "本课语法"),
-      6:"复习要点：选词填空来自 Key Words（%s）和本课新单词，填对后跟读整句。"%kwstr,
-      8:"复习要点：用自己的话串起《%s》的主要内容，先敢说再说准，卡壳处回看词卡和例句。"%d["title"],
+      0:"复习时故意遮住文字制造适度难度，逼大脑靠声音和图回忆。留意讲「%s」的重点句型。"%topic,
+      1:"读出课文的顺序感和节奏，按主题一段一段连贯读，注意 Key Words（%s）在句中的连贯。"%kwstr,
+      2:"本课新词围绕「%s」：%s。点卡片听发音、翻面看中文和例句，先读准再记牢。"%(topic,newstr or "见词卡"),
+      3:"本课新增自然拼读内容，点卡片翻面看分类和例词，试着用拼读规则读出来。",
+      4:"短语是现成的表达块，整块记整块用。展开例句看它们在课文里的真实用法。",
+      5:"这一课重点看 %s 等语法点——结合课文例句体会用法。"%(gramstr or "本课语法"),
+      6:"选词填空来自 Key Words（%s）和本课新单词，填对后跟读整句。"%kwstr,
+      8:"用自己的话串起《%s》的主要内容，先敢说再说准，卡壳处回看词卡和例句。"%d["title"],
     }
     for k, v in kps.items():
         s = s.replace("{{KP_%d}}"%k, v)
