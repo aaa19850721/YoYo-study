@@ -3,5 +3,7 @@ Road Rules_课文知识点总结.html
 _phrase_work/
 ~$*.xlsx
 _grammar/gen_rrr/*.json
+!_grammar/gen_rrr/template_placeholders.json
 _grammar/gen_rrr/*.png
 _grammar/gen_rrr/*.jpg
+_grammar/gen_rrr/_work/
