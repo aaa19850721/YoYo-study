@@ -103,6 +103,19 @@ def build(num):
     with open(out_path, "w", encoding="utf-8", newline="\r\n") as f:
         f.write(s)
     print("生成", LESSON_FILES[num], len(s), "chars", "src=" + src_kind)
+
+    # 生成后立即校验第七步填空题：knock 必须真在 sent 中、答案在 opts、选项不重复。
+    # 失败抛错阻止继续，避免把坏题发布出去。详见 check_frames.js / 技能 rrr-fill-blank-check。
+    import subprocess
+    checker = os.path.join(GEN, "check_frames.js")
+    try:
+        r = subprocess.run(["node", checker, out_path], capture_output=True, text=True)
+    except FileNotFoundError:
+        print("  ⚠️ 未找到 node，跳过 FRAMES 自动校验")
+        return out_path
+    if r.returncode != 0:
+        raise RuntimeError("FRAMES 校验未通过：\n" + (r.stdout or "") + (r.stderr or ""))
+    print("  ✅", (r.stdout or "").strip())
     return out_path
 
 if __name__ == "__main__":
