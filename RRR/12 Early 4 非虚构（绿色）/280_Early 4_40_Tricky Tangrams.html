@@ -837,7 +837,7 @@ function segTexts(){
  return ["What is a Tangram?：A Tangram is a very old puzzle game that came from China.","It has seven parts.","The parts are called tans.","The tans can be used to make shapes.","Make a Tangram：The puzzle is made of the seven tans cut from one square.","They can be made out of paper or wood.","Rules：There are only three rules for the game: I.","You have to use all of the seven tans. 2.","Every tan has to touch another tan. 3.","The tans can't go over the top of other tans.","Letters and numbers：You could make letters and numbers with tans.","How old are you?","Can you make the first letter of your own name?","Animals：What animals can you make?","Can you make a rabbit or a dog or a cat?","There is more than one way to make them.","People：You can make people with your seven tans.","Can you make someone walk run, jump or hop?","More shapes：What other things can you make with your tans?","You could make a house or a rocket or a boat.","Can your friends tell what you have made?","What can they make?","A Tangram trick：How fast can you make a square or a triangle?"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

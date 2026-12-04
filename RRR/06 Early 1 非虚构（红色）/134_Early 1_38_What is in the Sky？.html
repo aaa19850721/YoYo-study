@@ -837,7 +837,7 @@ function segTexts(){
  return ["We can see one sun up in the sky.","We can see one moon in the sky at night.","Can you see clouds up in the sky?","Can you see stars in the sky at night?","We can see some birds flying in the sky.","We can see some planes flying up in the sky.","Can you see some balloons in the sky?","We can see one rainbow in the sky."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

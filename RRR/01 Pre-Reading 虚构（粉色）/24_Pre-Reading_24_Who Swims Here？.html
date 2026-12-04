@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">13</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">2</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">3</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">2</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,9 +647,9 @@ const CORE=[{"w":"Bb Cc Dd Ee Ff Gg Hh Oo Ss Tt","ipa":"","cn":"Bb Cc Dd Ee Ff G
 const KEY=[{"w":"H","ipa":"/eɪtʃ/","cn":"字母 H/h","e":"","use":"hippo"},{"w":"T","ipa":"/tiː/","cn":"字母 T/t","e":"","use":"turtle"},{"w":"O","ipa":"","cn":"octopus","e":"","use":"octopus"},{"w":"D","ipa":"","cn":"dolphin","e":"","use":"dolphin"},{"w":"B","ipa":"","cn":"beaver","e":"","use":"beaver"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"swan"},{"w":"F","ipa":"/ef/","cn":"字母 F/f","e":"","use":"fish"},{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"crab"},{"w":"D","ipa":"","cn":"duck","e":"","use":"duck"},{"w":"E","ipa":"/iː/","cn":"字母 E/e","e":"","use":"eel"},{"w":"F","ipa":"/ef/","cn":"字母 F/f","e":"","use":"frog"},{"w":"G","ipa":"","cn":"goose","e":"","use":"goose"},{"w":"B","ipa":"","cn":"boys","e":"","use":"boys"},{"w":"G","ipa":"","cn":"girls","e":"","use":"girls"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"swim"}];
 const ANIMALS=[{"w":"beaver","ipa":"/ˈbiːvə/","cn":"海狸","e":"","cs":"海狸"},{"w":"boy","ipa":"/bɔɪ/","cn":"男孩","e":"","cs":"男孩"},{"w":"crab","ipa":"/kræb/","cn":"螃蟹","e":"","cs":"螃蟹"},{"w":"dolphin","ipa":"/ˈdɒlfɪn/","cn":"海豚","e":"","cs":"海豚"},{"w":"duck","ipa":"/dʌk/","cn":"鸭子","e":"","cs":"鸭子"},{"w":"eel","ipa":"/iːl/","cn":"鳗鱼","e":"","cs":"鳗鱼"},{"w":"fish","ipa":"/fɪʃ/","cn":"鱼","e":"","cs":"鱼"},{"w":"frog","ipa":"/frɒɡ/","cn":"青蛙","e":"","cs":"青蛙"},{"w":"girl","ipa":"/ɡɜːl/","cn":"女孩","e":"","cs":"女孩"},{"w":"goose","ipa":"/ɡuːs/","cn":"鹅","e":"","cs":"鹅"},{"w":"hippo","ipa":"/ˈhɪpəʊ/","cn":"河马","e":"","cs":"河马"},{"w":"octopus","ipa":"/ˈɒktəpəs/","cn":"章鱼","e":"","cs":"章鱼"}];
 const PHRASES=[];
-const SENTS=[{"en":"H is for hippo.","cn":"H代表河马。","e":""},{"en":"T is for turtle.","cn":"T代表乌龟。","e":""},{"en":"O is for octopus.","cn":"O代表章鱼。","e":""},{"en":"D is for dolphin","cn":"D 代表海豚（dolphin）","e":""},{"en":"B is for beaver.","cn":"B代表海狸。","e":""},{"en":"S is for swan.","cn":"S代表天鹅（swan）。","e":""},{"en":"F is for fish.","cn":"F代表鱼。","e":""},{"en":"C is for crab.","cn":"C代表螃蟹（crab）。","e":""},{"en":"D is for duck.","cn":"D 代表鸭子。","e":""},{"en":"E is for eel","cn":"E 代表鳗鱼（eel）","e":""},{"en":"F is for frog.","cn":"F 代表青蛙（frog）。","e":""},{"en":"G is for goose.","cn":"G代表鹅。","e":""},{"en":"B is for boys.","cn":"B 代表男孩。","e":""},{"en":"G is for girls.","cn":"G 代表女孩。","e":""},{"en":"S is for swim.","cn":"S 代表游泳。","e":""}];
+const SENTS=[{"en":"H is for hippo.","cn":"H代表河马。","e":""},{"en":"T is for turtle.","cn":"T代表乌龟。","e":""},{"en":"O is for octopus.","cn":"O代表章鱼。","e":""},{"en":"D is for dolphin.","cn":"D 代表海豚","e":""},{"en":"B is for beaver.","cn":"B代表海狸。","e":""},{"en":"S is for swan.","cn":"S代表天鹅。","e":""},{"en":"F is for fish.","cn":"F代表鱼。","e":""},{"en":"C is for crab.","cn":"C代表螃蟹。","e":""},{"en":"D is for duck.","cn":"D 代表鸭子。","e":""},{"en":"E is for eel.","cn":"E 代表鳗鱼","e":""},{"en":"F is for frog.","cn":"F 代表青蛙。","e":""},{"en":"G is for goose.","cn":"G代表鹅。","e":""},{"en":"B is for boys.","cn":"B 代表男孩。","e":""},{"en":"G is for girls.","cn":"G 代表女孩。","e":""},{"en":"S is for swim.","cn":"S 代表游泳。","e":""}];
 const PAGE_IMGS=["pages_24/p01.webp","pages_24/p02.webp","pages_24/p03.webp","pages_24/p04.webp","pages_24/p05.webp","pages_24/p06.webp","pages_24/p07.webp","pages_24/p08.webp","pages_24/p09.webp","pages_24/p10.webp","pages_24/p11.webp","pages_24/p12.webp","pages_24/p13.webp","pages_24/p14.webp","pages_24/p15.webp"];
-const FRAMES=[{"sent":"H is for hippo.","knock":"H","opts":["H","T","O"],"cn":"字母 H/h","src":"词汇表"},{"sent":"T is for turtle.","knock":"T","opts":["T","H","O"],"cn":"字母 T/t","src":"词汇表"},{"sent":"O is for octopus.","knock":"O","opts":["O","H","T"],"cn":"O","src":"词汇表"},{"sent":"D is for dolphin","knock":"D","opts":["D","H","T"],"cn":"D","src":"词汇表"},{"sent":"B is for beaver.","knock":"B","opts":["B","H","T"],"cn":"B","src":"词汇表"},{"sent":"S is for swan.","knock":"S","opts":["S","H","T"],"cn":"字母 S/s","src":"词汇表"},{"sent":"F is for fish.","knock":"F","opts":["F","H","T"],"cn":"字母 F/f","src":"词汇表"},{"sent":"C is for crab.","knock":"C","opts":["C","H","T"],"cn":"字母 C/c","src":"词汇表"},{"sent":"E is for eel","knock":"E","opts":["E","H","T"],"cn":"字母 E/e","src":"词汇表"},{"sent":"G is for goose.","knock":"G","opts":["G","H","T"],"cn":"G","src":"词汇表"},{"sent":"B is for beaver.","knock":"beaver","opts":["beaver","boy","crab"],"cn":"海狸","src":"本课新单词"},{"sent":"C is for crab.","knock":"crab","opts":["crab","beaver","boy"],"cn":"螃蟹","src":"本课新单词"}];
+const FRAMES=[{"sent":"H is for hippo.","knock":"H","opts":["H","T","O"],"cn":"字母 H/h","src":"词汇表"},{"sent":"T is for turtle.","knock":"T","opts":["T","H","O"],"cn":"字母 T/t","src":"词汇表"},{"sent":"O is for octopus.","knock":"O","opts":["O","H","T"],"cn":"O","src":"词汇表"},{"sent":"D is for dolphin.","knock":"D","opts":["D","H","T"],"cn":"D","src":"词汇表"},{"sent":"B is for beaver.","knock":"B","opts":["B","H","T"],"cn":"B","src":"词汇表"},{"sent":"S is for swan.","knock":"S","opts":["S","H","T"],"cn":"字母 S/s","src":"词汇表"},{"sent":"F is for fish.","knock":"F","opts":["F","H","T"],"cn":"字母 F/f","src":"词汇表"},{"sent":"C is for crab.","knock":"C","opts":["C","H","T"],"cn":"字母 C/c","src":"词汇表"},{"sent":"E is for eel.","knock":"E","opts":["E","H","T"],"cn":"字母 E/e","src":"词汇表"},{"sent":"G is for goose.","knock":"G","opts":["G","H","T"],"cn":"G","src":"词汇表"},{"sent":"B is for beaver.","knock":"beaver","opts":["beaver","boy","crab"],"cn":"海狸","src":"本课新单词"},{"sent":"C is for crab.","knock":"crab","opts":["crab","beaver","boy"],"cn":"螃蟹","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="who_swims_here_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["H is for hippo.","T is for turtle.","O is for octopus.","D is for dolphin","B is for beaver.","S is for swan.","F is for fish.","C is for crab.","D is for duck.","E is for eel","F is for frog.","G is for goose.","B is for boys.","G is for girls.","S is for swim."];
+ return ["H is for hippo.","T is for turtle.","O is for octopus.","D is for dolphin.","B is for beaver.","S is for swan.","F is for fish.","C is for crab.","D is for duck.","E is for eel.","F is for frog.","G is for goose.","B is for boys.","G is for girls.","S is for swim."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"Ee /iː/","letter":"Ee","ipa":"/iː/","cat":"字母组合与音标","sub":"","examples":["eel","bee","green"],"notes":["部分为常见词"],"count":3},{"name":"sw /sw/","letter":"sw","ipa":"/sw/","cat":"字母组合与音标","sub":"","examples":["swan","swim","sweet"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"Ee /iː/","letter":"Ee","ipa":"/iː/","cat":"音标","sub":"","examples":["eel","bee","green"],"notes":["部分为常见词"],"count":3},{"name":"sw /sw/","letter":"sw","ipa":"/sw/","cat":"音标","sub":"","examples":["swan","swim","sweet"],"notes":["部分为常见词"],"count":3},{"name":"词尾 -s","letter":"词尾 -s","ipa":"","cat":"词尾变化","sub":"","examples":["boys /z/","girls /z/","ducks /s/"],"notes":[],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

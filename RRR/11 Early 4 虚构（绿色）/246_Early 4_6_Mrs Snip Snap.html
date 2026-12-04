@@ -837,7 +837,7 @@ function segTexts(){
  return ["\"Look at my scissors,\" said Mrs Snip Snap. \"What will I cut today?\" \"I could cut this rope today, said Mrs Snip Snap.","\"No,\" shouted the children. \"This swing will fall down if you cut that rope.","Stop!' \"I could cut this rope, said Mrs Snip Snap.","\"No, that's not a rope,' shouted the girl. \"That's my hair!","Go away!\" \"Could I cut this rope?\" asked Mrs Snip Snap.","\"No,\" shouted the farmer. \"My bull will run away if you cut that rope.","Stop!' \"I could cut this rope, said Mrs Snip Snap.","\"Go away\" shouted the boy \"My kite will fly away if you cut that rope.","Stop!\" \"Could I cut this rope?\" asked Mrs Snip Snap.","\"No,\" shouted the lady \"My dog will run away if you do that.","Stop! \"I could cut this rope. said Mrs Snip Snap.","\"No,\" shouted the sailor. \"My boat will sail away if you cut that.","Go away!' ( (( \"I will cut this rope said Mrs Snip Snap.","\"Yes, please cut this rope, said the lion.\"I will run away if you do that.","Thank you!\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"sw 连缀 /sw/","letter":"sw 连缀","ipa":"/sw/","cat":"字母组合与音标","sub":"","examples":["swing","swim"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"sw 连缀 /sw/","letter":"sw 连缀","ipa":"/sw/","cat":"音标","sub":"","examples":["swing","swim"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"fall down","cn":"摔倒","full":"\"No,\" shouted the children. \"This swing will fall down if you cut that rope.","e":"🔗"},{"p":"run away","cn":"逃跑","full":"\"No,\" shouted the farmer. \"My bull will run away if you cut that rope.","e":"🔗"},{"p":"fly away","cn":"飞走","full":"\"Go away\" shouted the boy \"My kite will fly away if you cut that rope.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

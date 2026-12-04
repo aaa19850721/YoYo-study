@@ -837,7 +837,7 @@ function segTexts(){
  return ["At home：Bears live in a very cold place called the Arctic.","They like the cold.","They have a lot of fur and fat to keep them warm.","Big and strong：Polar bears are the biggest bears of all.","They are strong, and they have sharp claws and teeth.","Swimming bears：Polar bears are good swimmers.","They can swim a very long way to look for food.","They use their front feet to paddle and their back feet to steer.","Sea ice：Polar bears hunt for their food on the frozen sea ice.","They need the ice to survive.","Hunting：Seals are the food that Polar Bears like.","They can wait all day to catch one.","Seals come up out of the sea for air.","Then the Polar Bears can catch them!","Watch out!","Changing world：Now the Earth is getting warm and the ice is melting.","Soon the Polar Bears won't have much ice to hunt from.","Survival：It is getting hard for Polar Bears to catch the food they need to stay alive.","People are working hard to help the Polar Bears to survive.","Survival：We can help to stop the Earth from getting warmer.","Help the Polar Bears survive!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

@@ -837,7 +837,7 @@ function segTexts(){
  return ["Volcano：Look at this volcano!","A volcano is a mountain that blows up!","Hot rock, called lava, comes out of the top.","It runs down the mountain.","Kitchen things：It's fun to make your own volcano with lava coming out.","You can find all the things you need in the kitchen.","Getting ready：Get a plastic bottle, a jug, and some vinegar.","Find some washing-up liquid and red food dye. baking soda 270g.net You need baking soda, too.","Take everything outside.","Baking soda：First, put four big spoons of baking soda into the bottle.","Then you can use wet sand to make a big mountain around the bottle.","Water and vinegar：Now mix half a cup of water and half a cup of vinegar in the jug.","Washing-up liquid and dye：Next, put three drops of the washing-up liquid into the jug.","Then add two drops of red food dye.","Making lava：Now pour the water and vinegar into the bottle in the sand.","Keep back!","Lava will run down the mountain.","New volcano：Look!","You have made your own volcano.","It is blowing up!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

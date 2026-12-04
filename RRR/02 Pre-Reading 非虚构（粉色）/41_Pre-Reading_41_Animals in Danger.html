@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">6</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">4</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">5</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">1</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,9 +647,9 @@ const CORE=[{"w":"Ee Pp Zz Rr Tt Ww","ipa":"","cn":"Ee Pp Zz Rr Tt Ww","use":"Ee
 const KEY=[{"w":"T","ipa":"/tiː/","cn":"字母 T/t","e":"","use":"tiger"},{"w":"Z","ipa":"","cn":"zebra","e":"","use":"zebra"},{"w":"W","ipa":"","cn":"wolf","e":"","use":"wolf"},{"w":"P","ipa":"","cn":"panda","e":"","use":"panda"},{"w":"L","ipa":"/el/","cn":"字母 L/l","e":"","use":"lion"},{"w":"E","ipa":"/iː/","cn":"字母 E/e","e":"","use":"elephants"},{"w":"G","ipa":"","cn":"gorillas","e":"","use":"gorillas"},{"w":"R","ipa":"","cn":"rhino","e":"","use":"rhino"}];
 const ANIMALS=[{"w":"tiger","ipa":"/ˈtaɪɡə/","cn":"老虎","e":"","cs":"老虎"},{"w":"zebra","ipa":"/ˈzebrə/","cn":"斑马","e":"","cs":"斑马"},{"w":"wolf","ipa":"/wʊlf/","cn":"狼","e":"","cs":"狼"},{"w":"panda","ipa":"/ˈpændə/","cn":"熊猫","e":"","cs":"熊猫"},{"w":"lion","ipa":"/ˈlaɪən/","cn":"狮子","e":"","cs":"狮子"},{"w":"elephant","ipa":"/ˈelɪfənt/","cn":"大象","e":"","cs":"大象"},{"w":"gorilla","ipa":"/ɡəˈrɪlə/","cn":"大猩猩","e":"","cs":"大猩猩"},{"w":"rhino","ipa":"/ˈraɪnəʊ/","cn":"犀牛","e":"","cs":"犀牛"}];
 const PHRASES=[];
-const SENTS=[{"en":"T is for tiger.","cn":"T代表老虎。","e":""},{"en":"Z is for zebra.","cn":"Z代表斑马（zebra）。","e":""},{"en":"W is for wolf.","cn":"W代表狼（wolf）。","e":""},{"en":"P is for panda.","cn":"P代表熊猫（panda）。","e":""},{"en":"L is for lion.","cn":"L 代表狮子。","e":""},{"en":"E is for elephants","cn":"E 代表大象（elephant）","e":""},{"en":"G is for gorillas","cn":"G 代表大猩猩","e":""},{"en":"R is for rhino.","cn":"R代表犀牛。","e":""}];
+const SENTS=[{"en":"T is for tiger.","cn":"T代表老虎。","e":""},{"en":"Z is for zebra.","cn":"Z代表斑马。","e":""},{"en":"W is for wolf.","cn":"W代表狼。","e":""},{"en":"P is for panda.","cn":"P代表熊猫。","e":""},{"en":"L is for lion.","cn":"L 代表狮子。","e":""},{"en":"E is for elephants.","cn":"E 代表大象","e":""},{"en":"G is for gorillas.","cn":"G 代表大猩猩","e":""},{"en":"R is for rhino.","cn":"R代表犀牛。","e":""}];
 const PAGE_IMGS=["pages_41/p01.webp","pages_41/p02.webp","pages_41/p03.webp","pages_41/p04.webp","pages_41/p05.webp","pages_41/p06.webp","pages_41/p07.webp","pages_41/p08.webp","pages_41/p09.webp","pages_41/p10.webp","pages_41/p11.webp","pages_41/p12.webp","pages_41/p13.webp","pages_41/p14.webp","pages_41/p15.webp"];
-const FRAMES=[{"sent":"T is for tiger.","knock":"T","opts":["T","Z","W"],"cn":"字母 T/t","src":"词汇表"},{"sent":"Z is for zebra.","knock":"Z","opts":["Z","T","W"],"cn":"Z","src":"词汇表"},{"sent":"W is for wolf.","knock":"W","opts":["W","T","Z"],"cn":"W","src":"词汇表"},{"sent":"P is for panda.","knock":"P","opts":["P","T","Z"],"cn":"P","src":"词汇表"},{"sent":"L is for lion.","knock":"L","opts":["L","T","Z"],"cn":"字母 L/l","src":"词汇表"},{"sent":"E is for elephants","knock":"E","opts":["E","T","Z"],"cn":"字母 E/e","src":"词汇表"},{"sent":"G is for gorillas","knock":"G","opts":["G","T","Z"],"cn":"G","src":"词汇表"},{"sent":"R is for rhino.","knock":"R","opts":["R","T","Z"],"cn":"R","src":"词汇表"},{"sent":"Z is for zebra.","knock":"zebra","opts":["zebra","wolf","panda"],"cn":"斑马","src":"本课新单词"},{"sent":"W is for wolf.","knock":"wolf","opts":["wolf","zebra","panda"],"cn":"狼","src":"本课新单词"},{"sent":"P is for panda.","knock":"panda","opts":["panda","zebra","wolf"],"cn":"熊猫","src":"本课新单词"},{"sent":"R is for rhino.","knock":"rhino","opts":["rhino","zebra","wolf"],"cn":"犀牛","src":"本课新单词"}];
+const FRAMES=[{"sent":"T is for tiger.","knock":"T","opts":["T","Z","W"],"cn":"字母 T/t","src":"词汇表"},{"sent":"Z is for zebra.","knock":"Z","opts":["Z","T","W"],"cn":"Z","src":"词汇表"},{"sent":"W is for wolf.","knock":"W","opts":["W","T","Z"],"cn":"W","src":"词汇表"},{"sent":"P is for panda.","knock":"P","opts":["P","T","Z"],"cn":"P","src":"词汇表"},{"sent":"L is for lion.","knock":"L","opts":["L","T","Z"],"cn":"字母 L/l","src":"词汇表"},{"sent":"E is for elephants.","knock":"E","opts":["E","T","Z"],"cn":"字母 E/e","src":"词汇表"},{"sent":"G is for gorillas.","knock":"G","opts":["G","T","Z"],"cn":"G","src":"词汇表"},{"sent":"R is for rhino.","knock":"R","opts":["R","T","Z"],"cn":"R","src":"词汇表"},{"sent":"Z is for zebra.","knock":"zebra","opts":["zebra","wolf","panda"],"cn":"斑马","src":"本课新单词"},{"sent":"W is for wolf.","knock":"wolf","opts":["wolf","zebra","panda"],"cn":"狼","src":"本课新单词"},{"sent":"P is for panda.","knock":"panda","opts":["panda","zebra","wolf"],"cn":"熊猫","src":"本课新单词"},{"sent":"R is for rhino.","knock":"rhino","opts":["rhino","zebra","wolf"],"cn":"犀牛","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="animals_in_danger_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["T is for tiger.","Z is for zebra.","W is for wolf.","P is for panda.","L is for lion.","E is for elephants","G is for gorillas","R is for rhino."];
+ return ["T is for tiger.","Z is for zebra.","W is for wolf.","P is for panda.","L is for lion.","E is for elephants.","G is for gorillas.","R is for rhino."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"短元音 e /e/","letter":"短元音 e","ipa":"/e/","cat":"字母组合与音标","sub":"","examples":["elephants","ten","bed"],"notes":["部分为常见词"],"count":3},{"name":"i /aɪ/","letter":"i","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["tiger","lion","bike"],"notes":["部分为常见词"],"count":3},{"name":"z /z/","letter":"z","ipa":"/z/","cat":"字母组合与音标","sub":"","examples":["zebra","zoo","zero"],"notes":["部分为常见词"],"count":3},{"name":"lf /lf/","letter":"lf","ipa":"/lf/","cat":"字母组合与音标","sub":"","examples":["wolf","self","shelf"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"短元音 e /e/","letter":"短元音 e","ipa":"/e/","cat":"音标","sub":"","examples":["elephants","ten","bed"],"notes":["部分为常见词"],"count":3},{"name":"i /aɪ/","letter":"i","ipa":"/aɪ/","cat":"音标","sub":"","examples":["tiger","lion","bike"],"notes":["部分为常见词"],"count":3},{"name":"z /z/","letter":"z","ipa":"/z/","cat":"音标","sub":"","examples":["zebra","zoo","zero"],"notes":["部分为常见词"],"count":3},{"name":"gr 辅音连缀","letter":"gr 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["gorillas","green","grass"],"notes":["部分为常见词"],"count":3},{"name":"lf /lf/","letter":"lf","ipa":"/lf/","cat":"音标","sub":"","examples":["wolf","self","shelf"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

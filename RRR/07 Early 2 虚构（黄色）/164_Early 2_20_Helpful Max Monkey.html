@@ -837,7 +837,7 @@ function segTexts(){
  return ["The sun was hot.","All the animals were hot \"I am hot and itchy\" said Baby Elephant.","Monkey said, \"I can help you.","I will scratch your back for you.","Max scratched Elephant's back.","\"I like that scratch!\" Said Elephant. \"My head is itchy, too.'","Max said, \"I can help you.","I will scratch your head for you.","He scratched Elephant's head.","\"I like that scratch!\" said Elephant. 'My ears are itchy, too.","Max said, \"I will scratch your ears for you.' He scratched Elephant's ears.","\"Thank you,\" said Elephant \"You all look hot.' \"I can help you, too.","Then Baby Elephant gave all the hot animals a shower!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

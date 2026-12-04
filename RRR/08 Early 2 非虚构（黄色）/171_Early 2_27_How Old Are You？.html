@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">13</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">2</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">3</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">1</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">7</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -837,7 +837,7 @@ function segTexts(){
  return ["How old are you?","When is your birthday?","How old will you be on your birthday?","How old are your friends?","Are your friends older or younger than you?","Do you have brothers and sisters?","Are they older or younger than you?","Who is the oldest one in your family?","Who is the youngest?","Do you have a grandfather?","Is he very old?","Do you have a grandmother?","How old is she?","How old is a baby?","Do you have some pets?","How old are they?","Who is the youngest one in your class?","Who is the oldest?","ShCDIOC asiication The teacher is the oldest one in the class!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ou /ʌ/","letter":"ou","ipa":"/ʌ/","cat":"字母组合与音标","sub":"","examples":["young","country"],"notes":["部分为常见词"],"count":2},{"name":"br /br/","letter":"br","ipa":"/br/","cat":"字母组合与音标","sub":"","examples":["brothers","bread"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"ou /ʌ/","letter":"ou","ipa":"/ʌ/","cat":"音标","sub":"","examples":["young","country"],"notes":["部分为常见词"],"count":2},{"name":"br /br/","letter":"br","ipa":"/br/","cat":"音标","sub":"","examples":["brothers","bread"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -er 比较级","letter":"词尾 -er 比较级","ipa":"","cat":"词尾变化","sub":"","examples":["older","younger"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"how old","cn":"多大","full":"How old are you?","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

@@ -647,9 +647,9 @@ const CORE=[{"w":"like","ipa":"/laɪk/","cn":"喜欢","use":"We like vegetables"
 const KEY=[{"w":"vegetables","ipa":"/ˈvedʒtəbl/","cn":"蔬菜","e":"","use":""},{"w":"lettuce","ipa":"/ˈletɪs/","cn":"生菜","e":"","use":""},{"w":"carrots","ipa":"/ˈkærət/","cn":"胡萝卜","e":"","use":""},{"w":"beans","ipa":"/biːn/","cn":"豆；豆子","e":"","use":""},{"w":"pumpkins","ipa":"/ˈpʌmpkɪn/","cn":"南瓜","e":"","use":""},{"w":"tomatoes","ipa":"","cn":"tomatoes","e":"","use":""},{"w":"peas","ipa":"/piː/","cn":"豌豆","e":"","use":""}];
 const ANIMALS=[{"w":"vegetable","ipa":"/ˈvedʒtəbl/","cn":"蔬菜","e":"","cs":"蔬菜"},{"w":"basket","ipa":"/ˈbɑːskɪt/","cn":"篮子","e":"","cs":"篮子"},{"w":"lettuce","ipa":"/ˈletɪs/","cn":"生菜","e":"","cs":"生菜"},{"w":"carrot","ipa":"/ˈkærət/","cn":"胡萝卜","e":"","cs":"胡萝卜"},{"w":"bean","ipa":"/biːn/","cn":"豆；豆子","e":"","cs":"豆；豆子"},{"w":"pumpkin","ipa":"/ˈpʌmpkɪn/","cn":"南瓜","e":"","cs":"南瓜"},{"w":"tomato","ipa":"/təˈmɑːtəʊ/","cn":"西红柿","e":"","cs":"西红柿"},{"w":"pea","ipa":"/piː/","cn":"豌豆","e":"","cs":"豌豆"}];
 const PHRASES=[];
-const SENTS=[{"en":"We like vegetables.","cn":"我们喜欢蔬菜。","e":""},{"en":"We like lettuce","cn":"我们喜欢生菜。","e":""},{"en":"We like carrots.","cn":"我们喜欢胡萝卜。","e":""},{"en":"We like beans.","cn":"我们喜欢豆子。","e":""},{"en":"We like pumpkins","cn":"我们喜欢南瓜","e":""},{"en":"We like tomatoes.","cn":"我们喜欢番茄。","e":""},{"en":"We like peas.","cn":"我们喜欢豌豆。","e":""},{"en":"We like vegetables.","cn":"我们喜欢蔬菜。","e":""}];
+const SENTS=[{"en":"We like vegetables.","cn":"我们喜欢蔬菜。","e":""},{"en":"We like lettuce.","cn":"我们喜欢生菜。","e":""},{"en":"We like carrots.","cn":"我们喜欢胡萝卜。","e":""},{"en":"We like beans.","cn":"我们喜欢豆子。","e":""},{"en":"We like pumpkins.","cn":"我们喜欢南瓜","e":""},{"en":"We like tomatoes.","cn":"我们喜欢番茄。","e":""},{"en":"We like peas.","cn":"我们喜欢豌豆。","e":""},{"en":"We like vegetables.","cn":"我们喜欢蔬菜。","e":""}];
 const PAGE_IMGS=["pages_71/p01.webp","pages_71/p02.webp","pages_71/p03.webp","pages_71/p04.webp","pages_71/p05.webp","pages_71/p06.webp","pages_71/p07.webp","pages_71/p08.webp","pages_71/p09.webp","pages_71/p10.webp","pages_71/p11.webp","pages_71/p12.webp","pages_71/p13.webp","pages_71/p14.webp","pages_71/p15.webp"];
-const FRAMES=[{"sent":"We like vegetables.","knock":"like","opts":["like","lettuce","carrots"],"cn":"喜欢","src":"Key Words"},{"sent":"We like vegetables.","knock":"We","opts":["We","beans","peas"],"cn":"我们","src":"Key Words"},{"sent":"We like vegetables.","knock":"vegetables","opts":["vegetables","lettuce","carrots"],"cn":"蔬菜","src":"词汇表"},{"sent":"We like lettuce","knock":"lettuce","opts":["lettuce","vegetables","carrots"],"cn":"生菜","src":"词汇表"},{"sent":"We like carrots.","knock":"carrots","opts":["carrots","vegetables","lettuce"],"cn":"胡萝卜","src":"词汇表"},{"sent":"We like beans.","knock":"beans","opts":["beans","lettuce","carrots"],"cn":"豆；豆子","src":"词汇表"},{"sent":"We like pumpkins","knock":"pumpkins","opts":["pumpkins","vegetables","lettuce"],"cn":"南瓜","src":"词汇表"},{"sent":"We like tomatoes.","knock":"tomatoes","opts":["tomatoes","vegetables","lettuce"],"cn":"tomatoes","src":"词汇表"},{"sent":"We like peas.","knock":"peas","opts":["peas","lettuce","carrots"],"cn":"豌豆","src":"词汇表"}];
+const FRAMES=[{"sent":"We like vegetables.","knock":"like","opts":["like","lettuce","carrots"],"cn":"喜欢","src":"Key Words"},{"sent":"We like vegetables.","knock":"We","opts":["We","beans","peas"],"cn":"我们","src":"Key Words"},{"sent":"We like vegetables.","knock":"vegetables","opts":["vegetables","lettuce","carrots"],"cn":"蔬菜","src":"词汇表"},{"sent":"We like lettuce.","knock":"lettuce","opts":["lettuce","vegetables","carrots"],"cn":"生菜","src":"词汇表"},{"sent":"We like carrots.","knock":"carrots","opts":["carrots","vegetables","lettuce"],"cn":"胡萝卜","src":"词汇表"},{"sent":"We like beans.","knock":"beans","opts":["beans","lettuce","carrots"],"cn":"豆；豆子","src":"词汇表"},{"sent":"We like pumpkins.","knock":"pumpkins","opts":["pumpkins","vegetables","lettuce"],"cn":"南瓜","src":"词汇表"},{"sent":"We like tomatoes.","knock":"tomatoes","opts":["tomatoes","vegetables","lettuce"],"cn":"tomatoes","src":"词汇表"},{"sent":"We like peas.","knock":"peas","opts":["peas","lettuce","carrots"],"cn":"豌豆","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="vegetable_basket_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["We like vegetables.","We like lettuce","We like carrots.","We like beans.","We like pumpkins","We like tomatoes.","We like peas.","We like vegetables."];
+ return ["We like vegetables.","We like lettuce.","We like carrots.","We like beans.","We like pumpkins.","We like tomatoes.","We like peas.","We like vegetables."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"tt /t/","letter":"tt","ipa":"/t/","cat":"字母组合与音标","sub":"","examples":["lettuce","little"],"notes":["部分为常见词"],"count":2},{"name":"mp /mp/","letter":"mp","ipa":"/mp/","cat":"字母组合与音标","sub":"","examples":["pumpkins","jump"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -es /ɪz/","letter":"词尾 -es","ipa":"/ɪz/","cat":"字母组合与音标","sub":"","examples":["tomatoes"],"notes":[],"count":1}];
+const PHONICS=[{"name":"tt /t/","letter":"tt","ipa":"/t/","cat":"音标","sub":"","examples":["lettuce","little"],"notes":["部分为常见词"],"count":2},{"name":"mp /mp/","letter":"mp","ipa":"/mp/","cat":"音标","sub":"","examples":["pumpkins","jump"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -es /ɪz/","letter":"词尾 -es","ipa":"/ɪz/","cat":"音标","sub":"","examples":["tomatoes"],"notes":[],"count":1}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

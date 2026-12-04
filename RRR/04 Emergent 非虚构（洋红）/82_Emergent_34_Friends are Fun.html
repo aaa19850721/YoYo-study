@@ -647,9 +647,9 @@ const CORE=[{"w":"at","ipa":"/ət/","cn":"在（某地/某时）；朝","use":"s
 const KEY=[{"w":"friends","ipa":"/frend/","cn":"朋友","e":"","use":""},{"w":"me","ipa":"/miː/","cn":"我（宾格）","e":"","use":""},{"w":"play","ipa":"/pleɪ/","cn":"玩；玩耍","e":"","use":""},{"w":"laugh","ipa":"/lɑːf/","cn":"笑，大笑","e":"","use":""},{"w":"talk","ipa":"/tɔːk/","cn":"说话；交谈","e":"","use":""},{"w":"visit","ipa":"/ˈvɪzɪt/","cn":"参观；拜访","e":"","use":""},{"w":"smile","ipa":"/smaɪl/","cn":"微笑","e":"","use":""},{"w":"games","ipa":"/ɡeɪm/","cn":"游戏；比赛","e":"","use":""}];
 const ANIMALS=[{"w":"friend","ipa":"/frend/","cn":"朋友","e":"","cs":"朋友"},{"w":"game","ipa":"/ɡeɪm/","cn":"游戏；比赛","e":"","cs":"游戏；比赛"}];
 const PHRASES=[{"p":"talk to","cn":"和……交谈","full":"","e":"🔗"}];
-const SENTS=[{"en":"I like friends","cn":"我喜欢朋友","e":""},{"en":"Friends like to play.","cn":"朋友们喜欢玩。","e":""},{"en":"Friends like to laugh.","cn":"朋友们喜欢欢笑。","e":""},{"en":"Friends like to talk to me.","cn":"朋友们喜欢和我聊天。","e":""},{"en":"Friends like to visit me.","cn":"朋友们喜欢来我家串门。","e":""},{"en":"Friends like to smile at me.","cn":"朋友们喜欢对我微笑。","e":""},{"en":"Friends like games.","cn":"朋友们喜欢玩游戏。","e":""},{"en":"Friends like me.","cn":"像我这样的朋友。","e":""}];
+const SENTS=[{"en":"I like friends.","cn":"我喜欢朋友","e":""},{"en":"Friends like to play.","cn":"朋友们喜欢玩。","e":""},{"en":"Friends like to laugh.","cn":"朋友们喜欢欢笑。","e":""},{"en":"Friends like to talk to me.","cn":"朋友们喜欢和我聊天。","e":""},{"en":"Friends like to visit me.","cn":"朋友们喜欢来我家串门。","e":""},{"en":"Friends like to smile at me.","cn":"朋友们喜欢对我微笑。","e":""},{"en":"Friends like games.","cn":"朋友们喜欢玩游戏。","e":""},{"en":"Friends like me.","cn":"像我这样的朋友。","e":""}];
 const PAGE_IMGS=["pages_82/p01.webp","pages_82/p02.webp","pages_82/p03.webp","pages_82/p04.webp","pages_82/p05.webp","pages_82/p06.webp","pages_82/p07.webp","pages_82/p08.webp","pages_82/p09.webp","pages_82/p10.webp","pages_82/p11.webp","pages_82/p12.webp","pages_82/p13.webp","pages_82/p14.webp","pages_82/p15.webp"];
-const FRAMES=[{"sent":"Friends like to smile at me.","knock":"at","opts":["at","play","laugh"],"cn":"在（某地/某时）；朝","src":"Key Words"},{"sent":"I like friends","knock":"like","opts":["like","at","to"],"cn":"喜欢","src":"Key Words"},{"sent":"Friends like to play.","knock":"to","opts":["to","at","me"],"cn":"到；向","src":"Key Words"},{"sent":"Friends like to talk to me.","knock":"me","opts":["me","at","play"],"cn":"我（宾格）","src":"Key Words"},{"sent":"I like friends","knock":"friends","opts":["friends","play","laugh"],"cn":"朋友","src":"词汇表"},{"sent":"Friends like to play.","knock":"play","opts":["play","me","laugh"],"cn":"玩；玩耍","src":"词汇表"},{"sent":"Friends like to laugh.","knock":"laugh","opts":["laugh","me","play"],"cn":"笑，大笑","src":"词汇表"},{"sent":"Friends like to talk to me.","knock":"talk","opts":["talk","play","laugh"],"cn":"说话；交谈","src":"词汇表"},{"sent":"Friends like to visit me.","knock":"visit","opts":["visit","play","laugh"],"cn":"参观；拜访","src":"词汇表"},{"sent":"Friends like to smile at me.","knock":"smile","opts":["smile","play","laugh"],"cn":"微笑","src":"词汇表"},{"sent":"Friends like games.","knock":"games","opts":["games","me","play"],"cn":"游戏；比赛","src":"词汇表"}];
+const FRAMES=[{"sent":"Friends like to smile at me.","knock":"at","opts":["at","play","laugh"],"cn":"在（某地/某时）；朝","src":"Key Words"},{"sent":"I like friends.","knock":"like","opts":["like","at","to"],"cn":"喜欢","src":"Key Words"},{"sent":"Friends like to play.","knock":"to","opts":["to","at","me"],"cn":"到；向","src":"Key Words"},{"sent":"Friends like to talk to me.","knock":"me","opts":["me","at","play"],"cn":"我（宾格）","src":"Key Words"},{"sent":"I like friends.","knock":"friends","opts":["friends","play","laugh"],"cn":"朋友","src":"词汇表"},{"sent":"Friends like to play.","knock":"play","opts":["play","me","laugh"],"cn":"玩；玩耍","src":"词汇表"},{"sent":"Friends like to laugh.","knock":"laugh","opts":["laugh","me","play"],"cn":"笑，大笑","src":"词汇表"},{"sent":"Friends like to talk to me.","knock":"talk","opts":["talk","play","laugh"],"cn":"说话；交谈","src":"词汇表"},{"sent":"Friends like to visit me.","knock":"visit","opts":["visit","play","laugh"],"cn":"参观；拜访","src":"词汇表"},{"sent":"Friends like to smile at me.","knock":"smile","opts":["smile","play","laugh"],"cn":"微笑","src":"词汇表"},{"sent":"Friends like games.","knock":"games","opts":["games","me","play"],"cn":"游戏；比赛","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="friends_are_fun_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["I like friends","Friends like to play.","Friends like to laugh.","Friends like to talk to me.","Friends like to visit me.","Friends like to smile at me.","Friends like games.","Friends like me."];
+ return ["I like friends.","Friends like to play.","Friends like to laugh.","Friends like to talk to me.","Friends like to visit me.","Friends like to smile at me.","Friends like games.","Friends like me."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ay /eɪ/","letter":"ay","ipa":"/eɪ/","cat":"字母组合与音标","sub":"","examples":["play","day","say"],"notes":["部分为常见词"],"count":3},{"name":"e /e/","letter":"e","ipa":"/e/","cat":"字母组合与音标","sub":"","examples":["friends","hen","pen"],"notes":["部分为常见词"],"count":3},{"name":"sm /sm/","letter":"sm","ipa":"/sm/","cat":"字母组合与音标","sub":"","examples":["smile","small","smell"],"notes":["部分为常见词"],"count":3},{"name":"词尾 s /z/","letter":"词尾 s","ipa":"/z/","cat":"字母组合与音标","sub":"","examples":["friends","games","plays"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"ay /eɪ/","letter":"ay","ipa":"/eɪ/","cat":"音标","sub":"","examples":["play","day","say"],"notes":["部分为常见词"],"count":3},{"name":"e /e/","letter":"e","ipa":"/e/","cat":"音标","sub":"","examples":["friends","hen","pen"],"notes":["部分为常见词"],"count":3},{"name":"sm /sm/","letter":"sm","ipa":"/sm/","cat":"音标","sub":"","examples":["smile","small","smell"],"notes":["部分为常见词"],"count":3},{"name":"词尾 s /z/","letter":"词尾 s","ipa":"/z/","cat":"音标","sub":"","examples":["friends","games","plays"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"talk to","cn":"和……交谈","full":"Friends like to talk to me.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

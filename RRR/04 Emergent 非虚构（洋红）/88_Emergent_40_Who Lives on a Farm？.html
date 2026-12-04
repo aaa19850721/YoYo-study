@@ -837,7 +837,7 @@ function segTexts(){
  return ["We see cows on a farm.","We see pigs on a farm.","We see hens on a farm.","We see horses on a farm.","We see sheep on a farm.","We see dogs on a farm.","We see goats on a farm.","We see farmers on a farm."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

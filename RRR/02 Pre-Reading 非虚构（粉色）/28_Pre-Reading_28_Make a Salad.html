@@ -647,9 +647,9 @@ const CORE=[{"w":"Pp Tt Vv Yy Ee Bb Cc","ipa":"","cn":"Pp Tt Vv Yy Ee Bb Cc","us
 const KEY=[{"w":"B","ipa":"","cn":"beans","e":"","use":"beans"},{"w":"L","ipa":"/el/","cn":"字母 L/l","e":"","use":"lettuce"},{"w":"T","ipa":"/tiː/","cn":"字母 T/t","e":"","use":"tomato"},{"w":"E","ipa":"/iː/","cn":"字母 E/e","e":"","use":"egg"},{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"carrots"},{"w":"P","ipa":"","cn":"peas","e":"","use":"peas"},{"w":"V","ipa":"","cn":"vegetables","e":"","use":"vegetables"},{"w":"Y","ipa":"","cn":"yum","e":"","use":"yum"}];
 const ANIMALS=[{"w":"bean","ipa":"/biːn/","cn":"豆；豆子","e":"","cs":"豆；豆子"},{"w":"lettuce","ipa":"/ˈletɪs/","cn":"生菜","e":"","cs":"生菜"},{"w":"tomato","ipa":"/təˈmɑːtəʊ/","cn":"西红柿","e":"","cs":"西红柿"},{"w":"egg","ipa":"/eɡ/","cn":"蛋；鸡蛋","e":"","cs":"蛋；鸡蛋"},{"w":"carrot","ipa":"/ˈkærət/","cn":"胡萝卜","e":"","cs":"胡萝卜"},{"w":"pea","ipa":"/piː/","cn":"豌豆","e":"","cs":"豌豆"},{"w":"vegetable","ipa":"/ˈvedʒtəbl/","cn":"蔬菜","e":"","cs":"蔬菜"}];
 const PHRASES=[];
-const SENTS=[{"en":"B is for beans.","cn":"B代表豆子。","e":""},{"en":"L is for lettuce.","cn":"L代表生菜。","e":""},{"en":"T is for tomato.","cn":"T代表番茄。","e":""},{"en":"E is for egg.","cn":"E代表鸡蛋（egg）。","e":""},{"en":"C is for carrots","cn":"C 代表胡萝卜","e":""},{"en":"P is for peas.","cn":"P代表豌豆。","e":""},{"en":"V is for vegetables","cn":"V 代表蔬菜","e":""},{"en":"Y is for yum!","cn":"Y 代表美味！","e":""}];
+const SENTS=[{"en":"B is for beans.","cn":"B代表豆子。","e":""},{"en":"L is for lettuce.","cn":"L代表生菜。","e":""},{"en":"T is for tomato.","cn":"T代表番茄。","e":""},{"en":"E is for egg.","cn":"E代表鸡蛋。","e":""},{"en":"C is for carrots.","cn":"C 代表胡萝卜","e":""},{"en":"P is for peas.","cn":"P代表豌豆。","e":""},{"en":"V is for vegetables.","cn":"V 代表蔬菜","e":""},{"en":"Y is for yum!","cn":"Y 代表美味！","e":""}];
 const PAGE_IMGS=["pages_28/p01.webp","pages_28/p02.webp","pages_28/p03.webp","pages_28/p04.webp","pages_28/p05.webp","pages_28/p06.webp","pages_28/p07.webp","pages_28/p08.webp","pages_28/p09.webp","pages_28/p10.webp","pages_28/p11.webp","pages_28/p12.webp","pages_28/p13.webp","pages_28/p14.webp","pages_28/p15.webp"];
-const FRAMES=[{"sent":"B is for beans.","knock":"B","opts":["B","L","T"],"cn":"B","src":"词汇表"},{"sent":"L is for lettuce.","knock":"L","opts":["L","B","T"],"cn":"字母 L/l","src":"词汇表"},{"sent":"T is for tomato.","knock":"T","opts":["T","B","L"],"cn":"字母 T/t","src":"词汇表"},{"sent":"E is for egg.","knock":"E","opts":["E","B","L"],"cn":"字母 E/e","src":"词汇表"},{"sent":"C is for carrots","knock":"C","opts":["C","B","L"],"cn":"字母 C/c","src":"词汇表"},{"sent":"P is for peas.","knock":"P","opts":["P","B","L"],"cn":"P","src":"词汇表"},{"sent":"V is for vegetables","knock":"V","opts":["V","B","L"],"cn":"V","src":"词汇表"},{"sent":"Y is for yum!","knock":"Y","opts":["Y","B","L"],"cn":"Y","src":"词汇表"},{"sent":"L is for lettuce.","knock":"lettuce","opts":["lettuce","bean","tomato"],"cn":"生菜","src":"本课新单词"},{"sent":"T is for tomato.","knock":"tomato","opts":["tomato","bean","lettuce"],"cn":"西红柿","src":"本课新单词"},{"sent":"E is for egg.","knock":"egg","opts":["egg","bean","lettuce"],"cn":"蛋；鸡蛋","src":"本课新单词"}];
+const FRAMES=[{"sent":"B is for beans.","knock":"B","opts":["B","L","T"],"cn":"B","src":"词汇表"},{"sent":"L is for lettuce.","knock":"L","opts":["L","B","T"],"cn":"字母 L/l","src":"词汇表"},{"sent":"T is for tomato.","knock":"T","opts":["T","B","L"],"cn":"字母 T/t","src":"词汇表"},{"sent":"E is for egg.","knock":"E","opts":["E","B","L"],"cn":"字母 E/e","src":"词汇表"},{"sent":"C is for carrots.","knock":"C","opts":["C","B","L"],"cn":"字母 C/c","src":"词汇表"},{"sent":"P is for peas.","knock":"P","opts":["P","B","L"],"cn":"P","src":"词汇表"},{"sent":"V is for vegetables.","knock":"V","opts":["V","B","L"],"cn":"V","src":"词汇表"},{"sent":"Y is for yum!","knock":"Y","opts":["Y","B","L"],"cn":"Y","src":"词汇表"},{"sent":"L is for lettuce.","knock":"lettuce","opts":["lettuce","bean","tomato"],"cn":"生菜","src":"本课新单词"},{"sent":"T is for tomato.","knock":"tomato","opts":["tomato","bean","lettuce"],"cn":"西红柿","src":"本课新单词"},{"sent":"E is for egg.","knock":"egg","opts":["egg","bean","lettuce"],"cn":"蛋；鸡蛋","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="make_a_salad_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["B is for beans.","L is for lettuce.","T is for tomato.","E is for egg.","C is for carrots","P is for peas.","V is for vegetables","Y is for yum!"];
+ return ["B is for beans.","L is for lettuce.","T is for tomato.","E is for egg.","C is for carrots.","P is for peas.","V is for vegetables.","Y is for yum!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"Vv /v/","letter":"Vv","ipa":"/v/","cat":"字母组合与音标","sub":"","examples":["vegetables","van","very"],"notes":["部分为常见词"],"count":3},{"name":"短元音 a /æ/","letter":"短元音 a","ipa":"/æ/","cat":"字母组合与音标","sub":"","examples":["carrots","cat","bag"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"Vv /v/","letter":"Vv","ipa":"/v/","cat":"音标","sub":"","examples":["vegetables","van","very"],"notes":["部分为常见词"],"count":3},{"name":"短元音 a /æ/","letter":"短元音 a","ipa":"/æ/","cat":"音标","sub":"","examples":["carrots","cat","bag"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

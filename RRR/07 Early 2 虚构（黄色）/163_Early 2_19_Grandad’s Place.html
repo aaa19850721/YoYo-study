@@ -837,7 +837,7 @@ function segTexts(){
  return ["Is this one Grandad's home?","No, there is a skateboard at this door.","It's not Grandad's skateboard!","Is this one Grandad's home?","No, there are running shoes at this door.","Grandad can't go running!","Is this one Grandad's home?","No, there is a baseball bat at this door.","Grandad can't play baseball.","Is this one Grandad's home?","No, there is a scooter at this door.","It's not Grandad's scooter.","Is this one Grandad's home?","No, there is a soccer ball at this door.","Grandad can't play soccer.","Is this Grandad's home?","No, there are skis at this door.","They are not Grandad's skis.","Is this one Grandad's home?","No, there are slippers at this door.","They are not Grandad's slippers!","This one is Grandad's home!","There is his fishing rod.","Yes, Grandad likes fishing!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"oor /ɔː/","letter":"oor","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["door","floor"],"notes":["部分为常见词"],"count":2},{"name":"sl /sl/","letter":"sl","ipa":"/sl/","cat":"字母组合与音标","sub":"","examples":["slippers","sleep"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"oor /ɔː/","letter":"oor","ipa":"/ɔː/","cat":"音标","sub":"","examples":["door","floor"],"notes":["部分为常见词"],"count":2},{"name":"sl /sl/","letter":"sl","ipa":"/sl/","cat":"音标","sub":"","examples":["slippers","sleep"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"go running","cn":"去跑步","full":"Grandad can't go running!","e":"🔗"},{"p":"play baseball","cn":"打棒球","full":"Grandad can't play baseball.","e":"🔗"},{"p":"play soccer","cn":"踢足球","full":"Grandad can't play soccer.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

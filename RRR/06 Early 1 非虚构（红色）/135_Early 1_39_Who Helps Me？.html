@@ -837,7 +837,7 @@ function segTexts(){
  return ["The vet helps me with my dog.","The driver helps me on the bus.","The doctor helps me at the hospital.","The teacher helps me at my school.","The dentist helps me with my teeth.","The policeman helps me see where to go.","The librarian helps me with my books.","The coach helps me with my sport."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

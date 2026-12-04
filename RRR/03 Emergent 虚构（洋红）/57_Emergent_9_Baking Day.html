@@ -837,7 +837,7 @@ function segTexts(){
  return ["The flour went in.","The salt went in.","The butter went in.","The cheese went in.","The milk went in.","The spoon went in.","The tray went in.","The scones came out.","Yum!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ay /eɪ/","letter":"ay","ipa":"/eɪ/","cat":"字母组合与音标","sub":"","examples":["tray","day","play"],"notes":["部分为常见词"],"count":3},{"name":"our /aʊə/","letter":"our","ipa":"/aʊə/","cat":"字母组合与音标","sub":"","examples":["flour","hour","our"],"notes":["部分为常见词"],"count":3},{"name":"al /ɔːl/","letter":"al","ipa":"/ɔːl/","cat":"字母组合与音标","sub":"","examples":["salt","ball","talk"],"notes":["部分为常见词"],"count":3},{"name":"sc /sk/","letter":"sc","ipa":"/sk/","cat":"字母组合与音标","sub":"","examples":["scones","school","scarf"],"notes":["部分为常见词"],"count":3},{"name":"lk /k/","letter":"lk","ipa":"/k/","cat":"字母组合与音标","sub":"","examples":["milk","talk","walk"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"ay /eɪ/","letter":"ay","ipa":"/eɪ/","cat":"音标","sub":"","examples":["tray","day","play"],"notes":["部分为常见词"],"count":3},{"name":"our /aʊə/","letter":"our","ipa":"/aʊə/","cat":"音标","sub":"","examples":["flour","hour","our"],"notes":["部分为常见词"],"count":3},{"name":"al /ɔːl/","letter":"al","ipa":"/ɔːl/","cat":"音标","sub":"","examples":["salt","ball","talk"],"notes":["部分为常见词"],"count":3},{"name":"sc /sk/","letter":"sc","ipa":"/sk/","cat":"音标","sub":"","examples":["scones","school","scarf"],"notes":["部分为常见词"],"count":3},{"name":"lk /k/","letter":"lk","ipa":"/k/","cat":"音标","sub":"","examples":["milk","talk","walk"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

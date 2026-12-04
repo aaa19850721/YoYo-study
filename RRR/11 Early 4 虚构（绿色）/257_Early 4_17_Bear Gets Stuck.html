@@ -837,7 +837,7 @@ function segTexts(){
  return ["A mother bear took her three cubs out to look for food.","They got fish and berries to eat.","One cub did a bad thing.","He looked for food in a garbage pile!","That was Bouncer Bear.","He got his head stuck in a big plastic jar!","Bear could not get the jar off his head!","He rolled on the grass, but the jar was stuck!","The other bears could not help him.","He could not eat or drink He was stuck!","Some people called rangers, came to find the bears.","They put the big mother bear into a cage.","Then they put the other two bears in the cage.","Next they got the jar off Bouncer Bear's head.","They put him into the cage with the other bears.","He was very hungry and thirsty.","He got a big drink of milk from his mother.","The next day all the bears were let out of the cage.","They were happy to run back to their home in the forest."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ear /eə/","letter":"ear","ipa":"/eə/","cat":"字母组合与音标","sub":"","examples":["bear","pear"],"notes":["部分为常见词"],"count":2},{"name":"dr 连缀 /dr/","letter":"dr 连缀","ipa":"/dr/","cat":"字母组合与音标","sub":"","examples":["drink","dress"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"ear /eə/","letter":"ear","ipa":"/eə/","cat":"音标","sub":"","examples":["bear","pear"],"notes":["部分为常见词"],"count":2},{"name":"dr 连缀 /dr/","letter":"dr 连缀","ipa":"/dr/","cat":"音标","sub":"","examples":["drink","dress"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"look for food","cn":"寻找食物","full":"A mother bear took her three cubs out to look for food.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

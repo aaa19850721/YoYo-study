@@ -837,7 +837,7 @@ function segTexts(){
  return ["One day Baby Elephant came to the river.","He had a big drink of water.","Elephant came back for more and more big drinks.","The fish saw the water going down.","The fish asked Snake to make Baby Elephant go away. \"No, I am frightened of him,\" said Snake.","The fish asked Monkey to make Baby Elephant go away. \"No, I am frightened of him,\" said Monkey.","The fish asked Zebra to make Baby Elephant go away. \"No, I am frightened of him,\" said Zebra.","The fish asked Fly to make Baby Elephant go away. \"Yes, I will make him go away\" said Fly.","Fly bit Baby Elephant on his tail and on his trunk Fly bit him on his leg, and Baby Elephant ran away.","\"Thank you, Fly\" said the fish. \"We will have more water now."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

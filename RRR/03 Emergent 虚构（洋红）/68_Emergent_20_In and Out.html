@@ -837,7 +837,7 @@ function segTexts(){
  return ["A rabbit goes in and out.","A bird goes in and out.","A dolphin goes in and out.","A bee goes in and out.","A spoon goes in and out.","A toothbrush goes in and out.","A car goes in and out.","A train goes in and out."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"词尾 -es /z/","letter":"词尾 -es","ipa":"/z/","cat":"字母组合与音标","sub":"","examples":["goes"],"notes":[],"count":1}];
+const PHONICS=[{"name":"词尾 -es /z/","letter":"词尾 -es","ipa":"/z/","cat":"音标","sub":"","examples":["goes"],"notes":[],"count":1}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

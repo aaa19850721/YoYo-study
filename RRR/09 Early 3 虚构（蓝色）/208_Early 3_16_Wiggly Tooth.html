@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">9</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">2</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">1</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">4</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -837,7 +837,7 @@ function segTexts(){
  return ["My tooth was loose.","I wiggled it with my finger.","It got looser and looser.","Wiggle, wiggle, wiggle.","I showed it to my mother. \"Look at my wiggly tooth,\" I said.","Wiggle, wiggle. \"It will get looser and looser,\" she said. \"It will come out soon.\"","I showed it to my father. \"Look at my wiggly tooth,\" I said.","Wiggle, wiggle. \"It will come out soon,' he said. \"you will grow a new tooth.\"","I showed the wiggly tooth to my grandmother.","Wiggle, wiggle, wiggle. \"It will get looser and looser,\" she said. \"You will grow a new tooth.\"","My tooth came out at school.","I showed it to my friends.","I showed it to my teacher.","She got a box for it.","I showed the tooth to my mother and father. \"Your new tooth will grow now,\" they said.","I showed the tooth to my grandmother. \"your new tooth is growing now,\" she said.","Now this tooth is loose!","Wiggle, wiggle, wiggle .."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ew /uː/","letter":"ew","ipa":"/uː/","cat":"字母组合与音标","sub":"","examples":["new","few"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"ew /uː/","letter":"ew","ipa":"/uː/","cat":"音标","sub":"","examples":["new","few"],"notes":["部分为常见词"],"count":2},{"name":"词尾 -ed","letter":"词尾 -ed","ipa":"","cat":"词尾变化","sub":"","examples":["wiggled","showed"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"at school","cn":"在学校","full":"My tooth came out at school.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

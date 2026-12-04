@@ -837,7 +837,7 @@ function segTexts(){
  return ["One day a hungry shark was looking for something to eat.","He saw a little crab. \"Don't eat me,\" said the crab \"I could help you one day. \"How could a little crab help me?\" said the shark.","The shark let the crab go He saw some little fish. \"I will eat all the fish,' he said.","The hungry shark was looking at the little fish.","He didn't see a big net coming down in the water.","The fish swam into the net.","The shark swam after them.","He went into the net, too.","The shark couldn't swim away. \"Help!","Help!\" he shouted. \"I can't get out of the net!\"","All the little fish swam out of the net.","But the shark was too big.","He couldn't swim out. \"Help!","Help!\" he shouted. \"How can I get out?\"","The net was going up out of the water.","The shark was going up, too. \"Help me!\" he shouted. \"I'm going up in the net!","Come and help me!\"","The little crab saw the shark going up in the net. \"I could help you,\" he said. \"You didn't eat me.","You let me go,\" said the crab. \"I'm coming to help you.\"","The crab went Snip!","Snip!","He made a little hole in the net.","Snip!","Snip!","The hole got big.","The shark swam out of the hole.","\"Thank you,\" said the shark. \"A little crab could help me after all.\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"aw /ɔː/","letter":"aw","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["saw","draw"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"aw /ɔː/","letter":"aw","ipa":"/ɔː/","cat":"音标","sub":"","examples":["saw","draw"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"get out of","cn":"从……出来","full":"Help!\" he shouted. \"I can't get out of the net!\"","e":"🔗"},{"p":"get out","cn":"出去","full":"Help!\" he shouted. \"I can't get out of the net!\"","e":"🔗"},{"p":"after all","cn":"毕竟","full":"\"Thank you,\" said the shark. \"A little crab could help me after all.\"","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

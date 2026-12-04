@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">10</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">2</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">4</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">2</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,7 +647,7 @@ const CORE=[{"w":"Cc Ee Dd Hh Pp Bb","ipa":"","cn":"Cc Ee Dd Hh Pp Bb","use":"Cc
 const KEY=[{"w":"H","ipa":"/eɪtʃ/","cn":"字母 H/h","e":"","use":"horse"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"scooter"},{"w":"E","ipa":"/iː/","cn":"字母 E/e","e":"","use":"elephant"},{"w":"B","ipa":"","cn":"bike","e":"","use":"bike"},{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"camel"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"skis"},{"w":"D","ipa":"","cn":"donkey","e":"","use":"donkey"},{"w":"P","ipa":"","cn":"plane","e":"","use":"plane"}];
 const ANIMALS=[{"w":"horse","ipa":"/hɔːs/","cn":"马","e":"","cs":"马"},{"w":"helicopter","ipa":"/ˈhelɪkɒptə/","cn":"直升机","e":"","cs":"直升机"},{"w":"scooter","ipa":"/ˈskuːtə/","cn":"滑板车；小型摩托车","e":"","cs":"滑板车；小型摩托车"},{"w":"skateboard","ipa":"/ˈskeɪtbɔːd/","cn":"滑板","e":"","cs":"滑板"},{"w":"elephant","ipa":"/ˈelɪfənt/","cn":"大象","e":"","cs":"大象"},{"w":"bike","ipa":"/baɪk/","cn":"自行车","e":"","cs":"自行车"},{"w":"boat","ipa":"/bəʊt/","cn":"小船","e":"","cs":"小船"},{"w":"camel","ipa":"/ˈkæml/","cn":"骆驼","e":"","cs":"骆驼"},{"w":"canoe","ipa":"/kəˈnuː/","cn":"独木舟","e":"","cs":"独木舟"},{"w":"ski","ipa":"/skiː/","cn":"滑雪板；滑雪橇","e":"","cs":"滑雪板；滑雪橇"},{"w":"surfboard","ipa":"/ˈsɜːfbɔːd/","cn":"冲浪板","e":"","cs":"冲浪板"},{"w":"donkey","ipa":"/ˈdɒŋki/","cn":"驴","e":"","cs":"驴"}];
 const PHRASES=[];
-const SENTS=[{"en":"H is for horse and h is for helicopter.","cn":"H代表马（horse），H也代表直升机（helicopter）。","e":""},{"en":"S is for scooter and s is for skateboard.","cn":"S代表滑板车，s代表滑板。","e":""},{"en":"E is for elephant.","cn":"E代表大象。","e":""},{"en":"B is for bike and b is for boat.","cn":"B代表自行车，b代表船。","e":""},{"en":"C is for camel and c is for canoe.","cn":"C代表骆驼（camel），c代表独木舟（canoe）。","e":""},{"en":"S is for skis and s is for surfboard.","cn":"S 代表滑雪板，s 代表冲浪板。","e":""},{"en":"D is for donkey.","cn":"D代表驴子。","e":""},{"en":"P is for plane.","cn":"P代表飞机。","e":""}];
+const SENTS=[{"en":"H is for horse and h is for helicopter.","cn":"H代表马，H也代表直升机。","e":""},{"en":"S is for scooter and s is for skateboard.","cn":"S代表滑板车，s代表滑板。","e":""},{"en":"E is for elephant.","cn":"E代表大象。","e":""},{"en":"B is for bike and b is for boat.","cn":"B代表自行车，b代表船。","e":""},{"en":"C is for camel and c is for canoe.","cn":"C代表骆驼，c代表独木舟。","e":""},{"en":"S is for skis and s is for surfboard.","cn":"S 代表滑雪板，s 代表冲浪板。","e":""},{"en":"D is for donkey.","cn":"D代表驴子。","e":""},{"en":"P is for plane.","cn":"P代表飞机。","e":""}];
 const PAGE_IMGS=["pages_42/p01.webp","pages_42/p02.webp","pages_42/p03.webp","pages_42/p04.webp","pages_42/p05.webp","pages_42/p06.webp","pages_42/p07.webp","pages_42/p08.webp","pages_42/p09.webp","pages_42/p10.webp","pages_42/p11.webp","pages_42/p12.webp","pages_42/p13.webp","pages_42/p14.webp","pages_42/p15.webp"];
 const FRAMES=[{"sent":"H is for horse and h is for helicopter.","knock":"H","opts":["H","S","E"],"cn":"字母 H/h","src":"词汇表"},{"sent":"S is for scooter and s is for skateboard.","knock":"S","opts":["S","H","E"],"cn":"字母 S/s","src":"词汇表"},{"sent":"E is for elephant.","knock":"E","opts":["E","H","S"],"cn":"字母 E/e","src":"词汇表"},{"sent":"B is for bike and b is for boat.","knock":"B","opts":["B","H","S"],"cn":"B","src":"词汇表"},{"sent":"C is for camel and c is for canoe.","knock":"C","opts":["C","H","S"],"cn":"字母 C/c","src":"词汇表"},{"sent":"D is for donkey.","knock":"D","opts":["D","H","S"],"cn":"D","src":"词汇表"},{"sent":"P is for plane.","knock":"P","opts":["P","H","S"],"cn":"P","src":"词汇表"},{"sent":"H is for horse and h is for helicopter.","knock":"helicopter","opts":["helicopter","scooter","skateboard"],"cn":"直升机","src":"本课新单词"},{"sent":"S is for scooter and s is for skateboard.","knock":"scooter","opts":["scooter","helicopter","bike"],"cn":"滑板车；小型摩托车","src":"本课新单词"},{"sent":"S is for scooter and s is for skateboard.","knock":"skateboard","opts":["skateboard","helicopter","surfboard"],"cn":"滑板","src":"本课新单词"},{"sent":"B is for bike and b is for boat.","knock":"bike","opts":["bike","scooter","camel"],"cn":"自行车","src":"本课新单词"},{"sent":"C is for camel and c is for canoe.","knock":"camel","opts":["camel","scooter","bike"],"cn":"骆驼","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -837,7 +837,7 @@ function segTexts(){
  return ["H is for horse and h is for helicopter.","S is for scooter and s is for skateboard.","E is for elephant.","B is for bike and b is for boat.","C is for camel and c is for canoe.","S is for skis and s is for surfboard.","D is for donkey.","P is for plane."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"or /ɔː/","letter":"or","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["horse","short","morning"],"notes":["部分为常见词"],"count":3},{"name":"ph /f/","letter":"ph","ipa":"/f/","cat":"字母组合与音标","sub":"","examples":["elephant","phone","photo"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"or /ɔː/","letter":"or","ipa":"/ɔː/","cat":"音标","sub":"","examples":["horse","short","morning"],"notes":["部分为常见词"],"count":3},{"name":"sk 辅音连缀","letter":"sk 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["skateboard","skis","sky"],"notes":["部分为常见词"],"count":3},{"name":"sc 辅音连缀","letter":"sc 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["scooter","school","score"],"notes":["部分为常见词"],"count":3},{"name":"ph /f/","letter":"ph","ipa":"/f/","cat":"音标","sub":"","examples":["elephant","phone","photo"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

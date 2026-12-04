@@ -837,7 +837,7 @@ function segTexts(){
  return ["Joe was going in a big race. \"I can go fast,\" said Joe. \"I can win this race!\"","Joe went very fast.","He ran away from all his f friends.","Then he looked back to see who was coming.","No one ran as fast as Joe.","He ran fast up the hill.","Then he looked back to see who was coming.","No one ran as fast as Joe.","Joe ran fast into the woods.","Then he looked back to see who was coming.","Oh, no!","He fell down Crash!","Ow!","All his friends ran into the woods. \"Get up, Joe!\" they said as they ran.","They all ran down the hill But Tom stopped to help Joe.","Joe got up and he ran with Tom.","They ran and ran to get to their friends.","Joe and Tom ran fast and they won the race!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"all /ɔː/","letter":"all","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["all","tall"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"all /ɔː/","letter":"all","ipa":"/ɔː/","cat":"音标","sub":"","examples":["all","tall"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"as fast as","cn":"和……一样快","full":"No one ran as fast as Joe.","e":"🔗"},{"p":"get up","cn":"起床","full":"All his friends ran into the woods. \"Get up, Joe!\" they said as they ran.","e":"🔗"},{"p":"get to","cn":"到达","full":"They ran and ran to get to their friends.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

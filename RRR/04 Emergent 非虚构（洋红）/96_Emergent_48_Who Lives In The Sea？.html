@@ -837,7 +837,7 @@ function segTexts(){
  return ["A fish lives in the sea.","A turtle lives in the sea.","A shark lives in the sea.","A crab lives in the sea.","A dolphin lives in the sea.","A whale lives in the sea.","A penguin lives in the sea.","A seal lives in the sea."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

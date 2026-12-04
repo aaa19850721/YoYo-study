@@ -837,7 +837,7 @@ function segTexts(){
  return ["This cat is soft.","This rabbit is soft.","This sheep is soft.","This chick is soft.","This bear is soft.","This is soft.","This duck is soft.","This dog is soft."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

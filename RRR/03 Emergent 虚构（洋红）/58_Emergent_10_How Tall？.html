@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">11</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">5</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">6</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">4</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">11</div></div>
@@ -837,7 +837,7 @@ function segTexts(){
  return ["A man is tall.","A giraffe is tall.","A tree is tall.","A windmill is tall.","A crane is tall.","A lighthouse is tall.","A tower is tall.","I am tall, too."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"a /æ/","letter":"a","ipa":"/æ/","cat":"字母组合与音标","sub":"","examples":["man","cat","bag"],"notes":["部分为常见词"],"count":3},{"name":"all /ɔːl/","letter":"all","ipa":"/ɔːl/","cat":"字母组合与音标","sub":"","examples":["tall","ball","wall"],"notes":["部分为常见词"],"count":3},{"name":"ow /aʊ/","letter":"ow","ipa":"/aʊ/","cat":"字母组合与音标","sub":"","examples":["tower","cow","flower"],"notes":["部分为常见词"],"count":3},{"name":"ff /f/","letter":"ff","ipa":"/f/","cat":"字母组合与音标","sub":"","examples":["giraffe","cliff","off"],"notes":["部分为常见词"],"count":3},{"name":"ll /l/","letter":"ll","ipa":"/l/","cat":"字母组合与音标","sub":"","examples":["windmill","bell","hill"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"a /æ/","letter":"a","ipa":"/æ/","cat":"音标","sub":"","examples":["man","cat","bag"],"notes":["部分为常见词"],"count":3},{"name":"all /ɔːl/","letter":"all","ipa":"/ɔːl/","cat":"音标","sub":"","examples":["tall","ball","wall"],"notes":["部分为常见词"],"count":3},{"name":"ow /aʊ/","letter":"ow","ipa":"/aʊ/","cat":"音标","sub":"","examples":["tower","cow","flower"],"notes":["部分为常见词"],"count":3},{"name":"ff /f/","letter":"ff","ipa":"/f/","cat":"音标","sub":"","examples":["giraffe","cliff","off"],"notes":["部分为常见词"],"count":3},{"name":"ll /l/","letter":"ll","ipa":"/l/","cat":"音标","sub":"","examples":["windmill","bell","hill"],"notes":["部分为常见词"],"count":3},{"name":"gh（不发音）","letter":"gh（不发音）","ipa":"","cat":"拼读规则","sub":"","examples":["lighthouse","light","night"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

@@ -837,7 +837,7 @@ function segTexts(){
  return ["The artist wanted to paint pictures of some animals. \"Put me in your picture please,\" said Monkey. \"Not now,\" said the artist. \"I can see an animal with a long neck.\" He painted Giraffe.","\"Paint me,\" said Monkey. \"Not you,\" said the artist. \"I can see an animal with a long nose.","He painted a picture of Elephant.","\"Please paint me, too,\" said Monkey. \"Not now,\" said the artist. \"I see an animal with a shell.","The artist put Tortoise in his picture.","\"I want to be in your picture,\" said Monkey. \"No, not you,\" said the artist. \"I see an animal with stripes.' The artist put Zebra in his picture.","\"Please put me in your picture,\" said Monkey. \"Not now,\" said the artist. \"I see an animal with a horn.\" He painted a picture of Rhino.","\"Please paint me now, said Monkey. \"No, not you,\" said the artist. \"I want an animal with spots.","The artist put Snake in his picture.","\"I can see a beautiful tail,\" said the artist.","He painted a picture of Peacock. \"No!","I have the best tail,'\" said Monkey. \"See how I can swing with my tail.\"","\"I want to be in your picture,\" said Monkey. \"Now I can paint a picture of myself!\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

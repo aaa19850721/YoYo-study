@@ -837,7 +837,7 @@ function segTexts(){
  return ["Snow：Some cold places have snow in the winter time.","Snow is like frozen rain.","It comes down from the clouds in white snowflakes.","It is soft and beautiful.","Cold：Snow is very, very cold.","People have to wear warm clothes when they go out in the snow.","Polar Bear：Polar bears live in the snow and ice.","Their fur keeps them warm.","It is like our warm clothes.","Fun：Children love to play in snow.","They can build a snowman and make snowballs to throw.","Fast rides：It is fun to ride on snow.","You can go very fast on skis or a snowboard.","Some people can jump high on a snowboard.","Snow monkeys：Snow monkeys live in a very cold place.","They grow more fur in the winter time.","They like to get into hot water to keep warm.","Snowstorm：Sometimes there are big snowstorms in winter.","Snow gets on the roads and it stops the cars.","Spring：The days get warmer when spring comes.","The sun makes the snow melt away."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

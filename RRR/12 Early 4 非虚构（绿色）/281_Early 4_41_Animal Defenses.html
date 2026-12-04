@@ -837,7 +837,7 @@ function segTexts(){
  return ["Octopus uses ink：An octopus does a good thing if it is attacked.","It puts black ink into the water all around it.","Then its enemy can't see it swimming away.","Skunk makes a bad smell：An animal that wants to attack a skunk soon runs away.","The skunk lets out a very bad smell!","Animals know not to attack a skunk again.","Butterfly has big wings：Butterflies are bright and beautiful.","Hungry birds are looking for food.","Birds know that bright butterflies taste bad.","They fly away and look for other food.","Crabs use claws：Crabs get attacked by hungry animals.","They know how to use their big claws Crabs can hide in rock pools.","They can dig down into the sand.","Hedgehog has prickles：A hedgehog knows how to keep safe.","It puts its head and legs under its body.","Then it rolls into a prickly ball.","Its prickles s stop an enemy from attacking it.","Bees have stings：Bees can fly fast to get away from danger.","They can sting an animal that attacks them.","Bees only sting if they are in big danger.","Lizard with new tail：A lizard has good ways to get away from an enemy.","It can run and hide and keep very still.","A lizard can drop off its tail.","After that it can grow a new one!","Snakes can hiss：A snake can slide away fast if it sees an enemy.","It can hide in grass and big rocks.","It can hiss!","Sssss!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

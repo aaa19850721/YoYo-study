@@ -837,7 +837,7 @@ function segTexts(){
  return ["\"You are slow,\" said Hare to Tortoise. \"Your legs are too short.\" get to places that I want go,\" said Tortoise. to just keep walking.","\"I can run fast with my long legs,\" said Hare. \"I get to places very quickly.' \"We can have a race, said Tortoise. \"Who can be first to get to that tree by the river?\"","Hare laughed at Tortoise. \"I'll be the winner,\" he said. \"I will be there first.\" All the animals came to watch the race.","Hare got ready to run and Tortoise got ready to walk. \"Get ready, set, go!\" shouted the animals.","Hare ran away quickly.","Tortoise just walked slowly. \"Go, Tortoise!","Go faster!\" the animals shouted.","Hare looked back \"I can't see Tortoise coming, he said.","So Hare stopped to eat some grass.","Then he went to sleep.","Tortoise just walked slowly He saw Hare asleep in the grass.","Tortoise laughed at Hare \"I'll keep walking\" he said.","Hare woke up and ran fast to the tree by the river.","But he was too late!","Tortoise was there by the tree with all the animals.","The animals laughed at Hare. \"The one who keeps going wins the race,\" they said. \"Tortoise is the winner!\""];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

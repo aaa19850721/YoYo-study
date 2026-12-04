@@ -837,7 +837,7 @@ function segTexts(){
  return ["We can see the birds go up.","We can see the birds come down.","We can see the helicopters go up.","We can see the helicopters come down.","We can see the balloons go up.","We can see the balloons come down.","We can see the planes go up.","We can see the parachutes come down, down, down!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"c /k/","letter":"c","ipa":"/k/","cat":"字母组合与音标","sub":"","examples":["come","can","cat"],"notes":[],"count":3}];
+const PHONICS=[{"name":"c /k/","letter":"c","ipa":"/k/","cat":"音标","sub":"","examples":["come","can","cat"],"notes":[],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"go up","cn":"上升","full":"We can see the birds go up.","e":"🔗"},{"p":"come down","cn":"下来","full":"We can see the birds come down.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

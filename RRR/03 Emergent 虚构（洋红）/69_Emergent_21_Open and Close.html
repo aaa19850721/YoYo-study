@@ -837,7 +837,7 @@ function segTexts(){
  return ["This door can open and close.","This gate can open and close.","This window can open and close.","This box can open and close.","This umbrella can open and close.","This book can open and close.","This cage can open and close.","This mouth can open and close."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"oo /ɔː/","letter":"oo","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["door","floor"],"notes":["部分为常见词"],"count":2},{"name":"o_e /əʊ/","letter":"o_e","ipa":"/əʊ/","cat":"字母组合与音标","sub":"","examples":["close","nose"],"notes":["部分为常见词"],"count":2},{"name":"th /ð/","letter":"th","ipa":"/ð/","cat":"字母组合与音标","sub":"","examples":["this","that"],"notes":["部分为常见词"],"count":2},{"name":"c /k/","letter":"c","ipa":"/k/","cat":"字母组合与音标","sub":"","examples":["can","cage"],"notes":[],"count":2},{"name":"x /ks/","letter":"x","ipa":"/ks/","cat":"字母组合与音标","sub":"","examples":["box","six"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"oo /ɔː/","letter":"oo","ipa":"/ɔː/","cat":"音标","sub":"","examples":["door","floor"],"notes":["部分为常见词"],"count":2},{"name":"o_e /əʊ/","letter":"o_e","ipa":"/əʊ/","cat":"音标","sub":"","examples":["close","nose"],"notes":["部分为常见词"],"count":2},{"name":"th /ð/","letter":"th","ipa":"/ð/","cat":"音标","sub":"","examples":["this","that"],"notes":["部分为常见词"],"count":2},{"name":"c /k/","letter":"c","ipa":"/k/","cat":"音标","sub":"","examples":["can","cage"],"notes":[],"count":2},{"name":"x /ks/","letter":"x","ipa":"/ks/","cat":"音标","sub":"","examples":["box","six"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">8</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">3</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">5</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">1</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,7 +647,7 @@ const CORE=[{"w":"Bb Hh Jj Rr Dd Ww Ss","ipa":"","cn":"Bb Hh Jj Rr Dd Ww Ss","us
 const KEY=[{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"climb"},{"w":"H","ipa":"/eɪtʃ/","cn":"字母 H/h","e":"","use":"hop"},{"w":"D","ipa":"","cn":"dance","e":"","use":"dance"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"swim"},{"w":"W","ipa":"","cn":"walk","e":"","use":"walk"},{"w":"J","ipa":"","cn":"jump","e":"","use":"jump"},{"w":"B","ipa":"","cn":"bounce","e":"","use":"bounce"},{"w":"R","ipa":"","cn":"run","e":"","use":"run"}];
 const ANIMALS=[{"w":"climb","ipa":"/klaɪm/","cn":"爬；攀爬","e":"","cs":"爬；攀爬"},{"w":"hop","ipa":"/hɒp/","cn":"单脚跳；蹦跳","e":"","cs":"单脚跳；蹦跳"},{"w":"dance","ipa":"/dɑːns/","cn":"跳舞","e":"","cs":"跳舞"},{"w":"swim","ipa":"/swɪm/","cn":"游泳","e":"","cs":"游泳"},{"w":"walk","ipa":"/wɔːk/","cn":"走路；散步","e":"","cs":"走路；散步"},{"w":"jump","ipa":"/dʒʌmp/","cn":"跳；跳跃","e":"","cs":"跳；跳跃"},{"w":"bounce","ipa":"/baʊns/","cn":"（使）弹起；拍（球）","e":"","cs":"（使）弹起；拍（球）"},{"w":"run","ipa":"/rʌn/","cn":"跑；奔跑","e":"","cs":"跑；奔跑"},{"w":"be","ipa":"/biː/","cn":"是（动词 be）","e":"","cs":"是（动词 be）"}];
 const PHRASES=[];
-const SENTS=[{"en":"C is for climb.","cn":"C 代表攀爬。","e":""},{"en":"H is for hop.","cn":"H代表“跳跃”（hop）。","e":""},{"en":"D is for dance.","cn":"D 代表舞蹈。","e":""},{"en":"S is for swim.","cn":"S 代表游泳。","e":""},{"en":"W is for walk.","cn":"W 代表步行。","e":""},{"en":"J is for jump.","cn":"J 代表跳跃。","e":""},{"en":"B is for bounce.","cn":"B 代表弹力。","e":""},{"en":"R is for run.","cn":"R 代表跑步。","e":""}];
+const SENTS=[{"en":"C is for climb.","cn":"C 代表攀爬。","e":""},{"en":"H is for hop.","cn":"H代表“跳跃”。","e":""},{"en":"D is for dance.","cn":"D 代表舞蹈。","e":""},{"en":"S is for swim.","cn":"S 代表游泳。","e":""},{"en":"W is for walk.","cn":"W 代表步行。","e":""},{"en":"J is for jump.","cn":"J 代表跳跃。","e":""},{"en":"B is for bounce.","cn":"B 代表弹力。","e":""},{"en":"R is for run.","cn":"R 代表跑步。","e":""}];
 const PAGE_IMGS=["pages_36/p01.webp","pages_36/p02.webp","pages_36/p03.webp","pages_36/p04.webp","pages_36/p05.webp","pages_36/p06.webp","pages_36/p07.webp","pages_36/p08.webp","pages_36/p09.webp","pages_36/p10.webp","pages_36/p11.webp","pages_36/p12.webp","pages_36/p13.webp","pages_36/p14.webp","pages_36/p15.webp"];
 const FRAMES=[{"sent":"C is for climb.","knock":"C","opts":["C","H","D"],"cn":"字母 C/c","src":"词汇表"},{"sent":"H is for hop.","knock":"H","opts":["H","C","D"],"cn":"字母 H/h","src":"词汇表"},{"sent":"D is for dance.","knock":"D","opts":["D","C","H"],"cn":"D","src":"词汇表"},{"sent":"S is for swim.","knock":"S","opts":["S","C","H"],"cn":"字母 S/s","src":"词汇表"},{"sent":"W is for walk.","knock":"W","opts":["W","C","H"],"cn":"W","src":"词汇表"},{"sent":"J is for jump.","knock":"J","opts":["J","C","H"],"cn":"J","src":"词汇表"},{"sent":"B is for bounce.","knock":"B","opts":["B","C","H"],"cn":"B","src":"词汇表"},{"sent":"R is for run.","knock":"R","opts":["R","C","H"],"cn":"R","src":"词汇表"},{"sent":"C is for climb.","knock":"climb","opts":["climb","hop","dance"],"cn":"爬；攀爬","src":"本课新单词"},{"sent":"H is for hop.","knock":"hop","opts":["hop","climb","dance"],"cn":"单脚跳；蹦跳","src":"本课新单词"},{"sent":"D is for dance.","knock":"dance","opts":["dance","climb","hop"],"cn":"跳舞","src":"本课新单词"},{"sent":"S is for swim.","knock":"swim","opts":["swim","climb","hop"],"cn":"游泳","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -837,7 +837,7 @@ function segTexts(){
  return ["C is for climb.","H is for hop.","D is for dance.","S is for swim.","W is for walk.","J is for jump.","B is for bounce.","R is for run."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"短元音 o /ɒ/","letter":"短元音 o","ipa":"/ɒ/","cat":"字母组合与音标","sub":"","examples":["hop","dog","box"],"notes":["部分为常见词"],"count":3},{"name":"j /dʒ/","letter":"j","ipa":"/dʒ/","cat":"字母组合与音标","sub":"","examples":["jump","jam","juice"],"notes":["部分为常见词"],"count":3},{"name":"mp /mp/","letter":"mp","ipa":"/mp/","cat":"字母组合与音标","sub":"","examples":["jump","lamp","camp"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"短元音 o /ɒ/","letter":"短元音 o","ipa":"/ɒ/","cat":"音标","sub":"","examples":["hop","dog","box"],"notes":["部分为常见词"],"count":3},{"name":"j /dʒ/","letter":"j","ipa":"/dʒ/","cat":"音标","sub":"","examples":["jump","jam","juice"],"notes":["部分为常见词"],"count":3},{"name":"cl 辅音连缀","letter":"cl 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["climb","clean","clock"],"notes":["部分为常见词"],"count":3},{"name":"sw 辅音连缀","letter":"sw 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["swim","swing","sweet"],"notes":["部分为常见词"],"count":3},{"name":"mp /mp/","letter":"mp","ipa":"/mp/","cat":"音标","sub":"","examples":["jump","lamp","camp"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

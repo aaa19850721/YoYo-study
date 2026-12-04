@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">10</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">2</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">6</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -837,7 +837,7 @@ function segTexts(){
  return ["I like to paint with white paint.","I will paint a snowman.","I like to paint with green paint.","I will paint a forest.","I like to paint with red paint.","I will paint a racing car.","I like to paint with blue paint.","I will paint the sea.","I like to paint with black paint.","I will paint the night.","I like to paint with yellow paint.","I will paint a flower.","I like to paint with orange paint.","I will paint a butterfly.","I like to paint a rainbow!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"igh /aɪ/","letter":"igh","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["night","light","high"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"igh /aɪ/","letter":"igh","ipa":"/aɪ/","cat":"音标","sub":"","examples":["night","light","high"],"notes":["部分为常见词"],"count":3},{"name":"动词加 ing","letter":"动词加 ing","ipa":"","cat":"词尾变化","sub":"","examples":["painting","racing","eating"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

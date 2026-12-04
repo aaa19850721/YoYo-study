@@ -837,7 +837,7 @@ function segTexts(){
  return ["A frog can jump high.","A man can jump higher.","A kangaroo can jump the highest.","A helicopter can fly high.","A plane can fly higher.","A rocket can fly the highest.","A dog can run fast.","A rabbit can run faster.","An ostrich can run the fastest.","A fish can dive deep.","A whale can dive deeper.","A submarine can dive the deepest.","A seal can swim fast.","A dolphin can swim faster.","A shark can swim the fastest!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"词尾 -er /ə/","letter":"词尾 -er","ipa":"/ə/","cat":"字母组合与音标","sub":"","examples":["higher","faster"],"notes":[],"count":2},{"name":"词尾 -est /ɪst/","letter":"词尾 -est","ipa":"/ɪst/","cat":"字母组合与音标","sub":"","examples":["highest","fastest"],"notes":[],"count":2}];
+const PHONICS=[{"name":"词尾 -er /ə/","letter":"词尾 -er","ipa":"/ə/","cat":"音标","sub":"","examples":["higher","faster"],"notes":[],"count":2},{"name":"词尾 -est /ɪst/","letter":"词尾 -est","ipa":"/ɪst/","cat":"音标","sub":"","examples":["highest","fastest"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

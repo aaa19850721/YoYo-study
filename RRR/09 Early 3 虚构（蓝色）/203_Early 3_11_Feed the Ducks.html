@@ -837,7 +837,7 @@ function segTexts(){
  return ["Beth went with Grandpa to feed the ducks.","She had a bag of bread for the ducks.","Beth saw a little mouse. \"You look hungry,\" she said.","She gave a piece of bread to the mouse.","Then she ate a piece, too.","Beth saw two birds. \"You look hungry,\" she said.","She gave two pieces of bread to the birds.","She ate a little piece, too.","Beth saw three squirrels. \"Are you hungry?\" she asked.","She gave three pieces of bread to the squirrels.","Then she ate a piece, too.","Beth saw four rabbits. \"You look hungry\" she said.","She gave four pieces of bread to the rabbits.","She ate a little piece, too.","Beth saw five swans. \"Are you hungry?\" she asked.","She gave five pieces of bread to the swans.","Then she ate a piece, too.","Beth saw six ducks. \"The ducks look hungry, said Grandpa.","Beth looked in her bag She looked and looked for the bread.","She had one piece of bread for six hungry ducks!","Quack?Quack?"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ie /iː/","letter":"ie","ipa":"/iː/","cat":"字母组合与音标","sub":"","examples":["piece","thief"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"ie /iː/","letter":"ie","ipa":"/iː/","cat":"音标","sub":"","examples":["piece","thief"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"a bag of","cn":"一袋","full":"She had a bag of bread for the ducks.","e":"🔗"},{"p":"a piece of","cn":"一片","full":"She gave a piece of bread to the mouse.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

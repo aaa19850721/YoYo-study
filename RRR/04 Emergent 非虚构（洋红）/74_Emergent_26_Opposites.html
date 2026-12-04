@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">14</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">3</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">4</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">5</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,9 +647,9 @@ const CORE=[{"w":"big","ipa":"/bɪɡ/","cn":"大的","use":"is big"},{"w":"down"
 const KEY=[{"w":"wet","ipa":"/wet/","cn":"湿的","e":"","use":""},{"w":"hot","ipa":"/hɒt/","cn":"热的；辣的","e":"","use":""},{"w":"cold","ipa":"/kəʊld/","cn":"冷的；寒冷的","e":"","use":""},{"w":"big","ipa":"/bɪɡ/","cn":"大的","e":"","use":""},{"w":"little","ipa":"/ˈlɪtl/","cn":"小的；幼小的","e":"","use":""},{"w":"fast","ipa":"/fɑːst/","cn":"快的；迅速的","e":"","use":""},{"w":"slow","ipa":"/sləʊ/","cn":"慢的","e":"","use":""},{"w":"old","ipa":"/əʊld/","cn":"老的；旧的","e":"","use":""}];
 const ANIMALS=[{"w":"opposite","ipa":"/ˈɒpəzɪt/","cn":"相反的事物；反义词","e":"","cs":"相反的事物；反义词"}];
 const PHRASES=[];
-const SENTS=[{"en":"This is hot.","cn":"這很燙 但这很冷。","e":""},{"en":"But this is cold","cn":"這很燙 但这很冷。","e":""},{"en":"This is big.","cn":"大大增强 但这还不够。","e":""},{"en":"But this is little.","cn":"大大增强 但这还不够。","e":""},{"en":"This is up.","cn":"这是上面。","e":""},{"en":"But this is down.","cn":"但现在已经降下来了。","e":""},{"en":"This is fast.","cn":"这速度真快。","e":""},{"en":"But this is slow.","cn":"但这样太慢了。","e":""},{"en":"This is old.","cn":"这是旧的。","e":""},{"en":"But this is new.","cn":"这是新内容。","e":""},{"en":"This is happy.","cn":"这很开心。","e":""},{"en":"But this is sad.","cn":"但这很令人难过。","e":""},{"en":"This is dry.","cn":"这很干。","e":""},{"en":"But this is wet.","cn":"但这个是湿的。","e":""},{"en":"This is wet, too!","cn":"这个也湿了！","e":""}];
+const SENTS=[{"en":"This is hot.","cn":"這很燙 但这很冷。","e":""},{"en":"But this is cold.","cn":"這很燙 但这很冷。","e":""},{"en":"This is big.","cn":"大大增强 但这还不够。","e":""},{"en":"But this is little.","cn":"大大增强 但这还不够。","e":""},{"en":"This is up.","cn":"这是上面。","e":""},{"en":"But this is down.","cn":"但现在已经降下来了。","e":""},{"en":"This is fast.","cn":"这速度真快。","e":""},{"en":"But this is slow.","cn":"但这样太慢了。","e":""},{"en":"This is old.","cn":"这是旧的。","e":""},{"en":"But this is new.","cn":"这是新内容。","e":""},{"en":"This is happy.","cn":"这很开心。","e":""},{"en":"But this is sad.","cn":"但这很令人难过。","e":""},{"en":"This is dry.","cn":"这很干。","e":""},{"en":"But this is wet.","cn":"但这个是湿的。","e":""},{"en":"This is wet, too!","cn":"这个也湿了！","e":""}];
 const PAGE_IMGS=["pages_74/p01.webp","pages_74/p02.webp","pages_74/p03.webp","pages_74/p04.webp","pages_74/p05.webp","pages_74/p06.webp","pages_74/p07.webp","pages_74/p08.webp","pages_74/p09.webp","pages_74/p10.webp","pages_74/p11.webp","pages_74/p12.webp","pages_74/p13.webp","pages_74/p14.webp","pages_74/p15.webp"];
-const FRAMES=[{"sent":"This is big.","knock":"big","opts":["big","down","but"],"cn":"大的","src":"Key Words"},{"sent":"But this is down.","knock":"down","opts":["down","big","little"],"cn":"向下；在下面","src":"Key Words"},{"sent":"But this is cold","knock":"But","opts":["But","big","down"],"cn":"但是","src":"Key Words"},{"sent":"This is hot.","knock":"is","opts":["is","big","down"],"cn":"我","src":"Key Words"},{"sent":"But this is little.","knock":"little","opts":["little","big","down"],"cn":"小的；幼小的","src":"Key Words"},{"sent":"This is hot.","knock":"This","opts":["This","big","down"],"cn":"这个；这","src":"Key Words"},{"sent":"But this is wet.","knock":"wet","opts":["wet","hot","cold"],"cn":"湿的","src":"词汇表"},{"sent":"This is hot.","knock":"hot","opts":["hot","wet","cold"],"cn":"热的；辣的","src":"词汇表"},{"sent":"But this is cold","knock":"cold","opts":["cold","wet","hot"],"cn":"冷的；寒冷的","src":"词汇表"},{"sent":"This is fast.","knock":"fast","opts":["fast","wet","hot"],"cn":"快的；迅速的","src":"词汇表"},{"sent":"But this is slow.","knock":"slow","opts":["slow","wet","hot"],"cn":"慢的","src":"词汇表"},{"sent":"This is old.","knock":"old","opts":["old","wet","hot"],"cn":"老的；旧的","src":"词汇表"}];
+const FRAMES=[{"sent":"This is big.","knock":"big","opts":["big","down","but"],"cn":"大的","src":"Key Words"},{"sent":"But this is down.","knock":"down","opts":["down","big","little"],"cn":"向下；在下面","src":"Key Words"},{"sent":"But this is cold.","knock":"But","opts":["But","big","down"],"cn":"但是","src":"Key Words"},{"sent":"This is hot.","knock":"is","opts":["is","big","down"],"cn":"我","src":"Key Words"},{"sent":"But this is little.","knock":"little","opts":["little","big","down"],"cn":"小的；幼小的","src":"Key Words"},{"sent":"This is hot.","knock":"This","opts":["This","big","down"],"cn":"这个；这","src":"Key Words"},{"sent":"But this is wet.","knock":"wet","opts":["wet","hot","cold"],"cn":"湿的","src":"词汇表"},{"sent":"This is hot.","knock":"hot","opts":["hot","wet","cold"],"cn":"热的；辣的","src":"词汇表"},{"sent":"But this is cold.","knock":"cold","opts":["cold","wet","hot"],"cn":"冷的；寒冷的","src":"词汇表"},{"sent":"This is fast.","knock":"fast","opts":["fast","wet","hot"],"cn":"快的；迅速的","src":"词汇表"},{"sent":"But this is slow.","knock":"slow","opts":["slow","wet","hot"],"cn":"慢的","src":"词汇表"},{"sent":"This is old.","knock":"old","opts":["old","wet","hot"],"cn":"老的；旧的","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="opposites_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["This is hot.","But this is cold","This is big.","But this is little.","This is up.","But this is down.","This is fast.","But this is slow.","This is old.","But this is new.","This is happy.","But this is sad.","This is dry.","But this is wet.","This is wet, too!"];
+ return ["This is hot.","But this is cold.","This is big.","But this is little.","This is up.","But this is down.","This is fast.","But this is slow.","This is old.","But this is new.","This is happy.","But this is sad.","This is dry.","But this is wet.","This is wet, too!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"o /əʊ/","letter":"o","ipa":"/əʊ/","cat":"字母组合与音标","sub":"","examples":["cold","old"],"notes":[],"count":2},{"name":"sl /sl/","letter":"sl","ipa":"/sl/","cat":"字母组合与音标","sub":"","examples":["slow","sleep"],"notes":["部分为常见词"],"count":2},{"name":"dr /dr/","letter":"dr","ipa":"/dr/","cat":"字母组合与音标","sub":"","examples":["dry","dress"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"o /əʊ/","letter":"o","ipa":"/əʊ/","cat":"音标","sub":"","examples":["cold","old"],"notes":[],"count":2},{"name":"sl /sl/","letter":"sl","ipa":"/sl/","cat":"音标","sub":"","examples":["slow","sleep"],"notes":["部分为常见词"],"count":2},{"name":"dr /dr/","letter":"dr","ipa":"/dr/","cat":"音标","sub":"","examples":["dry","dress"],"notes":["部分为常见词"],"count":2},{"name":"y /aɪ/ 词尾","letter":"y /aɪ/ 词尾","ipa":"","cat":"词尾变化","sub":"","examples":["dry","my"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

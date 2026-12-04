@@ -647,7 +647,7 @@ const CORE=[{"w":"can","ipa":"/kæn/","cn":"能；会；可以","use":"I can go"
 const KEY=[{"w":"fast","ipa":"/fɑːst/","cn":"快的；迅速的","e":"","use":""},{"w":"skateboard","ipa":"/ˈskeɪtbɔːd/","cn":"滑板","e":"","use":""},{"w":"bike","ipa":"/baɪk/","cn":"自行车","e":"","use":""},{"w":"water","ipa":"/ˈwɔːtə/","cn":"水","e":"","use":""},{"w":"slide","ipa":"/slaɪd/","cn":"滑梯；滑道","e":"","use":""},{"w":"guard","ipa":"","cn":"guard","e":"","use":""},{"w":"skates","ipa":"/skeɪt/","cn":"冰鞋；滑冰鞋","e":"","use":""},{"w":"surfboard","ipa":"/ˈsɜːfbɔːd/","cn":"冲浪板","e":"","use":""}];
 const ANIMALS=[{"w":"skateboard","ipa":"/ˈskeɪtbɔːd/","cn":"滑板","e":"","cs":"滑板"},{"w":"bike","ipa":"/baɪk/","cn":"自行车","e":"","cs":"自行车"},{"w":"water","ipa":"/ˈwɔːtə/","cn":"水","e":"","cs":"水"},{"w":"slide","ipa":"/slaɪd/","cn":"滑梯；滑道","e":"","cs":"滑梯；滑道"},{"w":"skate","ipa":"/skeɪt/","cn":"冰鞋；滑冰鞋","e":"","cs":"冰鞋；滑冰鞋"},{"w":"surfboard","ipa":"/ˈsɜːfbɔːd/","cn":"冲浪板","e":"","cs":"冲浪板"},{"w":"scooter","ipa":"/ˈskuːtə/","cn":"滑板车；小型摩托车","e":"","cs":"滑板车；小型摩托车"},{"w":"ski","ipa":"/skiː/","cn":"滑雪板；滑雪橇","e":"","cs":"滑雪板；滑雪橇"}];
 const PHRASES=[{"p":"go on","cn":"继续","full":"","e":"🔗"}];
-const SENTS=[{"en":"Look how fast I can go on my skateboard.","cn":"看看我滑滑板的速度有多快。","e":""},{"en":"Look how fast I can go on my bike.","cn":"瞧我骑自行车骑得有多快。","e":""},{"en":"Look how fast I can go on the water slide.","cn":"瞧，我玩滑水道的速度有多快。","e":""},{"en":"Look how fast I can go on my skates.","cn":"看看我滑冰滑得有多快。","e":""},{"en":"Look how fast I can go on my surfboard","cn":"看看我能用冲浪板滑多快","e":""},{"en":"Look how fast I can go on my scooter.","cn":"瞧，我骑滑板车能骑得有多快。","e":""},{"en":"Look how fast I can go on my skis.","cn":"看看我滑雪滑得有多快。","e":""},{"en":"Look how fast - Ooops!","cn":"看多快——哎呀！","e":""}];
+const SENTS=[{"en":"Look how fast I can go on my skateboard.","cn":"看看我滑滑板的速度有多快。","e":""},{"en":"Look how fast I can go on my bike.","cn":"瞧我骑自行车骑得有多快。","e":""},{"en":"Look how fast I can go on the water slide.","cn":"瞧，我玩滑水道的速度有多快。","e":""},{"en":"Look how fast I can go on my skates.","cn":"看看我滑冰滑得有多快。","e":""},{"en":"Look how fast I can go on my surfboard.","cn":"看看我能用冲浪板滑多快","e":""},{"en":"Look how fast I can go on my scooter.","cn":"瞧，我骑滑板车能骑得有多快。","e":""},{"en":"Look how fast I can go on my skis.","cn":"看看我滑雪滑得有多快。","e":""},{"en":"Look how fast - Ooops!","cn":"看多快——哎呀！","e":""}];
 const PAGE_IMGS=["pages_112/p01.webp","pages_112/p02.webp","pages_112/p03.webp","pages_112/p04.webp","pages_112/p05.webp","pages_112/p06.webp","pages_112/p07.webp","pages_112/p08.webp","pages_112/p09.webp","pages_112/p10.webp","pages_112/p11.webp","pages_112/p12.webp","pages_112/p13.webp","pages_112/p14.webp","pages_112/p15.webp"];
 const FRAMES=[{"sent":"Look how fast I can go on my skateboard.","knock":"can","opts":["can","bike","water"],"cn":"能；会；可以","src":"Key Words"},{"sent":"Look how fast I can go on my skateboard.","knock":"fast","opts":["fast","bike","water"],"cn":"快的；迅速的","src":"Key Words"},{"sent":"Look how fast I can go on my skateboard.","knock":"I","opts":["I","bike","water"],"cn":"我","src":"Key Words"},{"sent":"Look how fast I can go on my skateboard.","knock":"Look","opts":["Look","bike","water"],"cn":"看","src":"Key Words"},{"sent":"Look how fast I can go on my skateboard.","knock":"how","opts":["how","bike","water"],"cn":"怎样；多么","src":"Key Words"},{"sent":"Look how fast I can go on my skateboard.","knock":"go","opts":["go","bike","water"],"cn":"去；走","src":"Key Words"},{"sent":"Look how fast I can go on my skateboard.","knock":"my","opts":["my","bike","water"],"cn":"我的","src":"Key Words"},{"sent":"Look how fast I can go on my skateboard.","knock":"on","opts":["on","bike","water"],"cn":"在…上面","src":"Key Words"},{"sent":"Look how fast I can go on my skateboard.","knock":"skateboard","opts":["skateboard","skates","surfboard"],"cn":"滑板","src":"词汇表"},{"sent":"Look how fast I can go on my bike.","knock":"bike","opts":["bike","water","slide"],"cn":"自行车","src":"词汇表"},{"sent":"Look how fast I can go on the water slide.","knock":"water","opts":["water","bike","guard"],"cn":"水","src":"词汇表"},{"sent":"Look how fast I can go on the water slide.","knock":"slide","opts":["slide","bike","guard"],"cn":"滑梯；滑道","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["Look how fast I can go on my skateboard.","Look how fast I can go on my bike.","Look how fast I can go on the water slide.","Look how fast I can go on my skates.","Look how fast I can go on my surfboard","Look how fast I can go on my scooter.","Look how fast I can go on my skis.","Look how fast - Ooops!"];
+ return ["Look how fast I can go on my skateboard.","Look how fast I can go on my bike.","Look how fast I can go on the water slide.","Look how fast I can go on my skates.","Look how fast I can go on my surfboard.","Look how fast I can go on my scooter.","Look how fast I can go on my skis.","Look how fast - Ooops!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"sc /sk/","letter":"sc","ipa":"/sk/","cat":"字母组合与音标","sub":"","examples":["scooter","school","scarf"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"sc /sk/","letter":"sc","ipa":"/sk/","cat":"音标","sub":"","examples":["scooter","school","scarf"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"go on","cn":"继续","full":"Look how fast I can go on my skateboard.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

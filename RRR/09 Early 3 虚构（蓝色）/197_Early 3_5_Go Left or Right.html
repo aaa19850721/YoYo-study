@@ -837,7 +837,7 @@ function segTexts(){
  return ["ub!u o9 10 steps.","Where is the treasure?","Turn to the right.","Walk ten steps.","Go!","One, two, three, four, five six, seven, eight, nine, ten Stop!","Jump lef+ 6 jumps!","Where is the treasure?","Turn to the left.","Jump six times.","Go!","One, two, three, four five, six.","Stop!","tybu zun tep: Where is the treasure?","Turn to the right.","Run five steps.","Go!","One, two, three, four, five Stop!","Walk left Where is the treasure?","Turn to the left.","Walk three steps.","Go!","One, two, three.","Stop!","+ybiy Skips.","Where is the treasure?","Turn to the right.","Skip four times.","Go!","One, two, three, four.","Stop!","Go left 9 hops!","Where is the treasure?","Turn to the left.","Hop nine times.","Go!","One, two, three, four, five, six, seven, eight, nine.","Stop!","7 steps!","Where is the treasure?","Turn to the right.","Walk seven steps.","Go!","One, two, three, four, five six, seven.","Stop!","Treasure to share.","Here is the treasure!","Yum!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

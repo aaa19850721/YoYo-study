@@ -837,7 +837,7 @@ function segTexts(){
  return ["Look at these eggs.","What will come out?","Look!","Some baby chickens are coming out.","What will come out of these eggs?","Look!","Some baby fish are coming out.","Look at these eggs.","What will come out?","Some baby birds are coming out.","What will come out of these eggs?","Look!","Some baby spiders are coming out.","Look at these eggs.","What will come out?","Some baby turtles are coming out.","What will come out of these eggs?","Look!","Some baby caterpillars are coming out.","Look at these eggs.","What will come out?","Some baby snakes are coming out.","SSSSsss!","Look at these eggs.","Crocodiles are coming out.","Look out!","Snap!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

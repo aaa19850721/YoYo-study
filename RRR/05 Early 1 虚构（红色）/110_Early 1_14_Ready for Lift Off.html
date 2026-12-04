@@ -647,7 +647,7 @@ const CORE=[{"w":"are","ipa":"","cn":"are","use":"We are ready"},{"w":"go","ipa"
 const KEY=[{"w":"put","ipa":"/pʊt/","cn":"放","e":"","use":""},{"w":"ready","ipa":"/ˈredi/","cn":"准备好的","e":"","use":""},{"w":"space","ipa":"/speɪs/","cn":"太空；空间","e":"","use":""},{"w":"suits","ipa":"/suːt/","cn":"套装；（太空）服","e":"","use":""},{"w":"xxxxxx","ipa":"","cn":"xxxxxx","e":"","use":""},{"w":"helmets","ipa":"/ˈhelmɪt/","cn":"头盔","e":"","use":""},{"w":"xxxxx","ipa":"","cn":"xxxxx","e":"","use":""},{"w":"boots","ipa":"/buːt/","cn":"靴子","e":"","use":""}];
 const ANIMALS=[{"w":"space","ipa":"/speɪs/","cn":"太空；空间","e":"","cs":"太空；空间"},{"w":"suit","ipa":"/suːt/","cn":"套装；（太空）服","e":"","cs":"套装；（太空）服"},{"w":"helmet","ipa":"/ˈhelmɪt/","cn":"头盔","e":"","cs":"头盔"},{"w":"boot","ipa":"/buːt/","cn":"靴子","e":"","cs":"靴子"},{"w":"glove","ipa":"/ɡlʌv/","cn":"手套","e":"","cs":"手套"},{"w":"safety","ipa":"/ˈseɪfti/","cn":"安全","e":"","cs":"安全"},{"w":"belt","ipa":"/belt/","cn":"带子；腰带","e":"","cs":"带子；腰带"}];
 const PHRASES=[{"p":"put on","cn":"穿上","full":"","e":"🔗"},{"p":"be ready to","cn":"准备好做","full":"","e":"🔗"}];
-const SENTS=[{"en":"We put on our space suits.","cn":"我们穿上了宇航服。","e":""},{"en":"We put on our helmets.","cn":"我们戴上了头盔。","e":""},{"en":"We put on our boots.","cn":"我们穿上了靴子。","e":""},{"en":"We put on our gloves.","cn":"我们戴上了手套。","e":""},{"en":"We put on our safety belts. .000","cn":"我们系上了安全带。","e":""},{"en":"We are ready to go.","cn":"准备好了我们就走。","e":""},{"en":"AXXAX Ready! 10 9 8 7 6 5 4 3 2","cn":"AXXAX 准备！","e":""},{"en":"Lift off!","cn":"升空","e":""}];
+const SENTS=[{"en":"We put on our space suits.","cn":"我们穿上了宇航服。","e":""},{"en":"We put on our helmets.","cn":"我们戴上了头盔。","e":""},{"en":"We put on our boots.","cn":"我们穿上了靴子。","e":""},{"en":"We put on our gloves.","cn":"我们戴上了手套。","e":""},{"en":"We put on our safety belts.","cn":"我们系上了安全带。","e":""},{"en":"We are ready to go.","cn":"准备好了我们就走。","e":""},{"en":"Ready! 10 9 8 7 6 5 4 3 2 1.","cn":"预备！","e":""},{"en":"Lift off!","cn":"升空","e":""}];
 const PAGE_IMGS=["pages_110/p01.webp","pages_110/p02.webp","pages_110/p03.webp","pages_110/p04.webp","pages_110/p05.webp","pages_110/p06.webp","pages_110/p07.webp","pages_110/p08.webp","pages_110/p09.webp","pages_110/p10.webp","pages_110/p11.webp","pages_110/p12.webp","pages_110/p13.webp","pages_110/p14.webp","pages_110/p15.webp"];
 const FRAMES=[{"sent":"We are ready to go.","knock":"are","opts":["are","off","put"],"cn":"are","src":"Key Words"},{"sent":"We are ready to go.","knock":"go","opts":["go","off","put"],"cn":"去；走","src":"Key Words"},{"sent":"Lift off!","knock":"off","opts":["off","are","go"],"cn":"离开；起飞（lift off 起飞）","src":"Key Words"},{"sent":"We are ready to go.","knock":"ready","opts":["ready","off","put"],"cn":"准备好的","src":"Key Words"},{"sent":"We put on our space suits.","knock":"put","opts":["put","are","go"],"cn":"放","src":"Key Words"},{"sent":"We put on our space suits.","knock":"on","opts":["on","are","go"],"cn":"在…上面","src":"Key Words"},{"sent":"We put on our space suits.","knock":"our","opts":["our","are","go"],"cn":"我们的（形容词性物主代词）","src":"Key Words"},{"sent":"We put on our space suits.","knock":"We","opts":["We","are","go"],"cn":"我们","src":"Key Words"},{"sent":"We put on our space suits.","knock":"space","opts":["space","ready","xxxxxx"],"cn":"太空；空间","src":"词汇表"},{"sent":"We put on our space suits.","knock":"suits","opts":["suits","ready","xxxxxx"],"cn":"套装；（太空）服","src":"词汇表"},{"sent":"We put on our helmets.","knock":"helmets","opts":["helmets","ready","space"],"cn":"头盔","src":"词汇表"},{"sent":"We put on our boots.","knock":"boots","opts":["boots","ready","space"],"cn":"靴子","src":"词汇表"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["We put on our space suits.","We put on our helmets.","We put on our boots.","We put on our gloves.","We put on our safety belts. .000","We are ready to go.","AXXAX Ready! 10 9 8 7 6 5 4 3 2","Lift off!"];
+ return ["We put on our space suits.","We put on our helmets.","We put on our boots.","We put on our gloves.","We put on our safety belts.","We are ready to go.","Ready! 10 9 8 7 6 5 4 3 2 1.","Lift off!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"u /ʊ/","letter":"u","ipa":"/ʊ/","cat":"字母组合与音标","sub":"","examples":["put","push","pull"],"notes":["部分为常见词"],"count":3},{"name":"gl /gl/","letter":"gl","ipa":"/gl/","cat":"字母组合与音标","sub":"","examples":["gloves","glue","glass"],"notes":["部分为常见词"],"count":3},{"name":"ft /ft/","letter":"ft","ipa":"/ft/","cat":"字母组合与音标","sub":"","examples":["lift","gift","soft"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"u /ʊ/","letter":"u","ipa":"/ʊ/","cat":"音标","sub":"","examples":["put","push","pull"],"notes":["部分为常见词"],"count":3},{"name":"gl /gl/","letter":"gl","ipa":"/gl/","cat":"音标","sub":"","examples":["gloves","glue","glass"],"notes":["部分为常见词"],"count":3},{"name":"ft /ft/","letter":"ft","ipa":"/ft/","cat":"音标","sub":"","examples":["lift","gift","soft"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"put on","cn":"穿上","full":"We put on our space suits.","e":"🔗"},{"p":"be ready to","cn":"准备好做","full":"","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

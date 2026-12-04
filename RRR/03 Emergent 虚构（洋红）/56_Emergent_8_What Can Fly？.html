@@ -837,7 +837,7 @@ function segTexts(){
  return ["A bird can fly.","A plane can fly.","A fly can fly.","A bat can fly.","A butterfly can fly.","A duck can fly.","A bee can fly.","OW!","And a bee can sting!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"i /ɪ/","letter":"i","ipa":"/ɪ/","cat":"字母组合与音标","sub":"","examples":["fish","pig","big"],"notes":["部分为常见词"],"count":3},{"name":"-ng /ŋ/","letter":"-ng","ipa":"/ŋ/","cat":"字母组合与音标","sub":"","examples":["sting","sing","king"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"i /ɪ/","letter":"i","ipa":"/ɪ/","cat":"音标","sub":"","examples":["fish","pig","big"],"notes":["部分为常见词"],"count":3},{"name":"-ng /ŋ/","letter":"-ng","ipa":"/ŋ/","cat":"音标","sub":"","examples":["sting","sing","king"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

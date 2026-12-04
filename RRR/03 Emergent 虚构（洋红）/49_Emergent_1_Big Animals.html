@@ -837,7 +837,7 @@ function segTexts(){
  return ["\"I am big,\" said the kangaroo.","\"I am big,\" said the horse.","\"I am big,\" said the bear.","\"I am big,\" said the gorilla.","\"I am big,\" said the crocodile.","\"I am big,\" said the whale.","\"I am big,\" said the elephant.","\"I am very big,\" said the dinosaur."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"a /æ/","letter":"a","ipa":"/æ/","cat":"字母组合与音标","sub":"","examples":["am","cat","bag"],"notes":["部分为常见词"],"count":3},{"name":"i /ɪ/","letter":"i","ipa":"/ɪ/","cat":"字母组合与音标","sub":"","examples":["big","fish","pig"],"notes":["部分为常见词"],"count":3},{"name":"ear /eə/","letter":"ear","ipa":"/eə/","cat":"字母组合与音标","sub":"","examples":["bear","pear","wear"],"notes":["部分为常见词"],"count":3},{"name":"or /ɔː/","letter":"or","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["horse","fork","short"],"notes":["部分为常见词"],"count":3},{"name":"ph /f/","letter":"ph","ipa":"/f/","cat":"字母组合与音标","sub":"","examples":["elephant","phone","photo"],"notes":["部分为常见词"],"count":3},{"name":"-le /l/","letter":"-le","ipa":"/l/","cat":"字母组合与音标","sub":"","examples":["crocodile","turtle","apple"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"a /æ/","letter":"a","ipa":"/æ/","cat":"音标","sub":"","examples":["am","cat","bag"],"notes":["部分为常见词"],"count":3},{"name":"i /ɪ/","letter":"i","ipa":"/ɪ/","cat":"音标","sub":"","examples":["big","fish","pig"],"notes":["部分为常见词"],"count":3},{"name":"ear /eə/","letter":"ear","ipa":"/eə/","cat":"音标","sub":"","examples":["bear","pear","wear"],"notes":["部分为常见词"],"count":3},{"name":"or /ɔː/","letter":"or","ipa":"/ɔː/","cat":"音标","sub":"","examples":["horse","fork","short"],"notes":["部分为常见词"],"count":3},{"name":"ph /f/","letter":"ph","ipa":"/f/","cat":"音标","sub":"","examples":["elephant","phone","photo"],"notes":["部分为常见词"],"count":3},{"name":"-le /l/","letter":"-le","ipa":"/l/","cat":"音标","sub":"","examples":["crocodile","turtle","apple"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

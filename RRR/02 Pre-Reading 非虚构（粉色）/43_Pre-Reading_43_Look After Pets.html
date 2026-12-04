@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">8</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">2</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">4</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">0</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">1</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -647,9 +647,9 @@ const CORE=[{"w":"Aa Bb Dd Ff Gg Ww Mm","ipa":"","cn":"Aa Bb Dd Ff Gg Ww Mm","us
 const KEY=[{"w":"A","ipa":"/ə/","cn":"一个（不定冠词）","e":"","use":"ants"},{"w":"W","ipa":"","cn":"wasp","e":"","use":"wasp"},{"w":"L","ipa":"/el/","cn":"字母 L/l","e":"","use":"ladybug"},{"w":"F","ipa":"/ef/","cn":"字母 F/f","e":"","use":"fly"},{"w":"M","ipa":"/em/","cn":"字母 M/m","e":"","use":"moth"},{"w":"D","ipa":"","cn":"dragonfly","e":"","use":"dragonfly"},{"w":"B","ipa":"","cn":"bee","e":"","use":"bee"},{"w":"G","ipa":"","cn":"grasshopper","e":"","use":"grasshopper"}];
 const ANIMALS=[{"w":"ant","ipa":"/ænt/","cn":"蚂蚁","e":"","cs":"蚂蚁"},{"w":"wasp","ipa":"/wɒsp/","cn":"黄蜂；马蜂","e":"","cs":"黄蜂；马蜂"},{"w":"ladybug","ipa":"/ˈleɪdɪbʌɡ/","cn":"瓢虫","e":"","cs":"瓢虫"},{"w":"fly","ipa":"/flaɪ/","cn":"飞；飞行","e":"","cs":"飞；飞行"},{"w":"moth","ipa":"/mɒθ/","cn":"蛾；飞蛾","e":"","cs":"蛾；飞蛾"},{"w":"dragonfly","ipa":"/ˈdræɡənflaɪ/","cn":"蜻蜓","e":"","cs":"蜻蜓"},{"w":"bee","ipa":"/biː/","cn":"蜜蜂","e":"","cs":"蜜蜂"},{"w":"beetle","ipa":"/ˈbiːtl/","cn":"甲虫","e":"","cs":"甲虫"},{"w":"grasshopper","ipa":"/ˈɡrɑːsˌhɒpə/","cn":"蚱蜢；蚂蚱","e":"","cs":"蚱蜢；蚂蚱"}];
 const PHRASES=[];
-const SENTS=[{"en":"A is for ants.","cn":"A代表蚂蚁。","e":""},{"en":"W is for wasp.","cn":"W代表黄蜂（wasp）。","e":""},{"en":"L is for ladybug.","cn":"L 代表瓢虫（ladybug）。","e":""},{"en":"F is for fly.","cn":"F 代表飞行（fly）。","e":""},{"en":"M is for moth.","cn":"M代表蛾（moth）。","e":""},{"en":"D is for dragonfly.","cn":"D 代表蜻蜓（dragonfly）。","e":""},{"en":"B is for bee and b is for beetle","cn":"B代表蜜蜂（bee），B也代表甲虫（beetle）","e":""},{"en":"G is for grasshopper.","cn":"G代表“grasshopper”（蚂蚱）。","e":""}];
+const SENTS=[{"en":"A is for ants.","cn":"A代表蚂蚁。","e":""},{"en":"W is for wasp.","cn":"W代表黄蜂。","e":""},{"en":"L is for ladybug.","cn":"L 代表瓢虫。","e":""},{"en":"F is for fly.","cn":"F 代表苍蝇。","e":""},{"en":"M is for moth.","cn":"M代表蛾。","e":""},{"en":"D is for dragonfly.","cn":"D 代表蜻蜓。","e":""},{"en":"B is for bee and b is for beetle.","cn":"B代表蜜蜂，B也代表甲虫","e":""},{"en":"G is for grasshopper.","cn":"G代表蚂蚱。","e":""}];
 const PAGE_IMGS=["pages_43/p01.webp","pages_43/p02.webp","pages_43/p03.webp","pages_43/p04.webp","pages_43/p05.webp","pages_43/p06.webp","pages_43/p07.webp","pages_43/p08.webp","pages_43/p09.webp","pages_43/p10.webp","pages_43/p11.webp","pages_43/p12.webp","pages_43/p13.webp","pages_43/p14.webp","pages_43/p15.webp"];
-const FRAMES=[{"sent":"A is for ants.","knock":"A","opts":["A","W","L"],"cn":"一个（不定冠词）","src":"词汇表"},{"sent":"W is for wasp.","knock":"W","opts":["W","A","L"],"cn":"W","src":"词汇表"},{"sent":"L is for ladybug.","knock":"L","opts":["L","A","W"],"cn":"字母 L/l","src":"词汇表"},{"sent":"F is for fly.","knock":"F","opts":["F","A","W"],"cn":"字母 F/f","src":"词汇表"},{"sent":"M is for moth.","knock":"M","opts":["M","A","W"],"cn":"字母 M/m","src":"词汇表"},{"sent":"D is for dragonfly.","knock":"D","opts":["D","A","W"],"cn":"D","src":"词汇表"},{"sent":"B is for bee and b is for beetle","knock":"B","opts":["B","A","W"],"cn":"B","src":"词汇表"},{"sent":"G is for grasshopper.","knock":"G","opts":["G","A","W"],"cn":"G","src":"词汇表"},{"sent":"W is for wasp.","knock":"wasp","opts":["wasp","ant","ladybug"],"cn":"黄蜂；马蜂","src":"本课新单词"},{"sent":"L is for ladybug.","knock":"ladybug","opts":["ladybug","ant","wasp"],"cn":"瓢虫","src":"本课新单词"},{"sent":"F is for fly.","knock":"fly","opts":["fly","ant","wasp"],"cn":"飞；飞行","src":"本课新单词"},{"sent":"M is for moth.","knock":"moth","opts":["moth","ant","wasp"],"cn":"蛾；飞蛾","src":"本课新单词"}];
+const FRAMES=[{"sent":"A is for ants.","knock":"A","opts":["A","W","L"],"cn":"一个（不定冠词）","src":"词汇表"},{"sent":"W is for wasp.","knock":"W","opts":["W","A","L"],"cn":"W","src":"词汇表"},{"sent":"L is for ladybug.","knock":"L","opts":["L","A","W"],"cn":"字母 L/l","src":"词汇表"},{"sent":"F is for fly.","knock":"F","opts":["F","A","W"],"cn":"字母 F/f","src":"词汇表"},{"sent":"M is for moth.","knock":"M","opts":["M","A","W"],"cn":"字母 M/m","src":"词汇表"},{"sent":"D is for dragonfly.","knock":"D","opts":["D","A","W"],"cn":"D","src":"词汇表"},{"sent":"B is for bee and b is for beetle.","knock":"B","opts":["B","A","W"],"cn":"B","src":"词汇表"},{"sent":"G is for grasshopper.","knock":"G","opts":["G","A","W"],"cn":"G","src":"词汇表"},{"sent":"W is for wasp.","knock":"wasp","opts":["wasp","ant","ladybug"],"cn":"黄蜂；马蜂","src":"本课新单词"},{"sent":"L is for ladybug.","knock":"ladybug","opts":["ladybug","ant","wasp"],"cn":"瓢虫","src":"本课新单词"},{"sent":"F is for fly.","knock":"fly","opts":["fly","ant","wasp"],"cn":"飞；飞行","src":"本课新单词"},{"sent":"M is for moth.","knock":"moth","opts":["moth","ant","wasp"],"cn":"蛾；飞蛾","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
 const ALLCARD=[...CORE,...KEY,...ANIMALS];
 const LS="look_after_pets_review_v1";
@@ -834,10 +834,10 @@ function makeSlider(viewId,prevId,posId,nextId,count){
 }
 
 function segTexts(){
- return ["A is for ants.","W is for wasp.","L is for ladybug.","F is for fly.","M is for moth.","D is for dragonfly.","B is for bee and b is for beetle","G is for grasshopper."];
+ return ["A is for ants.","W is for wasp.","L is for ladybug.","F is for fly.","M is for moth.","D is for dragonfly.","B is for bee and b is for beetle.","G is for grasshopper."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"y /aɪ/","letter":"y","ipa":"/aɪ/","cat":"字母组合与音标","sub":"","examples":["fly","sky","my"],"notes":["部分为常见词"],"count":3},{"name":"sp /sp/","letter":"sp","ipa":"/sp/","cat":"字母组合与音标","sub":"","examples":["wasp","spider","spoon"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"y /aɪ/","letter":"y","ipa":"/aɪ/","cat":"音标","sub":"","examples":["fly","sky","my"],"notes":["部分为常见词"],"count":3},{"name":"dr 辅音连缀","letter":"dr 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["dragonfly","dress","drink"],"notes":["部分为常见词"],"count":3},{"name":"gr 辅音连缀","letter":"gr 辅音连缀","ipa":"","cat":"词尾变化","sub":"","examples":["grasshopper","green","grass"],"notes":["部分为常见词"],"count":3},{"name":"sp /sp/","letter":"sp","ipa":"/sp/","cat":"音标","sub":"","examples":["wasp","spider","spoon"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

@@ -837,7 +837,7 @@ function segTexts(){
  return ["Monkeys：Some animals are friends They can help each other in lots of ways.","These monkeys are friends What are they doing to help each other?","Buffalo：Some big animals have friends that are small.","These birds find insects to eat on the buffalo.","They help to keep it clean.","Giraffe：The giraffe opens its mouth to let the bird eat food from its teeth The bird helps to keep the giraffe's teeth clean.","Crocodile：Some big animals make food for their little friends.","Butterflies love to eat salt.","These butterflies are eating the salt off the crocodile's skin.","Zebra and ostrich：Zebras and ostriches are good friends, too.","Ostriches are very tall birds that can see a long way.","When the ostriches see a lion, they call out, and the zebras run away.","Big and small fish：Fish can be friends, too.","Some small fish swim into a big fish's mouth.","They eat little bugs out of the big fish's mouth.","Turtle：These little fish are good friends with a big turtle.","They stick onto the turtle.","Then the turtle can give the small fish a ride.","Friends：Lots of animals have friends.","We all have friends, too.","How do we help our friends?"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

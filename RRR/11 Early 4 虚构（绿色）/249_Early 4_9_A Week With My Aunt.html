@@ -837,7 +837,7 @@ function segTexts(){
  return ["I went to stay with my Aunt for a week.","We had fun every day.","We played games and we made things.","We went to lots of places.","Monday was a hot day, so we went to the beach We had a swim in the sea.","Then we caught three fish to take home.","It was windy on Tuesday, so we went to the park.","We flew our kites high in the sky.","Then we had a picnic lunch.","Wednesday was a cloudy day, so we played outside. 0.00 We made a tent in a big tree.","Then we picked some flowers and fruit and vegetables.","It was sunny on Thursday, so we went to the playground.","We went on the seesaw and the merry-go-round.","The slide was fun, too.","On Friday, it was a cold day, so we walked in the woods.","We took some pictures of the birds and butterflies.","We saw some rabbits, too.","Saturday was a rainy day. so we went to the library.","We listened to some stories.","Then we got three books to take home.","It was stormy on Sunday. so we played games at home.","Then we read our books and we had a rest."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ew /uː/","letter":"ew","ipa":"/uː/","cat":"字母组合与音标","sub":"","examples":["flew","grew"],"notes":["部分为常见词"],"count":2},{"name":"aw /ɔː/","letter":"aw","ipa":"/ɔː/","cat":"字母组合与音标","sub":"","examples":["saw","draw"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"ew /uː/","letter":"ew","ipa":"/uː/","cat":"音标","sub":"","examples":["flew","grew"],"notes":["部分为常见词"],"count":2},{"name":"aw /ɔː/","letter":"aw","ipa":"/ɔː/","cat":"音标","sub":"","examples":["saw","draw"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"at home","cn":"在家","full":"It was stormy on Sunday. so we played games at home.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

@@ -837,7 +837,7 @@ function segTexts(){
  return ["Kate's dad put six chairs in a circle.","He played some music and six children danced around.","The music stopped and the children all sat down on the chairs.","Dad took away one chair.","Then there were only five chairs for six dancers.","He played the music again.","The children all danced around the circle.","The music stopped and everyone ran to sit down on a chair.","One dancer was too slow.","There wasn't a chair for him!","He was out of the game.","Dad took away another chair.","Five children danced around to the music.","There were only four chairs.","Then Dad stopped the music.","Who was left out?","Dad took away another chair.","There were three chairs left Four children danced around.","The music stopped and four children ran to sit down.","Who was left out?","Dad took away another chair.","Three children danced around to the music.","Then there were only two chairs left.","Who was out of the game?","There was only one chair for the last two children.","The music stopped and they ran to sit down.","One dancer was too slow.","There was no chair for her!","She was out of the game.","The winner of the game got a crown on his head!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"-ed /d/","letter":"-ed","ipa":"/d/","cat":"字母组合与音标","sub":"","examples":["played","danced"],"notes":[],"count":2}];
+const PHONICS=[{"name":"-ed /d/","letter":"-ed","ipa":"/d/","cat":"音标","sub":"","examples":["played","danced"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"sit down","cn":"坐下","full":"The music stopped and everyone ran to sit down on a chair.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

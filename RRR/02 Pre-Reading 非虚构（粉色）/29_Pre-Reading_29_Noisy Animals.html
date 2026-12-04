@@ -647,7 +647,7 @@ const CORE=[{"w":"Bb Gg Hh Pp Zz Rr","ipa":"","cn":"Bb Gg Hh Pp Zz Rr","use":"Bb
 const KEY=[{"w":"B","ipa":"","cn":"bark","e":"","use":"bark"},{"w":"Q","ipa":"","cn":"quack","e":"","use":"quack"},{"w":"G","ipa":"","cn":"grunt","e":"","use":"grunt"},{"w":"H","ipa":"/eɪtʃ/","cn":"字母 H/h","e":"","use":"hoot"},{"w":"P","ipa":"","cn":"purr","e":"","use":"purr"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"squeak"},{"w":"R","ipa":"","cn":"roar","e":"","use":"roar"}];
 const ANIMALS=[{"w":"bark","ipa":"/bɑːk/","cn":"（狗）吠叫","e":"","cs":"（狗）吠叫"},{"w":"quack","ipa":"/kwæk/","cn":"嘎嘎（鸭叫声，感叹词）","e":"","cs":"嘎嘎（鸭叫声，感叹词）"},{"w":"grunt","ipa":"/ɡrʌnt/","cn":"（猪等）发出呼噜声","e":"","cs":"（猪等）发出呼噜声"},{"w":"hoot","ipa":"/huːt/","cn":"（猫头鹰）鸣叫","e":"","cs":"（猫头鹰）鸣叫"},{"w":"purr","ipa":"/pɜː/","cn":"（猫）发出呼噜声","e":"","cs":"（猫）发出呼噜声"},{"w":"squeak","ipa":"/skwiːk/","cn":"吱吱叫","e":"","cs":"吱吱叫"},{"w":"roar","ipa":"/rɔː/","cn":"吼叫；咆哮","e":"","cs":"吼叫；咆哮"},{"w":"be","ipa":"/biː/","cn":"是（动词 be）","e":"","cs":"是（动词 be）"}];
 const PHRASES=[];
-const SENTS=[{"en":"B is for bark.","cn":"B代表树皮。","e":""},{"en":"Q is for quack.","cn":"Q代表“quack”（江湖郎中）。","e":""},{"en":"G is for grunt.","cn":"G 代表“grunt”（咕哝）。","e":""},{"en":"H is for hoot.","cn":"H代表“欢呼”（hoot）。","e":""},{"en":"P is for purr.","cn":"P 代表“喵喵叫”。","e":""},{"en":"S is for squeak.","cn":"S代表吱吱叫（squeak）。","e":""},{"en":"R is for roar.","cn":"R代表咆哮（roar）。","e":""},{"en":"Z is for ZzZz.","cn":"Z 代表 ZzZz。","e":""}];
+const SENTS=[{"en":"B is for bark.","cn":"B代表狗叫（汪汪）。","e":""},{"en":"Q is for quack.","cn":"Q代表嘎嘎叫。","e":""},{"en":"G is for grunt.","cn":"G 代表咕哝（哼哼声）。","e":""},{"en":"H is for hoot.","cn":"H代表猫头鹰叫（呼呼）。","e":""},{"en":"P is for purr.","cn":"P 代表呼噜声。","e":""},{"en":"S is for squeak.","cn":"S代表吱吱叫。","e":""},{"en":"R is for roar.","cn":"R代表咆哮。","e":""},{"en":"Z is for ZzZz.","cn":"Z 代表ZzZz。","e":""}];
 const PAGE_IMGS=["pages_29/p01.webp","pages_29/p02.webp","pages_29/p03.webp","pages_29/p04.webp","pages_29/p05.webp","pages_29/p06.webp","pages_29/p07.webp","pages_29/p08.webp","pages_29/p09.webp","pages_29/p10.webp","pages_29/p11.webp","pages_29/p12.webp","pages_29/p13.webp","pages_29/p14.webp","pages_29/p15.webp"];
 const FRAMES=[{"sent":"B is for bark.","knock":"B","opts":["B","Q","G"],"cn":"B","src":"词汇表"},{"sent":"Q is for quack.","knock":"Q","opts":["Q","B","G"],"cn":"Q","src":"词汇表"},{"sent":"G is for grunt.","knock":"G","opts":["G","B","Q"],"cn":"G","src":"词汇表"},{"sent":"H is for hoot.","knock":"H","opts":["H","B","Q"],"cn":"字母 H/h","src":"词汇表"},{"sent":"P is for purr.","knock":"P","opts":["P","B","Q"],"cn":"P","src":"词汇表"},{"sent":"S is for squeak.","knock":"S","opts":["S","B","Q"],"cn":"字母 S/s","src":"词汇表"},{"sent":"R is for roar.","knock":"R","opts":["R","B","Q"],"cn":"R","src":"词汇表"},{"sent":"B is for bark.","knock":"bark","opts":["bark","quack","grunt"],"cn":"（狗）吠叫","src":"本课新单词"},{"sent":"Q is for quack.","knock":"quack","opts":["quack","bark","grunt"],"cn":"嘎嘎（鸭叫声，感叹词）","src":"本课新单词"},{"sent":"G is for grunt.","knock":"grunt","opts":["grunt","bark","quack"],"cn":"（猪等）发出呼噜声","src":"本课新单词"},{"sent":"H is for hoot.","knock":"hoot","opts":["hoot","bark","quack"],"cn":"（猫头鹰）鸣叫","src":"本课新单词"},{"sent":"P is for purr.","knock":"purr","opts":["purr","bark","quack"],"cn":"（猫）发出呼噜声","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -837,7 +837,7 @@ function segTexts(){
  return ["B is for bark.","Q is for quack.","G is for grunt.","H is for hoot.","P is for purr.","S is for squeak.","R is for roar.","Z is for ZzZz."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"Qq /kw/","letter":"Qq","ipa":"/kw/","cat":"字母组合与音标","sub":"","examples":["quack","queen","quick"],"notes":["部分为常见词"],"count":3},{"name":"ar /ɑː/","letter":"ar","ipa":"/ɑː/","cat":"字母组合与音标","sub":"","examples":["bark","car","park"],"notes":["部分为常见词"],"count":3},{"name":"ur /ɜː/","letter":"ur","ipa":"/ɜː/","cat":"字母组合与音标","sub":"","examples":["purr","nurse","turn"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"Qq /kw/","letter":"Qq","ipa":"/kw/","cat":"音标","sub":"","examples":["quack","queen","quick"],"notes":["部分为常见词"],"count":3},{"name":"ar /ɑː/","letter":"ar","ipa":"/ɑː/","cat":"音标","sub":"","examples":["bark","car","park"],"notes":["部分为常见词"],"count":3},{"name":"ur /ɜː/","letter":"ur","ipa":"/ɜː/","cat":"音标","sub":"","examples":["purr","nurse","turn"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

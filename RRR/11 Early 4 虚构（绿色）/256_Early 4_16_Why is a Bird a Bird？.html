@@ -837,7 +837,7 @@ function segTexts(){
  return ["Why is a bird a bird?","All birds lay eggs.","But so do fish and frogs.","Spiders and turtles lay eggs.","So do snakes and crocodiles They aren't birds!","All birds have wings.","But some birds can't fly.","An ostrich can't fly.","Penguins have wings, but they can't fly.","They are birds that swim.","Most other birds can fly.","But so can bats and bees.","There is a fish that can fly A flying fish isn't a bird!","All birds have beaks.","But so does an octopus.","Tortoises have beaks, too.","But they aren't birds.","Most birds build nests.","But so do mice and ants.","Wasps build nests, too.","But they aren't birds.","All birds have two legs.","But so do gorillas and bats.","People have two legs.","But we aren't birds!","All birds have feathers.","Some animals have fur.","Some other animals have hair.","Some animals have scales.","But no other animals have feathers.","Why is a bird a bird?","It has feathers!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

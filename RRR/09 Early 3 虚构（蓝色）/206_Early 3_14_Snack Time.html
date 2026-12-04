@@ -403,7 +403,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">🃏</div><div class="sn">3 单词学习</div><div class="st">16</div></div>
-  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">0</div></div>
+  <div class="step" data-s="3"><div class="si">🔤</div><div class="sn">4 自然拼读</div><div class="st">1</div></div>
   <div class="step" data-s="4"><div class="si">🧩</div><div class="sn">5 短语卡</div><div class="st">1</div></div>
   <div class="step" data-s="5"><div class="si">🧭</div><div class="sn">6 语法加油站</div><div class="st">6</div></div>
   <div class="step" data-s="6"><div class="si">✍️</div><div class="sn">7 用词造句</div><div class="st">12</div></div>
@@ -837,7 +837,7 @@ function segTexts(){
  return ["I love to eat fruit every day On Saturday, I got a pear from the fruit bowl.","I ate it for my snack.","It was delicious!","On Sunday morning, I took some grapes from the fruit bowl.","I ate them for my snack.","They were delicious.","On Monday morning, I got an apple to take to school.","I ate it for my snack.","I love apples.","Yum!","On Tuesday, I took a plum from the fruit bowl.","I ate it at school.","It was delicious!","On Wednesday, I took a banana to school.","I ate it for my snack.","I love bananas.","Yum!","On Thursday morning, I got some strawberries from the fruit bowl.","I ate them at school.","They were delicious!","On Friday morning, I got an orange from the fruit bowl.","I love oranges!","But...","..I forgot to take my snack to school.","I was hungry!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[];
+const PHONICS=[{"name":"词尾 -s/-es","letter":"词尾 -s/-es","ipa":"","cat":"词尾变化","sub":"","examples":["grapes","oranges"],"notes":[],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"at school","cn":"在学校","full":"I ate it at school.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

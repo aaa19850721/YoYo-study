@@ -837,7 +837,7 @@ function segTexts(){
  return ["Show me the shape of a ship.","Show me the shape of a shoe.","Show me the shape of a shirt.","Show me the shape of a shark.","Show me the shape of a shadow.","Show me the shape of a shell.","Show me the shape of a sheep.","Shoo!","Shoo!","Shoo!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;

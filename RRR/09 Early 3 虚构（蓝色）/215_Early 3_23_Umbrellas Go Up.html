@@ -837,7 +837,7 @@ function segTexts(){
  return ["An umbrella is a good thing to have on a rainy day.","I put up my umbrella when the rain comes down.","I make my umbrella small to put it in my bag.","It is a folding umbrella.","Some umbrellas have pictures on them.","They can look like rainbows or animals.","An umbrella is good on sunny days.","It gives us shade from the sun.","A big umbrella is good for two people.","They put it up when it rains.","We put up our big sun umbrella at home.","We take it with us when we go out, too.","An umbrella is not good on windy days.","One day a big wind blew my umbrella away!","I had to run to get it back!","A big wind can blow our umbrellas inside out!"];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"o /əʊ/","letter":"o","ipa":"/əʊ/","cat":"字母组合与音标","sub":"","examples":["go","home"],"notes":["部分为常见词"],"count":2}];
+const PHONICS=[{"name":"o /əʊ/","letter":"o","ipa":"/əʊ/","cat":"音标","sub":"","examples":["go","home"],"notes":["部分为常见词"],"count":2}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[{"p":"put up","cn":"举起；张贴","full":"I put up my umbrella when the rain comes down.","e":"🔗"},{"p":"look like","cn":"看起来像","full":"They can look like rainbows or animals.","e":"🔗"},{"p":"be good for","cn":"对……有益","full":"","e":"🔗"},{"p":"at home","cn":"在家","full":"We put up our big sun umbrella at home.","e":"🔗"},{"p":"go out","cn":"出去","full":"We take it with us when we go out, too.","e":"🔗"}];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */

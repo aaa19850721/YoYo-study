@@ -647,7 +647,7 @@ const CORE=[{"w":"Cc Gg Pp Tt Hh Kk Ss","ipa":"","cn":"Cc Gg Pp Tt Hh Kk Ss","us
 const KEY=[{"w":"K","ipa":"","cn":"kick","e":"","use":"kick"},{"w":"C","ipa":"/siː/","cn":"字母 C/c","e":"","use":"catch"},{"w":"H","ipa":"/eɪtʃ/","cn":"字母 H/h","e":"","use":"hit"},{"w":"P","ipa":"","cn":"pull","e":"","use":"pull"},{"w":"S","ipa":"/es/","cn":"字母 S/s","e":"","use":"skip"},{"w":"T","ipa":"/tiː/","cn":"字母 T/t","e":"","use":"team"},{"w":"G","ipa":"","cn":"game","e":"","use":"game"},{"w":"F","ipa":"/ef/","cn":"字母 F/f","e":"","use":"fun"}];
 const ANIMALS=[{"w":"team","ipa":"/tiːm/","cn":"队；团队","e":"","cs":"队；团队"},{"w":"game","ipa":"/ɡeɪm/","cn":"游戏；比赛","e":"","cs":"游戏；比赛"},{"w":"fun","ipa":"/fʌn/","cn":"乐趣；有趣的事","e":"","cs":"乐趣；有趣的事"}];
 const PHRASES=[];
-const SENTS=[{"en":"K is for kick.","cn":"K 代表踢（kick）。","e":""},{"en":"C is for catch.","cn":"C 代表“抓住”（catch）。","e":""},{"en":"H is for hit.","cn":"H 代表“击中”（hit）。","e":""},{"en":"P is for pull.","cn":"P 代表拉（pull）。","e":""},{"en":"S is for skip.","cn":"S 代表跳过。","e":""},{"en":"T is for team.","cn":"T 代表团队。","e":""},{"en":"G is for game.","cn":"G 代表游戏。","e":""},{"en":"F is for fun.","cn":"F 代表乐趣。","e":""}];
+const SENTS=[{"en":"K is for kick.","cn":"K 代表踢。","e":""},{"en":"C is for catch.","cn":"C 代表“抓住”。","e":""},{"en":"H is for hit.","cn":"H 代表“击中”。","e":""},{"en":"P is for pull.","cn":"P 代表拉。","e":""},{"en":"S is for skip.","cn":"S 代表跳过。","e":""},{"en":"T is for team.","cn":"T 代表团队。","e":""},{"en":"G is for game.","cn":"G 代表游戏。","e":""},{"en":"F is for fun.","cn":"F 代表乐趣。","e":""}];
 const PAGE_IMGS=["pages_27/p01.webp","pages_27/p02.webp","pages_27/p03.webp","pages_27/p04.webp","pages_27/p05.webp","pages_27/p06.webp","pages_27/p07.webp","pages_27/p08.webp","pages_27/p09.webp","pages_27/p10.webp","pages_27/p11.webp","pages_27/p12.webp","pages_27/p13.webp","pages_27/p14.webp","pages_27/p15.webp"];
 const FRAMES=[{"sent":"K is for kick.","knock":"K","opts":["K","C","H"],"cn":"K","src":"词汇表"},{"sent":"C is for catch.","knock":"C","opts":["C","K","H"],"cn":"字母 C/c","src":"词汇表"},{"sent":"H is for hit.","knock":"H","opts":["H","K","C"],"cn":"字母 H/h","src":"词汇表"},{"sent":"P is for pull.","knock":"P","opts":["P","K","C"],"cn":"P","src":"词汇表"},{"sent":"S is for skip.","knock":"S","opts":["S","K","C"],"cn":"字母 S/s","src":"词汇表"},{"sent":"T is for team.","knock":"T","opts":["T","K","C"],"cn":"字母 T/t","src":"词汇表"},{"sent":"G is for game.","knock":"G","opts":["G","K","C"],"cn":"G","src":"词汇表"},{"sent":"F is for fun.","knock":"F","opts":["F","K","C"],"cn":"字母 F/f","src":"词汇表"},{"sent":"T is for team.","knock":"team","opts":["team","game","fun"],"cn":"队；团队","src":"本课新单词"},{"sent":"G is for game.","knock":"game","opts":["game","team","fun"],"cn":"游戏；比赛","src":"本课新单词"},{"sent":"F is for fun.","knock":"fun","opts":["fun","team","game"],"cn":"乐趣；有趣的事","src":"本课新单词"},{"sent":"K is for kick.","knock":"kick","opts":["kick","team","game"],"cn":"踢","src":"本课新单词"}];
 const ALL=[...CORE.map(x=>({...x,g:"core"})),...KEY.map(x=>({...x,g:"key"})),...ANIMALS.map(x=>({...x,g:"animal"}))];
@@ -837,7 +837,7 @@ function segTexts(){
  return ["K is for kick.","C is for catch.","H is for hit.","P is for pull.","S is for skip.","T is for team.","G is for game.","F is for fun."];
 }
 const SEGS=segTexts();
-function cnOf(i){return SENTS.slice(2*i,2*i+2).filter(s=>s).map(s=>s.cn).join(' ');}
+function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
 /* ===== STEP1 盲听整本（8 段横滑） ===== */
 let blind=true;
@@ -1046,7 +1046,7 @@ wgrid.addEventListener('click',e=>{
 });
 
 /* ===== STEP4 自然拼读（本课拼读卡片，仿 phonics.html） ===== */
-const PHONICS=[{"name":"ea /iː/","letter":"ea","ipa":"/iː/","cat":"字母组合与音标","sub":"","examples":["team","sea","tea"],"notes":["部分为常见词"],"count":3},{"name":"sk /sk/","letter":"sk","ipa":"/sk/","cat":"字母组合与音标","sub":"","examples":["skip","skate","sky"],"notes":["部分为常见词"],"count":3}];
+const PHONICS=[{"name":"ea /iː/","letter":"ea","ipa":"/iː/","cat":"音标","sub":"","examples":["team","sea","tea"],"notes":["部分为常见词"],"count":3},{"name":"sk /sk/","letter":"sk","ipa":"/sk/","cat":"音标","sub":"","examples":["skip","skate","sky"],"notes":["部分为常见词"],"count":3}];
 /* ===== STEP5 短语卡数据（来自「本课新短语」列；本课该列为空，显示空状态，不兜底） ===== */
 const PHRASE_CARDS=[];
 /* ===== STEP6 语法加油站数据（来自「本课新语法」列） ===== */
