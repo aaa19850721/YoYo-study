@@ -7,3 +7,4 @@ _grammar/gen_rrr/*.json
 _grammar/gen_rrr/*.png
 _grammar/gen_rrr/*.jpg
 _grammar/gen_rrr/_work/
+_grammar/gen_rrr/translate_run.log
