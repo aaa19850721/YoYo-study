@@ -130,6 +130,8 @@
     }
 
     /* ---------- 自然拼读绘本板块（仿 Red Rocket Readers 样式） ---------- */
+    main > section:first-child { margin-top: 0; }
+
     .panel {
       margin-top: 20px;
       background: #fff;
@@ -297,6 +299,29 @@
   </header>
 
   <main>
+    <section class="panel" id="phonicsPanel">
+      <div class="panel-head">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4V4zm16 0h-4a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20V4z"/></svg>
+          自然拼读绘本
+        </h2>
+        <span class="sub">选择级别目录，绘本生成后关联到这里</span>
+      </div>
+      <div class="books">
+        <div class="dirpick">
+          <label for="phDirSel">级别目录</label>
+          <select id="phDirSel" aria-label="选择自然拼读级别"></select>
+          <span class="sub" id="phBookCount"></span>
+        </div>
+        <div class="book-slider">
+          <button type="button" class="slider-arrow" id="phPrev" aria-label="向左滑动">‹</button>
+          <div class="book-grid" id="phGrid"></div>
+          <button type="button" class="slider-arrow" id="phNext" aria-label="向右滑动">›</button>
+        </div>
+        <div class="hint">级别按拼读知识体系生成；绘本互动页生成后，点封面即可打开。</div>
+      </div>
+    </section>
+
     <section class="card">
       <h2>“丽声北极星自然拼读绘本”拼读知识体系</h2>
       <p>根据 <code>Adam and the Bear_页面_02.jpg</code> 识别整理，按级别、主要内容、拼读知识、英文书名和中文书名呈现；中文书名由英文书名翻译而来。</p>
@@ -474,29 +499,6 @@
       </div>
 
       <p class="source">分类依据：丽声北极星分级绘本公开书目表；英文书名核对本地 Polaris_Graded 目录。</p>
-    </section>
-
-    <section class="panel" id="phonicsPanel">
-      <div class="panel-head">
-        <h2>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4V4zm16 0h-4a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20V4z"/></svg>
-          自然拼读绘本
-        </h2>
-        <span class="sub">选择级别目录，绘本生成后关联到这里</span>
-      </div>
-      <div class="books">
-        <div class="dirpick">
-          <label for="phDirSel">级别目录</label>
-          <select id="phDirSel" aria-label="选择自然拼读级别"></select>
-          <span class="sub" id="phBookCount"></span>
-        </div>
-        <div class="book-slider">
-          <button type="button" class="slider-arrow" id="phPrev" aria-label="向左滑动">‹</button>
-          <div class="book-grid" id="phGrid"></div>
-          <button type="button" class="slider-arrow" id="phNext" aria-label="向右滑动">›</button>
-        </div>
-        <div class="hint">级别按拼读知识体系生成；绘本互动页生成后，点封面即可打开。</div>
-      </div>
     </section>
   </main>
 
