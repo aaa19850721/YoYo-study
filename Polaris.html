@@ -285,6 +285,82 @@
     .emptybook { flex: 1 0 100%; padding: 36px 10px; text-align: center; color: #9b93ad; font-size: 13px; line-height: 1.9; }
     .emptybook span { font-size: 11px; color: #b5aec5; }
 
+    .ph-actions { margin-top: 14px; text-align: center; }
+
+    .ph-knowledge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border: 1.5px solid #d9c9f6;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #f3ecff, #eef3ff);
+      color: #5d47b8;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(70, 50, 120, .1);
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+
+    .ph-knowledge-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(120deg, #ede2ff, #e6eeff);
+      box-shadow: 0 8px 20px rgba(70, 50, 120, .18);
+    }
+
+    .ph-knowledge-btn::before { content: "▦"; font-size: 15px; }
+
+    /* 浮动卡片：拼读知识体系完整表格 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(36, 25, 66, .48);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-mask.open { display: flex; }
+
+    .modal-card {
+      position: relative;
+      width: min(1100px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      background: #fff;
+      border: 1px solid #ebe4f7;
+      border-top: 4px solid #eadcff;
+      border-radius: 22px;
+      box-shadow: 0 24px 70px rgba(36, 25, 66, .34);
+      padding: 24px 26px 26px;
+    }
+
+    .modal-close {
+      position: sticky;
+      float: right;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #e6ddf6;
+      background: #f6f1ff;
+      color: #7b61d6;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+
+    .modal-close:hover { background: #ede2ff; border-color: #c9b3f5; }
+    .modal-card h2 { padding-right: 44px; }
+    body.modal-open { overflow: hidden; }
+
     @media (max-width: 640px) {
       .book-grid { --gap: 10px; }
       .book-grid .book-card { flex: 0 0 100%; }
@@ -319,10 +395,13 @@
           <button type="button" class="slider-arrow" id="phNext" aria-label="向右滑动">›</button>
         </div>
         <div class="hint">级别按拼读知识体系生成；绘本互动页生成后，点封面即可打开。</div>
+        <div class="ph-actions">
+          <button type="button" class="ph-knowledge-btn" id="phKnowledgeBtn">查看拼读知识体系</button>
+        </div>
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="phonicsKnowledge">
       <h2>“丽声北极星自然拼读绘本”拼读知识体系</h2>
       <p>根据 <code>Adam and the Bear_页面_02.jpg</code> 识别整理，按级别、主要内容、拼读知识、英文书名和中文书名呈现；中文书名由英文书名翻译而来。</p>
 
@@ -502,6 +581,13 @@
     </section>
   </main>
 
+  <div class="modal-mask" id="phKnowledgeModal" role="dialog" aria-modal="true" aria-label="丽声北极星自然拼读绘本拼读知识体系">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="phKnowledgeClose" aria-label="关闭">×</button>
+      <div id="phKnowledgeContent"></div>
+    </div>
+  </div>
+
   <script>
   (function(){
     /* 级别目录按“丽声北极星自然拼读绘本”拼读知识体系的 6 个级别生成；
@@ -573,6 +659,28 @@
     window.addEventListener('resize', updateArrows);
     sel.addEventListener('change', renderBooks);
     renderBooks();
+
+    /* 查看拼读知识体系：把页面上的完整表格克隆进浮动卡片展示 */
+    var kBtn = document.getElementById('phKnowledgeBtn');
+    var kModal = document.getElementById('phKnowledgeModal');
+    var kContent = document.getElementById('phKnowledgeContent');
+    var kClose = document.getElementById('phKnowledgeClose');
+    var kSource = document.getElementById('phonicsKnowledge');
+    function openModal(){
+      if(kSource && kContent && !kContent.childNodes.length){
+        kContent.appendChild(kSource.cloneNode(true));
+      }
+      kModal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+    function closeModal(){
+      kModal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+    if(kBtn) kBtn.addEventListener('click', openModal);
+    if(kClose) kClose.addEventListener('click', closeModal);
+    if(kModal) kModal.addEventListener('click', function(ev){ if(ev.target === kModal) closeModal(); });
+    document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape') closeModal(); });
   })();
   </script>
 </body>
