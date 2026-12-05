@@ -76,7 +76,7 @@ header{text-align:center;padding:12px 8px 14px}
 <div class="step-head"><span class="big">🗣️</span><h2>第二步 · 连贯跟读</h2></div>
 <div class="step-meta"><span class="chip-t">16 页</span><span class="chip-t g">流利度</span></div>
 <div class="step-desc">一页一段，看图听音，跟着读出声音。先听范读，再自己读一遍，注意模仿语音语调，不要一页一停。</div>
-<div class="voicebar"><button type="button" class="play-all" id="playAll">🔊 播放整本范读</button><span>整本原声音频</span></div>
+<div class="voicebar"><button type="button" class="play-all" id="playAll">🔊 播放整本范读</button><span>在线语音朗读</span></div>
 <div class="slider-wrap">
 <button type="button" class="slider-arrow" id="segPrev" aria-label="上一页">←</button>
 <div class="seg-view" id="segView"><div class="seg-track" id="segTrack"></div></div>
@@ -90,8 +90,8 @@ header{text-align:center;padding:12px 8px 14px}
 <script>
 
 const PAGES=["pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg", "pages/p13.jpg", "pages/p14.jpg", "pages/p15.jpg", "pages/p16.jpg"];
-const SEG_TEXTS=[];
-const AUDIO_SRC="audio/audio.mp3";
+const SEG_TEXTS=["Clare Comes to Play", "Key words: Clare, hare, bear, scared, pear, share. Sight words: pick, why.", "\"I'm bored. All my friends are away.\" \"I've asked Clare to play with you,\" says Mum.", "\"Oh! But we don't like the same things,\" says Anna.", "Clare comes. They start by doing some drawings. \"I hate pink!\" \"I like pink!\"", "I like big animals. I like small animals. Anna draws a hare. Clare draws a bear.", "Look! The hare is dancing with the bear!", "I love being a princess. I hate being a princess. They play dressing-up.", "Anna, the princess, is captured by a dragon. She is scared.", "Clare, the knight, attacks the dragon and saves the princess.", "I love climbing trees. Clare climbs up a pear tree for snacks. I hate climbing trees.", "She picks three pears. One for herself, one for Anna, and the third one to share. \"Pears are my favourite too!\"", "\"I had so much fun,\" says Anna. \"But you said you don't like to do the same things,\" says Mum.", "\"Maybe that's why I like to play with her!\"", "Retell the story. I'm bored.", "The end."];
+const AUDIO_SRC="";
 const TITLE="Clare Comes to Play";
 const track=document.getElementById('segTrack');
 track.innerHTML=PAGES.map((src,i)=>`<div class="seg-card"><div class="seg-t">第 ${i+1} 页 · 连贯跟读</div>
