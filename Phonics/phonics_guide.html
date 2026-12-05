@@ -36,6 +36,13 @@
   }
   .chip:hover{border-color:#d99a90;color:var(--accent2)}
   .chip.done{background:#eaf7f0;border-color:#a9d8bf;color:var(--ok)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(168,58,53,.22)}
+  .chip.active.done{background:var(--ok);border-color:var(--ok)}
+  /* 知识点切换：一次只显示一个单元（仿互动复习页步骤切换） */
+  main{scroll-margin-top:130px}
+  .unit{display:none}
+  .unit.active{display:block;animation:phUnitIn .28s ease}
+  @keyframes phUnitIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .toolrow{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:9px;flex-wrap:wrap}
   .tool{
     border:1px solid #edd5d0;background:#fff;border-radius:18px;padding:5px 13px;
@@ -102,6 +109,23 @@
   .opt.wrong{background:#f3b7b3;border-color:#e58b85;color:#fff}
   .why{font-size:12.5px;color:#6f8c78;margin-top:6px;min-height:18px}
 
+  /* 与《国际音标手册》对照（蓝色系，呼应 IPA 手册） */
+  .xref{margin-top:22px;border:1px solid #d9e5f5;background:#f7faff;border-radius:14px;padding:14px 16px}
+  .xref h3{font-size:16px;color:#2b4d8a;margin-bottom:2px}
+  .xref .xref-note{font-size:12px;color:#8d9bb2;margin-bottom:10px}
+  .xref-tab{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+  .xref-tab th{background:#eaf2ff;color:#3f6fbf;text-align:left;padding:6px 10px;border-bottom:1px solid #d9e5f5;font-size:12px}
+  .xref-tab th:nth-child(1){width:29%}
+  .xref-tab th:nth-child(2){width:29%}
+  .xref-tab td{padding:7px 10px;border-bottom:1px solid #e8eef8;vertical-align:top;color:#4a5568;line-height:1.55;word-break:break-word}
+  .xref-tab tr:last-child td{border-bottom:none}
+  .xref-tab td:first-child{font-weight:600;color:#2b4d8a}
+  .xref-tab tr:hover td{background:#f0f6ff}
+  .xref-jump{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;padding-top:11px;border-top:1px dashed #d9e5f5;font-size:12.5px;color:#6b7f9e}
+  .ipajump{border:1px solid #c5d9f2;background:#fff;color:#2b4d8a;border-radius:14px;padding:5px 11px;font-size:12.5px;cursor:pointer;font-weight:600}
+  .ipajump:hover{background:#eaf2ff;border-color:#7fa8dd}
+  .xref-none{color:#9aa8bd}
+
   footer{text-align:center;color:#ac9a94;font-size:12px;margin-top:30px;line-height:1.9}
   @media(max-width:760px){
     body{padding:16px 10px 50px}
@@ -141,6 +165,13 @@
   .qq{font-size:17px}
   .opt{font-size:16px;padding:8px 18px}
   .why{font-size:16px;min-height:22px}
+  .xref h3{font-size:19px}
+  .xref .xref-note{font-size:14px}
+  .xref-tab{font-size:16px}
+  .xref-tab th{font-size:15px;padding:9px 12px}
+  .xref-tab td{padding:10px 12px}
+  .xref-jump{font-size:15px}
+  .ipajump{font-size:15px;padding:8px 14px}
   footer{font-size:14px}
   @media(max-width:760px){
     body{padding:16px 12px 50px;font-size:17px}
@@ -163,7 +194,7 @@
   @media print{
     body{background:#fff;padding:0}
     .topbar,.udone,.say,.quiz .opts{display:none}
-    .unit{box-shadow:none;break-inside:avoid;margin-bottom:14px}
+    .unit{display:block!important;box-shadow:none;break-inside:avoid;margin-bottom:14px}
     body.hide-cn .wec{filter:none}
   }
 </style>
@@ -185,11 +216,13 @@
   <header>
     <h1>自然拼读完整学习手册</h1>
     <div class="subtitle">PHONICS GUIDE · 从音素意识到自主阅读</div>
-    <div class="lead"><b>怎么用：</b>建议按单元顺序学，每天 1 个规则组即可。点击单词或例句旁的 🔊 听发音；先不看中文，试着自己读出单词，再点开中文核对。每单元末尾有 3 道趣味小测，做完勾选「已学会」。配套的红火箭拼读卡片在 <b>phonics.html</b>，可以学完后来翻卡复习。</div>
+    <div class="lead"><b>怎么用：</b>点上方知识点按钮，下方只显示该知识点的内容（也可用「← 上一单元 / 下一单元 →」切换）。建议按单元顺序学，每天 1 个规则组即可。点击单词或例句旁的 🔊 听发音；先不看中文，试着自己读出单词，再点开中文核对。每单元末尾有 3 道趣味小测，做完勾选「已学会」。配套的红火箭拼读卡片在 <b>phonics.html</b>，可以学完后来翻卡复习。</div>
   </header>
   <div class="topbar">
     <div class="navrow" id="navrow"></div>
     <div class="toolrow">
+      <button class="tool" id="prevUnit" title="上一个知识点">← 上一单元</button>
+      <button class="tool" id="nextUnit" title="下一个知识点">下一单元 →</button>
       <button class="tool" id="toggleCn">隐藏例句中文</button>
       <button class="tool" id="readAll">朗读本组单词</button>
       <span class="progress" id="progress"></span>
@@ -1068,12 +1101,94 @@ function renderProgress(){
     const d=!!done[b.dataset.id];b.classList.toggle("done",d);b.textContent=d?"✓ 已学会":"标记已学会";
   });
 }
+/* 与《国际音标手册》知识点对照（切自分册对照表，按单元归位） */
+const XREF={
+u1:{rows:[
+ ["单元","音素意识（听音、辨音、押韵）","u1 音标基础：认识 48 个音","概念互补：本手册讲“音素是声音最小单位”、听音辨音；音标手册讲“音标是声音的符号”、音标分类"],
+ ["差异","大约 44 个音素 [P L209]","48 个音标（20 元音 + 28 辅音）[I L205,237]","数字口径不同，两文档均未解释差异，不自行调和"]
+]},
+u2:{rows:[
+ ["单元","26 字母常见音 [P L252]","u2~u4 元音 + u7~u11 辅音","一一对应：本手册按字母排，音标手册按发音方式排"],
+ ["规则","Aa /æ/、Ee /e/、Ii /ɪ/、Oo /ɒ/、Uu /ʌ/ [P L255,275,295,325,355]","/æ/ [I L271]、/e/ [I L262]、/ɪ/ [I L253]、/ɒ/ [I L305]、/ʌ/ [I L357]","字母音即音标，逐项对应"],
+ ["规则","清浊 /p-b/ /t-d/ /k-ɡ/、f/v、s/z [P L260-380]","三对清浊爆破音 [I L500-501,557-563]、清浊摩擦音 [I L570-571]","共识：口型相同、只差声带振动"],
+ ["差异","x 词首读 /z/（x-ray）[P L253,370,388]","/z/ 组未收 x [I L618]","本手册内部不一致：tip 说 /z/，例词音标写作 /ˈeks reɪ/ [P L374]"]
+]},
+u3:{rows:[
+ ["单元","短元音 CVC 词族 [P L392]","u2/u3/u4 单元音 [I L241-396]","镜像：词族拼写 ↔ 短元音音标"],
+ ["规则","-at/-an/-ag、-en/-et/-ed、-ig/-in/-it、-og/-ot/-op、-un/-ut/-ug [P L395-496]","上述五个短元音音标","词族是音标的拼读化练习"]
+]},
+u4:{rows:[
+ ["单元","辅音组合：二合字母与连缀 [P L503]","u7~u10 辅音音标 [I L500-780]","镜像：二合字母 / 连缀 ↔ 音标"],
+ ["规则","sh /ʃ/、ch /tʃ/、th 清浊、ph /f/、ng /ŋ/ [P L506-560]","/ʃ/ [I L644]、/tʃ/ [I L671]、/θ//ð/ [I L591,600]、/f/ 含 ph [I L573]、/ŋ/ 含 ng [I L759]","音标手册的“常见拼写”字段直接印证"],
+ ["差异","wh 通常 /w/；who / whose 读 /h/ [P L540]","/w/ 组只列 what/when/why/white [I L802-808]","信息差，非冲突"]
+]},
+u5:{rows:[
+ ["单元","神奇 e：长元音与对比 [P L610]","u2/u3/u5/u6 长元音与双元音","镜像：a_e↔/eɪ/、i_e↔/aɪ/、o_e↔/əʊ/"],
+ ["规则","a_e /eɪ/ [P L613]、i_e /aɪ/ [P L625]、o_e /əʊ/ [P L632]","/eɪ/ 含 a_e [I L401]、/aɪ/ 含 i_e [I L410]、/əʊ/ 含 o_e [I L444]","同一规则的两种表述"],
+ ["规则","短音 vs 长音 cap→cape [P L646-652]","/iː/↔/ɪ/ [I L280]、/uː/↔/ʊ/ [I L341]、/eɪ/↔/aɪ/ [I L428]、/əʊ/↔/aʊ/ [I L487]","两手册都设“对比组”，方法一致"],
+ ["差异","e_e /iː/ 单列一组 [P L620-624]","/iː/ 入口列 ee/ea/e/ie，未列 e_e [I L244]","信息差，非冲突"]
+]},
+u6:{rows:[
+ ["单元","元音组合：两个元音一起走 [P L659]","u2/u3/u5/u6","镜像：ai/ay↔/eɪ/、ee/ea↔/iː/、oo↔/ʊ/ 或 /uː/ 等"]
+]},
+u7:{rows:[
+ ["单元","R 控制元音 [P L756]","u3/u4/u6","镜像：ar↔/ɑː/、er/ir/ur↔/ɜː/、air/ear↔/eə/ 或 /ɪə/"],
+ ["规则","ar /ɑː/ [P L759]、er/ir/ur /ɜː/ [P L773-793]、air/are /eə/ [P L794]","/ɑː/ [I L296]、/ɜː/ 含 ir/er/ur [I L366]、/eə/ 含 air/are [I L471]","完全一致，音标手册额外把 or 也列入 /ɜː/"]
+]},
+u8:{rows:[
+ ["单元","音节与多音节词 [P L821]","无对应单元","本手册独有（仅 /ə/ 弱读概念间接呼应 [I L355]）"]
+]},
+u9:{rows:[
+ ["单元","词缀：前缀和后缀 [P L853]","u10 /ts/ /dz/ 词尾部分呼应 [I L703,723,732]","主体本手册独有；-s/-es 拼写与音标词尾读音呼应"]
+]},
+u10:{rows:[
+ ["单元","高频视觉词：整体认读 [P L918]","无对应","本手册独有"]
+]},
+u11:{rows:[
+ ["单元","易混辨析 + 学习路线 [P L981]","u11 总复习 [I L781]","结尾呼应：5 句复习句及音标完全相同 [P L1009-1014][I L827-832]"],
+ ["共用","The cat sat on the mat. 等 5 句 [P L1009-1014]","音标手册 u11 同 5 句，音标逐字相同 [I L827-832]","同源设计的直接证据"]
+]}
+};
+/* 各单元对应 IPA 手册的跳转目标（依对照表的单元级 / 规则级映射） */
+const IPA_TARGET={
+u1:[["u1","音标基础"]],
+u2:[["u2","前元音"],["u3","后元音"],["u4","中央元音"],["u7","爆破音"],["u8","摩擦音"],["u9","破擦音"],["u10","鼻音"],["u11","舌边音/半元音"]],
+u3:[["u2","前元音"],["u3","后元音"],["u4","中央元音"]],
+u4:[["u7","爆破音"],["u8","摩擦音"],["u9","破擦音"],["u10","鼻音"]],
+u5:[["u2","前元音"],["u3","后元音"],["u5","双元音（一）"],["u6","双元音（二）"]],
+u6:[["u2","前元音"],["u3","后元音"],["u5","双元音（一）"],["u6","双元音（二）"]],
+u7:[["u3","后元音"],["u4","中央元音"],["u6","双元音（二）"]],
+u8:[],u9:[["u10","鼻音"]],u10:[],
+u11:[["u11","舌边音/半元音 · 总复习"]]
+};
+function openIpa(id){
+  /* 双通道传目标：查询参数 + hash。预览沙箱里 hash 可能被吞，参数作为兜底 */
+  window.open("ipa_guide.html?jump="+encodeURIComponent(id)+"#"+id,"_blank");
+}
+function renderXref(id){
+  const x=XREF[id];if(!x)return "";
+  let h='<div class="xref"><h3>与《国际音标手册》知识点对照</h3>'+
+         '<div class="xref-note">对照依据：phonics_vs_ipa_对照.md · 严格文档内映射，[P L…]/[I L…] 为源码行号</div>'+
+         '<table class="xref-tab"><thead><tr><th>类别</th><th>本手册（拼读）</th><th>音标手册（IPA）</th><th>关系判定</th></tr></thead><tbody>';
+  x.rows.forEach(r=>{
+    h+='<tr>'+r.map((c,i)=>'<td>'+esc(c)+'</td>').join("")+'</tr>';
+  });
+  h+='</tbody></table>';
+  const ts=IPA_TARGET[id]||[];
+  h+='<div class="xref-jump"><span>跳转到 IPA 手册对应知识点：</span>';
+  if(ts.length){
+    ts.forEach(t=>{h+='<button class="ipajump" onclick="openIpa(\''+t[0]+'\')">'+t[1]+' ↗</button>';});
+  }else{
+    h+='<span class="xref-none">IPA 手册无对应知识点</span>';
+  }
+  return h+'</div></div>';
+}
 /* 渲染 */
 const main=document.getElementById("main"),nav=document.getElementById("navrow");
 UNITS.forEach((u,ui)=>{
   const chip=document.createElement("button");chip.className="chip";chip.dataset.id=u.id;
   chip.textContent=(ui+1)+" · "+u.title.split("：")[0];
-  chip.onclick=()=>document.getElementById(u.id).scrollIntoView({behavior:"smooth",block:"start"});
+  chip.onclick=()=>showUnit(u.id);
   nav.appendChild(chip);
   const sec=document.createElement("section");sec.className="unit";sec.id=u.id;
   let h='<div class="uhead"><div class="unum">'+(ui+1)+'</div><div class="utitle"><h2>'+esc(u.title)+'</h2><p>'+esc(u.intro)+'</p></div>'+
@@ -1097,8 +1212,27 @@ UNITS.forEach((u,ui)=>{
        '</div><div class="why"></div></div>';
   });
   h+='</div>';
+  h+=renderXref(u.id);
   sec.innerHTML=h;main.appendChild(sec);
 });
+/* 单元切换：一次只显示一个知识点（仿互动复习页「第几步」切换） */
+let curUnit=UNITS[0].id;
+function showUnit(id){
+  if(!UNITS.some(u=>u.id===id))return;
+  curUnit=id;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.dataset.id===id));
+  document.querySelectorAll(".unit").forEach(s=>s.classList.toggle("active",s.id===id));
+  try{speechSynthesis.cancel();}catch(e){}
+  const main=document.getElementById("main");
+  if(main)main.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function stepUnit(d){
+  const i=UNITS.findIndex(u=>u.id===curUnit);
+  showUnit(UNITS[(i+d+UNITS.length)%UNITS.length].id);
+}
+document.getElementById("prevUnit").onclick=()=>stepUnit(-1);
+document.getElementById("nextUnit").onclick=()=>stepUnit(1);
+showUnit(UNITS[0].id);
 function toggleDone(id){done[id]=!done[id];saveDone();renderProgress();}
 document.addEventListener("click",e=>{
   const say=e.target.closest("[data-say]");
@@ -1122,7 +1256,7 @@ tc.onclick=()=>{
 };
 document.getElementById("readAll").onclick=()=>{
   let g=null,best=1e9;
-  document.querySelectorAll(".group").forEach(el=>{
+  document.querySelectorAll(".unit.active .group").forEach(el=>{
     const r=el.getBoundingClientRect(),d=Math.abs(r.top-120);
     if(r.bottom>100&&d<best){best=d;g=el;}
   });

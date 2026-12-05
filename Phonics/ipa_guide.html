@@ -43,7 +43,7 @@
   .tool.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .progress{font-size:12.5px;color:var(--sub);min-width:96px;text-align:center}
 
-  .unit{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px 26px 28px;margin-bottom:24px}
+  .unit{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px 26px 28px;margin-bottom:24px;scroll-margin-top:130px}
   .uhead{display:flex;align-items:flex-start;gap:14px;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:16px}
   .unum{
     flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;
@@ -949,6 +949,32 @@ document.getElementById("readAll").onclick=()=>{
     next();}
 };
 renderProgress();
+/* 支持从 phonics_guide.html 的对照表按钮跳转过来（查询参数 jump 或 #uX，双通道兜底） */
+(function(){
+  function getTarget(){
+    var id="";
+    try{var q=new URLSearchParams(location.search).get("jump");if(q)id=q;}catch(e){}
+    if(!id && location.hash)id=decodeURIComponent(location.hash.replace(/^#/,""));
+    return /^u\d+$/.test(id)?id:"";
+  }
+  var done=false;
+  function focusUnit(){
+    var id=getTarget();if(!id||done)return;
+    var el=document.getElementById(id);if(!el)return;  /* 动态渲染未完成，下次重试 */
+    done=true;
+    try{el.scrollIntoView({behavior:"auto",block:"start"});}catch(e){}
+    /* 兜底：直接算绝对位置滚动，兼容预览沙箱里 scrollIntoView 失效的情况 */
+    try{window.scrollTo(0,el.getBoundingClientRect().top+window.pageYOffset-120);}catch(e){}
+    el.style.transition="background .5s";el.style.background="#eaf2ff";
+    setTimeout(function(){el.style.background="";},1400);
+  }
+  /* 多时机重试：脚本执行后、DOM 加载后、窗口加载后，覆盖各种渲染/沙箱时序 */
+  focusUnit();
+  document.addEventListener("DOMContentLoaded",focusUnit);
+  window.addEventListener("load",focusUnit);
+  [50,200,500,1000].forEach(function(t){setTimeout(focusUnit,t);});
+  window.addEventListener("hashchange",focusUnit);
+})();
 </script>
 </body>
 </html>
