@@ -762,7 +762,7 @@
       var c = grid.querySelector('.book-card');
       var w = c ? c.getBoundingClientRect().width : grid.clientWidth;
       var gap = parseFloat(getComputedStyle(grid).columnGap) || 14;
-      return w + gap;
+      return (w + gap) * 3; /* 一次滑动三本 */
     }
     function updateArrows(){
       var maxScroll = grid.scrollWidth - grid.clientWidth;
@@ -865,7 +865,7 @@
       var c = grid.querySelector('.book-card');
       var w = c ? c.getBoundingClientRect().width : grid.clientWidth;
       var gap = parseFloat(getComputedStyle(grid).columnGap) || 14;
-      return w + gap;
+      return (w + gap) * 3; /* 一次滑动三本 */
     }
     function updateArrows(){
       var maxScroll = grid.scrollWidth - grid.clientWidth;
