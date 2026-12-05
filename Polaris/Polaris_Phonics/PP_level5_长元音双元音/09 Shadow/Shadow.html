@@ -76,7 +76,7 @@ header{text-align:center;padding:12px 8px 14px}
 <div class="step-head"><span class="big">🗣️</span><h2>第二步 · 连贯跟读</h2></div>
 <div class="step-meta"><span class="chip-t">16 页</span><span class="chip-t g">流利度</span></div>
 <div class="step-desc">一页一段，看图听音，跟着读出声音。先听范读，再自己读一遍，注意模仿语音语调，不要一页一停。</div>
-<div class="voicebar"><button type="button" class="play-all" id="playAll">🔊 播放整本范读</button><span>整本原声音频</span></div>
+<div class="voicebar"><button type="button" class="play-all" id="playAll">🔊 播放整本范读</button><span>在线语音朗读</span></div>
 <div class="slider-wrap">
 <button type="button" class="slider-arrow" id="segPrev" aria-label="上一页">←</button>
 <div class="seg-view" id="segView"><div class="seg-track" id="segTrack"></div></div>
@@ -90,8 +90,8 @@ header{text-align:center;padding:12px 8px 14px}
 <script>
 
 const PAGES=["pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg", "pages/p13.jpg", "pages/p14.jpg", "pages/p15.jpg", "pages/p16.jpg"];
-const SEG_TEXTS=[];
-const AUDIO_SRC="audio/audio.mp3";
+const SEG_TEXTS=["Shadow", "Key words: shadow, follow, old, slow, cold, snow, window. Sight words: him, warm, work.", "This dog is my shadow. He follows me all day.", "He's always at the school gate. He's beside me when I play.", "But he is getting old now. He is stiff and he is slow.", "He shivers when it's cold outside. He hides when there is snow.", "I take him back inside the house.", "But he puts his nose against the window. Then he comes out in the storm.", "I know I have to keep him safe. I have to shut him in.", "Because his hair is getting grey now and his coat is getting thin.", "But I can help my little shadow. I know that I can.", "There is a job I have to do. I've got a clever plan.", "I work and work for many days, inside the garden shed.", "I make my dog a kennel, with a soft and cosy bed!", "Retell the story. This dog is my shadow.", "The end."];
+const AUDIO_SRC="";
 const TITLE="Shadow";
 const track=document.getElementById('segTrack');
 track.innerHTML=PAGES.map((src,i)=>`<div class="seg-card"><div class="seg-t">第 ${i+1} 页 · 连贯跟读</div>

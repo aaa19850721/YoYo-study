@@ -59,6 +59,7 @@ header{text-align:center;padding:12px 8px 14px}
 .icon-btn{width:40px;height:40px;flex:none;border:none;border-radius:50%;background:var(--blue);color:#fff;font-size:12pt;cursor:pointer;box-shadow:var(--shadow)}
 .icon-btn.bookaudio{background:#0ea5e9}
 .icon-btn.bookaudio.playing{animation:pulse .8s infinite;background:#0284c7}
+.noaudio{display:inline-block;font-size:11pt;color:var(--muted);background:#f3f0f8;border-radius:999px;padding:9px 15px}
 .tip{font-size:12pt;color:var(--muted);text-align:center;margin-top:8px}
 @keyframes pulse{50%{transform:scale(1.12)}}
 @media(max-width:640px){.slider-arrow{width:40px;height:40px;font-size:20px}.title{font-size:24px}}
@@ -92,12 +93,15 @@ header{text-align:center;padding:12px 8px 14px}
 const PAGES=["pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg", "pages/p13.jpg", "pages/p14.jpg", "pages/p15.jpg", "pages/p16.jpg"];
 const SEG_TEXTS=[];
 const AUDIO_SRC="audio/audio.mp3";
+// 每页独立音频：无朗读原声的页用短静音占位
+const PAGE_AUDIO=PAGES.map((_,i)=>"audio/p"+String(i+1).padStart(2,"0")+".mp3");
+const SILENT_PAGES=new Set([0, 14, 15]);
 const TITLE="Sports Day";
 const track=document.getElementById('segTrack');
 track.innerHTML=PAGES.map((src,i)=>`<div class="seg-card"><div class="seg-t">第 ${i+1} 页 · 连贯跟读</div>
   <div class="seg-pics"><img src="${src}" alt="第 ${i+1} 页配图" loading="lazy"></div>
   ${SEG_TEXTS[i]?`<div class="seg-en">${SEG_TEXTS[i]}</div>`:''}
-  <div class="seg-ctrl"><button type="button" class="icon-btn bookaudio" data-fan="${i}" title="听范读">🔊</button></div>
+  <div class="seg-ctrl">${SILENT_PAGES.has(i)?'<span class="noaudio">此页无朗读原声</span>':`<button type="button" class="icon-btn bookaudio" data-fan="${i}" title="听本页范读">🔊</button>`}</div>
 </div>`).join('');
 
 const view=document.getElementById('segView'),pos=document.getElementById('segPos'),
@@ -113,8 +117,11 @@ upd();
 
 let audio=null;
 if(AUDIO_SRC){audio=new Audio(AUDIO_SRC);audio.preload='none';}
+let pageAudio=null;
+function stopPageAudio(){if(pageAudio){try{pageAudio.pause();pageAudio.currentTime=0;}catch(e){}pageAudio=null;}}
 function stopAll(){
   if(audio){try{audio.pause();audio.currentTime=0;}catch(e){}}
+  stopPageAudio();
   try{speechSynthesis.cancel();}catch(e){}
   if(onlineAudio){try{onlineAudio.pause();}catch(e){}onlineAudio=null;}
   document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));
@@ -145,11 +152,16 @@ function onlineFallback(text,btn){
 }
 function playFan(i,btn){
   stopAll();
-  if(audio){
-    audio.currentTime=0;
+  if(SILENT_PAGES.has(i))return;
+  const src=PAGE_AUDIO[i];
+  if(src){
+    pageAudio=new Audio(src);pageAudio.preload='none';
     if(btn)btn.classList.add('playing');
-    audio.onended=()=>{if(btn)btn.classList.remove('playing');};
-    audio.play().catch(()=>{if(btn)btn.classList.remove('playing');});
+    pageAudio.onended=()=>{if(btn)btn.classList.remove('playing');};
+    pageAudio.play().catch(()=>{
+      if(btn)btn.classList.remove('playing');
+      if(SEG_TEXTS[i])ttsSpeak(SEG_TEXTS[i],btn);
+    });
   }else if(SEG_TEXTS[i]){
     ttsSpeak(SEG_TEXTS[i],btn);
   }
