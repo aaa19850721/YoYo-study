@@ -386,6 +386,8 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   function pad3(n){ return String(n).padStart(3,'0'); }
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  /* 路径编码：逐段编码，保留目录分隔符 /，否则 %2F 会让相对资源路径解析到错误目录 */
+  function encPath(s){ return String(s).split('/').map(function(part){ return encodeURIComponent(part); }).join('/'); }
   function iso(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
   function fmtDate(d){ return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' 周'+'日一二三四五六'[d.getDay()]; }
 
@@ -447,7 +449,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     var smile = bookDone(n, round) ? ' 😊' : '';
     var left = '<span class="pbook-id">#'+pad3(n)+smile+'</span>';
     if(!pg) return left+'<span class="pbook-title">'+esc(name)+'</span>';
-    var href = 'RRR/'+encodeURIComponent(pg.dir)+'/'+encodeURIComponent(pg.file);
+    var href = 'RRR/'+encodeURIComponent(pg.dir)+'/'+encPath(pg.file);
     return '<a class="pbook-link" href="'+esc(href)+'" target="_blank" rel="noopener">#'+pad3(n)+' '+esc(name)+' ↗'+smile+'</a>';
   }
   function renderPlan(ds){
@@ -509,7 +511,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   function todayCardHtml(n, label, cls){
     var b = BOOKS[n], pg = NUM2PAGE[n], cover = NUM2COVER[n];
     var title = b ? b.t : ('第 '+n+' 本');
-    var href = pg ? 'RRR/'+encodeURIComponent(pg.dir)+'/'+encodeURIComponent(pg.file) : '';
+    var href = pg ? 'RRR/'+encodeURIComponent(pg.dir)+'/'+encPath(pg.file) : '';
     var inner = cover
       ? '<img src="covers/'+encodeURIComponent(cover)+'" alt="'+esc(title)+' 封面" loading="lazy">'
       : '<div class="nocover"><b>#'+pad3(n)+'</b><span>'+esc(title)+'</span></div>';
@@ -841,7 +843,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     if(dir === '00 Fundation 26字母'){
       var FB = RR.foundBooks || [];
       bookGrid.innerHTML = FB.map(function(fb){
-        var href = 'RRR/'+encodeURIComponent(dir)+'/'+encodeURIComponent(fb.file);
+        var href = 'RRR/'+encodeURIComponent(dir)+'/'+encPath(fb.file);
         return '<a class="card" href="'+esc(href)+'" aria-label="打开 '+esc(fb.title)+'">'+
           '<img src="covers/'+encodeURIComponent(fb.cover)+'" alt="'+esc(fb.title)+' 封面" loading="lazy">'+
           '<span class="card-tag">'+esc(fb.title)+' →</span></a>';
@@ -854,7 +856,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
       var m = f.match(/^(\d+)_/), n = m ? m[1] : '0';
       var cover = NUM2COVER[n], b = BOOKS[n];
       var title = b ? b.t : f.replace(/\.html$/i,'');
-      var href = 'RRR/'+encodeURIComponent(dir)+'/'+encodeURIComponent(f);
+      var href = 'RRR/'+encodeURIComponent(dir)+'/'+encPath(f);
       var on = ONLINE[f] || '';
       return '<a class="card" href="'+esc(href)+'"'+(on?' data-online="'+esc(on)+'"':'')+
         ' aria-label="打开 '+esc(title)+'">'+

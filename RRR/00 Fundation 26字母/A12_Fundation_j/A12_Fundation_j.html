@@ -2,6 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script>
+/* 兼容旧链接：目录分隔符被编码为 %2F 时自动纠正，保证相对图片/音频路径正确 */
+if(/%2F/i.test(location.pathname)){
+  location.replace(location.pathname.replace(/%2F/gi,'/')+location.search+location.hash);
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J · Letter J · 字母跟读</title>
 <style>
