@@ -126,6 +126,20 @@
   .ipajump:hover{background:#eaf2ff;border-color:#7fa8dd}
   .xref-none{color:#9aa8bd}
 
+  /* 配套绘本卡片（丽声北极星自然拼读绘本） */
+  .books{margin-top:22px;border:1px solid #f3d7c4;background:#fffaf5;border-radius:14px;padding:14px 16px}
+  .books h3{font-size:16px;color:#b5651d;margin-bottom:2px}
+  .books .books-note{font-size:12px;color:#b59b83;margin-bottom:11px}
+  .book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+  .book-card{display:block;text-decoration:none;border:1px solid #f0dcc9;background:#fff;border-radius:12px;overflow:hidden;transition:.15s;color:inherit}
+  .book-card:hover{border-color:#d99a52;box-shadow:0 4px 14px rgba(181,101,29,.16);transform:translateY(-2px)}
+  .book-cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:#f6ece2;display:block}
+  .book-meta{padding:7px 8px 9px}
+  .book-en{font-size:12.5px;font-weight:700;color:#8a4e12;line-height:1.35;min-height:34px}
+  .book-cn{font-size:12px;color:#967a63;margin-top:3px;line-height:1.35}
+  .book-pat{display:inline-block;margin-top:5px;font-size:11px;color:#b5651d;background:#fbead9;border-radius:8px;padding:2px 7px}
+  .book-none{font-size:12.5px;color:#b59b83}
+
   footer{text-align:center;color:#ac9a94;font-size:12px;margin-top:30px;line-height:1.9}
   @media(max-width:760px){
     body{padding:16px 10px 50px}
@@ -172,6 +186,12 @@
   .xref-tab td{padding:10px 12px}
   .xref-jump{font-size:15px}
   .ipajump{font-size:15px;padding:8px 14px}
+  .books h3{font-size:19px}
+  .books .books-note{font-size:14px}
+  .book-en{font-size:16px;min-height:42px}
+  .book-cn{font-size:15px}
+  .book-pat{font-size:14px;padding:3px 9px}
+  .book-none{font-size:15px}
   footer{font-size:14px}
   @media(max-width:760px){
     body{padding:16px 12px 50px;font-size:17px}
@@ -1149,6 +1169,117 @@ u11:{rows:[
  ["共用","The cat sat on the mat. 等 5 句 [P L1009-1014]","音标手册 u11 同 5 句，音标逐字相同 [I L827-832]","同源设计的直接证据"]
 ]}
 };
+/* ===== 配套绘本卡片（丽声北极星自然拼读绘本）=====
+   依 phonics_guide_vs_polaris_对照.md 的规则→绘本映射；数据取自 Polaris.html 的 BOOKS
+   href/cover 从仓库根算起，本站位于 Phonics/ 下，故统一加 "../" 前缀 */
+const BOOK_BASE="../Polaris/Polaris_Phonics/";
+const BOOKS={
+u2:[
+ {pat:"a, b", en:"Adam and the Bear", cn:"亚当和熊", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/1%20Adam%20and%20the%20Bear", file:"Adam%20and%20the%20Bear.html", cover:"pages/cover.jpg"},
+ {pat:"c, d", en:"Ted's Cat", cn:"泰德的猫", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/2%20Ted%27s%20Cat", file:"Ted%27s%20Cat.html", cover:"pages/p01.jpg"},
+ {pat:"e, f", en:"Elephant's Friends", cn:"大象的朋友", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/3%20Elephant%27s%20Friends", file:"Elephant%27s%20Friends.html", cover:"pages/cover.jpg"},
+ {pat:"g, h", en:"Grandpa and Holly", cn:"爷爷和霍莉", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/4%20Grandpa%20and%20Holly", file:"Grandpa%20and%20Holly.html", cover:"pages/p01.jpg"},
+ {pat:"i, j", en:"Spin, Jenny, Spin!", cn:"转吧，珍妮，转吧！", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/5%20Spin%2C%20Jenny%2C%20Spin%21", file:"Spin%2C%20Jenny%2C%20Spin%21.html", cover:"pages/p01.jpg"},
+ {pat:"k, l", en:"Lola and the King", cn:"洛拉和国王", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/6%20Lola%20and%20the%20King", file:"Lola%20and%20the%20King.html", cover:"pages/p01.jpg"},
+ {pat:"m, n", en:"Ned, Mum and Nan", cn:"内德、妈妈和南", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/7%20Ned%2C%20Mum%20and%20Nan", file:"Ned%2C%20Mum%20and%20Nan.html", cover:"pages/p01.jpg"},
+ {pat:"o, p", en:"Ollie and Puppy", cn:"奥利和小狗", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/8%20Ollie%20and%20Puppy", file:"Ollie%20and%20Puppy.html", cover:"pages/p01.jpg"},
+ {pat:"q, r", en:"Roses for the Queen", cn:"给女王的玫瑰", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/9%20Roses%20for%20the%20Queen", file:"Roses%20for%20the%20Queen.html", cover:"pages/p01.jpg"},
+ {pat:"s, t", en:"Tess and the Swans", cn:"泰丝和天鹅", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/10%20Tess%20and%20the%20Swans", file:"Tess%20and%20the%20Swans.html", cover:"pages/cover.jpg"},
+ {pat:"u, v, w", en:"Uncle Vic's Wagon", cn:"维克叔叔的马车", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/11%20Uncle%20Vic%E2%80%98s%20Wagon", file:"Uncle%20Vic%27s%20Wagon.html", cover:"pages/p01.jpg"},
+ {pat:"x, y, z", en:"Ox, Yak and Zebra", cn:"公牛、牦牛和斑马", dir:"PP_level1_%E5%AD%97%E6%AF%8D%E9%9F%B3/12%20Ox%2C%20Yak%20and%20Zebra", file:"Ox%2C%20Yak%20and%20Zebra.html", cover:"pages/p01.jpg"}
+],
+u3:[
+ {pat:"a", en:"Pad, Pad, Pad!", cn:"垫子，垫子，垫子！", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/01%20Pad%2C%20Pad%2C%20Pad%21", file:"Pad%2C%20Pad%2C%20Pad%21.html", cover:"pages/p01.jpg"},
+ {pat:"e", en:"Eggs for Ben", cn:"给本的鸡蛋", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/02%20Eggs%20for%20Ben", file:"Eggs%20for%20Ben.html", cover:"pages/p01.jpg"},
+ {pat:"i", en:"Tim Is Ill", cn:"蒂姆生病了", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/03%20Tim%20Is%20Ill", file:"Tim%20Is%20Ill.html", cover:"pages/p01.jpg"},
+ {pat:"o", en:"Fox Hops", cn:"狐狸跳", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/04%20Fox%20Hops", file:"Fox%20Hops.html", cover:"pages/p01.jpg"},
+ {pat:"u", en:"Cub in the Sun", cn:"太阳下的幼崽", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/05%20Cub%20in%20the%20Sun", file:"Cub%20in%20the%20Sun.html", cover:"pages/p01.jpg"},
+ {pat:"a/e/i/o/u", en:"My Mum, the Vet", cn:"我的妈妈，兽医", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/06%20My%20Mum%2C%20the%20Vet", file:"My%20Mum%2C%20the%20Vet.html", cover:"pages/p01.jpg"},
+ {pat:"a", en:"Fat Cat", cn:"胖猫", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/07%20Fat%20Cat", file:"Fat%20Cat.html", cover:"pages/cover.jpg"},
+ {pat:"e", en:"Zeb's Web", cn:"泽布的网", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/08%20Zeb%27s%20Web", file:"Zeb%27s%20Web.html", cover:"pages/p01.jpg"},
+ {pat:"i", en:"Pip and Kit", cn:"皮普和基特", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/09%20Pip%20and%20Kit", file:"Pip%20and%20Kit.html", cover:"pages/p01.jpg"},
+ {pat:"o", en:"Frog in the Fog", cn:"雾里的青蛙", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/10%20Frog%20in%20the%20Fog", file:"Frog%20in%20the%20Fog.html", cover:"pages/cover.jpg"},
+ {pat:"u", en:"Buddy and Pup", cn:"巴迪和小狗", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/11%20Buddy%20and%20Pup", file:"Buddy%20and%20Pup.html", cover:"pages/p01.jpg"},
+ {pat:"a/e/i/o/u", en:"Bugs! Bugs!", cn:"虫子！虫子！", dir:"PP_level2_%E7%9F%AD%E5%85%83%E9%9F%B3/12%20Bugs%21%20Bugs%21", file:"Bugs%21%20Bugs%21.html", cover:"pages/p01.jpg"}
+],
+u4:[
+ {pat:"bl/cl/fl", en:"Flora in the City", cn:"城市里的弗洛拉", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/01%20Flora%20in%20the%20City", file:"Flora%20in%20the%20City.html", cover:"pages/p01.jpg"},
+ {pat:"gl/pl/sl", en:"The Glass Globe", cn:"玻璃地球仪", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/02%20The%20Glass%20Globe", file:"The%20Glass%20Globe.html", cover:"pages/p01.jpg"},
+ {pat:"br/cr/fr", en:"King Crocodile", cn:"鳄鱼国王", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/03%20King%20Crocodile", file:"King%20Crocodile.html", cover:"pages/cover.jpg"},
+ {pat:"gr/pr", en:"Grumpy Grandpa", cn:"脾气坏的爷爷", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/04%20Grumpy%20Grandpa", file:"Grumpy%20Grandpa.html", cover:"pages/p01.jpg"},
+ {pat:"dr/tr", en:"Little Dragon's Dream", cn:"小龙的梦", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/05%20Little%20Dragon%27s%20Dream", file:"Little%20Dragon%27s%20Dream.html", cover:"pages/cover.jpg"},
+ {pat:"sm/sn/sp/st", en:"Stacey's Bike Test", cn:"斯泰西的自行车测试", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/06%20Stacey%27s%20Bike%20Test", file:"Stacey%27s%20Bike%20Test.html", cover:"pages/p01.jpg"},
+ {pat:"ct/ft/pt", en:"The Lion Who Wept", cn:"哭泣的狮子", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/07%20The%20Lion%20Who%20Wept", file:"The%20Lion%20Who%20Wept.html", cover:"pages/p01.jpg"},
+ {pat:"ld/lp/lt", en:"The Clever Child", cn:"聪明的孩子", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/08%20The%20Clever%20Child", file:"The%20Clever%20Child.html", cover:"pages/p01.jpg"},
+ {pat:"nd/nk/nt", en:"Six Blind Men and an Elephant", cn:"六个盲人和一头大象", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/09%20Six%20Blind%20Men%20and%20an%20Elephant", file:"Six%20Blind%20Men%20and%20an%20Elephant.html", cover:"pages/p01.jpg"},
+ {pat:"th/ch/sh", en:"Charlie's Paintbrush", cn:"查理的画笔", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/10%20Charlie%27s%20Paintbrush", file:"Charlie%27s%20Paintbrush.html", cover:"pages/cover.jpg"},
+ {pat:"th/ph/wh", en:"Who Is Stronger?", cn:"谁更强壮？", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/11%20Who%20Is%20Stronger%EF%BC%9F", file:"Who%20Is%20Stronger.html", cover:"pages/p01.jpg"},
+ {pat:"ck/ng/gh", en:"Nick's Concert", cn:"尼克的音乐会", dir:"PP_level4_%E8%BE%85%E9%9F%B3%E4%B8%9B%E4%BA%8C%E5%90%88%E8%BE%85%E9%9F%B3/12%20%20Nick%27s%20Concert", file:"Nick%27s%20Concert.html", cover:"pages/p01.jpg"}
+],
+u5:[
+ {pat:"a_e", en:"A Brave Dog", cn:"勇敢的狗", dir:"PP_level3_magic%20e/01%20A%20Brave%20Dog", file:"A%20Brave%20Dog.html", cover:"pages/p01.jpg"},
+ {pat:"e_e", en:"A Box for Me", cn:"给我的盒子", dir:"PP_level3_magic%20e/02%20A%20Box%20for%20Me", file:"A%20Box%20for%20Me.html", cover:"pages/p01.jpg"},
+ {pat:"i_e", en:"I Like the Pipe", cn:"我喜欢管子", dir:"PP_level3_magic%20e/03%20%20I%20Like%20the%20Pipe", file:"I%20Like%20the%20Pipe.html", cover:"pages/cover.jpg"},
+ {pat:"o_e", en:"The Closed Door", cn:"关着的门", dir:"PP_level3_magic%20e/04%20%20The%20Closed%20Door", file:"The%20Closed%20Door.html", cover:"pages/cover.jpg"},
+ {pat:"u_e", en:"Dune on the Moon", cn:"月亮上的沙丘", dir:"PP_level3_magic%20e/05%20%20Dune%20on%20the%20Moon", file:"Dune%20on%20the%20Moon.html", cover:"pages/p01.jpg"},
+ {pat:"magic e", en:"Gabe and Pete", cn:"盖比和皮特", dir:"PP_level3_magic%20e/06%20%20Gabe%20and%20Pete", file:"Gabe%20and%20Pete.html", cover:"pages/p01.jpg"},
+ {pat:"a_e", en:"Jake Can Bake", cn:"杰克会烘焙", dir:"PP_level3_magic%20e/07%20Jake%20Can%20Bake", file:"Jake%20Can%20Bake.html", cover:"pages/p01.jpg"},
+ {pat:"e_e", en:"Be Quiet", cn:"安静", dir:"PP_level3_magic%20e/08%20Be%20Quiet", file:"Be%20Quiet.html", cover:"pages/p01.jpg"},
+ {pat:"i_e", en:"Planet Five", cn:"第五颗行星", dir:"PP_level3_magic%20e/09%20%20Planet%20Five", file:"Planet%20Five.html", cover:"pages/p01.jpg"},
+ {pat:"o_e", en:"The Joke", cn:"笑话", dir:"PP_level3_magic%20e/10%20%20The%20Joke", file:"The%20Joke.html", cover:"pages/cover.jpg"},
+ {pat:"u_e", en:"June Sings", cn:"琼在唱歌", dir:"PP_level3_magic%20e/11%20June%20Sings", file:"June%20Sings.html", cover:"pages/p01.jpg"},
+ {pat:"magic e", en:"The Tiger by the Lake", cn:"湖边的老虎", dir:"PP_level3_magic%20e/12%20The%20Tiger%20by%20the%20Lake", file:"The%20Tiger%20by%20the%20Lake.html", cover:"pages/p01.jpg"}
+],
+u6:[
+ {pat:"ai", en:"Snail Trail", cn:"蜗牛的踪迹", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/01%20Snail%20Trail", file:"Snail%20Trail.html", cover:"pages/p01.jpg"},
+ {pat:"ay", en:"The Holiday", cn:"假日", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/02%20The%20Holiday", file:"The%20Holiday.html", cover:"pages/p01.jpg"},
+ {pat:"ea", en:"Team Work", cn:"团队合作", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/03%20Teamwork", file:"Team%20Work.html", cover:"pages/p01.jpg"},
+ {pat:"ee", en:"Meena and the Box", cn:"米娜和盒子", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/04%20Meena%20and%20the%20Box", file:"Meena%20and%20the%20Box.html", cover:"pages/p01.jpg"},
+ {pat:"y", en:"A New Hobby", cn:"新爱好", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/05%20A%20New%20Hobby", file:"A%20New%20Hobby.html", cover:"pages/p01.jpg"},
+ {pat:"ie/i", en:"Simon and the Otter", cn:"西蒙和水獭", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/06%20Simon%20and%20the%20Otter", file:"Simon%20and%20the%20Otter.html", cover:"pages/p01.jpg"},
+ {pat:"y/igh", en:"Ready to Fly", cn:"准备飞翔", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/07%20Fly%2C%20Crane%2C%20Fly%21", file:"Ready%20to%20Fly.html", cover:"pages/p01.jpg"},
+ {pat:"oa/oe", en:"The New Coat", cn:"新外套", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/08%20Joe%27s%20New%20Coat", file:"The%20New%20Coat.html", cover:"pages/p01.jpg"},
+ {pat:"o/ow", en:"Shadow", cn:"影子", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/09%20Shadow", file:"Shadow.html", cover:"pages/p01.jpg"},
+ {pat:"ue/u", en:"Zak to the Rescue!", cn:"扎克来救援！", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/10%20%20Zak%20to%20the%20Rescue", file:"Zak%20to%20the%20Rescue%21.html", cover:"pages/p01.jpg"},
+ {pat:"oi", en:"A Voice in the Dark", cn:"黑暗中的声音", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/11%20A%20Voice%20in%20the%20Dark", file:"A%20Voice%20in%20the%20Dark.html", cover:"pages/p01.jpg"},
+ {pat:"oy", en:"Cowboy Roy", cn:"牛仔罗伊", dir:"PP_level5_%E9%95%BF%E5%85%83%E9%9F%B3%E5%8F%8C%E5%85%83%E9%9F%B3/12%20Cowboy%20Roy", file:"Cowboy%20Roy.html", cover:"pages/p01.jpg"},
+ {pat:"ou", en:"Maggie Mouse", cn:"玛吉老鼠", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/01%20Maggie%20Mouse", file:"Maggie%20Mouse.html", cover:"pages/p01.jpg"},
+ {pat:"ow", en:"The Brown Cow", cn:"棕色的奶牛", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/02%20The%20Brown%20Cow", file:"The%20Brown%20Cow.html", cover:"pages/p01.jpg"},
+ {pat:"au", en:"Annie's Autos", cn:"安妮的汽车", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/03%20Annie%27s%20Autos", file:"Annie%27s%20Autos.html", cover:"pages/p01.jpg"},
+ {pat:"aw", en:"What to Draw", cn:"画什么", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/04%20What%20Shall%20I%20Draw", file:"What%20to%20Draw.html", cover:"pages/p01.jpg"},
+ {pat:"oo 长", en:"The Geese and the Balloon", cn:"鹅和气球", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/05%20The%20Geese%20and%20the%20Balloon", file:"The%20Geese%20and%20the%20Balloon.html", cover:"pages/p01.jpg"},
+ {pat:"oo 短", en:"Goodbye, Bus!", cn:"再见，公交车！", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/06%20Goodbye%2C%20Bus%21", file:"Goodbye%2C%20Bus%21.html", cover:"pages/p01.jpg"}
+],
+u7:[
+ {pat:"er", en:"The Clever Beaver", cn:"聪明的海狸", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/07%20The%20Clever%20Beaver", file:"The%20Clever%20Beaver.html", cover:"pages/p01.jpg"},
+ {pat:"ir/ur", en:"Turtle in a Tank", cn:"水箱里的乌龟", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/08%20Turtle%20in%20a%20Tank", file:"Turtle%20in%20a%20Tank.html", cover:"pages/p01.jpg"},
+ {pat:"or", en:"Mark at the Park", cn:"公园里的马克", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/09%20Mark%20at%20the%20Park", file:"Mark%20at%20the%20Park.html", cover:"pages/p01.jpg"},
+ {pat:"ar", en:"Sports Day", cn:"运动会", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/10%20Sports%20Day", file:"Sports%20Day.html", cover:"pages/p01.jpg"},
+ {pat:"air", en:"Blair's Nest", cn:"布莱尔的巢", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/11%20Blair%20and%20the%20Nest", file:"Blair%27s%20Nest.html", cover:"pages/p01.jpg"},
+ {pat:"are/ear", en:"Clare Comes to Play", cn:"克莱尔来玩", dir:"PP_level6_%E5%8F%8C%E5%85%83%E9%9F%B3%E4%BA%8C%E5%90%88%E5%85%83%E9%9F%B3r%E6%8E%A7%E5%88%B6%E7%9A%84%E5%85%83%E9%9F%B3/12%20Clare%20Comes%20to%20Play", file:"Clare%20Comes%20to%20Play.html", cover:"pages/p01.jpg"}
+]
+};
+function renderBooks(id){
+  const bs=BOOKS[id];
+  let h='<div class="books"><h3>配套绘本 · 丽声北极星自然拼读绘本</h3>'+
+         '<div class="books-note">依据 phonics_guide_vs_polaris_对照.md 的规则→绘本映射，点击封面进入绘本学习</div>';
+  if(bs&&bs.length){
+    h+='<div class="book-grid">';
+    bs.forEach(b=>{
+      const href=BOOK_BASE+b.dir+"/"+b.file;
+      const cover=BOOK_BASE+b.dir+"/"+b.cover;
+      h+='<a class="book-card" href="'+href+'" target="_blank" rel="noopener">'+
+         '<img class="book-cover" src="'+cover+'" alt="'+esc(b.en)+'" loading="lazy">'+
+         '<div class="book-meta"><div class="book-en">'+esc(b.en)+'</div>'+
+         '<div class="book-cn">'+esc(b.cn)+'</div>'+
+         '<span class="book-pat">'+esc(b.pat)+'</span></div></a>';
+    });
+    h+='</div>';
+  }else{
+    h+='<div class="book-none">本知识点在丽声北极星拼读绘本体系中无直接对应规则，详见 phonics_guide_vs_polaris_对照.md</div>';
+  }
+  return h+'</div>';
+}
 /* 各单元对应 IPA 手册的跳转目标（依对照表的单元级 / 规则级映射） */
 const IPA_TARGET={
 u1:[["u1","音标基础"]],
@@ -1213,6 +1344,7 @@ UNITS.forEach((u,ui)=>{
   });
   h+='</div>';
   h+=renderXref(u.id);
+  h+=renderBooks(u.id);
   sec.innerHTML=h;main.appendChild(sec);
 });
 /* 单元切换：一次只显示一个知识点（仿互动复习页「第几步」切换） */
