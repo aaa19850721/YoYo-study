@@ -84,6 +84,14 @@
   .tips h3,.quiz h3{font-size:14px;color:var(--accent2);margin-bottom:6px}
   .tips ul{padding-left:20px}
   .tips li{font-size:13px;margin:3px 0;color:#5a6b84}
+  /* 音标教学视频卡片（B站外链播放器） */
+  .videobox{background:#f4f9ff;border:1px solid #dbe9fb;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+  .videobox h3{font-size:14px;color:var(--accent2);margin-bottom:6px}
+  .videobox .videonote{font-size:12px;color:#5a6b84;margin-bottom:10px}
+  .videobox .vwrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+  .videobox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videobox .valt{font-size:12px;margin-top:8px;color:#5a6b84}
+  .videobox .valt a{color:var(--accent2);font-weight:700;text-decoration:none}
 
   .group{border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
   .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 15px;background:#f0f6ff;border-bottom:1px solid var(--line)}
@@ -147,6 +155,9 @@
   .utitle p{font-size:16px}
   .tips h3,.quiz h3{font-size:18px}
   .tips li{font-size:17px;margin:5px 0}
+  .videobox h3{font-size:18px}
+  .videobox .videonote{font-size:16px}
+  .videobox .valt{font-size:15px}
   .ghead{padding:14px 18px;gap:14px}
   .pat{font-size:27px;min-width:84px}
   .ipa{font-size:16px}
@@ -188,7 +199,7 @@
   }
   @media print{
     body{background:#fff;padding:0}
-    .topbar,.udone,.say,.quiz .opts{display:none}
+    .topbar,.udone,.say,.quiz .opts,.videobox{display:none}
     .unit{display:block!important;box-shadow:none;break-inside:avoid;margin-bottom:14px}
     body.hide-cn .wec{filter:none}
   }
@@ -951,6 +962,21 @@ function renderXref(id){
   else{h+='<span class="xref-none">拼读手册无对应知识点</span>';}
   return h+'</div></div>';
 }
+/* ===== 音标教学视频（B站外链播放器）：仅 u2 前元音 /iː/ /ɪ/ =====
+   BV1iV411z7Nj 第7集「iː 和 i」，danmaku=0 关弹幕、high_quality=1 高清、autoplay=0 不自动播放 */
+const BILI_VIDEO={
+u2:{bvid:"BV1iV411z7Nj",p:7,title:"视频跟学 · /iː/ 和 /ɪ/",note:"音标课第 7 集：iː 和 i。点播放跟着老师练口型，配合下方例词对比 /iː/ 长音与 /ɪ/ 短音。"}
+};
+function renderVideo(id){
+  const v=BILI_VIDEO[id];if(!v)return "";
+  const src="https://player.bilibili.com/player.html?bvid="+v.bvid+"&p="+v.p+
+            "&danmaku=0&high_quality=1&autoplay=0&page="+v.p;
+  return '<div class="videobox"><h3>'+esc(v.title)+'</h3>'+
+         '<div class="videonote">'+esc(v.note)+'</div>'+
+         '<div class="vwrap"><iframe src="'+src+'" scrolling="no" frameborder="no" '+
+         'allowfullscreen="true" loading="lazy" title="'+esc(v.title)+'"></iframe></div>'+
+         '<div class="valt">若上方无法播放，<a href="https://www.bilibili.com/video/'+v.bvid+'?p='+v.p+'" target="_blank" rel="noopener">点此在 B站 打开这一集 ↗</a></div></div>';
+}
 /* ============ 渲染与互动 ============ */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -1011,6 +1037,7 @@ UNITS.forEach((u,ui)=>{
   let h='<div class="uhead"><div class="unum">'+(ui+1)+'</div><div class="utitle"><h2>'+esc(u.title)+'</h2><p>'+esc(u.intro)+'</p></div>'+
         '<button class="udone" data-id="'+u.id+'" onclick="toggleDone(\''+u.id+'\')">标记已学会</button></div>';
   h+='<div class="tips"><h3>学习要点</h3><ul>'+u.tips.map(t=>"<li>"+esc(t)+"</li>").join("")+'</ul></div>';
+  h+=renderVideo(u.id);
   u.rules.forEach((r,ri)=>{
     h+='<div class="group" data-group="'+u.id+'-'+ri+'"><div class="ghead"><span class="pat">'+esc(r.t)+'</span><span class="ipa">'+esc(r.ipa)+'</span><span class="gtip">'+esc(r.tip)+'</span></div>'+
        '<table class="words"><thead><tr><th>例词</th><th>音标</th><th>中文</th><th>例句（点读）</th><th>例句中文</th></tr></thead><tbody>';
