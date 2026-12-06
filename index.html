@@ -323,15 +323,15 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
         <div class="book-slider">
           <button type="button" class="slider-arrow" id="knowPrev" aria-label="向左滑动">‹</button>
           <div class="book-grid" id="knowGrid">
+        <a class="card" href="Phonics/phonics_guide.html" aria-label="打开自然拼读完整学习手册"><img src="covers/phonics_guide.webp" alt="自然拼读学习手册 封面"><span class="card-tag">拼读学习手册 →</span></a>
+        <a class="card" href="Phonics/ipa_guide.html" aria-label="打开英语国际音标学习手册"><img src="covers/ipa.webp" alt="音标学习手册 封面"><span class="card-tag">音标学习手册 →</span></a>
         <a class="card" href="Vocabulary/vocabulary.html" aria-label="打开单词卡片"><img src="covers/vocabulary.webp" alt="单词卡片 封面"><span class="card-tag">单词卡片 →</span></a>
         <a class="card" href="Grammar/grammar.html" aria-label="打开语法卡片"><img src="covers/grammar.webp" alt="语法卡片 封面"><span class="card-tag">语法卡片 →</span></a>
         <a class="card" href="Phonics/phonics.html" aria-label="打开自然拼读卡片"><img src="covers/phonics.webp" alt="自然拼读卡片 封面"><span class="card-tag">自然拼读卡片 →</span></a>
-        <a class="card" href="Phonics/phonics_guide.html" aria-label="打开自然拼读完整学习手册"><img src="covers/phonics_guide.webp" alt="自然拼读学习手册 封面"><span class="card-tag">拼读学习手册 →</span></a>
-        <a class="card" href="Phonics/ipa_guide.html" aria-label="打开英语国际音标学习手册"><img src="covers/ipa.webp" alt="音标学习手册 封面"><span class="card-tag">音标学习手册 →</span></a>
           </div>
           <button type="button" class="slider-arrow" id="knowNext" aria-label="向右滑动">›</button>
         </div>
-        <div class="hint">单词 · 语法 · 拼读 · 音标，翻卡复习用前 3 张；想系统学习，请打开「拼读学习手册」「音标学习手册」。点左右箭头可切换卡片。</div>
+        <div class="hint">前 2 张是系统学习手册（自然拼读 / 国际音标），后 3 张用于翻卡复习（单词 / 语法 / 拼读）。点左右箭头可切换卡片。</div>
       </div>
     </section>
     <section class="panel panel-books">
@@ -782,6 +782,46 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   var defaultDir = ('10 Early 3 非虚构（蓝色）' in DIRS) ? '10 Early 3 非虚构（蓝色）' :
     (dirNames.filter(function(d){ return (DIRS[d]||[]).length; })[0] || dirNames[0]);
   dirSel.value = defaultDir;
+
+  /* 让「英语知识」卡片与右侧 Red Rocket 卡片等高、顶部对齐。
+     右侧目录为空时恢复左侧卡片为自适应高度。窗口缩放/换目录后重算。 */
+  function alignKnowCards(){
+    var knowGrid = document.getElementById('knowGrid');
+    if(!knowGrid) return;
+    var knowCards = knowGrid.querySelectorAll('.card');
+    var knowArrows = [document.getElementById('knowPrev'),document.getElementById('knowNext')];
+    /* 窄屏时两板块上下堆叠，无需（也不能）并排对齐，恢复自适应 */
+    if(window.innerWidth <= 900){
+      Array.prototype.forEach.call(knowCards,function(c){ c.style.height=''; });
+      knowGrid.style.marginTop='';
+      knowArrows.forEach(function(a){ if(a) a.style.marginTop=''; });
+      return;
+    }
+    var ref = document.querySelector('#bookGrid .card');
+    if(!ref){
+      Array.prototype.forEach.call(knowCards,function(c){ c.style.height=''; });
+      knowGrid.style.marginTop='';
+      knowArrows.forEach(function(a){ if(a) a.style.marginTop=''; });
+      return;
+    }
+    var refH = ref.getBoundingClientRect().height;
+    Array.prototype.forEach.call(knowCards,function(c){ c.style.height = Math.round(refH)+'px'; });
+    /* 先清零位移再测，避免累积 */
+    knowGrid.style.marginTop='0px';
+    knowArrows.forEach(function(a){ if(a) a.style.marginTop='0px'; });
+    var kc = knowCards[0];
+    if(kc){
+      var d = ref.getBoundingClientRect().top - kc.getBoundingClientRect().top;
+      if(d > 1){
+        knowGrid.style.marginTop = Math.round(d)+'px';
+        /* 箭头与卡片一起下移，保持同一水平线 */
+        knowArrows.forEach(function(a){ if(a) a.style.marginTop = Math.round(d)+'px'; });
+      }
+    }
+  }
+  window.addEventListener('resize',alignKnowCards);
+  window.addEventListener('load',alignKnowCards);
+
   function renderBooks(){
     var dir = dirSel.value || '';
     /* 文件名从小到大（前导编号按数值比较，避免 "9" 排到 "234" 之后） */
@@ -794,6 +834,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     if(!fs.length){
       bookGrid.innerHTML = '<div class="emptybook">这个目录还没有复习页面<br><span>可先用「英语知识」里的学习手册</span></div>';
       updBook();
+      alignKnowCards();
       return;
     }
     bookGrid.innerHTML = fs.map(function(f){
@@ -809,6 +850,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
         '<span class="card-tag">'+esc(title)+' →</span></a>';
     }).join('');
     updBook();
+    alignKnowCards();
   }
   dirSel.addEventListener('change',renderBooks);
   renderBooks();
