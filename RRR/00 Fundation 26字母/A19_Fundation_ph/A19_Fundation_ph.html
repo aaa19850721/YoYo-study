@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PH · Letter PH · 字母跟读</title>
+<style>
+:root{
+  --bg:#f7f4ff; --ink:#2b2233; --muted:#7b7180; --card:#fff;
+  --red:#e5484d; --green:#3fae7a; --blue:#4a8fe7; --purple:#8b6fd6; --pink:#f2779a;
+  --line:#e7dff3; --shadow:0 6px 22px rgba(90,60,140,.10); --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;
+  background-image:radial-gradient(#e8ddff 1.5px,transparent 1.5px);background-size:26px 26px}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 70px}
+
+header{text-align:center;padding:12px 8px 14px}
+.title{font-size:30px;font-weight:900;letter-spacing:.5px;
+  background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--muted);font-size:12pt;margin-top:2px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12pt;color:var(--muted);box-shadow:var(--shadow)}
+.badge b{color:var(--purple)}
+.step-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;border:2px solid var(--line)}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.step-head .big{font-size:34px}
+.step-head h2{font-size:22px;font-weight:900}
+.step-meta{display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap}
+.chip-t{background:#f3eaff;color:#7c3fa8;border-radius:999px;padding:3px 11px;font-size:12pt;font-weight:700}
+.chip-t.g{background:#e7f7ef;color:#1f8a5c}
+.step-desc{color:var(--muted);font-size:12pt;margin-bottom:16px}
+.keypoint{background:#faf7ff;border-left:4px solid var(--purple);border-radius:8px;padding:10px 14px;font-size:12pt;color:#6a5288;margin:14px 0}
+.keypoint b{color:var(--purple)}
+.done-btn{display:block;margin:20px auto 0;border:none;border-radius:12px;padding:11px 26px;
+  font-size:12pt;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:var(--shadow)}
+.done-btn:hover{filter:brightness(1.05)}
+.done-btn.marked{background:#e7f7ef;color:var(--green);border:2px solid var(--green)}
+.voicebar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+  background:#eef4fd;border-radius:12px;padding:10px;margin:0 0 14px;font-size:12pt;color:#2c6fc4;font-weight:700}
+.play-all{border:none;border-radius:999px;padding:8px 18px;font-size:12pt;font-weight:800;cursor:pointer;color:#fff;background:var(--blue);box-shadow:var(--shadow)}
+.play-all.playing{animation:pulse .8s infinite;background:#0284c7}
+.seg-view{overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-ms-overflow-style:none}
+.seg-view::-webkit-scrollbar{display:none}
+.seg-track{display:flex;gap:14px}
+.seg-card{position:relative;flex:0 0 100%;scroll-snap-align:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;box-sizing:border-box}
+.slider-wrap{display:flex;align-items:center;gap:8px}
+.slider-wrap .seg-view{flex:1;min-width:0}
+.slider-arrow{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:24px;color:var(--ink);cursor:pointer;transition:.15s;user-select:none;line-height:1}
+.slider-arrow:hover:not(:disabled){transform:scale(1.1);border-color:var(--purple);color:var(--purple)}
+.slider-arrow:disabled{opacity:.3;cursor:default}
+.seg-pos{display:block;margin:10px auto 0;font-size:12pt;font-weight:800;color:var(--purple);min-width:110px;text-align:center}
+.seg-card .seg-t{font-size:12pt;font-weight:800;color:var(--purple);margin-bottom:8px}
+.seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.seg-pics img{width:100%;max-width:520px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
+.seg-en{font-size:15pt;font-weight:700;line-height:1.6;color:#3f3a48;text-align:center;margin:4px 0 2px}
+.seg-cn{font-size:12pt;color:var(--muted);text-align:center;margin:2px 0 6px}
+.seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.icon-btn{width:40px;height:40px;flex:none;border:none;border-radius:50%;background:var(--blue);color:#fff;font-size:12pt;cursor:pointer;box-shadow:var(--shadow)}
+.icon-btn.bookaudio{background:#0ea5e9}
+.icon-btn.bookaudio.playing{animation:pulse .8s infinite;background:#0284c7}
+.noaudio{display:inline-block;font-size:11pt;color:var(--muted);background:#f3f0f8;border-radius:999px;padding:9px 15px}
+.tip{font-size:12pt;color:var(--muted);text-align:center;margin-top:8px}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@media(max-width:640px){.slider-arrow{width:40px;height:40px;font-size:20px}.title{font-size:24px}}
+</style>
+<style id="yyHomeStyle">
+#yyHomeBtn{position:fixed;right:18px;top:16px;z-index:9999;display:inline-flex;align-items:center;gap:7px;
+  padding:9px 15px;border-radius:999px;background:#fff;color:#6b4fc4;border:2px solid #ded0ff;
+  box-shadow:0 6px 18px rgba(80,55,150,.18);font-size:14pt;font-weight:800;text-decoration:none;
+  transition:transform .18s,box-shadow .18s,background .18s;-webkit-tap-highlight-color:transparent}
+#yyHomeBtn:hover{transform:translateY(-2px);background:#f8f4ff;box-shadow:0 10px 24px rgba(80,55,150,.26)}
+#yyHomeBtn:active{transform:translateY(0)}
+#yyHomeBtn svg{width:16px;height:16px;flex:none}
+@media(max-width:520px){#yyHomeBtn{right:10px;top:10px;padding:9px 12px;font-size:14pt}}
+</style>
+</head>
+<body>
+<a id="yyHomeBtn" href="https://aaa19850721.github.io/YoYo-study/index.html" title="返回主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6 2.5 11h2.8v9.4h5.3v-6h3v6h5.3V11h2.8L12 2.6z"/></svg>返回主页</a>
+<div class="wrap">
+<header>
+<div class="title">PH · Letter PH</div>
+<div class="subtitle">字母 ph · 红火箭字母探索者 · 例词跟读</div>
+<div class="badges"><span class="badge">Foundation · 字母探索</span><span class="badge">字母：<b>PH ph</b></span><span class="badge">发音：<b>/f/</b></span></div>
+</header>
+<section class="sp active"><div class="step-card">
+<div class="step-head"><span class="big">🗣️</span><h2>字母探索 · 看图跟读</h2></div>
+<div class="step-meta"><span class="chip-t">9 页</span><span class="chip-t g">字母认知</span></div>
+<div class="step-desc">一页一个例词，看图听音，跟着读出声音。先听范读，再自己读一遍，注意模仿语音语调。</div>
+<div class="voicebar"><button type="button" class="play-all" id="playAll">🔊 播放整本范读</button><span>整本原声音频</span></div>
+<div class="slider-wrap">
+<button type="button" class="slider-arrow" id="segPrev" aria-label="上一页">←</button>
+<div class="seg-view" id="segView"><div class="seg-track" id="segTrack"></div></div>
+<button type="button" class="slider-arrow" id="segNext" aria-label="下一页">→</button>
+</div>
+<span class="seg-pos" id="segPos"></span>
+<div class="keypoint"><b>字母要点：</b>字母 PH 的发音是 /f/。8 个例词都围绕字母 PH 选取，读的时候留意这个音在单词中的位置。</div>
+<button type="button" class="done-btn" id="doneBtn">✓ 完成这一步</button>
+</div></section>
+</div>
+<script>
+
+const PAGES=["pages/cover.jpg", "pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg"];
+const SEG_TEXTS=["ph ph", "PH ph photographs", "PH ph phone", "PH ph photo", "PH ph microphone", "PH ph elephant", "PH ph headphones", "PH ph dolphin", "PH ph alphabet"];
+const SEG_CN=["字母 PH", "PH ph 照片", "PH ph 电话", "PH ph 照片", "PH ph 麦克风", "PH ph 大象", "PH ph 耳机", "PH ph 海豚", "PH ph 字母表"];
+const AUDIO_SRC="audio/audio.mp3";
+// 每页独立音频：封面无朗读原声
+const PAGE_AUDIO=[null, "audio/p01.mp3", "audio/p02.mp3", "audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.mp3"];
+const SILENT_PAGES=new Set([0]);
+const TITLE="A19_Fundation_ph";
+const track=document.getElementById('segTrack');
+track.innerHTML=PAGES.map((src,i)=>`<div class="seg-card"><div class="seg-t">第 ${i+1} 页 · 连贯跟读</div>
+  <div class="seg-pics"><img src="${src}" alt="第 ${i+1} 页配图" loading="lazy"></div>
+  ${SEG_TEXTS[i]?`<div class="seg-en">${SEG_TEXTS[i]}</div>`:''}
+  ${SEG_CN[i]?`<div class="seg-cn">${SEG_CN[i]}</div>`:''}
+  <div class="seg-ctrl">${SILENT_PAGES.has(i)?'<span class="noaudio">此页无朗读原声</span>':`<button type="button" class="icon-btn bookaudio" data-fan="${i}" title="听本页范读">🔊</button>`}</div>
+</div>`).join('');
+
+const view=document.getElementById('segView'),pos=document.getElementById('segPos'),
+      prev=document.getElementById('segPrev'),next=document.getElementById('segNext');
+const GAP=14;let idx=0,timer=null;
+const X=i=>i*(view.clientWidth+GAP);
+const upd=()=>{pos.textContent='第 '+(idx+1)+' / '+PAGES.length+' 页';prev.disabled=idx<=0;next.disabled=idx>=PAGES.length-1;};
+const go=i=>{idx=Math.max(0,Math.min(PAGES.length-1,i));view.scrollTo({left:X(idx),behavior:'smooth'});upd();};
+prev.onclick=()=>go(idx-1);next.onclick=()=>go(idx+1);
+view.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(()=>{idx=Math.max(0,Math.min(PAGES.length-1,Math.round(view.scrollLeft/(view.clientWidth+GAP))));upd();},120);});
+window.addEventListener('resize',()=>view.scrollTo({left:X(idx)}));
+upd();
+
+let audio=null;
+if(AUDIO_SRC){audio=new Audio(AUDIO_SRC);audio.preload='none';}
+let pageAudio=null;
+function stopPageAudio(){if(pageAudio){try{pageAudio.pause();pageAudio.currentTime=0;}catch(e){}pageAudio=null;}}
+function stopAll(){
+  if(audio){try{audio.pause();audio.currentTime=0;}catch(e){}}
+  stopPageAudio();
+  try{speechSynthesis.cancel();}catch(e){}
+  if(onlineAudio){try{onlineAudio.pause();}catch(e){}onlineAudio=null;}
+  document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));
+}
+let onlineAudio=null;
+function ttsSpeak(text,btn){
+  if(!text)return;
+  if(btn)btn.classList.add('playing');
+  let started=false;
+  const fin=()=>{if(btn)btn.classList.remove('playing');};
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.85;
+    u.onstart=()=>{started=true;};u.onend=fin;u.onerror=()=>{if(!started)onlineFallback(text,btn);else fin();};
+    speechSynthesis.speak(u);
+    setTimeout(()=>{if(!started){try{speechSynthesis.cancel();}catch(e){}onlineFallback(text,btn);}},1600);
+  }catch(e){onlineFallback(text,btn);}
+}
+function onlineFallback(text,btn){
+  try{
+    const a=new Audio('https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(text)+'&spd=3&source=web&t='+Date.now());
+    onlineAudio=a;let done=false;const fin2=()=>{if(done)return;done=true;if(btn)btn.classList.remove('playing');};
+    a.onended=fin2;a.onerror=fin2;
+    if(btn)btn.classList.add('playing');
+    const p=a.play();if(p&&p.catch)p.catch(fin2);
+    setTimeout(fin2,20000+text.length*120);
+  }catch(e){if(btn)btn.classList.remove('playing');}
+}
+function playFan(i,btn){
+  stopAll();
+  if(SILENT_PAGES.has(i))return;
+  const src=PAGE_AUDIO[i];
+  if(src){
+    pageAudio=new Audio(src);pageAudio.preload='none';
+    if(btn)btn.classList.add('playing');
+    pageAudio.onended=()=>{if(btn)btn.classList.remove('playing');};
+    pageAudio.play().catch(()=>{
+      if(btn)btn.classList.remove('playing');
+      if(SEG_TEXTS[i])ttsSpeak(SEG_TEXTS[i],btn);
+    });
+  }else if(SEG_TEXTS[i]){
+    ttsSpeak(SEG_TEXTS[i],btn);
+  }
+}
+document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>playFan(+b.dataset.fan,b));
+const allBtn=document.getElementById('playAll');
+allBtn.onclick=()=>{
+  if(allBtn.classList.contains('playing')){stopAll();allBtn.classList.remove('playing');return;}
+  stopAll();allBtn.classList.add('playing');
+  if(audio){
+    audio.onended=()=>allBtn.classList.remove('playing');
+    audio.play().catch(()=>allBtn.classList.remove('playing'));
+  }else{
+    let k=0;
+    const step=()=>{
+      if(k>=SEG_TEXTS.length){allBtn.classList.remove('playing');return;}
+      const txt=SEG_TEXTS[k++];if(!txt){step();return;}
+      if(!allBtn.classList.contains('playing'))return;
+      const b={classList:{add:()=>{},remove:()=>{}}};
+      ttsSpeak(txt,null);
+      const wait=Math.min(9000,2500+txt.length*90);
+      setTimeout(step,wait);
+    };
+    step();
+  }
+};
+const KEY='rocket_found_done_'+TITLE;
+const doneBtn=document.getElementById('doneBtn');
+if(localStorage.getItem(KEY))doneBtn.classList.add('marked');
+doneBtn.onclick=()=>{const on=doneBtn.classList.toggle('marked');if(on)localStorage.setItem(KEY,'1');else localStorage.removeItem(KEY);};
+
+</script>
+</body>
+</html>
