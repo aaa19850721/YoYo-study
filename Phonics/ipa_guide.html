@@ -37,6 +37,22 @@
   .chip.done{background:#eaf7f0;border-color:#a9d8bf;color:var(--ok)}
   .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(43,77,138,.22)}
   .chip.active.done{background:var(--ok);border-color:var(--ok)}
+  /* 与《自然拼读手册》对照卡片（红色系，呼应 phonics 手册主色） */
+  .xref{margin-top:22px;border:1px solid #f0d8d2;background:#fff8f6;border-radius:14px;padding:14px 16px}
+  .xref h3{font-size:16px;color:#a83a35;margin-bottom:2px}
+  .xref .xref-note{font-size:12px;color:#b09a96;margin-bottom:10px}
+  .xref-tab{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+  .xref-tab th{background:#fbeae7;color:#a83a35;text-align:left;padding:6px 10px;border-bottom:1px solid #f0d8d2;font-size:12px}
+  .xref-tab th:nth-child(1){width:29%}
+  .xref-tab th:nth-child(2){width:29%}
+  .xref-tab td{padding:7px 10px;border-bottom:1px solid #f6e6e2;vertical-align:top;color:#4a5568;line-height:1.55;word-break:break-word}
+  .xref-tab tr:last-child td{border-bottom:none}
+  .xref-tab td:first-child{font-weight:600;color:#a83a35}
+  .xref-tab tr:hover td{background:#fff1ee}
+  .xref-jump{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;padding-top:11px;border-top:1px dashed #f0d8d2;font-size:12.5px;color:#9c807b}
+  .phjump{border:1px solid #eec2ba;background:#fff;color:#a83a35;border-radius:14px;padding:5px 11px;font-size:12.5px;cursor:pointer;font-weight:600}
+  .phjump:hover{background:#fbeae7;border-color:#d98a7e}
+  .xref-none{color:#bca9a4}
   /* 知识点切换：一次只显示一个单元（与 phonics_guide.html 一致） */
   main{scroll-margin-top:130px}
   .unit{display:none}
@@ -144,6 +160,13 @@
   .qq{font-size:17px}
   .opt{font-size:16px;padding:8px 18px}
   .why{font-size:16px;min-height:22px}
+  .xref h3{font-size:19px}
+  .xref .xref-note{font-size:14px}
+  .xref-tab{font-size:16px}
+  .xref-tab th{font-size:15px;padding:9px 12px}
+  .xref-tab td{padding:10px 12px}
+  .xref-jump{font-size:15px}
+  .phjump{font-size:15px;padding:8px 14px}
   footer{font-size:14px}
   @media(max-width:760px){
     body{padding:16px 12px 50px;font-size:17px}
@@ -845,7 +868,89 @@ const UNITS = [
   {q:"/w/ 发音时嘴唇要怎样？",a:["收圆再滑开","向两边拉","闭紧"],ok:0,why:"/w/ 嘴唇先收圆像吹口哨，再快速滑开到后面的元音。"},
   {q:"学完 48 个音标后，最好的巩固方法是？",a:["放进单词和句子里读","只背音标表","只读单个音"],ok:0,why:"音标要回到真实单词和句子中反复使用，才能真正变成自己的发音能力。"}
  ]}
-];
+ ];
+/* ============ 与《自然拼读手册》知识点对照（phonics_vs_ipa_对照.md 反向映射） ============ */
+const XREF={
+u1:{rows:[
+ ["单元","u1 音标基础：认识 48 个音 [I L204]","音素意识：听音、辨音与押韵","概念互补：本手册讲“音标是声音的符号”、音标分类；拼读手册讲“音素是声音最小单位”、听音辨音"],
+ ["差异","48 个音标（20 元音 + 28 辅音）[I L205,237]","大约 44 个音素 [P L209]","数字口径不同，两文档均未解释差异，不自行调和"]
+]},
+u2:{rows:[
+ ["单元","u2 前元音 /iː/ /ɪ/ /e/ /æ/ [I L241]","26 字母常见音 + 短元音 CVC + 神奇 e + 元音组合","一一对应：本手册按发音方式排，拼读手册按字母/词族排"],
+ ["规则","/æ/ [I L271]、/e/ [I L262]、/ɪ/ [I L253]","Aa /æ/、Ee /e/、Ii /ɪ/ [P L255,275,295]","字母音即音标，逐项对应"],
+ ["规则","/iː/↔/ɪ/ [I L280]","短音 vs 长音 cap→cape [P L646-652]","两手册都设“对比组”，方法一致"],
+ ["差异","/iː/ 入口列 ee/ea/e/ie，未列 e_e [I L244]","e_e /iː/ 单列一组 [P L620-624]","信息差，非冲突"]
+]},
+u3:{rows:[
+ ["单元","u3 后元音 /ɑː/ /ɒ/ /ɔː/ /ʊ/ /uː/ [I L293]","短元音 CVC + 神奇 e + 元音组合 + R 控制元音","镜像：短元音音标 ↔ 词族拼写"],
+ ["规则","/ɑː/ [I L296]","ar /ɑː/ [P L759]","完全一致，本手册额外把 or 也列入 /ɜː/"],
+ ["规则","/uː/↔/ʊ/ [I L341]","oo 长/短 [P L703-716]","两手册都分长短对比"]
+]},
+u4:{rows:[
+ ["单元","u4 中央元音 /ʌ/ /ɜː/ /ə/ [I L354]","短元音 CVC + R 控制元音 + 音节与多音节词","镜像：中央元音音标 ↔ 词族/R 控制拼写；/ə/ 弱读间接呼应音节单元 [P L821]"],
+ ["规则","/ʌ/ [I L357]、/ɜː/ 含 ir/er/ur [I L366]","Uu /ʌ/ [P L355]、er/ir/ur /ɜː/ [P L773-793]","字母音即音标；er/ir/ur 规则完全一致"]
+]},
+u5:{rows:[
+ ["单元","u5 双元音（一）/eɪ/ /aɪ/ /ɔɪ/ [I L398]","神奇 e + 元音组合","镜像：长元音双元音音标 ↔ a_e/i_e、ai/ay/oi/oy 拼写"],
+ ["规则","/eɪ/ 含 a_e [I L401]、/aɪ/ 含 i_e [I L410]","a_e /eɪ/ [P L613]、i_e /aɪ/ [P L625]","同一规则的两种表述"],
+ ["规则","/eɪ/↔/aɪ/ [I L428]","短音 vs 长音 cap→cape [P L646-652]","两手册都设“对比组”，方法一致"]
+]},
+u6:{rows:[
+ ["单元","u6 双元音（二）/əʊ/ /aʊ/ /ɪə/ /eə/ /ʊə/ [I L441]","神奇 e + 元音组合 + R 控制元音","镜像：o_e↔/əʊ/、ou/ow↔/aʊ/、air/ear↔/eə/或/ɪə/"],
+ ["规则","/əʊ/ 含 o_e [I L444]、/eə/ 含 air/are [I L471]","o_e /əʊ/ [P L632]、air/are /eə/ [P L794]","同一规则的两种表述；完全一致"]
+]},
+u7:{rows:[
+ ["单元","u7 爆破音 /p/ /b/ /t/ /d/ /k/ /ɡ/ [I L500]","26 字母常见音 + 辅音组合","镜像：爆破音音标 ↔ 字母音/二合辅音拼写"],
+ ["规则","三对清浊爆破音 [I L500-501,557-563]","清浊 /p-b/ /t-d/ /k-ɡ/ [P L260-380]","共识：口型相同、只差声带振动"]
+]},
+u8:{rows:[
+ ["单元","u8 摩擦音 /f/ /v/ /θ/ /ð/ /s/ /z/ [I L570]","26 字母常见音 + 辅音组合","镜像：摩擦音音标 ↔ 字母音/二合辅音拼写"],
+ ["规则","/f/ 含 ph [I L573]、/θ//ð/ [I L591,600]","ph /f/ [P L534]、th 清浊 [P L520,527]","二合字母 ↔ 音标，本手册“常见拼写”字段直接印证"],
+ ["差异","/z/ 组未收 x [I L618]","x 词首读 /z/（x-ray）[P L253,370,388]","拼读手册内部不一致：tip 说 /z/，例词音标写作 /ˈeks reɪ/ [P L374]"]
+]},
+u9:{rows:[
+ ["单元","u9 摩擦音（二）与破擦音 /ʃ/ /ʒ/ /h/ /tʃ/ /dʒ/ [I L641]","辅音组合","镜像：二合辅音 ↔ 音标"],
+ ["规则","/ʃ/ [I L644]、/tʃ/ [I L671]","sh /ʃ/ [P L506]、ch /tʃ/ [P L513]","二合字母 ↔ 音标"]
+]},
+u10:{rows:[
+ ["单元","u10 破擦音与鼻音 /tr/ /dr/ /ts/ /dz/ /m/ /n/ /ŋ/ [I L702]","辅音组合 + 词缀","主体镜像；-s/-es 词尾读音与词缀单元呼应"],
+ ["规则","/ts/ /dz/ [I L703,723,732]、/ŋ/ 含 ng [I L759]","词缀 -s/-es [P L853]、ng /ŋ/ [P L554]","-s/-es 拼写与音标词尾读音呼应；ng↔/ŋ/ 一致"]
+]},
+u11:{rows:[
+ ["单元","u11 舌边音与半元音 + 总复习 [I L781]","易混规则辨析与学习路线","结尾呼应：5 句复习句及音标完全相同"],
+ ["共用","The cat sat on the mat. 等 5 句 [I L827-832]","拼读手册 u11 同 5 句，音标逐字相同 [P L1009-1014]","同源设计的直接证据"]
+]}
+};
+/* 各单元对应拼读手册的跳转目标（phonics_vs_ipa_对照.md 单元级映射反向） */
+const PHONICS_TARGET={
+u1:[["u1","音素意识"]],
+u2:[["u2","26 字母常见音"],["u3","短元音 CVC"],["u5","神奇 e"],["u6","元音组合"]],
+u3:[["u3","短元音 CVC"],["u5","神奇 e"],["u6","元音组合"],["u7","R 控制元音"]],
+u4:[["u3","短元音 CVC"],["u7","R 控制元音"],["u8","音节与多音节词"]],
+u5:[["u5","神奇 e"],["u6","元音组合"]],
+u6:[["u5","神奇 e"],["u6","元音组合"],["u7","R 控制元音"]],
+u7:[["u2","26 字母常见音"],["u4","辅音组合"]],
+u8:[["u2","26 字母常见音"],["u4","辅音组合"]],
+u9:[["u4","辅音组合"]],
+u10:[["u4","辅音组合"],["u9","词缀"]],
+u11:[["u11","易混辨析与学习路线"]]
+};
+function openPhonics(id){
+  window.open("phonics_guide.html?jump="+encodeURIComponent(id)+"#"+id,"_blank");
+}
+function renderXref(id){
+  const x=XREF[id];if(!x)return "";
+  let h='<div class="xref"><h3>与《自然拼读手册》知识点对照</h3>'+
+         '<div class="xref-note">对照依据：phonics_vs_ipa_对照.md · 严格文档内映射，[I L…]/[P L…] 为源码行号</div>'+
+         '<table class="xref-tab"><thead><tr><th>类别</th><th>本手册（音标）</th><th>拼读手册（Phonics）</th><th>关系判定</th></tr></thead><tbody>';
+  x.rows.forEach(r=>{h+='<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table>';
+  const ts=PHONICS_TARGET[id]||[];
+  h+='<div class="xref-jump"><span>跳转到拼读手册对应知识点：</span>';
+  if(ts.length){ts.forEach(t=>{h+='<button class="phjump" onclick="openPhonics(\''+t[0]+'\')">'+t[1]+' ↗</button>';});}
+  else{h+='<span class="xref-none">拼读手册无对应知识点</span>';}
+  return h+'</div></div>';
+}
 /* ============ 渲染与互动 ============ */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -924,6 +1029,7 @@ UNITS.forEach((u,ui)=>{
        '</div><div class="why"></div></div>';
   });
   h+='</div>';
+  h+=renderXref(u.id);
   sec.innerHTML=h;main.appendChild(sec);
 });
 /* 单元切换：一次只显示一个知识点（与 phonics_guide.html 一致，仿互动复习页步骤切换） */

@@ -1265,6 +1265,30 @@ document.getElementById("readAll").onclick=()=>{
     next();}
 };
 renderProgress();
+/* 支持从 ipa_guide.html 的对照表按钮跳转过来（查询参数 jump 或 #uX） */
+(function(){
+  function getTarget(){
+    var id="";
+    try{var q=new URLSearchParams(location.search).get("jump");if(q)id=q;}catch(e){}
+    if(!id && location.hash)id=decodeURIComponent(location.hash.replace(/^#/,""));
+    return /^u\d+$/.test(id)?id:"";
+  }
+  var done=false;
+  function focusUnit(){
+    var id=getTarget();if(!id||done)return;
+    if(!UNITS.some(u=>u.id===id))return;
+    done=true;
+    showUnit(id);  /* 页面已改为 tab 切换，直接切到对应单元 */
+    var el=document.getElementById(id);
+    if(el){el.style.transition="background .5s";el.style.background="#fff0ee";
+      setTimeout(function(){el.style.background="";},1400);}
+  }
+  focusUnit();
+  document.addEventListener("DOMContentLoaded",focusUnit);
+  window.addEventListener("load",focusUnit);
+  [50,200,500,1000].forEach(function(t){setTimeout(focusUnit,t);});
+  window.addEventListener("hashchange",focusUnit);
+})();
 </script>
 </body>
 </html>
