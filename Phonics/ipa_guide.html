@@ -35,6 +35,13 @@
   }
   .chip:hover{border-color:#9dbbe4;color:var(--accent2)}
   .chip.done{background:#eaf7f0;border-color:#a9d8bf;color:var(--ok)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(43,77,138,.22)}
+  .chip.active.done{background:var(--ok);border-color:var(--ok)}
+  /* 知识点切换：一次只显示一个单元（与 phonics_guide.html 一致） */
+  main{scroll-margin-top:130px}
+  .unit{display:none}
+  .unit.active{display:block;animation:ipaUnitIn .28s ease}
+  @keyframes ipaUnitIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .toolrow{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:9px;flex-wrap:wrap}
   .tool{
     border:1px solid #d3e0f2;background:#fff;border-radius:18px;padding:5px 13px;
@@ -159,7 +166,7 @@
   @media print{
     body{background:#fff;padding:0}
     .topbar,.udone,.say,.quiz .opts{display:none}
-    .unit{box-shadow:none;break-inside:avoid;margin-bottom:14px}
+    .unit{display:block!important;box-shadow:none;break-inside:avoid;margin-bottom:14px}
     body.hide-cn .wec{filter:none}
   }
 </style>
@@ -181,11 +188,13 @@
   <header>
     <h1>英语国际音标学习手册</h1>
     <div class="subtitle">IPA GUIDE · 48 个音标，一次学清楚</div>
-    <div class="lead"><b>怎么用：</b>按单元顺序学，每个音标先看发音要点（口型、舌位、清浊），再听例词、读例句。点 🔊 听发音；建议先不看中文，自己读出单词再核对。每个单元末尾有 3 道小测，做完勾选「已学会」。搭配《自然拼读完整学习手册》使用：音标解决「怎么读准」，拼读解决「怎么自己拼」。</div>
+    <div class="lead"><b>怎么用：</b>点上方知识点按钮，下方只显示该知识点的内容（也可用「← 上一单元 / 下一单元 →」切换）。每个音标先看发音要点（口型、舌位、清浊），再听例词、读例句。点 🔊 听发音；建议先不看中文，自己读出单词再核对。每个单元末尾有 3 道小测，做完勾选「已学会」。搭配《自然拼读完整学习手册》使用：音标解决「怎么读准」，拼读解决「怎么自己拼」。</div>
   </header>
   <div class="topbar">
     <div class="navrow" id="navrow"></div>
     <div class="toolrow">
+      <button class="tool" id="prevUnit" title="上一个知识点">← 上一单元</button>
+      <button class="tool" id="nextUnit" title="下一个知识点">下一单元 →</button>
       <button class="tool" id="toggleCn">隐藏例句中文</button>
       <button class="tool" id="readAll">朗读本组单词</button>
       <span class="progress" id="progress"></span>
@@ -891,7 +900,7 @@ const main=document.getElementById("main"),nav=document.getElementById("navrow")
 UNITS.forEach((u,ui)=>{
   const chip=document.createElement("button");chip.className="chip";chip.dataset.id=u.id;
   chip.textContent=(ui+1)+" · "+u.title.split("：")[0];
-  chip.onclick=()=>document.getElementById(u.id).scrollIntoView({behavior:"smooth",block:"start"});
+  chip.onclick=()=>showUnit(u.id);
   nav.appendChild(chip);
   const sec=document.createElement("section");sec.className="unit";sec.id=u.id;
   let h='<div class="uhead"><div class="unum">'+(ui+1)+'</div><div class="utitle"><h2>'+esc(u.title)+'</h2><p>'+esc(u.intro)+'</p></div>'+
@@ -917,6 +926,23 @@ UNITS.forEach((u,ui)=>{
   h+='</div>';
   sec.innerHTML=h;main.appendChild(sec);
 });
+/* 单元切换：一次只显示一个知识点（与 phonics_guide.html 一致，仿互动复习页步骤切换） */
+let curUnit=UNITS[0].id;
+function showUnit(id){
+  if(!UNITS.some(u=>u.id===id))return;
+  curUnit=id;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.dataset.id===id));
+  document.querySelectorAll(".unit").forEach(s=>s.classList.toggle("active",s.id===id));
+  try{speechSynthesis.cancel();}catch(e){}
+  try{document.getElementById("main").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
+}
+function stepUnit(d){
+  const i=UNITS.findIndex(u=>u.id===curUnit);
+  showUnit(UNITS[(i+d+UNITS.length)%UNITS.length].id);
+}
+document.getElementById("prevUnit").onclick=()=>stepUnit(-1);
+document.getElementById("nextUnit").onclick=()=>stepUnit(1);
+showUnit(UNITS[0].id);
 function toggleDone(id){done[id]=!done[id];saveDone();renderProgress();}
 document.addEventListener("click",e=>{
   const say=e.target.closest("[data-say]");
@@ -940,7 +966,7 @@ tc.onclick=()=>{
 };
 document.getElementById("readAll").onclick=()=>{
   let g=null,best=1e9;
-  document.querySelectorAll(".group").forEach(el=>{
+  document.querySelectorAll(".unit.active .group").forEach(el=>{
     const r=el.getBoundingClientRect(),d=Math.abs(r.top-120);
     if(r.bottom>100&&d<best){best=d;g=el;}
   });
@@ -962,9 +988,8 @@ renderProgress();
     var id=getTarget();if(!id||done)return;
     var el=document.getElementById(id);if(!el)return;  /* 动态渲染未完成，下次重试 */
     done=true;
-    try{el.scrollIntoView({behavior:"auto",block:"start"});}catch(e){}
-    /* 兜底：直接算绝对位置滚动，兼容预览沙箱里 scrollIntoView 失效的情况 */
-    try{window.scrollTo(0,el.getBoundingClientRect().top+window.pageYOffset-120);}catch(e){}
+    /* 改为切换显示该单元（页面已改为 tab 切换，不再全展开滚动） */
+    try{showUnit(id);}catch(e){}
     el.style.transition="background .5s";el.style.background="#eaf2ff";
     setTimeout(function(){el.style.background="";},1400);
   }
