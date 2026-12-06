@@ -721,16 +721,17 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   document.getElementById('quoteAuthor').textContent = '—— ' + QUOTES[pick][1];
 
   /* ---------- 卡片区横向滑动（通用）：一行 3 张，左右箭头切换，scroll-snap 对齐 ---------- */
-  function setupCarousel(gridId, prevId, nextId){
+  function setupCarousel(gridId, prevId, nextId, perSlide){
     var grid = document.getElementById(gridId);
     var prevBtn = document.getElementById(prevId);
     var nextBtn = document.getElementById(nextId);
+    var step = perSlide || 1;
     if(!grid || !prevBtn || !nextBtn) return function(){};
     function slideStep(){
       var c = grid.querySelector('.card');
       var w = c ? c.getBoundingClientRect().width : grid.clientWidth;
       var gap = parseFloat(getComputedStyle(grid).columnGap) || 14;
-      return w + gap;
+      return (w + gap) * step;
     }
     function updateArrows(){
       var maxScroll = grid.scrollWidth - grid.clientWidth;
@@ -744,7 +745,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     updateArrows();
     return updateArrows;
   }
-  var updBook = setupCarousel('bookGrid','bookPrev','bookNext');
+  var updBook = setupCarousel('bookGrid','bookPrev','bookNext', 3);
   setupCarousel('knowGrid','knowPrev','knowNext');
   var updToday = setupCarousel('todayGrid','todayPrev','todayNext');
   renderToday();
