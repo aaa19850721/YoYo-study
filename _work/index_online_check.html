@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>呦呦的红火箭阅读乐园</title>
+<style>
+:root{
+  --ink:#2e2a44; --muted:#7d7790; --purple:#7b61d6; --purple-d:#5d47b8;
+  --gold:#ffb524; --gold-d:#e59400; --card:#fff; --line:#ebe4f7;
+  --shadow:0 10px 30px rgba(86,64,150,.12); --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink); min-height:100vh; line-height:1.6;
+  background:radial-gradient(circle at 12% 8%,#fff3d6 0,transparent 30%),
+             radial-gradient(circle at 88% 12%,#e5e9ff 0,transparent 32%),
+             linear-gradient(160deg,#fffdf8 0%,#f6f3ff 58%,#eef7ff 100%);
+  background-attachment:fixed;
+}
+.shell{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+
+/* 顶部鼓励语 */
+.hero{text-align:center;padding:8px 10px 24px;position:relative}
+.hero .spark{position:absolute;color:#ffd77a;font-size:22px;opacity:.85;animation:twinkle 2.8s ease-in-out infinite}
+.hero .s1{left:6%;top:14px}.hero .s2{right:8%;top:22px;animation-delay:.7s}
+.hero .s3{left:17%;bottom:2px;animation-delay:1.4s}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+.cheer{
+  display:inline-block;font-size:clamp(16px,2.2vw,24px);font-weight:900;letter-spacing:.5px;
+  color:#6b4fc4;background:linear-gradient(120deg,#fff9e8,#f3ecff);
+  border:2px solid #e9d9ff;border-radius:999px;padding:12px 28px;
+  box-shadow:var(--shadow);
+}
+
+.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,13fr);grid-template-rows:auto auto auto;gap:20px;align-items:stretch}
+/* 左上：日历跨前两行；右上：第一行今日书单，第二行历史+名言；底行：左英语知识 / 右 Red Rocket */
+.panel-cal{grid-column:1;grid-row:1 / span 2}
+.panel-today{grid-column:2;grid-row:1}
+.side-row{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.panel-know{grid-column:1;grid-row:3}
+.panel-books{grid-column:2;grid-row:3}
+.panel{background:var(--card);border:1px solid var(--line);border-top:3px solid #eadcff;border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 4px}
+.panel-head h2{font-size:17px;font-weight:900;display:flex;align-items:center;gap:9px}
+.panel-head h2::after{content:"✦ ✦";color:#ffd77a;font-size:12px;letter-spacing:2px;margin-left:2px}
+.panel-head h2 svg{width:20px;height:20px;flex:none}
+.sub{font-size:11.5px;color:var(--muted)}
+
+/* 日历 */
+.cal{padding:4px 16px 15px}
+.cal-bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 9px}
+.cal-title{font-size:15px;font-weight:800;color:var(--purple-d)}
+.nav{display:flex;gap:6px}
+.nav button{
+  width:28px;height:28px;border:1px solid var(--line);border-radius:9px;background:#faf8ff;
+  color:var(--purple-d);font-size:16px;line-height:1;cursor:pointer;transition:.18s;
+}
+.nav button:hover{background:#efe8ff;transform:translateY(-1px)}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.weekdays{margin-bottom:5px}
+.weekdays span{text-align:center;font-size:11px;font-weight:800;color:#a29bb4;padding:2px 0}
+.weekdays span.we{color:#e08a5b}
+.day{
+  min-height:44px;border:1px solid #f0ebf8;border-radius:10px;background:#fdfcff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  position:relative;padding:2px;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.day:hover{background:#f6f1ff;border-color:#cdbcf0}
+.day.out{opacity:.32;pointer-events:none}
+.day .num{font-size:12px;font-weight:700;color:#6b6580}
+.day .dot{width:5px;height:5px;border-radius:50%;background:#cbb9ef;line-height:0}
+.day.today .num{text-decoration:underline;text-underline-offset:2px}
+.day.sel{border:2px solid var(--purple);background:linear-gradient(160deg,#f2ebff,#e9f1ff);box-shadow:0 0 0 2px rgba(123,97,214,.14)}
+.day.sel .num{color:var(--purple-d);font-weight:900}
+.day.sel .dot{background:var(--purple)}
+.cal-foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding:9px 10px;
+  background:linear-gradient(100deg,#fff8e8,#f7f1ff);border-radius:11px;font-size:11.5px;color:#6b6180}
+.cal-foot b{color:var(--gold-d);font-size:14px}
+.legend{display:flex;align-items:center;gap:5px}
+.legend i{width:7px;height:7px;border-radius:50%;background:#cbb9ef;display:inline-block}
+.legend i.sel{background:var(--purple)}
+.day-plan{margin-top:10px;border:1px solid #e6ddf6;border-radius:13px;background:linear-gradient(120deg,#fbf9ff,#f5f9ff);padding:11px 12px}
+.plan-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px dashed #ded4f4}
+.plan-head b{font-size:13.5px;color:var(--purple-d)}
+.plan-head span{font-size:11.5px;color:#8a82a0}
+.plan-row{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:12.5px}
+.plan-tag{flex:none;min-width:104px;padding:3px 7px;border-radius:7px;font-weight:800;font-size:11px;text-align:center}
+.plan-tag.t1{background:#e9f6ee;color:#27865a}
+.plan-tag.t2{background:#fff2df;color:#b37716}
+.plan-tag.t3{background:#eee9ff;color:#6b4fc4}
+.plan-tag.t4{background:#dff3e9;color:#1f8059;min-width:130px}
+.plan-books{line-height:1.7;word-break:break-word;color:#4c4465}
+.pbook-link{color:#4b3a8f;font-weight:700;text-decoration:none;border-bottom:1px dotted #b7a6e8}
+.pbook-link:hover{color:var(--purple)}
+.pbook-id{color:#9b93ad;font-weight:700;margin-right:6px}
+.pbook-title{margin-left:0}
+.plan-none{color:#b9b2c8}
+.plan-empty{text-align:center;color:#8a82a0;padding:8px 0;font-size:12.5px}
+.plan-empty span{font-size:11px;color:#aca4bd}
+
+/* 书本卡片 */
+.books{padding:4px 18px 16px}
+.book-slider{display:flex;align-items:center;gap:8px;margin-top:10px}
+.book-grid{
+  --gap:14px;flex:1;min-width:0;display:flex;gap:var(--gap);
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  scrollbar-width:none;padding:2px 0;
+}
+.book-grid::-webkit-scrollbar{display:none}
+.book-grid .card{flex:0 0 calc((100% - 2 * var(--gap)) / 3);scroll-snap-align:start}
+/* 英语知识在窄列里一次只显示一张卡片，左右滑动查看其余 */
+.panel-know .book-grid .card{flex:0 0 100%;aspect-ratio:16/10}
+.panel-know .card img{object-position:center 28%}
+.slider-arrow{
+  flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #e6ddf6;
+  background:#f6f1ff;color:#7b61d6;font-size:22px;font-weight:900;line-height:1;
+  cursor:pointer;box-shadow:0 4px 12px rgba(70,50,120,.12);transition:background .2s,border-color .2s,opacity .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.slider-arrow:hover:not(:disabled){background:#ede2ff;border-color:#c9b3f5}
+.slider-arrow:disabled{opacity:.38;cursor:default}
+.card{
+  display:block;position:relative;overflow:hidden;border-radius:15px;text-decoration:none;
+  background:#eee9f7;border:2px solid #e6ddf6;aspect-ratio:3/4;
+  box-shadow:0 8px 20px rgba(70,50,120,.13);transition:transform .22s,box-shadow .22s,border-color .22s;
+  -webkit-tap-highlight-color:transparent;
+}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover{transform:translateY(-4px);border-color:#c9b3f5;box-shadow:0 16px 34px rgba(91,66,160,.24)}
+.card:hover img{transform:scale(1.045)}
+/* 点击时的 3D 倾斜由 JS 写入：perspective(1000px) + 最大 8 度 + scale(1.02) */
+.card-tag{
+  position:absolute;left:0;right:0;bottom:0;padding:22px 6px 9px;text-align:center;
+  background:linear-gradient(transparent,rgba(36,25,66,.78));color:#fff;font-size:12px;font-weight:800;
+  letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card:hover .card-tag{background:linear-gradient(transparent,rgba(36,25,66,.9))}
+.hint{margin-top:12px;text-align:center;font-size:12px;color:#9b93ad}
+.dirpick{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dirpick label{font-size:12px;font-weight:800;color:var(--purple-d);white-space:nowrap}
+.dirpick select{flex:1;min-width:190px;padding:8px 10px;border:1.5px solid #e2d7fa;border-radius:10px;
+  background:#faf8ff;color:#4c4465;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.dirpick select:focus{outline:none;border-color:var(--purple)}
+.dirpick .sub{font-size:11px}
+.nocover{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(150deg,#f3ecff,#e8f0ff);color:var(--purple-d);text-align:center;padding:10px}
+.nocover b{font-size:21px}
+.nocover span{font-size:12px;line-height:1.45;font-weight:700}
+.emptybook{flex:1 0 100%;padding:36px 10px;text-align:center;color:#9b93ad;font-size:13px;line-height:1.9}
+.emptybook span{font-size:11px;color:#b5aec5}
+
+/* 历史上的今天 */
+.hist{padding:4px 18px 16px}
+.hist-box{
+  margin-top:10px;padding:14px 16px;border-radius:14px;
+  background:linear-gradient(100deg,#f2edff,#eef7ff);border:1px dashed #cdbcf0;
+}
+.hist-date{font-size:12px;font-weight:800;color:var(--purple-d);letter-spacing:1px}
+.hist-text{margin-top:6px;font-size:13px;line-height:1.85;color:#4c4465}
+
+/* 名人名言 */
+.quote{padding:4px 18px 16px}
+.quote-box{
+  margin-top:10px;padding:14px 18px 12px;border-radius:14px;position:relative;
+  background:linear-gradient(100deg,#fff8e8,#f7f1ff);border:1px dashed #f0d9a0;
+}
+.quote-box::before{
+  content:"“";position:absolute;left:10px;top:0;font-size:34px;font-weight:900;
+  color:#ffd77a;font-family:Georgia,serif;line-height:1;
+}
+.quote-text{font-size:13px;line-height:1.85;color:#4c4465;font-weight:600}
+.quote-author{margin-top:7px;text-align:right;font-size:12px;font-weight:800;color:var(--gold-d)}
+
+/* 同步排班按钮 */
+.sync-btn{
+  border:1.5px solid #e2d7fa;background:#faf8ff;color:var(--purple-d);
+  font-size:11.5px;font-weight:800;font-family:inherit;border-radius:999px;
+  padding:5px 11px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.sync-btn:hover{background:#efe8ff;border-color:#c9b3f5}
+.sync-btn.busy{opacity:.6;pointer-events:none}
+a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
+/* 今天该读哪一本 */
+.today-date{margin-top:10px;padding:9px 12px;border-radius:11px;
+  background:linear-gradient(100deg,#f2edff,#eef7ff);font-size:12.5px;font-weight:800;color:var(--purple-d)}
+.today-none{
+  flex:1 0 100%;padding:48px 10px;text-align:center;font-size:clamp(20px,3vw,28px);font-weight:900;
+  letter-spacing:1px;background:linear-gradient(90deg,#ff6fa5,#ffb524,#8e7cf0,#2fb6c4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:todayHue 3s ease-in-out infinite alternate;
+}
+@keyframes todayHue{from{filter:saturate(1)}to{filter:saturate(1.45) brightness(1.07)}}
+.today-flag{position:absolute;top:8px;left:8px;z-index:2;padding:3px 8px;border-radius:999px;
+  font-size:10.5px;font-weight:900;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.today-flag.t1{background:#2ea66a}
+.today-flag.t2{background:#d68b1e}
+.today-flag.t3{background:#6b4fc4}
+.today-flag.t4{background:#2f9e6f}
+.today-card .card-tag{font-size:11.5px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;grid-template-rows:auto}
+  .panel-cal,.panel-today,.panel-know,.panel-books,.side-row{grid-column:auto;grid-row:auto}
+  .side-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .book-grid{--gap:10px}
+  .slider-arrow{width:32px;height:32px;font-size:19px}
+  .day{min-height:40px}
+}
+@media(max-width:520px){
+  .shell{padding:18px 13px 40px}
+  .cheer{font-size:15px;padding:10px 16px}
+  .book-grid{--gap:12px}
+  .book-grid .card{flex:0 0 100%}
+  .side-row{grid-template-columns:1fr}
+  .slider-arrow{width:30px;height:30px;font-size:18px}
+  .card{aspect-ratio:16/10}
+  .card img{object-position:center 28%}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+    <div class="cheer">呦呦，每翻开一页红火箭，都是一次小小的起飞——今天也要闪闪发光呀！</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-cal">
+      <div class="panel-head">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M7 2h10c1.1 0 2 .9 2 2v16l-7-3-7 3V4c0-1.1.9-2 2-2zm1.6 11.3 1.4-3 1.4 3 3.3.4-2.5 2.2.7 3.3L10 15.7 7.1 16.2l.7-3.3-1.5-2.9z"/></svg>
+          阅读打卡日历
+        </h2>
+        <span class="sub">点日期查看当天书单</span>
+      </div>
+      <div class="cal">
+        <div class="cal-bar">
+          <div class="cal-title" id="calTitle"></div>
+          <div style="display:flex;align-items:center;gap:7px">
+            <div class="nav">
+              <button type="button" id="prevM" aria-label="上个月">‹</button>
+              <button type="button" id="nextM" aria-label="下个月">›</button>
+            </div>
+            <button type="button" class="sync-btn" id="syncSched" title="重新读取排班表的最新设置">↻ 同步排班</button>
+            <a class="sync-btn" id="openSched" href="https://aaa19850721.github.io/YoYo-study/红火箭288本艾宾浩斯排班表.html" target="_blank" rel="noopener noreferrer" title="在新标签页打开完整排班表">📋 打开排班表</a>
+          </div>
+        </div>
+        <div class="weekdays">
+          <span class="we">日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="we">六</span>
+        </div>
+        <div class="days" id="days"></div>
+        <div class="cal-foot">
+          <span>排班起始 <b id="startDateLabel">—</b> · 共 288 本</span>
+          <span class="legend"><i></i>有排班&nbsp;&nbsp;<i class="sel"></i>已选中</span>
+        </div>
+        <div class="day-plan" id="dayPlan"></div>
+      </div>
+    </section>
+
+    <section class="panel panel-today">
+      <div class="panel-head">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2zm0 2.3 6.8 3.7L12 11.7 5.2 8 12 4.3zM4.8 9.4l6.2 3.4v6.6l-6.2-3.4V9.4zm8.4 10V12.8l6.2-3.4v6.6l-6.2 3.4z"/></svg>
+          <span id="todayTitle">今天该读哪一本</span>
+        </h2>
+        <span class="sub" id="todaySub"></span>
+      </div>
+      <div class="books">
+        <div class="today-date" id="todayDate"></div>
+        <div class="book-slider">
+          <button type="button" class="slider-arrow" id="todayPrev" aria-label="向左滑动">‹</button>
+          <div class="book-grid" id="todayGrid"></div>
+          <button type="button" class="slider-arrow" id="todayNext" aria-label="向右滑动">›</button>
+        </div>
+        <div class="hint">书单来自左侧日历；点封面打开复习页。排班有变时点日历上的「同步排班」。</div>
+      </div>
+    </section>
+
+    <div class="side-row">
+      <section class="panel panel-hist">
+        <div class="panel-head">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1z"/></svg>
+            <span id="histTitle">历史上的今天</span>
+          </h2>
+          <span class="sub" id="histSub"></span>
+        </div>
+        <div class="hist">
+          <div class="hist-box">
+            <div class="hist-date" id="histDate"></div>
+            <div class="hist-text" id="histText"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-quote">
+        <div class="panel-head">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            名人名言
+          </h2>
+          <span class="sub">每天一句 · 365天内不重复</span>
+        </div>
+        <div class="quote">
+          <div class="quote-box">
+            <div class="quote-text" id="quoteText"></div>
+            <div class="quote-author" id="quoteAuthor"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel panel-know">
+      <div class="panel-head">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M9 21h6v-1.2H9V21zm3-19C7.6 2 4.2 5.4 4.2 9.6c0 2.4 1.1 4.5 2.9 5.8v1.8c0 .6.5 1.1 1.1 1.1h7.6c.6 0 1.1-.5 1.1-1.1v-1.8c1.8-1.3 2.9-3.4 2.9-5.8C19.8 5.4 16.4 2 12 2z"/></svg>
+          英语知识
+        </h2>
+      </div>
+      <div class="books">
+        <div class="book-slider">
+          <button type="button" class="slider-arrow" id="knowPrev" aria-label="向左滑动">‹</button>
+          <div class="book-grid" id="knowGrid">
+        <a class="card" href="Phonics/phonics_guide.html" aria-label="打开自然拼读完整学习手册"><img src="covers/phonics_guide.webp" alt="自然拼读学习手册 封面"><span class="card-tag">拼读学习手册 →</span></a>
+        <a class="card" href="Phonics/ipa_guide.html" aria-label="打开英语国际音标学习手册"><img src="covers/ipa.webp" alt="音标学习手册 封面"><span class="card-tag">音标学习手册 →</span></a>
+        <a class="card" href="Vocabulary/vocabulary.html" aria-label="打开单词卡片"><img src="covers/vocabulary.webp" alt="单词卡片 封面"><span class="card-tag">单词卡片 →</span></a>
+        <a class="card" href="Grammar/grammar.html" aria-label="打开语法卡片"><img src="covers/grammar.webp" alt="语法卡片 封面"><span class="card-tag">语法卡片 →</span></a>
+        <a class="card" href="Phonics/phonics.html" aria-label="打开自然拼读卡片"><img src="covers/phonics.webp" alt="自然拼读卡片 封面"><span class="card-tag">自然拼读卡片 →</span></a>
+          </div>
+          <button type="button" class="slider-arrow" id="knowNext" aria-label="向右滑动">›</button>
+        </div>
+        <div class="hint">前 2 张是系统学习手册（自然拼读 / 国际音标），后 3 张用于翻卡复习（单词 / 语法 / 拼读）。点左右箭头可切换卡片。</div>
+      </div>
+    </section>
+    <section class="panel panel-books">
+      <div class="panel-head">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b61d6" d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4V4zm16 0h-4a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20V4z"/></svg>
+          Red Rocket Readers
+        </h2>
+        <span class="sub">选择级别目录，按书号从大到小排列</span>
+      </div>
+      <div class="books">
+        <div class="dirpick">
+          <label for="dirSel">级别目录</label>
+          <select id="dirSel" aria-label="选择 RRR 子目录"></select>
+          <span class="sub" id="bookCount"></span>
+        </div>
+        <div class="book-slider">
+          <button type="button" class="slider-arrow" id="bookPrev" aria-label="向左滑动">‹</button>
+          <div class="book-grid" id="bookGrid"></div>
+          <button type="button" class="slider-arrow" id="bookNext" aria-label="向右滑动">›</button>
+        </div>
+        <div class="hint">点封面打开复习页；左右箭头可切换卡片。</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var RR_DATA = {"books":{"1":{"t":"Dress-up Day","l":"Pre-Reading"},"2":{"t":"Fruit for You","l":"Pre-Reading"},"3":{"t":"Getting Ready","l":"Pre-Reading"},"4":{"t":"Look At My Home","l":"Pre-Reading"},"5":{"t":"Make Music","l":"Pre-Reading"},"6":{"t":"Naughty Goldilocks","l":"Pre-Reading"},"7":{"t":"Three Billy Goats Gruff","l":"Pre-Reading"},"8":{"t":"X-Rays","l":"Pre-Reading"},"9":{"t":"Farm Friends","l":"Pre-Reading"},"10":{"t":"Happy Birthday","l":"Pre-Reading"},"11":{"t":"King of the Zoo","l":"Pre-Reading"},"12":{"t":"Our Toy Box","l":"Pre-Reading"},"13":{"t":"Paint a Picture","l":"Pre-Reading"},"14":{"t":"Red Riding Hood","l":"Pre-Reading"},"15":{"t":"Three Little Pigs","l":"Pre-Reading"},"16":{"t":"When I Grow Up","l":"Pre-Reading"},"17":{"t":"A Brave Girl","l":"Pre-Reading"},"18":{"t":"Balloons Fly By","l":"Pre-Reading"},"19":{"t":"Cross the River","l":"Pre-Reading"},"20":{"t":"Getting Clean","l":"Pre-Reading"},"21":{"t":"Having Fun","l":"Pre-Reading"},"22":{"t":"How Many Legs?","l":"Pre-Reading"},"23":{"t":"Noisy Traffic","l":"Pre-Reading"},"24":{"t":"Who Swims Here?","l":"Pre-Reading"},"25":{"t":"At School","l":"Pre-Reading"},"26":{"t":"From Eggs","l":"Pre-Reading"},"27":{"t":"Games We Play","l":"Pre-Reading"},"28":{"t":"Make a Salad","l":"Pre-Reading"},"29":{"t":"Noisy Animals","l":"Pre-Reading"},"30":{"t":"Plant a Plant","l":"Pre-Reading"},"31":{"t":"Sea Life","l":"Pre-Reading"},"32":{"t":"Who Has Stripes?","l":"Pre-Reading"},"33":{"t":"An Apple Tree","l":"Pre-Reading"},"34":{"t":"Bird Life","l":"Pre-Reading"},"35":{"t":"Fun at the Park","l":"Pre-Reading"},"36":{"t":"Get Moving!","l":"Pre-Reading"},"37":{"t":"Looking at Bugs","l":"Pre-Reading"},"38":{"t":"Machines That Go","l":"Pre-Reading"},"39":{"t":"Out in Space","l":"Pre-Reading"},"40":{"t":"Who Has Claws?","l":"Pre-Reading"},"41":{"t":"Animals in Danger","l":"Pre-Reading"},"42":{"t":"Let’s Go Riding","l":"Pre-Reading"},"43":{"t":"Look After Pets","l":"Pre-Reading"},"44":{"t":"Musical Instruments","l":"Pre-Reading"},"45":{"t":"Name the Numbers","l":"Pre-Reading"},"46":{"t":"Our World","l":"Pre-Reading"},"47":{"t":"Things to Do","l":"Pre-Reading"},"48":{"t":"We Like Sports","l":"Pre-Reading"},"49":{"t":"Big Animals","l":"Emergent"},"50":{"t":"Going Up","l":"Emergent"},"51":{"t":"Hoppity Hop","l":"Emergent"},"52":{"t":"Let’s Play Ball","l":"Emergent"},"53":{"t":"See Me Ride","l":"Emergent"},"54":{"t":"So Fast","l":"Emergent"},"55":{"t":"Stickybeak the Parrot","l":"Emergent"},"56":{"t":"What Can Fly?","l":"Emergent"},"57":{"t":"Baking Day","l":"Emergent"},"58":{"t":"How Tall?","l":"Emergent"},"59":{"t":"Jump for Joy","l":"Emergent"},"60":{"t":"Listen to That","l":"Emergent"},"61":{"t":"Round and Round","l":"Emergent"},"62":{"t":"Slow Movers","l":"Emergent"},"63":{"t":"Up and Down","l":"Emergent"},"64":{"t":"Yes, Please!","l":"Emergent"},"65":{"t":"Animal Races","l":"Emergent"},"66":{"t":"At the Beach","l":"Emergent"},"67":{"t":"Donkey’s Tail","l":"Emergent"},"68":{"t":"In and Out","l":"Emergent"},"69":{"t":"Open and Close","l":"Emergent"},"70":{"t":"Our Weather","l":"Emergent"},"71":{"t":"Vegetable Basket","l":"Emergent"},"72":{"t":"We Like Fishing","l":"Emergent"},"73":{"t":"Come to the Library","l":"Emergent"},"74":{"t":"Opposites","l":"Emergent"},"75":{"t":"What Can You See?","l":"Emergent"},"76":{"t":"What Feels Cold?","l":"Emergent"},"77":{"t":"What Feels Sticky?","l":"Emergent"},"78":{"t":"What is Fun?","l":"Emergent"},"79":{"t":"What is Noisy?","l":"Emergent"},"80":{"t":"What is Quiet?","l":"Emergent"},"81":{"t":"Baby Animals","l":"Emergent"},"82":{"t":"Friends are Fun","l":"Emergent"},"83":{"t":"Look How We Cook","l":"Emergent"},"84":{"t":"Toys That Can Go","l":"Emergent"},"85":{"t":"What Can You Smell?","l":"Emergent"},"86":{"t":"What is Inside?","l":"Emergent"},"87":{"t":"What Shape is This?","l":"Emergent"},"88":{"t":"Who Lives on a Farm?","l":"Emergent"},"89":{"t":"All Kinds of Ears","l":"Emergent"},"90":{"t":"Go! Go! Go!","l":"Emergent"},"91":{"t":"Hot Stuff","l":"Emergent"},"92":{"t":"Little Animals","l":"Emergent"},"93":{"t":"What Is Soft?","l":"Emergent"},"94":{"t":"Who Has Horns?","l":"Emergent"},"95":{"t":"Who Has Whiskers?","l":"Emergent"},"96":{"t":"Who Lives In The Sea?","l":"Emergent"},"97":{"t":"A Quick Picnic","l":"Early 1"},"98":{"t":"Are You Hungry?","l":"Early 1"},"99":{"t":"Max Monkey","l":"Early 1"},"100":{"t":"My Hands","l":"Early 1"},"101":{"t":"The Flying Monkey","l":"Early 1"},"102":{"t":"Show Me a Shape","l":"Early 1"},"103":{"t":"Spots and Stripes","l":"Early 1"},"104":{"t":"Watch Me Swim","l":"Early 1"},"105":{"t":"As Fast as You Can","l":"Early 1"},"106":{"t":"At the Airport","l":"Early 1"},"107":{"t":"Clean Up Time","l":"Early 1"},"108":{"t":"I Spy","l":"Early 1"},"109":{"t":"One Quiet Night","l":"Early 1"},"110":{"t":"Ready for Lift Off","l":"Early 1"},"111":{"t":"The Junk Box","l":"Early 1"},"112":{"t":"Zoom! Zoom!","l":"Early 1"},"113":{"t":"Blow Wind, Blow!","l":"Early 1"},"114":{"t":"Busy Buddy","l":"Early 1"},"115":{"t":"Faces Show Feelings","l":"Early 1"},"116":{"t":"Going to Ski","l":"Early 1"},"117":{"t":"Help Me Please","l":"Early 1"},"118":{"t":"Make a Snowman","l":"Early 1"},"119":{"t":"Sand Everywhere!","l":"Early 1"},"120":{"t":"What Will We Eat?","l":"Early 1"},"121":{"t":"How Many Wheels?","l":"Early 1"},"122":{"t":"Close to Home","l":"Early 1"},"123":{"t":"What Can Float?","l":"Early 1"},"124":{"t":"What Goes Fast?","l":"Early 1"},"125":{"t":"What Goes Up High?","l":"Early 1"},"126":{"t":"What is in the Garden?","l":"Early 1"},"127":{"t":"What is Round?","l":"Early 1"},"128":{"t":"What Tastes Good?","l":"Early 1"},"129":{"t":"Dinosaur Days","l":"Early 1"},"130":{"t":"Half Each","l":"Early 1"},"131":{"t":"I Like to Paint","l":"Early 1"},"132":{"t":"In My Lunchbox","l":"Early 1"},"133":{"t":"Water to Ice","l":"Early 1"},"134":{"t":"What is in the Sky?","l":"Early 1"},"135":{"t":"Who Helps Me?","l":"Early 1"},"136":{"t":"Whose Tail is This?","l":"Early 1"},"137":{"t":"Collecting","l":"Early 1"},"138":{"t":"Endangered Animals","l":"Early 1"},"139":{"t":"Hats On Heads","l":"Early 1"},"140":{"t":"Heavy Or Light?","l":"Early 1"},"141":{"t":"High, Higher, Highest","l":"Early 1"},"142":{"t":"Pairs of Feet","l":"Early 1"},"143":{"t":"This or That?","l":"Early 1"},"144":{"t":"Where Do Animals Sleep?","l":"Early 1"},"145":{"t":"Hatching Eggs","l":"Early 2"},"146":{"t":"How do you Move?","l":"Early 2"},"147":{"t":"Mixing Paints","l":"Early 2"},"148":{"t":"No Bridge","l":"Early 2"},"149":{"t":"Pockets","l":"Early 2"},"150":{"t":"Rainbow Balloons","l":"Early 2"},"151":{"t":"The Weather Report","l":"Early 2"},"152":{"t":"We Forgot","l":"Early 2"},"153":{"t":"A Forest Fire","l":"Early 2"},"154":{"t":"Carry Me","l":"Early 2"},"155":{"t":"Charlie’s Boat","l":"Early 2"},"156":{"t":"Helping the Zookeeper","l":"Early 2"},"157":{"t":"I Can’t Whistle","l":"Early 2"},"158":{"t":"The Birthday Surprise","l":"Early 2"},"159":{"t":"What Have You Got?","l":"Early 2"},"160":{"t":"Which One Is It?","l":"Early 2"},"161":{"t":"All Kinds of Hair","l":"Early 2"},"162":{"t":"Everyone Reads","l":"Early 2"},"163":{"t":"Grandad’s Place","l":"Early 2"},"164":{"t":"Helpful Max Monkey","l":"Early 2"},"165":{"t":"Hot Air Balloons","l":"Early 2"},"166":{"t":"Missing Heads","l":"Early 2"},"167":{"t":"Shadows","l":"Early 2"},"168":{"t":"Slow Down!","l":"Early 2"},"169":{"t":"Big Machines","l":"Early 2"},"170":{"t":"Houses and Homes","l":"Early 2"},"171":{"t":"How Old Are You?","l":"Early 2"},"172":{"t":"Off To School","l":"Early 2"},"173":{"t":"Sets in Nature","l":"Early 2"},"174":{"t":"Things with Wings","l":"Early 2"},"175":{"t":"Volcanoes","l":"Early 2"},"176":{"t":"What Makes it Go?","l":"Early 2"},"177":{"t":"After Dark","l":"Early 2"},"178":{"t":"Animal Homes","l":"Early 2"},"179":{"t":"Making Milk","l":"Early 2"},"180":{"t":"Playground Games","l":"Early 2"},"181":{"t":"Super Spiders","l":"Early 2"},"182":{"t":"The Great Outdoors","l":"Early 2"},"183":{"t":"Top to Toe Counting","l":"Early 2"},"184":{"t":"What Could I Be?","l":"Early 2"},"185":{"t":"A Stormy Day","l":"Early 2"},"186":{"t":"Different Dogs","l":"Early 2"},"187":{"t":"Grow a Garden","l":"Early 2"},"188":{"t":"Making Tracks","l":"Early 2"},"189":{"t":"Move! Move! Move!","l":"Early 2"},"190":{"t":"On the Outside","l":"Early 2"},"191":{"t":"So Strong!","l":"Early 2"},"192":{"t":"Underground Explorers","l":"Early 2"},"193":{"t":"Brave Grace","l":"Early 3"},"194":{"t":"Buddy Likes to Ride","l":"Early 3"},"195":{"t":"Dirty Animals","l":"Early 3"},"196":{"t":"Fast and Noisy","l":"Early 3"},"197":{"t":"Go Left or Right","l":"Early 3"},"198":{"t":"Lots of Legs","l":"Early 3"},"199":{"t":"Our Tree House","l":"Early 3"},"200":{"t":"The Best Tail","l":"Early 3"},"201":{"t":"Careful Counting","l":"Early 3"},"202":{"t":"Don’t Smile!","l":"Early 3"},"203":{"t":"Feed the Ducks","l":"Early 3"},"204":{"t":"Our Family Band","l":"Early 3"},"205":{"t":"Robot at the Zoo","l":"Early 3"},"206":{"t":"Snack Time","l":"Early 3"},"207":{"t":"Time for a Swim","l":"Early 3"},"208":{"t":"Wiggly Tooth","l":"Early 3"},"209":{"t":"Magic Stone Soup","l":"Early 3"},"210":{"t":"Our Puppet Show","l":"Early 3"},"211":{"t":"The Hungry Boy","l":"Early 3"},"212":{"t":"The Mailbox Man","l":"Early 3"},"213":{"t":"Thirsty Baby Elephant","l":"Early 3"},"214":{"t":"Turtle is Lost","l":"Early 3"},"215":{"t":"Umbrellas Go Up","l":"Early 3"},"216":{"t":"Who Wins the Race?","l":"Early 3"},"217":{"t":"Animal Sizes","l":"Early 3"},"218":{"t":"Jobs People Do","l":"Early 3"},"219":{"t":"Making A Book","l":"Early 3"},"220":{"t":"Puppy School","l":"Early 3"},"221":{"t":"Push or Pull","l":"Early 3"},"222":{"t":"Teeth","l":"Early 3"},"223":{"t":"The Chocolate Factory","l":"Early 3"},"224":{"t":"T Rex","l":"Early 3"},"225":{"t":"Building Roads","l":"Early 3"},"226":{"t":"Dance, Dance, Dance!","l":"Early 3"},"227":{"t":"Life Cycle of a Plant","l":"Early 3"},"228":{"t":"Masks","l":"Early 3"},"229":{"t":"Road Rules","l":"Early 3"},"230":{"t":"What Is It Made Of?","l":"Early 3"},"231":{"t":"Wind","l":"Early 3"},"232":{"t":"Working Animals","l":"Early 3"},"233":{"t":"About Lighthouses","l":"Early 3"},"234":{"t":"Caterpillar to Butterfly","l":"Early 3"},"235":{"t":"Good Things from Trees","l":"Early 3"},"236":{"t":"Learn About Birds","l":"Early 3"},"237":{"t":"Learning to Swim","l":"Early 3"},"238":{"t":"Look in the Mirror","l":"Early 3"},"239":{"t":"Ringing Bells","l":"Early 3"},"240":{"t":"Water from Rain","l":"Early 3"},"241":{"t":"All By Myself","l":"Early 4"},"242":{"t":"Baby Elephant’s Trunk","l":"Early 4"},"243":{"t":"Breakfast at the Zoo","l":"Early 4"},"244":{"t":"Hide from Max Monkey","l":"Early 4"},"245":{"t":"Lost at the Zoo","l":"Early 4"},"246":{"t":"Mrs Snip Snap","l":"Early 4"},"247":{"t":"Once Upon a Time","l":"Early 4"},"248":{"t":"What Can You Read?","l":"Early 4"},"249":{"t":"A Week With My Aunt","l":"Early 4"},"250":{"t":"Animal Art","l":"Early 4"},"251":{"t":"Hare and Tortoise","l":"Early 4"},"252":{"t":"Musical Chairs","l":"Early 4"},"253":{"t":"Shadows on the Wall","l":"Early 4"},"254":{"t":"Shark and Crab","l":"Early 4"},"255":{"t":"Tug-of-War","l":"Early 4"},"256":{"t":"Why is a Bird a Bird?","l":"Early 4"},"257":{"t":"Bear Gets Stuck","l":"Early 4"},"258":{"t":"Charlie to the Rescue","l":"Early 4"},"259":{"t":"Dinner with Fox","l":"Early 4"},"260":{"t":"Don’t Cry Wolf","l":"Early 4"},"261":{"t":"Funny Races","l":"Early 4"},"262":{"t":"Jungle Fire","l":"Early 4"},"263":{"t":"Make a Scarecrow","l":"Early 4"},"264":{"t":"Seal on the Loose","l":"Early 4"},"265":{"t":"Discover Dinosaurs","l":"Early 4"},"266":{"t":"Inventions Help Us","l":"Early 4"},"267":{"t":"Making Honey","l":"Early 4"},"268":{"t":"Odd One Out","l":"Early 4"},"269":{"t":"Out in the Snow","l":"Early 4"},"270":{"t":"Patterns","l":"Early 4"},"271":{"t":"Perfect Pets","l":"Early 4"},"272":{"t":"Then and Now","l":"Early 4"},"273":{"t":"Animal Friends","l":"Early 4"},"274":{"t":"Fitness is Fun","l":"Early 4"},"275":{"t":"Icebergs","l":"Early 4"},"276":{"t":"Let’s Make A Volcano","l":"Early 4"},"277":{"t":"Living Underground","l":"Early 4"},"278":{"t":"Presto Pizza","l":"Early 4"},"279":{"t":"Simple Technology","l":"Early 4"},"280":{"t":"Tricky Tangrams","l":"Early 4"},"281":{"t":"Animal Defenses","l":"Early 4"},"282":{"t":"Book Art","l":"Early 4"},"283":{"t":"Bugs and Beetles","l":"Early 4"},"284":{"t":"From Tadpole to Frog","l":"Early 4"},"285":{"t":"Help Our Oceans","l":"Early 4"},"286":{"t":"Keeping Safe","l":"Early 4"},"287":{"t":"Polar Bear Survival","l":"Early 4"},"288":{"t":"The Moon","l":"Early 4"}},"dirs":{"00 Fundation 26字母":["@A1_Fundation_A","@A2_Fundation_ae","@A3_Fundation_b","@A4_Fundation_c","@A5_Fundation_ch","@A6_Fundation_d","@A7_Fundation_e","@A8_Fundation_f","@A9_Fundation_g","@A10_Fundation_h","@A11_Fundation_i","@A12_Fundation_j","@A13_Fundation_k","@A14_Fundation_l","@A15_Fundation_M","@A16_Fundation_N","@A17_Fundation_O","@A18_Fundation_p","@A19_Fundation_ph","@A20_Fundation_q","@A21_Fundation_r","@A22_Fundation_s","@A23_Fundation_sh","@A24_Fundation_t","@A25_Fundation_th","@A26_Fundation_u","@A27_Fundation_v","@A28_Fundation_w","@A29_Fundation_x","@A30_Fundation_y","@A31_Fundation_z"],"01 Pre-Reading 虚构（粉色）":["6_Pre-Reading_6_Naughty Goldilocks.html","14_Pre-Reading_14_Red Riding Hood.html","15_Pre-Reading_15_Three Little Pigs.html","8_Pre-Reading_8_X-Rays.html","5_Pre-Reading_5_Make Music.html","4_Pre-Reading_4_Look At My Home.html","21_Pre-Reading_21_Having Fun.html","19_Pre-Reading_19_Cross the River.html","11_Pre-Reading_11_King of the Zoo.html","10_Pre-Reading_10_Happy Birthday.html","3_Pre-Reading_3_Getting Ready.html","2_Pre-Reading_2_Fruit for You.html","16_Pre-Reading_16_When I Grow Up.html","17_Pre-Reading_17_A Brave Girl.html","13_Pre-Reading_13_Paint a Picture.html","20_Pre-Reading_20_Getting Clean.html","9_Pre-Reading_9_Farm Friends.html","23_Pre-Reading_23_Noisy Traffic.html","24_Pre-Reading_24_Who Swims Here？.html","18_Pre-Reading_18_Balloons Fly By.html","1_Pre-Reading_1_Dress-up Day.html","12_Pre-Reading_12_Our Toy Box.html","7_Pre-Reading_7_Three Billy Goats Gruff.html","22_Pre-Reading_22_How Many Legs？.html"],"02 Pre-Reading 非虚构（粉色）":["29_Pre-Reading_29_Noisy Animals.html","26_Pre-Reading_26_From Eggs.html","41_Pre-Reading_41_Animals in Danger.html","28_Pre-Reading_28_Make a Salad.html","37_Pre-Reading_37_Looking at Bugs.html","25_Pre-Reading_25_At School.html","48_Pre-Reading_48_We Like Sports.html","34_Pre-Reading_34_Bird Life.html","27_Pre-Reading_27_Games We Play.html","31_Pre-Reading_31_Sea Life.html","36_Pre-Reading_36_Get Moving!.html","40_Pre-Reading_40_Who Has Claws？.html","30_Pre-Reading_30_Plant a Plant.html","38_Pre-Reading_38_Machines That Go.html","47_Pre-Reading_47_Things to Do.html","39_Pre-Reading_39_Out in Space.html","35_Pre-Reading_35_Fun at the Park.html","46_Pre-Reading_46_Our World.html","45_Pre-Reading_45_Name the Numbers.html","33_Pre-Reading_33_An Apple Tree.html","44_Pre-Reading_44_Musical Instruments.html","43_Pre-Reading_43_Look After Pets.html","32_Pre-Reading_32_Who Has Stripes？.html","42_Pre-Reading_42_Let’s Go Riding.html"],"03 Emergent 虚构（洋红）":["72_Emergent_24_We Like Fishing.html","52_Emergent_4_Let’s Play Ball.html","51_Emergent_3_Hoppity Hop.html","61_Emergent_13_Round and Round.html","56_Emergent_8_What Can Fly？.html","49_Emergent_1_Big Animals.html","55_Emergent_7_Stickybeak the Parrot.html","64_Emergent_16_Yes, Please!.html","54_Emergent_6_So Fast.html","63_Emergent_15_Up and Down.html","53_Emergent_5_See Me Ride.html","66_Emergent_18_At the Beach.html","59_Emergent_11_Jump for Joy.html","60_Emergent_12_Listen to That.html","69_Emergent_21_Open and Close.html","58_Emergent_10_How Tall？.html","71_Emergent_23_Vegetable Basket.html","50_Emergent_2_Going Up.html","68_Emergent_20_In and Out.html","65_Emergent_17_Animal Races.html","57_Emergent_9_Baking Day.html","70_Emergent_22_Our Weather.html","67_Emergent_19_Donkey’s Tail.html","62_Emergent_14_Slow Movers.html"],"04 Emergent 非虚构（洋红）":["73_Emergent_25_Come to the Library.html","89_Emergent_41_All Kinds of Ears.html","85_Emergent_37_What Can You Smell？.html","88_Emergent_40_Who Lives on a Farm？.html","86_Emergent_38_What is Inside？.html","93_Emergent_45_What Is Soft？.html","76_Emergent_28_What Feels Cold？.html","84_Emergent_36_Toys That Can Go.html","96_Emergent_48_Who Lives In The Sea？.html","92_Emergent_44_Little Animals.html","79_Emergent_31_What is Noisy？.html","81_Emergent_33_Baby Animals.html","83_Emergent_35_Look How We Cook.html","87_Emergent_39_What Shape is This？.html","91_Emergent_43_Hot Stuff.html","75_Emergent_27_What Can You See？.html","78_Emergent_30_What is Fun？.html","94_Emergent_46_Who Has Horns？.html","95_Emergent_47_Who Has Whiskers？.html","74_Emergent_26_Opposites.html","90_Emergent_42_Go! Go! Go!.html","80_Emergent_32_What is Quiet？.html","77_Emergent_29_What Feels Sticky？.html","82_Emergent_34_Friends are Fun.html"],"05 Early 1 虚构（红色）":["100_Early 1_4_My Hands.html","101_Early 1_5_The Flying Monkey.html","102_Early 1_6_Show Me a Shape.html","103_Early 1_7_Spots and Stripes.html","104_Early 1_8_Watch Me Swim.html","105_Early 1_9_As Fast as You Can.html","106_Early 1_10_At the Airport.html","107_Early 1_11_Clean Up Time.html","108_Early 1_12_I Spy.html","109_Early 1_13_One Quiet Night.html","110_Early 1_14_Ready for Lift Off.html","111_Early 1_15_The Junk Box.html","112_Early 1_16_Zoom! Zoom!.html","113_Early 1_17_Blow Wind, Blow!.html","114_Early 1_18_Busy Buddy.html","115_Early 1_19_Faces Show Feelings.html","116_Early 1_20_Going to Ski.html","117_Early 1_21_Help Me Please.html","118_Early 1_22_Make a Snowman.html","119_Early 1_23_Sand Everywhere!.html","120_Early 1_24_What Will We Eat？.html","97_Early 1_1_A Quick Picnic.html","98_Early 1_2_Are You Hungry？.html","99_Early 1_3_Max Monkey.html"],"06 Early 1 非虚构（红色）":["121_Early 1_25_How Many Wheels？.html","122_Early 1_26_Close to Home.html","123_Early 1_27_What Can Float？.html","124_Early 1_28_What Goes Fast？.html","125_Early 1_29_What Goes Up High？.html","126_Early 1_30_What is in the Garden？.html","127_Early 1_31_What is Round？.html","128_Early 1_32_What Tastes Good？.html","129_Early 1_33_Dinosaur Days.html","130_Early 1_34_Half Each.html","131_Early 1_35_I Like to Paint.html","132_Early 1_36_In My Lunchbox.html","133_Early 1_37_Water to Ice.html","134_Early 1_38_What is in the Sky？.html","135_Early 1_39_Who Helps Me？.html","136_Early 1_40_Whose Tail is This？.html","137_Early 1_41_Collecting.html","138_Early 1_42_Endangered Animals.html","139_Early 1_43_Hats On Heads.html","140_Early 1_44_Heavy Or Light？.html","141_Early 1_45_High, Higher, Highest.html","142_Early 1_46_Pairs of Feet.html","143_Early 1_47_This or That？.html","144_Early 1_48_Where Do Animals Sleep？.html"],"07 Early 2 虚构（黄色）":["145_Early 2_1_Hatching Eggs.html","146_Early 2_2_How do you Move？.html","147_Early 2_3_Mixing Paints.html","148_Early 2_4_No Bridge.html","149_Early 2_5_Pockets.html","150_Early 2_6_Rainbow Balloons.html","151_Early 2_7_The Weather Report.html","152_Early 2_8_We Forgot.html","153_Early 2_9_A Forest Fire.html","154_Early 2_10_Carry Me.html","155_Early 2_11_Charlie’s Boat.html","156_Early 2_12_Helping the Zookeeper.html","157_Early 2_13_I Can’t Whistle.html","158_Early 2_14_The Birthday Surprise.html","159_Early 2_15_What Have You Got？.html","160_Early 2_16_Which One Is It？.html","161_Early 2_17_All Kinds of Hair.html","162_Early 2_18_Everyone Reads.html","163_Early 2_19_Grandad’s Place.html","164_Early 2_20_Helpful Max Monkey.html","165_Early 2_21_Hot Air Balloons.html","166_Early 2_22_Missing Heads.html","167_Early 2_23_Shadows.html","168_Early 2_24_Slow Down!.html"],"08 Early 2 非虚构（黄色）":["169_Early 2_25_Big Machines.html","170_Early 2_26_Houses and Homes.html","171_Early 2_27_How Old Are You？.html","172_Early 2_28_Off To School.html","173_Early 2_29_Sets in Nature.html","174_Early 2_30_Things with Wings.html","175_Early 2_31_Volcanoes.html","176_Early 2_32_What Makes it Go？.html","177_Early 2_33_After Dark.html","178_Early 2_34_Animal Homes.html","179_Early 2_35_Making Milk.html","180_Early 2_36_Playground Games.html","181_Early 2_37_Super Spiders.html","182_Early 2_38_The Great Outdoors.html","183_Early 2_39_Top to Toe Counting.html","184_Early 2_40_What Could I Be？.html","185_Early 2_41_A Stormy Day.html","186_Early 2_42_Different Dogs.html","187_Early 2_43_Grow a Garden.html","188_Early 2_44_Making Tracks.html","189_Early 2_45_Move! Move! Move!.html","190_Early 2_46_On the Outside.html","191_Early 2_47_So Strong!.html","192_Early 2_48_Underground Explorers.html"],"09 Early 3 虚构（蓝色）":["193_Early 3_1_Brave Grace.html","194_Early 3_2_Buddy Likes to Ride.html","195_Early 3_3_Dirty Animals.html","196_Early 3_4_Fast and Noisy.html","197_Early 3_5_Go Left or Right.html","198_Early 3_6_Lots of Legs.html","199_Early 3_7_Our Tree House.html","200_Early 3_8_The Best Tail.html","201_Early 3_9_Careful Counting.html","202_Early 3_10_Don’t Smile!.html","203_Early 3_11_Feed the Ducks.html","204_Early 3_12_Our Family Band.html","205_Early 3_13_Robot at the Zoo.html","206_Early 3_14_Snack Time.html","207_Early 3_15_Time for a Swim.html","208_Early 3_16_Wiggly Tooth.html","209_Early 3_17_Magic Stone Soup.html","210_Early 3_18_Our Puppet Show.html","211_Early 3_19_The Hungry Boy.html","212_Early 3_20_The Mailbox Man.html","213_Early 3_21_Thirsty Baby Elephant.html","214_Early 3_22_Turtle is Lost.html","215_Early 3_23_Umbrellas Go Up.html","216_Early 3_24_Who Wins the Race？.html"],"10 Early 3 非虚构（蓝色）":["217_Early 3_25_Animal Sizes.html","218_Early 3_26_Jobs People Do.html","219_Early 3_27_Making A Book.html","220_Early 3_28_Puppy School.html","221_Early 3_29_Push or Pull.html","222_Early 3_30_Teeth.html","223_Early 3_31_The Chocolate Factory.html","224_Early 3_32_T Rex.html","225_Early 3_33_Building Roads.html","226_Early 3_34_Dance, Dance, Dance!.html","227_Early 3_35_Life Cycle of a Plant.html","228_Early 3_36_Masks.html","229_Early 3_37_Road Rules.html","230_Early 3_38_What Is It Made Of？.html","231_Early 3_39_Wind.html","232_Early 3_40_Working Animals.html","233_Early 3_41_About Lighthouses.html","234_Early 3_42_Caterpillar to Butterfly.html","235_Early 3_43_Good Things from Trees.html","236_Early 3_44_Learn About Birds_review.html","237_Early 3_45_Learning to Swim.html","238_Early 3_46_Look in the Mirror.html","239_Early 3_47_Ringing Bells.html","240_Early 3_48_Water from Rain.html"],"11 Early 4 虚构（绿色）":["241_Early 4_1_All By Myself.html","242_Early 4_2_Baby Elephant’s Trunk.html","243_Early 4_3_Breakfast at the Zoo.html","244_Early 4_4_Hide from Max Monkey.html","245_Early 4_5_Lost at the Zoo.html","246_Early 4_6_Mrs Snip Snap.html","247_Early 4_7_Once Upon a Time.html","248_Early 4_8_What Can You Read？.html","249_Early 4_9_A Week With My Aunt.html","250_Early 4_10_Animal Art.html","251_Early 4_11_Hare and Tortoise.html","252_Early 4_12_Musical Chairs.html","253_Early 4_13_Shadows on the Wall.html","254_Early 4_14_Shark and Crab.html","255_Early 4_15_Tug-of-War.html","256_Early 4_16_Why is a Bird a Bird？.html","257_Early 4_17_Bear Gets Stuck.html","258_Early 4_18_Charlie to the Rescue.html","259_Early 4_19_Dinner with Fox.html","260_Early 4_20_Don’t Cry Wolf.html","261_Early 4_21_Funny Races.html","262_Early 4_22_Jungle Fire.html","263_Early 4_23_Make a Scarecrow.html","264_Early 4_24_Seal on the Loose.html"],"12 Early 4 非虚构（绿色）":["265_Early 4_25_Discover Dinosaurs.html","266_Early 4_26_Inventions Help Us.html","267_Early 4_27_Making Honey.html","268_Early 4_28_Odd One Out.html","269_Early 4_29_Out in the Snow.html","270_Early 4_30_Patterns.html","271_Early 4_31_Perfect Pets.html","272_Early 4_32_Then and Now.html","273_Early 4_33_Animal Friends.html","274_Early 4_34_Fitness is Fun.html","275_Early 4_35_Icebergs.html","276_Early 4_36_Let’s Make A Volcano.html","277_Early 4_37_Living Underground.html","278_Early 4_38_Presto Pizza.html","279_Early 4_39_Simple Technology.html","280_Early 4_40_Tricky Tangrams.html","281_Early 4_41_Animal Defenses.html","282_Early 4_42_Book Art.html","283_Early 4_43_Bugs and Beetles.html","284_Early 4_44_From Tadpole to Frog.html","285_Early 4_45_Help Our Oceans.html","286_Early 4_46_Keeping Safe.html","287_Early 4_47_Polar Bear Survival.html","288_Early 4_48_The Moon.html"]},"num2page":{"234":{"dir":"10 Early 3 非虚构（蓝色）","file":"234_Early 3_42_Caterpillar to Butterfly.html"},"235":{"dir":"10 Early 3 非虚构（蓝色）","file":"235_Early 3_43_Good Things from Trees.html"},"236":{"dir":"10 Early 3 非虚构（蓝色）","file":"236_Early 3_44_Learn About Birds_review.html"},"237":{"dir":"10 Early 3 非虚构（蓝色）","file":"237_Early 3_45_Learning to Swim.html"},"238":{"dir":"10 Early 3 非虚构（蓝色）","file":"238_Early 3_46_Look in the Mirror.html"},"239":{"dir":"10 Early 3 非虚构（蓝色）","file":"239_Early 3_47_Ringing Bells.html"},"240":{"dir":"10 Early 3 非虚构（蓝色）","file":"240_Early 3_48_Water from Rain.html"},"217":{"dir":"10 Early 3 非虚构（蓝色）","file":"217_Early 3_25_Animal Sizes.html"},"218":{"dir":"10 Early 3 非虚构（蓝色）","file":"218_Early 3_26_Jobs People Do.html"},"219":{"dir":"10 Early 3 非虚构（蓝色）","file":"219_Early 3_27_Making A Book.html"},"220":{"dir":"10 Early 3 非虚构（蓝色）","file":"220_Early 3_28_Puppy School.html"},"221":{"dir":"10 Early 3 非虚构（蓝色）","file":"221_Early 3_29_Push or Pull.html"},"222":{"dir":"10 Early 3 非虚构（蓝色）","file":"222_Early 3_30_Teeth.html"},"223":{"dir":"10 Early 3 非虚构（蓝色）","file":"223_Early 3_31_The Chocolate Factory.html"},"224":{"dir":"10 Early 3 非虚构（蓝色）","file":"224_Early 3_32_T Rex.html"},"225":{"dir":"10 Early 3 非虚构（蓝色）","file":"225_Early 3_33_Building Roads.html"},"226":{"dir":"10 Early 3 非虚构（蓝色）","file":"226_Early 3_34_Dance, Dance, Dance!.html"},"227":{"dir":"10 Early 3 非虚构（蓝色）","file":"227_Early 3_35_Life Cycle of a Plant.html"},"228":{"dir":"10 Early 3 非虚构（蓝色）","file":"228_Early 3_36_Masks.html"},"229":{"dir":"10 Early 3 非虚构（蓝色）","file":"229_Early 3_37_Road Rules.html"},"230":{"dir":"10 Early 3 非虚构（蓝色）","file":"230_Early 3_38_What Is It Made Of？.html"},"231":{"dir":"10 Early 3 非虚构（蓝色）","file":"231_Early 3_39_Wind.html"},"232":{"dir":"10 Early 3 非虚构（蓝色）","file":"232_Early 3_40_Working Animals.html"},"233":{"dir":"10 Early 3 非虚构（蓝色）","file":"233_Early 3_41_About Lighthouses.html"},"1":{"dir":"01 Pre-Reading 虚构（粉色）","file":"1_Pre-Reading_1_Dress-up Day.html"},"2":{"dir":"01 Pre-Reading 虚构（粉色）","file":"2_Pre-Reading_2_Fruit for You.html"},"3":{"dir":"01 Pre-Reading 虚构（粉色）","file":"3_Pre-Reading_3_Getting Ready.html"},"4":{"dir":"01 Pre-Reading 虚构（粉色）","file":"4_Pre-Reading_4_Look At My Home.html"},"5":{"dir":"01 Pre-Reading 虚构（粉色）","file":"5_Pre-Reading_5_Make Music.html"},"6":{"dir":"01 Pre-Reading 虚构（粉色）","file":"6_Pre-Reading_6_Naughty Goldilocks.html"},"7":{"dir":"01 Pre-Reading 虚构（粉色）","file":"7_Pre-Reading_7_Three Billy Goats Gruff.html"},"8":{"dir":"01 Pre-Reading 虚构（粉色）","file":"8_Pre-Reading_8_X-Rays.html"},"9":{"dir":"01 Pre-Reading 虚构（粉色）","file":"9_Pre-Reading_9_Farm Friends.html"},"10":{"dir":"01 Pre-Reading 虚构（粉色）","file":"10_Pre-Reading_10_Happy Birthday.html"},"11":{"dir":"01 Pre-Reading 虚构（粉色）","file":"11_Pre-Reading_11_King of the Zoo.html"},"12":{"dir":"01 Pre-Reading 虚构（粉色）","file":"12_Pre-Reading_12_Our Toy Box.html"},"13":{"dir":"01 Pre-Reading 虚构（粉色）","file":"13_Pre-Reading_13_Paint a Picture.html"},"14":{"dir":"01 Pre-Reading 虚构（粉色）","file":"14_Pre-Reading_14_Red Riding Hood.html"},"15":{"dir":"01 Pre-Reading 虚构（粉色）","file":"15_Pre-Reading_15_Three Little Pigs.html"},"16":{"dir":"01 Pre-Reading 虚构（粉色）","file":"16_Pre-Reading_16_When I Grow Up.html"},"17":{"dir":"01 Pre-Reading 虚构（粉色）","file":"17_Pre-Reading_17_A Brave Girl.html"},"18":{"dir":"01 Pre-Reading 虚构（粉色）","file":"18_Pre-Reading_18_Balloons Fly By.html"},"19":{"dir":"01 Pre-Reading 虚构（粉色）","file":"19_Pre-Reading_19_Cross the River.html"},"20":{"dir":"01 Pre-Reading 虚构（粉色）","file":"20_Pre-Reading_20_Getting Clean.html"},"21":{"dir":"01 Pre-Reading 虚构（粉色）","file":"21_Pre-Reading_21_Having Fun.html"},"22":{"dir":"01 Pre-Reading 虚构（粉色）","file":"22_Pre-Reading_22_How Many Legs？.html"},"23":{"dir":"01 Pre-Reading 虚构（粉色）","file":"23_Pre-Reading_23_Noisy Traffic.html"},"24":{"dir":"01 Pre-Reading 虚构（粉色）","file":"24_Pre-Reading_24_Who Swims Here？.html"},"25":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"25_Pre-Reading_25_At School.html"},"26":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"26_Pre-Reading_26_From Eggs.html"},"27":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"27_Pre-Reading_27_Games We Play.html"},"28":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"28_Pre-Reading_28_Make a Salad.html"},"29":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"29_Pre-Reading_29_Noisy Animals.html"},"30":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"30_Pre-Reading_30_Plant a Plant.html"},"31":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"31_Pre-Reading_31_Sea Life.html"},"32":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"32_Pre-Reading_32_Who Has Stripes？.html"},"33":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"33_Pre-Reading_33_An Apple Tree.html"},"34":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"34_Pre-Reading_34_Bird Life.html"},"35":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"35_Pre-Reading_35_Fun at the Park.html"},"36":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"36_Pre-Reading_36_Get Moving!.html"},"37":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"37_Pre-Reading_37_Looking at Bugs.html"},"38":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"38_Pre-Reading_38_Machines That Go.html"},"39":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"39_Pre-Reading_39_Out in Space.html"},"40":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"40_Pre-Reading_40_Who Has Claws？.html"},"41":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"41_Pre-Reading_41_Animals in Danger.html"},"42":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"42_Pre-Reading_42_Let’s Go Riding.html"},"43":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"43_Pre-Reading_43_Look After Pets.html"},"44":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"44_Pre-Reading_44_Musical Instruments.html"},"45":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"45_Pre-Reading_45_Name the Numbers.html"},"46":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"46_Pre-Reading_46_Our World.html"},"47":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"47_Pre-Reading_47_Things to Do.html"},"48":{"dir":"02 Pre-Reading 非虚构（粉色）","file":"48_Pre-Reading_48_We Like Sports.html"},"49":{"dir":"03 Emergent 虚构（洋红）","file":"49_Emergent_1_Big Animals.html"},"50":{"dir":"03 Emergent 虚构（洋红）","file":"50_Emergent_2_Going Up.html"},"51":{"dir":"03 Emergent 虚构（洋红）","file":"51_Emergent_3_Hoppity Hop.html"},"52":{"dir":"03 Emergent 虚构（洋红）","file":"52_Emergent_4_Let’s Play Ball.html"},"53":{"dir":"03 Emergent 虚构（洋红）","file":"53_Emergent_5_See Me Ride.html"},"54":{"dir":"03 Emergent 虚构（洋红）","file":"54_Emergent_6_So Fast.html"},"55":{"dir":"03 Emergent 虚构（洋红）","file":"55_Emergent_7_Stickybeak the Parrot.html"},"56":{"dir":"03 Emergent 虚构（洋红）","file":"56_Emergent_8_What Can Fly？.html"},"57":{"dir":"03 Emergent 虚构（洋红）","file":"57_Emergent_9_Baking Day.html"},"58":{"dir":"03 Emergent 虚构（洋红）","file":"58_Emergent_10_How Tall？.html"},"59":{"dir":"03 Emergent 虚构（洋红）","file":"59_Emergent_11_Jump for Joy.html"},"60":{"dir":"03 Emergent 虚构（洋红）","file":"60_Emergent_12_Listen to That.html"},"61":{"dir":"03 Emergent 虚构（洋红）","file":"61_Emergent_13_Round and Round.html"},"62":{"dir":"03 Emergent 虚构（洋红）","file":"62_Emergent_14_Slow Movers.html"},"63":{"dir":"03 Emergent 虚构（洋红）","file":"63_Emergent_15_Up and Down.html"},"64":{"dir":"03 Emergent 虚构（洋红）","file":"64_Emergent_16_Yes, Please!.html"},"65":{"dir":"03 Emergent 虚构（洋红）","file":"65_Emergent_17_Animal Races.html"},"66":{"dir":"03 Emergent 虚构（洋红）","file":"66_Emergent_18_At the Beach.html"},"67":{"dir":"03 Emergent 虚构（洋红）","file":"67_Emergent_19_Donkey’s Tail.html"},"68":{"dir":"03 Emergent 虚构（洋红）","file":"68_Emergent_20_In and Out.html"},"69":{"dir":"03 Emergent 虚构（洋红）","file":"69_Emergent_21_Open and Close.html"},"70":{"dir":"03 Emergent 虚构（洋红）","file":"70_Emergent_22_Our Weather.html"},"71":{"dir":"03 Emergent 虚构（洋红）","file":"71_Emergent_23_Vegetable Basket.html"},"72":{"dir":"03 Emergent 虚构（洋红）","file":"72_Emergent_24_We Like Fishing.html"},"73":{"dir":"04 Emergent 非虚构（洋红）","file":"73_Emergent_25_Come to the Library.html"},"74":{"dir":"04 Emergent 非虚构（洋红）","file":"74_Emergent_26_Opposites.html"},"75":{"dir":"04 Emergent 非虚构（洋红）","file":"75_Emergent_27_What Can You See？.html"},"76":{"dir":"04 Emergent 非虚构（洋红）","file":"76_Emergent_28_What Feels Cold？.html"},"77":{"dir":"04 Emergent 非虚构（洋红）","file":"77_Emergent_29_What Feels Sticky？.html"},"78":{"dir":"04 Emergent 非虚构（洋红）","file":"78_Emergent_30_What is Fun？.html"},"79":{"dir":"04 Emergent 非虚构（洋红）","file":"79_Emergent_31_What is Noisy？.html"},"80":{"dir":"04 Emergent 非虚构（洋红）","file":"80_Emergent_32_What is Quiet？.html"},"81":{"dir":"04 Emergent 非虚构（洋红）","file":"81_Emergent_33_Baby Animals.html"},"82":{"dir":"04 Emergent 非虚构（洋红）","file":"82_Emergent_34_Friends are Fun.html"},"83":{"dir":"04 Emergent 非虚构（洋红）","file":"83_Emergent_35_Look How We Cook.html"},"84":{"dir":"04 Emergent 非虚构（洋红）","file":"84_Emergent_36_Toys That Can Go.html"},"85":{"dir":"04 Emergent 非虚构（洋红）","file":"85_Emergent_37_What Can You Smell？.html"},"86":{"dir":"04 Emergent 非虚构（洋红）","file":"86_Emergent_38_What is Inside？.html"},"87":{"dir":"04 Emergent 非虚构（洋红）","file":"87_Emergent_39_What Shape is This？.html"},"88":{"dir":"04 Emergent 非虚构（洋红）","file":"88_Emergent_40_Who Lives on a Farm？.html"},"89":{"dir":"04 Emergent 非虚构（洋红）","file":"89_Emergent_41_All Kinds of Ears.html"},"90":{"dir":"04 Emergent 非虚构（洋红）","file":"90_Emergent_42_Go! Go! Go!.html"},"91":{"dir":"04 Emergent 非虚构（洋红）","file":"91_Emergent_43_Hot Stuff.html"},"92":{"dir":"04 Emergent 非虚构（洋红）","file":"92_Emergent_44_Little Animals.html"},"93":{"dir":"04 Emergent 非虚构（洋红）","file":"93_Emergent_45_What Is Soft？.html"},"94":{"dir":"04 Emergent 非虚构（洋红）","file":"94_Emergent_46_Who Has Horns？.html"},"95":{"dir":"04 Emergent 非虚构（洋红）","file":"95_Emergent_47_Who Has Whiskers？.html"},"96":{"dir":"04 Emergent 非虚构（洋红）","file":"96_Emergent_48_Who Lives In The Sea？.html"},"97":{"dir":"05 Early 1 虚构（红色）","file":"97_Early 1_1_A Quick Picnic.html"},"98":{"dir":"05 Early 1 虚构（红色）","file":"98_Early 1_2_Are You Hungry？.html"},"99":{"dir":"05 Early 1 虚构（红色）","file":"99_Early 1_3_Max Monkey.html"},"100":{"dir":"05 Early 1 虚构（红色）","file":"100_Early 1_4_My Hands.html"},"101":{"dir":"05 Early 1 虚构（红色）","file":"101_Early 1_5_The Flying Monkey.html"},"102":{"dir":"05 Early 1 虚构（红色）","file":"102_Early 1_6_Show Me a Shape.html"},"103":{"dir":"05 Early 1 虚构（红色）","file":"103_Early 1_7_Spots and Stripes.html"},"104":{"dir":"05 Early 1 虚构（红色）","file":"104_Early 1_8_Watch Me Swim.html"},"105":{"dir":"05 Early 1 虚构（红色）","file":"105_Early 1_9_As Fast as You Can.html"},"106":{"dir":"05 Early 1 虚构（红色）","file":"106_Early 1_10_At the Airport.html"},"107":{"dir":"05 Early 1 虚构（红色）","file":"107_Early 1_11_Clean Up Time.html"},"108":{"dir":"05 Early 1 虚构（红色）","file":"108_Early 1_12_I Spy.html"},"109":{"dir":"05 Early 1 虚构（红色）","file":"109_Early 1_13_One Quiet Night.html"},"110":{"dir":"05 Early 1 虚构（红色）","file":"110_Early 1_14_Ready for Lift Off.html"},"111":{"dir":"05 Early 1 虚构（红色）","file":"111_Early 1_15_The Junk Box.html"},"112":{"dir":"05 Early 1 虚构（红色）","file":"112_Early 1_16_Zoom! Zoom!.html"},"113":{"dir":"05 Early 1 虚构（红色）","file":"113_Early 1_17_Blow Wind, Blow!.html"},"114":{"dir":"05 Early 1 虚构（红色）","file":"114_Early 1_18_Busy Buddy.html"},"115":{"dir":"05 Early 1 虚构（红色）","file":"115_Early 1_19_Faces Show Feelings.html"},"116":{"dir":"05 Early 1 虚构（红色）","file":"116_Early 1_20_Going to Ski.html"},"117":{"dir":"05 Early 1 虚构（红色）","file":"117_Early 1_21_Help Me Please.html"},"118":{"dir":"05 Early 1 虚构（红色）","file":"118_Early 1_22_Make a Snowman.html"},"119":{"dir":"05 Early 1 虚构（红色）","file":"119_Early 1_23_Sand Everywhere!.html"},"120":{"dir":"05 Early 1 虚构（红色）","file":"120_Early 1_24_What Will We Eat？.html"},"121":{"dir":"06 Early 1 非虚构（红色）","file":"121_Early 1_25_How Many Wheels？.html"},"122":{"dir":"06 Early 1 非虚构（红色）","file":"122_Early 1_26_Close to Home.html"},"123":{"dir":"06 Early 1 非虚构（红色）","file":"123_Early 1_27_What Can Float？.html"},"124":{"dir":"06 Early 1 非虚构（红色）","file":"124_Early 1_28_What Goes Fast？.html"},"125":{"dir":"06 Early 1 非虚构（红色）","file":"125_Early 1_29_What Goes Up High？.html"},"126":{"dir":"06 Early 1 非虚构（红色）","file":"126_Early 1_30_What is in the Garden？.html"},"127":{"dir":"06 Early 1 非虚构（红色）","file":"127_Early 1_31_What is Round？.html"},"128":{"dir":"06 Early 1 非虚构（红色）","file":"128_Early 1_32_What Tastes Good？.html"},"129":{"dir":"06 Early 1 非虚构（红色）","file":"129_Early 1_33_Dinosaur Days.html"},"130":{"dir":"06 Early 1 非虚构（红色）","file":"130_Early 1_34_Half Each.html"},"131":{"dir":"06 Early 1 非虚构（红色）","file":"131_Early 1_35_I Like to Paint.html"},"132":{"dir":"06 Early 1 非虚构（红色）","file":"132_Early 1_36_In My Lunchbox.html"},"133":{"dir":"06 Early 1 非虚构（红色）","file":"133_Early 1_37_Water to Ice.html"},"134":{"dir":"06 Early 1 非虚构（红色）","file":"134_Early 1_38_What is in the Sky？.html"},"135":{"dir":"06 Early 1 非虚构（红色）","file":"135_Early 1_39_Who Helps Me？.html"},"136":{"dir":"06 Early 1 非虚构（红色）","file":"136_Early 1_40_Whose Tail is This？.html"},"137":{"dir":"06 Early 1 非虚构（红色）","file":"137_Early 1_41_Collecting.html"},"138":{"dir":"06 Early 1 非虚构（红色）","file":"138_Early 1_42_Endangered Animals.html"},"139":{"dir":"06 Early 1 非虚构（红色）","file":"139_Early 1_43_Hats On Heads.html"},"140":{"dir":"06 Early 1 非虚构（红色）","file":"140_Early 1_44_Heavy Or Light？.html"},"141":{"dir":"06 Early 1 非虚构（红色）","file":"141_Early 1_45_High, Higher, Highest.html"},"142":{"dir":"06 Early 1 非虚构（红色）","file":"142_Early 1_46_Pairs of Feet.html"},"143":{"dir":"06 Early 1 非虚构（红色）","file":"143_Early 1_47_This or That？.html"},"144":{"dir":"06 Early 1 非虚构（红色）","file":"144_Early 1_48_Where Do Animals Sleep？.html"},"145":{"dir":"07 Early 2 虚构（黄色）","file":"145_Early 2_1_Hatching Eggs.html"},"146":{"dir":"07 Early 2 虚构（黄色）","file":"146_Early 2_2_How do you Move？.html"},"147":{"dir":"07 Early 2 虚构（黄色）","file":"147_Early 2_3_Mixing Paints.html"},"148":{"dir":"07 Early 2 虚构（黄色）","file":"148_Early 2_4_No Bridge.html"},"149":{"dir":"07 Early 2 虚构（黄色）","file":"149_Early 2_5_Pockets.html"},"150":{"dir":"07 Early 2 虚构（黄色）","file":"150_Early 2_6_Rainbow Balloons.html"},"151":{"dir":"07 Early 2 虚构（黄色）","file":"151_Early 2_7_The Weather Report.html"},"152":{"dir":"07 Early 2 虚构（黄色）","file":"152_Early 2_8_We Forgot.html"},"153":{"dir":"07 Early 2 虚构（黄色）","file":"153_Early 2_9_A Forest Fire.html"},"154":{"dir":"07 Early 2 虚构（黄色）","file":"154_Early 2_10_Carry Me.html"},"155":{"dir":"07 Early 2 虚构（黄色）","file":"155_Early 2_11_Charlie’s Boat.html"},"156":{"dir":"07 Early 2 虚构（黄色）","file":"156_Early 2_12_Helping the Zookeeper.html"},"157":{"dir":"07 Early 2 虚构（黄色）","file":"157_Early 2_13_I Can’t Whistle.html"},"158":{"dir":"07 Early 2 虚构（黄色）","file":"158_Early 2_14_The Birthday Surprise.html"},"159":{"dir":"07 Early 2 虚构（黄色）","file":"159_Early 2_15_What Have You Got？.html"},"160":{"dir":"07 Early 2 虚构（黄色）","file":"160_Early 2_16_Which One Is It？.html"},"161":{"dir":"07 Early 2 虚构（黄色）","file":"161_Early 2_17_All Kinds of Hair.html"},"162":{"dir":"07 Early 2 虚构（黄色）","file":"162_Early 2_18_Everyone Reads.html"},"163":{"dir":"07 Early 2 虚构（黄色）","file":"163_Early 2_19_Grandad’s Place.html"},"164":{"dir":"07 Early 2 虚构（黄色）","file":"164_Early 2_20_Helpful Max Monkey.html"},"165":{"dir":"07 Early 2 虚构（黄色）","file":"165_Early 2_21_Hot Air Balloons.html"},"166":{"dir":"07 Early 2 虚构（黄色）","file":"166_Early 2_22_Missing Heads.html"},"167":{"dir":"07 Early 2 虚构（黄色）","file":"167_Early 2_23_Shadows.html"},"168":{"dir":"07 Early 2 虚构（黄色）","file":"168_Early 2_24_Slow Down!.html"},"169":{"dir":"08 Early 2 非虚构（黄色）","file":"169_Early 2_25_Big Machines.html"},"170":{"dir":"08 Early 2 非虚构（黄色）","file":"170_Early 2_26_Houses and Homes.html"},"171":{"dir":"08 Early 2 非虚构（黄色）","file":"171_Early 2_27_How Old Are You？.html"},"172":{"dir":"08 Early 2 非虚构（黄色）","file":"172_Early 2_28_Off To School.html"},"173":{"dir":"08 Early 2 非虚构（黄色）","file":"173_Early 2_29_Sets in Nature.html"},"174":{"dir":"08 Early 2 非虚构（黄色）","file":"174_Early 2_30_Things with Wings.html"},"175":{"dir":"08 Early 2 非虚构（黄色）","file":"175_Early 2_31_Volcanoes.html"},"176":{"dir":"08 Early 2 非虚构（黄色）","file":"176_Early 2_32_What Makes it Go？.html"},"177":{"dir":"08 Early 2 非虚构（黄色）","file":"177_Early 2_33_After Dark.html"},"178":{"dir":"08 Early 2 非虚构（黄色）","file":"178_Early 2_34_Animal Homes.html"},"179":{"dir":"08 Early 2 非虚构（黄色）","file":"179_Early 2_35_Making Milk.html"},"180":{"dir":"08 Early 2 非虚构（黄色）","file":"180_Early 2_36_Playground Games.html"},"181":{"dir":"08 Early 2 非虚构（黄色）","file":"181_Early 2_37_Super Spiders.html"},"182":{"dir":"08 Early 2 非虚构（黄色）","file":"182_Early 2_38_The Great Outdoors.html"},"183":{"dir":"08 Early 2 非虚构（黄色）","file":"183_Early 2_39_Top to Toe Counting.html"},"184":{"dir":"08 Early 2 非虚构（黄色）","file":"184_Early 2_40_What Could I Be？.html"},"185":{"dir":"08 Early 2 非虚构（黄色）","file":"185_Early 2_41_A Stormy Day.html"},"186":{"dir":"08 Early 2 非虚构（黄色）","file":"186_Early 2_42_Different Dogs.html"},"187":{"dir":"08 Early 2 非虚构（黄色）","file":"187_Early 2_43_Grow a Garden.html"},"188":{"dir":"08 Early 2 非虚构（黄色）","file":"188_Early 2_44_Making Tracks.html"},"189":{"dir":"08 Early 2 非虚构（黄色）","file":"189_Early 2_45_Move! Move! Move!.html"},"190":{"dir":"08 Early 2 非虚构（黄色）","file":"190_Early 2_46_On the Outside.html"},"191":{"dir":"08 Early 2 非虚构（黄色）","file":"191_Early 2_47_So Strong!.html"},"192":{"dir":"08 Early 2 非虚构（黄色）","file":"192_Early 2_48_Underground Explorers.html"},"193":{"dir":"09 Early 3 虚构（蓝色）","file":"193_Early 3_1_Brave Grace.html"},"194":{"dir":"09 Early 3 虚构（蓝色）","file":"194_Early 3_2_Buddy Likes to Ride.html"},"195":{"dir":"09 Early 3 虚构（蓝色）","file":"195_Early 3_3_Dirty Animals.html"},"196":{"dir":"09 Early 3 虚构（蓝色）","file":"196_Early 3_4_Fast and Noisy.html"},"197":{"dir":"09 Early 3 虚构（蓝色）","file":"197_Early 3_5_Go Left or Right.html"},"198":{"dir":"09 Early 3 虚构（蓝色）","file":"198_Early 3_6_Lots of Legs.html"},"199":{"dir":"09 Early 3 虚构（蓝色）","file":"199_Early 3_7_Our Tree House.html"},"200":{"dir":"09 Early 3 虚构（蓝色）","file":"200_Early 3_8_The Best Tail.html"},"201":{"dir":"09 Early 3 虚构（蓝色）","file":"201_Early 3_9_Careful Counting.html"},"202":{"dir":"09 Early 3 虚构（蓝色）","file":"202_Early 3_10_Don’t Smile!.html"},"203":{"dir":"09 Early 3 虚构（蓝色）","file":"203_Early 3_11_Feed the Ducks.html"},"204":{"dir":"09 Early 3 虚构（蓝色）","file":"204_Early 3_12_Our Family Band.html"},"205":{"dir":"09 Early 3 虚构（蓝色）","file":"205_Early 3_13_Robot at the Zoo.html"},"206":{"dir":"09 Early 3 虚构（蓝色）","file":"206_Early 3_14_Snack Time.html"},"207":{"dir":"09 Early 3 虚构（蓝色）","file":"207_Early 3_15_Time for a Swim.html"},"208":{"dir":"09 Early 3 虚构（蓝色）","file":"208_Early 3_16_Wiggly Tooth.html"},"209":{"dir":"09 Early 3 虚构（蓝色）","file":"209_Early 3_17_Magic Stone Soup.html"},"210":{"dir":"09 Early 3 虚构（蓝色）","file":"210_Early 3_18_Our Puppet Show.html"},"211":{"dir":"09 Early 3 虚构（蓝色）","file":"211_Early 3_19_The Hungry Boy.html"},"212":{"dir":"09 Early 3 虚构（蓝色）","file":"212_Early 3_20_The Mailbox Man.html"},"213":{"dir":"09 Early 3 虚构（蓝色）","file":"213_Early 3_21_Thirsty Baby Elephant.html"},"214":{"dir":"09 Early 3 虚构（蓝色）","file":"214_Early 3_22_Turtle is Lost.html"},"215":{"dir":"09 Early 3 虚构（蓝色）","file":"215_Early 3_23_Umbrellas Go Up.html"},"216":{"dir":"09 Early 3 虚构（蓝色）","file":"216_Early 3_24_Who Wins the Race？.html"},"241":{"dir":"11 Early 4 虚构（绿色）","file":"241_Early 4_1_All By Myself.html"},"242":{"dir":"11 Early 4 虚构（绿色）","file":"242_Early 4_2_Baby Elephant’s Trunk.html"},"243":{"dir":"11 Early 4 虚构（绿色）","file":"243_Early 4_3_Breakfast at the Zoo.html"},"244":{"dir":"11 Early 4 虚构（绿色）","file":"244_Early 4_4_Hide from Max Monkey.html"},"245":{"dir":"11 Early 4 虚构（绿色）","file":"245_Early 4_5_Lost at the Zoo.html"},"246":{"dir":"11 Early 4 虚构（绿色）","file":"246_Early 4_6_Mrs Snip Snap.html"},"247":{"dir":"11 Early 4 虚构（绿色）","file":"247_Early 4_7_Once Upon a Time.html"},"248":{"dir":"11 Early 4 虚构（绿色）","file":"248_Early 4_8_What Can You Read？.html"},"249":{"dir":"11 Early 4 虚构（绿色）","file":"249_Early 4_9_A Week With My Aunt.html"},"250":{"dir":"11 Early 4 虚构（绿色）","file":"250_Early 4_10_Animal Art.html"},"251":{"dir":"11 Early 4 虚构（绿色）","file":"251_Early 4_11_Hare and Tortoise.html"},"252":{"dir":"11 Early 4 虚构（绿色）","file":"252_Early 4_12_Musical Chairs.html"},"253":{"dir":"11 Early 4 虚构（绿色）","file":"253_Early 4_13_Shadows on the Wall.html"},"254":{"dir":"11 Early 4 虚构（绿色）","file":"254_Early 4_14_Shark and Crab.html"},"255":{"dir":"11 Early 4 虚构（绿色）","file":"255_Early 4_15_Tug-of-War.html"},"256":{"dir":"11 Early 4 虚构（绿色）","file":"256_Early 4_16_Why is a Bird a Bird？.html"},"257":{"dir":"11 Early 4 虚构（绿色）","file":"257_Early 4_17_Bear Gets Stuck.html"},"258":{"dir":"11 Early 4 虚构（绿色）","file":"258_Early 4_18_Charlie to the Rescue.html"},"259":{"dir":"11 Early 4 虚构（绿色）","file":"259_Early 4_19_Dinner with Fox.html"},"260":{"dir":"11 Early 4 虚构（绿色）","file":"260_Early 4_20_Don’t Cry Wolf.html"},"261":{"dir":"11 Early 4 虚构（绿色）","file":"261_Early 4_21_Funny Races.html"},"262":{"dir":"11 Early 4 虚构（绿色）","file":"262_Early 4_22_Jungle Fire.html"},"263":{"dir":"11 Early 4 虚构（绿色）","file":"263_Early 4_23_Make a Scarecrow.html"},"264":{"dir":"11 Early 4 虚构（绿色）","file":"264_Early 4_24_Seal on the Loose.html"},"265":{"dir":"12 Early 4 非虚构（绿色）","file":"265_Early 4_25_Discover Dinosaurs.html"},"266":{"dir":"12 Early 4 非虚构（绿色）","file":"266_Early 4_26_Inventions Help Us.html"},"267":{"dir":"12 Early 4 非虚构（绿色）","file":"267_Early 4_27_Making Honey.html"},"268":{"dir":"12 Early 4 非虚构（绿色）","file":"268_Early 4_28_Odd One Out.html"},"269":{"dir":"12 Early 4 非虚构（绿色）","file":"269_Early 4_29_Out in the Snow.html"},"270":{"dir":"12 Early 4 非虚构（绿色）","file":"270_Early 4_30_Patterns.html"},"271":{"dir":"12 Early 4 非虚构（绿色）","file":"271_Early 4_31_Perfect Pets.html"},"272":{"dir":"12 Early 4 非虚构（绿色）","file":"272_Early 4_32_Then and Now.html"},"273":{"dir":"12 Early 4 非虚构（绿色）","file":"273_Early 4_33_Animal Friends.html"},"274":{"dir":"12 Early 4 非虚构（绿色）","file":"274_Early 4_34_Fitness is Fun.html"},"275":{"dir":"12 Early 4 非虚构（绿色）","file":"275_Early 4_35_Icebergs.html"},"276":{"dir":"12 Early 4 非虚构（绿色）","file":"276_Early 4_36_Let’s Make A Volcano.html"},"277":{"dir":"12 Early 4 非虚构（绿色）","file":"277_Early 4_37_Living Underground.html"},"278":{"dir":"12 Early 4 非虚构（绿色）","file":"278_Early 4_38_Presto Pizza.html"},"279":{"dir":"12 Early 4 非虚构（绿色）","file":"279_Early 4_39_Simple Technology.html"},"280":{"dir":"12 Early 4 非虚构（绿色）","file":"280_Early 4_40_Tricky Tangrams.html"},"281":{"dir":"12 Early 4 非虚构（绿色）","file":"281_Early 4_41_Animal Defenses.html"},"282":{"dir":"12 Early 4 非虚构（绿色）","file":"282_Early 4_42_Book Art.html"},"283":{"dir":"12 Early 4 非虚构（绿色）","file":"283_Early 4_43_Bugs and Beetles.html"},"284":{"dir":"12 Early 4 非虚构（绿色）","file":"284_Early 4_44_From Tadpole to Frog.html"},"285":{"dir":"12 Early 4 非虚构（绿色）","file":"285_Early 4_45_Help Our Oceans.html"},"286":{"dir":"12 Early 4 非虚构（绿色）","file":"286_Early 4_46_Keeping Safe.html"},"287":{"dir":"12 Early 4 非虚构（绿色）","file":"287_Early 4_47_Polar Bear Survival.html"},"288":{"dir":"12 Early 4 非虚构（绿色）","file":"288_Early 4_48_The Moon.html"}},"num2cover":{"234":"234_Caterpillar_to_Butterfly.webp","235":"235_Good_Things_from_Trees.webp","236":"236_Learn_About_Birds.webp","237":"237_Learning_to_Swim.webp","238":"238_Look_in_the_Mirror.webp","239":"239_Ringing_Bells.webp","240":"240_Water_from_Rain.webp","217":"217_Animal_Sizes.webp","218":"218_Jobs_People_Do.webp","219":"219_Making_A_Book.webp","220":"220_Puppy_School.webp","221":"221_Push_or_Pull.webp","222":"222_Teeth.webp","223":"223_The_Chocolate_Factory.webp","224":"224_T_Rex.webp","225":"225_Building_Roads.webp","226":"226_Dance_Dance_Dance.webp","227":"227_Life_Cycle_of_a_Plant.webp","228":"228_Masks.webp","229":"229_Road_Rules.webp","230":"230_What_Is_It_Made_Of.webp","231":"231_Wind.webp","232":"232_Working_Animals.webp","233":"233_About_Lighthouses.webp","1":"1_Dressup_Day.webp","2":"2_Fruit_for_You.webp","3":"3_Getting_Ready.webp","4":"4_Look_At_My_Home.webp","5":"5_Make_Music.webp","6":"6_Naughty_Goldilocks.webp","7":"7_Three_Billy_Goats_Gruff.webp","8":"8_XRays.webp","9":"9_Farm_Friends.webp","10":"10_Happy_Birthday.webp","11":"11_King_of_the_Zoo.webp","12":"12_Our_Toy_Box.webp","13":"13_Paint_a_Picture.webp","14":"14_Red_Riding_Hood.webp","15":"15_Three_Little_Pigs.webp","16":"16_When_I_Grow_Up.webp","17":"17_A_Brave_Girl.webp","18":"18_Balloons_Fly_By.webp","19":"19_Cross_the_River.webp","20":"20_Getting_Clean.webp","21":"21_Having_Fun.webp","22":"22_How_Many_Legs.webp","23":"23_Noisy_Traffic.webp","24":"24_Who_Swims_Here.webp","25":"25_At_School.webp","26":"26_From_Eggs.webp","27":"27_Games_We_Play.webp","28":"28_Make_a_Salad.webp","29":"29_Noisy_Animals.webp","30":"30_Plant_a_Plant.webp","31":"31_Sea_Life.webp","32":"32_Who_Has_Stripes.webp","33":"33_An_Apple_Tree.webp","34":"34_Bird_Life.webp","35":"35_Fun_at_the_Park.webp","36":"36_Get_Moving.webp","37":"37_Looking_at_Bugs.webp","38":"38_Machines_That_Go.webp","39":"39_Out_in_Space.webp","40":"40_Who_Has_Claws.webp","41":"41_Animals_in_Danger.webp","42":"42_Lets_Go_Riding.webp","43":"43_Look_After_Pets.webp","44":"44_Musical_Instruments.webp","45":"45_Name_the_Numbers.webp","46":"46_Our_World.webp","47":"47_Things_to_Do.webp","48":"48_We_Like_Sports.webp","49":"49_Big_Animals.webp","50":"50_Going_Up.webp","51":"51_Hoppity_Hop.webp","52":"52_Lets_Play_Ball.webp","53":"53_See_Me_Ride.webp","54":"54_So_Fast.webp","55":"55_Stickybeak_the_Parrot.webp","56":"56_What_Can_Fly.webp","57":"57_Baking_Day.webp","58":"58_How_Tall.webp","59":"59_Jump_for_Joy.webp","60":"60_Listen_to_That.webp","61":"61_Round_and_Round.webp","62":"62_Slow_Movers.webp","63":"63_Up_and_Down.webp","64":"64_Yes_Please.webp","65":"65_Animal_Races.webp","66":"66_At_the_Beach.webp","67":"67_Donkeys_Tail.webp","68":"68_In_and_Out.webp","69":"69_Open_and_Close.webp","70":"70_Our_Weather.webp","71":"71_Vegetable_Basket.webp","72":"72_We_Like_Fishing.webp","73":"73_Come_to_the_Library.webp","74":"74_Opposites.webp","75":"75_What_Can_You_See.webp","76":"76_What_Feels_Cold.webp","77":"77_What_Feels_Sticky.webp","78":"78_What_is_Fun.webp","79":"79_What_is_Noisy.webp","80":"80_What_is_Quiet.webp","81":"81_Baby_Animals.webp","82":"82_Friends_are_Fun.webp","83":"83_Look_How_We_Cook.webp","84":"84_Toys_That_Can_Go.webp","85":"85_What_Can_You_Smell.webp","86":"86_What_is_Inside.webp","87":"87_What_Shape_is_This.webp","88":"88_Who_Lives_on_a_Farm.webp","89":"89_All_Kinds_of_Ears.webp","90":"90_Go_Go_Go.webp","91":"91_Hot_Stuff.webp","92":"92_Little_Animals.webp","93":"93_What_Is_Soft.webp","94":"94_Who_Has_Horns.webp","95":"95_Who_Has_Whiskers.webp","96":"96_Who_Lives_In_The_Sea.webp","97":"97_A_Quick_Picnic.webp","98":"98_Are_You_Hungry.webp","99":"99_Max_Monkey.webp","100":"100_My_Hands.webp","101":"101_The_Flying_Monkey.webp","102":"102_Show_Me_a_Shape.webp","103":"103_Spots_and_Stripes.webp","104":"104_Watch_Me_Swim.webp","105":"105_As_Fast_as_You_Can.webp","106":"106_At_the_Airport.webp","107":"107_Clean_Up_Time.webp","108":"108_I_Spy.webp","109":"109_One_Quiet_Night.webp","110":"110_Ready_for_Lift_Off.webp","111":"111_The_Junk_Box.webp","112":"112_Zoom_Zoom.webp","113":"113_Blow_Wind_Blow.webp","114":"114_Busy_Buddy.webp","115":"115_Faces_Show_Feelings.webp","116":"116_Going_to_Ski.webp","117":"117_Help_Me_Please.webp","118":"118_Make_a_Snowman.webp","119":"119_Sand_Everywhere.webp","120":"120_What_Will_We_Eat.webp","121":"121_How_Many_Wheels.webp","122":"122_Close_to_Home.webp","123":"123_What_Can_Float.webp","124":"124_What_Goes_Fast.webp","125":"125_What_Goes_Up_High.webp","126":"126_What_is_in_the_Garden.webp","127":"127_What_is_Round.webp","128":"128_What_Tastes_Good.webp","129":"129_Dinosaur_Days.webp","130":"130_Half_Each.webp","131":"131_I_Like_to_Paint.webp","132":"132_In_My_Lunchbox.webp","133":"133_Water_to_Ice.webp","134":"134_What_is_in_the_Sky.webp","135":"135_Who_Helps_Me.webp","136":"136_Whose_Tail_is_This.webp","137":"137_Collecting.webp","138":"138_Endangered_Animals.webp","139":"139_Hats_On_Heads.webp","140":"140_Heavy_Or_Light.webp","141":"141_High_Higher_Highest.webp","142":"142_Pairs_of_Feet.webp","143":"143_This_or_That.webp","144":"144_Where_Do_Animals_Sleep.webp","145":"145_Hatching_Eggs.webp","146":"146_How_do_you_Move.webp","147":"147_Mixing_Paints.webp","148":"148_No_Bridge.webp","149":"149_Pockets.webp","150":"150_Rainbow_Balloons.webp","151":"151_The_Weather_Report.webp","152":"152_We_Forgot.webp","153":"153_A_Forest_Fire.webp","154":"154_Carry_Me.webp","155":"155_Charlies_Boat.webp","156":"156_Helping_the_Zookeeper.webp","157":"157_I_Cant_Whistle.webp","158":"158_The_Birthday_Surprise.webp","159":"159_What_Have_You_Got.webp","160":"160_Which_One_Is_It.webp","161":"161_All_Kinds_of_Hair.webp","162":"162_Everyone_Reads.webp","163":"163_Grandads_Place.webp","164":"164_Helpful_Max_Monkey.webp","165":"165_Hot_Air_Balloons.webp","166":"166_Missing_Heads.webp","167":"167_Shadows.webp","168":"168_Slow_Down.webp","169":"169_Big_Machines.webp","170":"170_Houses_and_Homes.webp","171":"171_How_Old_Are_You.webp","172":"172_Off_To_School.webp","173":"173_Sets_in_Nature.webp","174":"174_Things_with_Wings.webp","175":"175_Volcanoes.webp","176":"176_What_Makes_it_Go.webp","177":"177_After_Dark.webp","178":"178_Animal_Homes.webp","179":"179_Making_Milk.webp","180":"180_Playground_Games.webp","181":"181_Super_Spiders.webp","182":"182_The_Great_Outdoors.webp","183":"183_Top_to_Toe_Counting.webp","184":"184_What_Could_I_Be.webp","185":"185_A_Stormy_Day.webp","186":"186_Different_Dogs.webp","187":"187_Grow_a_Garden.webp","188":"188_Making_Tracks.webp","189":"189_Move_Move_Move.webp","190":"190_On_the_Outside.webp","191":"191_So_Strong.webp","192":"192_Underground_Explorers.webp","193":"193_Brave_Grace.webp","194":"194_Buddy_Likes_to_Ride.webp","195":"195_Dirty_Animals.webp","196":"196_Fast_and_Noisy.webp","197":"197_Go_Left_or_Right.webp","198":"198_Lots_of_Legs.webp","199":"199_Our_Tree_House.webp","200":"200_The_Best_Tail.webp","201":"201_Careful_Counting.webp","202":"202_Dont_Smile.webp","203":"203_Feed_the_Ducks.webp","204":"204_Our_Family_Band.webp","205":"205_Robot_at_the_Zoo.webp","206":"206_Snack_Time.webp","207":"207_Time_for_a_Swim.webp","208":"208_Wiggly_Tooth.webp","209":"209_Magic_Stone_Soup.webp","210":"210_Our_Puppet_Show.webp","211":"211_The_Hungry_Boy.webp","212":"212_The_Mailbox_Man.webp","213":"213_Thirsty_Baby_Elephant.webp","214":"214_Turtle_is_Lost.webp","215":"215_Umbrellas_Go_Up.webp","216":"216_Who_Wins_the_Race.webp","241":"241_All_By_Myself.webp","242":"242_Baby_Elephants_Trunk.webp","243":"243_Breakfast_at_the_Zoo.webp","244":"244_Hide_from_Max_Monkey.webp","245":"245_Lost_at_the_Zoo.webp","246":"246_Mrs_Snip_Snap.webp","247":"247_Once_Upon_a_Time.webp","248":"248_What_Can_You_Read.webp","249":"249_A_Week_With_My_Aunt.webp","250":"250_Animal_Art.webp","251":"251_Hare_and_Tortoise.webp","252":"252_Musical_Chairs.webp","253":"253_Shadows_on_the_Wall.webp","254":"254_Shark_and_Crab.webp","255":"255_TugofWar.webp","256":"256_Why_is_a_Bird_a_Bird.webp","257":"257_Bear_Gets_Stuck.webp","258":"258_Charlie_to_the_Rescue.webp","259":"259_Dinner_with_Fox.webp","260":"260_Dont_Cry_Wolf.webp","261":"261_Funny_Races.webp","262":"262_Jungle_Fire.webp","263":"263_Make_a_Scarecrow.webp","264":"264_Seal_on_the_Loose.webp","265":"265_Discover_Dinosaurs.webp","266":"266_Inventions_Help_Us.webp","267":"267_Making_Honey.webp","268":"268_Odd_One_Out.webp","269":"269_Out_in_the_Snow.webp","270":"270_Patterns.webp","271":"271_Perfect_Pets.webp","272":"272_Then_and_Now.webp","273":"273_Animal_Friends.webp","274":"274_Fitness_is_Fun.webp","275":"275_Icebergs.webp","276":"276_Lets_Make_A_Volcano.webp","277":"277_Living_Underground.webp","278":"278_Presto_Pizza.webp","279":"279_Simple_Technology.webp","280":"280_Tricky_Tangrams.webp","281":"281_Animal_Defenses.webp","282":"282_Book_Art.webp","283":"283_Bugs_and_Beetles.webp","284":"284_From_Tadpole_to_Frog.webp","285":"285_Help_Our_Oceans.webp","286":"286_Keeping_Safe.webp","287":"287_Polar_Bear_Survival.webp","288":"288_The_Moon.webp"},"online":{"236_Early 3_44_Learn About Birds_review.html":"https://www.workbuddy.cn/space/d/UINsmYVRGCykOkkpUfgR8o","235_Early 3_43_Good Things from Trees.html":"https://www.workbuddy.cn/space/d/SWZFQQ0o4wZKXkR304IWwT","234_Early 3_42_Caterpillar to Butterfly.html":"https://www.workbuddy.cn/space/d/PFRWKgXK9WhDhMGab1s7Or"},"foundBooks":[{"id":"A1_Fundation_A","title":"Letter A","file":"A1_Fundation_A/A1_Fundation_A.html","cover":"A1_Fundation_A.webp"},{"id":"A2_Fundation_ae","title":"Alphabet Explorers","file":"A2_Fundation_ae/A2_Fundation_ae.html","cover":"A2_Fundation_ae.webp"},{"id":"A3_Fundation_b","title":"Letter B","file":"A3_Fundation_b/A3_Fundation_b.html","cover":"A3_Fundation_b.webp"},{"id":"A4_Fundation_c","title":"Letter C","file":"A4_Fundation_c/A4_Fundation_c.html","cover":"A4_Fundation_c.webp"},{"id":"A5_Fundation_ch","title":"Letter CH","file":"A5_Fundation_ch/A5_Fundation_ch.html","cover":"A5_Fundation_ch.webp"},{"id":"A6_Fundation_d","title":"Letter D","file":"A6_Fundation_d/A6_Fundation_d.html","cover":"A6_Fundation_d.webp"},{"id":"A7_Fundation_e","title":"Letter E","file":"A7_Fundation_e/A7_Fundation_e.html","cover":"A7_Fundation_e.webp"},{"id":"A8_Fundation_f","title":"Letter F","file":"A8_Fundation_f/A8_Fundation_f.html","cover":"A8_Fundation_f.webp"},{"id":"A9_Fundation_g","title":"Letter G","file":"A9_Fundation_g/A9_Fundation_g.html","cover":"A9_Fundation_g.webp"},{"id":"A10_Fundation_h","title":"Letter H","file":"A10_Fundation_h/A10_Fundation_h.html","cover":"A10_Fundation_h.webp"},{"id":"A11_Fundation_i","title":"Letter I","file":"A11_Fundation_i/A11_Fundation_i.html","cover":"A11_Fundation_i.webp"},{"id":"A12_Fundation_j","title":"Letter J","file":"A12_Fundation_j/A12_Fundation_j.html","cover":"A12_Fundation_j.webp"},{"id":"A13_Fundation_k","title":"Letter K","file":"A13_Fundation_k/A13_Fundation_k.html","cover":"A13_Fundation_k.webp"},{"id":"A14_Fundation_l","title":"Letter L","file":"A14_Fundation_l/A14_Fundation_l.html","cover":"A14_Fundation_l.webp"},{"id":"A15_Fundation_M","title":"Letter M","file":"A15_Fundation_M/A15_Fundation_M.html","cover":"A15_Fundation_M.webp"},{"id":"A16_Fundation_N","title":"Letter N","file":"A16_Fundation_N/A16_Fundation_N.html","cover":"A16_Fundation_N.webp"},{"id":"A17_Fundation_O","title":"Letter O","file":"A17_Fundation_O/A17_Fundation_O.html","cover":"A17_Fundation_O.webp"},{"id":"A18_Fundation_p","title":"Letter P","file":"A18_Fundation_p/A18_Fundation_p.html","cover":"A18_Fundation_p.webp"},{"id":"A19_Fundation_ph","title":"Letter PH","file":"A19_Fundation_ph/A19_Fundation_ph.html","cover":"A19_Fundation_ph.webp"},{"id":"A20_Fundation_q","title":"Letter Q","file":"A20_Fundation_q/A20_Fundation_q.html","cover":"A20_Fundation_q.webp"},{"id":"A21_Fundation_r","title":"Letter R","file":"A21_Fundation_r/A21_Fundation_r.html","cover":"A21_Fundation_r.webp"},{"id":"A22_Fundation_s","title":"Letter S","file":"A22_Fundation_s/A22_Fundation_s.html","cover":"A22_Fundation_s.webp"},{"id":"A23_Fundation_sh","title":"Letter SH","file":"A23_Fundation_sh/A23_Fundation_sh.html","cover":"A23_Fundation_sh.webp"},{"id":"A24_Fundation_t","title":"Letter T","file":"A24_Fundation_t/A24_Fundation_t.html","cover":"A24_Fundation_t.webp"},{"id":"A25_Fundation_th","title":"Letter TH","file":"A25_Fundation_th/A25_Fundation_th.html","cover":"A25_Fundation_th.webp"},{"id":"A26_Fundation_u","title":"Letter U","file":"A26_Fundation_u/A26_Fundation_u.html","cover":"A26_Fundation_u.webp"},{"id":"A27_Fundation_v","title":"Letter V","file":"A27_Fundation_v/A27_Fundation_v.html","cover":"A27_Fundation_v.webp"},{"id":"A28_Fundation_w","title":"Letter W","file":"A28_Fundation_w/A28_Fundation_w.html","cover":"A28_Fundation_w.webp"},{"id":"A29_Fundation_x","title":"Letter X","file":"A29_Fundation_x/A29_Fundation_x.html","cover":"A29_Fundation_x.webp"},{"id":"A30_Fundation_y","title":"Letter Y","file":"A30_Fundation_y/A30_Fundation_y.html","cover":"A30_Fundation_y.webp"},{"id":"A31_Fundation_z","title":"Letter Z","file":"A31_Fundation_z/A31_Fundation_z.html","cover":"A31_Fundation_z.webp"}]};
+
+  /* ---------- 阅读打卡日历：按艾宾浩斯排班表展示当天书单 ---------- */
+  var RR = RR_DATA;
+  var BOOKS = RR.books, DIRS = RR.dirs, NUM2PAGE = RR.num2page, NUM2COVER = RR.num2cover, ONLINE = RR.online;
+  var TOTAL_BOOKS = 288, TOTAL_DAYS = 437;
+  var STORE_KEY = 'rocket_weekday_schedule_v2';
+  /* 跨页打卡完成状态：绘本互动页点亮第X次后写入，这里按「书号+轮次」显示 😊 */
+  var DONE_KEY = 'rocket_book_done_v1';
+  function doneRead(){ try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch(e) { return {}; } }
+  var DONE_MAP = doneRead();
+  function bookDone(n, round){ return !!(DONE_MAP[n] && DONE_MAP[n][round]); }
+  /* 2027 年法定节假日（国务院办公厅 2026-11-05 通知），周六与这些日子不排课 */
+  var HOLIDAYS = ['2027-01-01','2027-01-02','2027-01-03',
+    '2027-02-05','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-02-10','2027-02-11','2027-02-12','2027-02-13',
+    '2027-04-03','2027-04-04','2027-04-05','2027-05-01','2027-05-02','2027-05-03','2027-05-04','2027-05-05',
+    '2027-06-09','2027-09-15','2027-10-01','2027-10-02','2027-10-03','2027-10-04','2027-10-05','2027-10-06','2027-10-07'];
+  var HOLIDAY_SET = {}; HOLIDAYS.forEach(function(s){ HOLIDAY_SET[s] = 1; });
+  function isOffDay(d){ return d.getDay() === 6 || !!HOLIDAY_SET[iso(d)]; }
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function pad3(n){ return String(n).padStart(3,'0'); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  /* 路径编码：逐段编码，保留目录分隔符 /，否则 %2F 会让相对资源路径解析到错误目录 */
+  function encPath(s){ return String(s).split('/').map(function(part){ return encodeURIComponent(part); }).join('/'); }
+  function iso(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+  function fmtDate(d){ return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' 周'+'日一二三四五六'[d.getDay()]; }
+
+  /* 读取排班表页面写入的配置（同源 localStorage）；可点「同步排班」重新读取 */
+  var start = '2027-01-04', ops = [], base = null;
+  var WD = [], date2day = {}, day2date = {};
+  function netAt(k){ var n=0; for(var i=0;i<ops.length;i++) if(ops[i].k<=k) n+=ops[i].delta; return n; }
+  function readSchedule(){
+    start = '2027-01-04'; ops = [];
+    try{
+      var st = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if(st){
+        if(st.start) start = st.start;
+        if(Array.isArray(st.ops)) ops = st.ops.filter(function(o){
+          return o && Number.isInteger(o.k) && o.k >= 1 && o.k <= TOTAL_DAYS && (o.delta === 1 || o.delta === -1);
+        });
+      }
+    }catch(e){}
+    var sp = start.split('-').map(Number);
+    base = new Date(sp[0], sp[1]-1, sp[2]);
+    WD = []; var cur = new Date(base);
+    while(isOffDay(cur)) cur.setDate(cur.getDate()+1);
+    while(WD.length < 1200){
+      if(!isOffDay(cur)) WD.push(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()));
+      cur.setDate(cur.getDate()+1);
+    }
+    date2day = {}; day2date = {};
+    for(var k=1;k<=TOTAL_DAYS;k++){
+      var idx = (k-1) + netAt(k);
+      if(idx < 0 || idx >= WD.length) continue;
+      var ds = iso(WD[idx]);
+      day2date[k] = WD[idx];
+      if(!(ds in date2day)) date2day[ds] = k;
+    }
+    document.getElementById('startDateLabel').textContent =
+      base.getFullYear()+'/'+ (base.getMonth()+1) +'/'+ base.getDate();
+  }
+  readSchedule();
+
+  /* 与排班表一致：周一二三五学新书；周四/周日各复习 3 本；周一/周五补 2 本第四次（二选一） */
+  function tasksOf(d){
+    var w = Math.floor((d-1)/6), pos = (d-1)%6 + 1;
+    var f = null;
+    if(pos === 1) f = 4*w+1; else if(pos === 2) f = 4*w+2;
+    else if(pos === 3) f = 4*w+3; else if(pos === 5) f = 4*w+4;
+    var second = [], third = [], fourth = [];
+    if(pos === 2) second.push(4*w+1);
+    if(pos === 3) second.push(4*w+2);
+    if(pos === 4){ second.push(4*w+3); third.push(4*w+1, 4*(w-1)+4); }
+    if(pos === 6){ second.push(4*w+4); third.push(4*w+2, 4*w+3); }
+    /* 第四次：下周一「上周一/周二」二选一，下周五「上周三/周五」二选一，两本都显示供选择 */
+    if(pos === 1 && w >= 1) fourth.push(4*w-3, 4*w-2);
+    if(pos === 5 && w >= 1) fourth.push(4*w-1, 4*w);
+    var ok = function(x){ return x >= 1 && x <= TOTAL_BOOKS; };
+    return { first: ok(f) ? f : null, second: second.filter(ok), third: third.filter(ok), fourth: fourth.filter(ok) };
+  }
+  function bookHtml(n, round){
+    var b = BOOKS[n], pg = NUM2PAGE[n], name = b ? b.t : ('第 '+n+' 本');
+    var smile = bookDone(n, round) ? ' 😊' : '';
+    var left = '<span class="pbook-id">#'+pad3(n)+smile+'</span>';
+    if(!pg) return left+'<span class="pbook-title">'+esc(name)+'</span>';
+    var href = 'RRR/'+encodeURIComponent(pg.dir)+'/'+encPath(pg.file);
+    return '<a class="pbook-link" href="'+esc(href)+'" target="_blank" rel="noopener">#'+pad3(n)+' '+esc(name)+' ↗'+smile+'</a>';
+  }
+  function renderPlan(ds){
+    var box = document.getElementById('dayPlan'), k = date2day[ds];
+    if(!k){
+      box.innerHTML = '<div class="plan-empty">'+esc(ds)+' 没有排班<br><span>周六与法定节假日不排课，或已超出 437 个学习日</span></div>';
+      return;
+    }
+    var t = tasksOf(k), rows = [];
+    rows.push('<div class="plan-head"><b>'+fmtDate(day2date[k])+'</b><span>第 '+k+' 个学习日</span></div>');
+    rows.push('<div class="plan-row"><span class="plan-tag t1">新学</span><span class="plan-books">'+
+      (t.first ? bookHtml(t.first,1) : '<span class="plan-none">—</span>')+'</span></div>');
+    rows.push('<div class="plan-row"><span class="plan-tag t2">第二次</span><span class="plan-books">'+
+      (t.second.length ? t.second.map(function(n){ return bookHtml(n,2); }).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
+    rows.push('<div class="plan-row"><span class="plan-tag t3">第三次</span><span class="plan-books">'+
+      (t.third.length ? t.third.map(function(n){ return bookHtml(n,3); }).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
+    rows.push('<div class="plan-row"><span class="plan-tag t4">第四次·二选一</span><span class="plan-books">'+
+      (t.fourth.length ? t.fourth.map(function(n){ return bookHtml(n,4); }).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
+    box.innerHTML = rows.join('');
+  }
+
+  var now = new Date(), todayKey = iso(now);
+  var view = new Date(now.getFullYear(), now.getMonth(), 1);
+  /* 始终先定位到今天；即使今天不在排班范围内，也显示今天（无排班状态） */
+  var selKey = todayKey;
+  var daysEl = document.getElementById('days');
+  var titleEl = document.getElementById('calTitle');
+  function renderCal(){
+    var y = view.getFullYear(), m = view.getMonth();
+    titleEl.textContent = y+' 年 '+(m+1)+' 月';
+    var first = new Date(y,m,1).getDay(), total = new Date(y,m+1,0).getDate();
+    var html = '';
+    for(var i=0;i<first;i++) html += '<div class="day out"></div>';
+    for(var d=1;d<=total;d++){
+      var ds = y+'-'+pad2(m+1)+'-'+pad2(d);
+      var has = (ds in date2day);
+      var cls = 'day'+(has?' scheduled':'')+(ds===selKey?' sel':'')+(ds===todayKey?' today':'');
+      html += '<div class="'+cls+'" data-date="'+ds+'"'+(has?' title="有排班，点击查看书单"':'')+'>'+
+              '<span class="num">'+d+'</span>'+(has?'<span class="dot"></span>':'')+'</div>';
+    }
+    daysEl.innerHTML = html;
+    renderPlan(selKey);
+  }
+  daysEl.addEventListener('click',function(ev){
+    var el = ev.target.closest('.day[data-date]');
+    if(!el) return;
+    selKey = el.getAttribute('data-date');
+    renderCal(); renderToday();
+  });
+  document.getElementById('prevM').addEventListener('click',function(){ view.setMonth(view.getMonth()-1); renderCal(); });
+  document.getElementById('nextM').addEventListener('click',function(){ view.setMonth(view.getMonth()+1); renderCal(); });
+  renderCal();
+  /* 绘本互动页点亮/取消打卡时，实时刷新日历书单上的笑脸 */
+  window.addEventListener('storage', function(e){
+    if(e && e.key === DONE_KEY){ DONE_MAP = doneRead(); renderPlan(selKey); }
+  });
+
+  /* ---------- 今天该读哪一本：按当天排班生成绘本卡片 ---------- */
+  function todayCardHtml(n, label, cls){
+    var b = BOOKS[n], pg = NUM2PAGE[n], cover = NUM2COVER[n];
+    var title = b ? b.t : ('第 '+n+' 本');
+    var href = pg ? 'RRR/'+encodeURIComponent(pg.dir)+'/'+encPath(pg.file) : '';
+    var inner = cover
+      ? '<img src="covers/'+encodeURIComponent(cover)+'" alt="'+esc(title)+' 封面" loading="lazy">'
+      : '<div class="nocover"><b>#'+pad3(n)+'</b><span>'+esc(title)+'</span></div>';
+    return (href ? '<a class="card today-card" href="'+esc(href)+'"' : '<div class="card today-card"')+
+      ' aria-label="'+esc(label+' '+title)+'">'+
+      '<span class="today-flag '+cls+'">'+esc(label)+'</span>'+inner+
+      '<span class="card-tag">'+esc(title)+(href?' →':' · 暂无互动页')+'</span>'+
+      (href ? '</a>' : '</div>');
+  }
+  function renderToday(){
+    /* 跟随日历选中的日期；未选中时用今天 */
+    var tk = selKey || iso(new Date()), nowKey = iso(new Date()), k = date2day[tk];
+    var box = document.getElementById('todayGrid');
+    document.getElementById('todayTitle').textContent = (tk === nowKey) ? '今天该读哪一本' : '这天该读哪一本';
+    document.getElementById('todayDate').textContent =
+      tk.replace(/-/g,'/')+' · '+(k ? '第 '+k+' 个学习日' : '这天不排班');
+    if(!k){
+      document.getElementById('todaySub').textContent = '';
+      box.innerHTML = '<div class="today-none">'+(tk === nowKey ? '今天看看别的吧！' : '这天没有安排，看看别的吧！')+'</div>';
+      if(typeof updToday === 'function') updToday();
+      return;
+    }
+    var t = tasksOf(k), list = [];
+    if(t.first) list.push([t.first,'新学','t1']);
+    t.second.forEach(function(n){ list.push([n,'第二次','t2']); });
+    t.third.forEach(function(n){ list.push([n,'第三次','t3']); });
+    t.fourth.forEach(function(n){ list.push([n,'第四次','t4']); });
+    document.getElementById('todaySub').textContent =
+      '共 '+list.length+' 本'+(t.fourth.length ? ' · 第四次两本任选其一' : '');
+    box.innerHTML = list.map(function(x){ return todayCardHtml(x[0],x[1],x[2]); }).join('');
+    if(typeof updToday === 'function') updToday();
+  }
+
+  /* ---------- 历史上的今天 ---------- */
+  var WEEK = ['日','一','二','三','四','五','六'];
+  var md = pad(now.getMonth()+1) + '-' + pad(now.getDate());
+  function hash(s){ var h = 0; for(var i=0;i<s.length;i++){ h = (h*31 + s.charCodeAt(i)) >>> 0; } return h; }
+  var EVENTS = {
+    '01-01':['1801年，意大利天文学家皮亚齐发现了第一颗小行星——谷神星。','1892年，美国纽约的埃利斯岛正式开放，成为千百万移民进入美国的大门。'],
+    '01-02':['1959年，苏联“月球1号”探测器飞掠月球，成为第一个靠近月球的人造物体。'],
+    '01-03':['1959年，阿拉斯加正式成为美国第49个州。'],
+    '01-04':['1809年，“盲文的发明者”路易·布莱叶出生，他让盲人也能自由地读书写字。'],
+    '01-06':['1838年，莫尔斯首次公开演示了他发明的电报机，消息从此可以“飞”过电线。'],
+    '01-09':['1809年，美国作家爱伦·坡出生，他被称为“侦探小说之父”。'],
+    '01-10':['1863年，世界第一条地铁在伦敦通车，人们第一次坐火车穿过城市地下。'],
+    '01-11':['1922年，胰岛素第一次用于治疗糖尿病，挽救了无数人的生命。'],
+    '01-15':['1929年，美国民权运动领袖马丁·路德·金出生。'],
+    '01-17':['1706年，本杰明·富兰克林出生，他是科学家、发明家，也是著名的政治家。'],
+    '01-18':['1778年，英国探险家库克船长航行到达夏威夷群岛，欧洲人第一次见到这里。'],
+    '01-19':['1736年，改良蒸汽机的英国工程师瓦特出生。'],
+    '01-24':['1848年，有人在加州的河流里发现金矿，掀起了著名的“淘金热”。'],
+    '01-27':['1756年，音乐神童莫扎特出生，他5岁就开始作曲。'],
+    '02-07':['1812年，英国大作家狄更斯出生，他写下了《雾都孤儿》等名著。'],
+    '02-12':['1809年，生物学家达尔文出生，他提出了伟大的进化论；同一天，美国总统林肯也出生了。'],
+    '02-15':['1564年，天文学家伽利略出生，他被称为“现代科学之父”。'],
+    '02-19':['1473年，天文学家哥白尼出生，他提出了“地球绕着太阳转”的日心说。'],
+    '02-22':['1732年，美国第一任总统华盛顿出生。'],
+    '02-26':['1802年，法国大文豪雨果出生，他写下了《悲惨世界》。'],
+    '03-03':['1847年，电话的发明人贝尔出生。'],
+    '03-06':['1475年，文艺复兴巨匠米开朗基罗出生，他雕刻了著名的大卫像。'],
+    '03-07':['1876年，贝尔获得了电话的发明专利。'],
+    '03-08':['1909年起，3月8日成为全世界妇女共同的节日——国际妇女节。'],
+    '03-10':['1876年，贝尔对着话筒说出了人类历史上第一句电话：“沃森，快来！”'],
+    '03-14':['1879年，伟大的物理学家爱因斯坦出生。'],
+    '03-25':['1655年，荷兰天文学家惠更斯发现了土星最大的卫星——土卫六。'],
+    '03-27':['1845年，发现X射线的物理学家伦琴出生。'],
+    '03-30':['1853年，荷兰画家梵高出生，他画下了《向日葵》和《星空》。'],
+    '03-31':['1889年，埃菲尔铁塔落成，它一度是世界上最高的建筑。'],
+    '04-02':['1805年，童话大王安徒生出生，他写下了《丑小鸭》和《卖火柴的小女孩》。'],
+    '04-06':['1909年，美国探险家皮里经过长途跋涉，宣称第一个到达北极点。'],
+    '04-12':['1961年，苏联宇航员加加林乘坐“东方1号”飞船，成为进入太空的第一人。'],
+    '04-15':['1912年，号称“永不沉没”的泰坦尼克号撞上冰山沉没，敲响了航海安全的警钟。'],
+    '04-22':['1970年，人们迎来了第一个“世界地球日”，号召大家一起爱护地球。'],
+    '04-23':['1564年，戏剧大师莎士比亚出生，后来联合国把这一天定为“世界读书日”。'],
+    '04-25':['1953年，关于DNA双螺旋结构的论文在《自然》杂志发表，打开了生命科学的密码。'],
+    '04-30':['1789年，华盛顿就任美国第一任总统。'],
+    '05-01':['1886年，芝加哥工人大罢工争取到8小时工作制，后来这一天成为国际劳动节。'],
+    '05-06':['1954年，英国医生班尼斯特第一次在4分钟内跑完了一英里，创造了人类奇迹。'],
+    '05-08':['1886年，药剂师彭伯顿第一次卖出了可口可乐，这种饮料后来风靡全世界。'],
+    '05-10':['1869年，美国首条横贯大陆的铁路通车，东西海岸从此连在一起。'],
+    '05-20':['1873年，李维·斯特劳斯为蓝色牛仔裤申请了专利，牛仔裤从此走上世界舞台。'],
+    '05-22':['1859年，“福尔摩斯之父”柯南·道尔出生。'],
+    '05-24':['1844年，莫尔斯发出了世界上第一封电报：“上帝创造了何等的奇迹！”'],
+    '05-27':['1937年，美国旧金山的金门大桥建成通车，它曾是世界最长悬索桥。'],
+    '05-29':['1953年，希拉里和丹增第一次登顶珠穆朗玛峰，把脚印留在了世界之巅。'],
+    '06-01':['6月1日是属于全世界小朋友的节日——国际儿童节。'],
+    '06-02':['1896年，马可尼获得了无线电报的专利，人类开始用“电波”传递消息。'],
+    '06-23':['1894年，国际奥林匹克委员会成立，现代奥运会从此有了自己的家。'],
+    '06-30':['1908年，西伯利亚通古斯河上空发生了神秘的大爆炸，两千平方公里内的树木被放倒。'],
+    '07-05':['1687年，牛顿的科学巨著《自然哲学的数学原理》出版，奠定了经典物理学的基础。'],
+    '07-11':['1987年，世界人口达到50亿，这一天后来被定为“世界人口日”。'],
+    '07-14':['1789年，巴黎民众攻占了巴士底狱，法国大革命由此爆发。'],
+    '07-20':['1969年，美国宇航员阿姆斯特朗踏上月球，他说：“这是个人的一小步，却是人类的一大步。”'],
+    '07-29':['1958年，美国国家航空航天局（NASA）成立，人类探索太空的脚步大大加快。'],
+    '08-03':['1492年，哥伦布率领三艘船从西班牙启航，去寻找传说中的新大陆。'],
+    '08-15':['1945年，日本宣布无条件投降，第二次世界大战走向结束。'],
+    '08-28':['1963年，马丁·路德·金发表了著名演讲《我有一个梦想》。'],
+    '09-05':['1977年，“旅行者1号”探测器发射升空，它至今仍是飞得最远的人造物体。'],
+    '09-10':['9月10日是中国的教师节，别忘了向老师道一声谢谢。'],
+    '09-23':['1846年，天文学家伽勒根据计算结果在望远镜里找到了海王星。'],
+    '09-25':['1513年，探险家巴尔博亚穿越巴拿马，成为第一个看见太平洋的欧洲人。'],
+    '09-28':['相传这一天是大教育家孔子的诞辰，后来也被定为教师节。'],
+    '10-01':['1949年，中华人民共和国成立。'],
+    '10-04':['1957年，人类第一颗人造卫星“斯普特尼克1号”发射升空，太空时代从此开启。'],
+    '10-10':['1911年，辛亥革命爆发。'],
+    '10-24':['1945年，联合国正式成立，这一天后来成为“联合国日”。'],
+    '11-07':['1867年，伟大的科学家居里夫人出生，她两次获得诺贝尔奖。'],
+    '11-09':['1989年，矗立了近30年的柏林墙开放，人们涌上街头庆祝。'],
+    '11-14':['1840年，印象派大师莫奈出生，他画下了《日出·印象》。'],
+    '11-17':['1869年，连接地中海和红海的苏伊士运河正式通航。'],
+    '11-21':['1783年，蒙戈尔菲耶兄弟的热气球载着两位乘客升空，完成了人类首次载人飞行。'],
+    '11-24':['1859年，达尔文的《物种起源》正式出版，讲述了生命演化的秘密。'],
+    '11-26':['1865年，刘易斯·卡罗尔的童话《爱丽丝梦游仙境》正式出版，掉进兔子洞的奇妙冒险从此风靡世界。','1922年，考古学家卡特打开了图坦卡蒙法老墓室的大门，沉睡3000多年的宝藏重见天日。'],
+    '12-01':['1955年，罗莎·帕克斯在公交车上拒绝给白人让座，点燃了美国民权运动。'],
+    '12-10':['1896年，诺贝尔奖的创立者诺贝尔逝世；此后每年这一天，著名的诺贝尔奖都会举行颁奖典礼。'],
+    '12-17':['1903年，莱特兄弟制造的飞机首次试飞成功，人类飞上天空的梦想实现了。'],
+    '12-28':['1895年，卢米埃尔兄弟在巴黎第一次售票放映电影，电影艺术由此诞生。']
+  };
+  var histTitleEl = document.getElementById('histTitle');
+  var histDateEl = document.getElementById('histDate');
+  var histTextEl = document.getElementById('histText');
+  histDateEl.textContent = (now.getMonth()+1) + '月' + now.getDate() + '日 · 星期' + WEEK[now.getDay()];
+  var pool = EVENTS[md];
+  if(pool && pool.length){
+    histTitleEl.textContent = '历史上的今天';
+    histTextEl.textContent = pool[hash(todayKey) % pool.length];
+  } else {
+    histTitleEl.textContent = '历史上的大事件';
+    var allE = [];
+    for(var ek in EVENTS){ for(var ei=0; ei<EVENTS[ek].length; ei++){ allE.push(EVENTS[ek][ei]); } }
+    histTextEl.textContent = allE[hash(todayKey) % allE.length];
+  }
+
+  /* ---------- 名人名言：随机一句，365 天内不重复 ---------- */
+  var QUOTES = [
+    ['学而时习之，不亦说乎？','孔子'],
+    ['温故而知新，可以为师矣。','孔子'],
+    ['学而不思则罔，思而不学则殆。','孔子'],
+    ['三人行，必有我师焉。','孔子'],
+    ['知之者不如好之者，好之者不如乐之者。','孔子'],
+    ['敏而好学，不耻下问。','孔子'],
+    ['不积跬步，无以至千里；不积小流，无以成江海。','荀子'],
+    ['学不可以已。','荀子'],
+    ['业精于勤，荒于嬉；行成于思，毁于随。','韩愈'],
+    ['书山有路勤为径，学海无涯苦作舟。','韩愈'],
+    ['读书有三到，谓心到、眼到、口到。','朱熹'],
+    ['问渠那得清如许？为有源头活水来。','朱熹'],
+    ['纸上得来终觉浅，绝知此事要躬行。','陆游'],
+    ['书到用时方恨少，事非经过不知难。','陆游'],
+    ['读书破万卷，下笔如有神。','杜甫'],
+    ['旧书不厌百回读，熟读深思子自知。','苏轼'],
+    ['盛年不重来，一日难再晨。及时当勉励，岁月不待人。','陶渊明'],
+    ['非学无以广才，非志无以成学。','诸葛亮'],
+    ['玉不琢，不成器；人不学，不知道。','《礼记》'],
+    ['千里之行，始于足下。','老子'],
+    ['黑发不知勤学早，白首方悔读书迟。','颜真卿'],
+    ['读万卷书，行万里路。','刘彝'],
+    ['少壮不努力，老大徒伤悲。','汉乐府《长歌行》'],
+    ['为中华之崛起而读书。','周恩来'],
+    ['好好学习，天天向上。','毛泽东'],
+    ['时间就像海绵里的水，只要愿挤，总还是有的。','鲁迅'],
+    ['哪里有天才，我是把别人喝咖啡的工夫都用在工作上的。','鲁迅'],
+    ['聪明在于勤奋，天才在于积累。','华罗庚'],
+    ['书籍是人类进步的阶梯。','高尔基'],
+    ['我扑在书籍上，就像饥饿的人扑在面包上。','高尔基'],
+    ['知识就是力量。','培根'],
+    ['读书使人充实，讨论使人机智，写作使人精确。','培根'],
+    ['书籍是全世界的营养品。生活里没有书籍，就好像没有阳光。','莎士比亚'],
+    ['学习知识要善于思考、思考、再思考。','爱因斯坦'],
+    ['在天才和勤奋之间，我毫不迟疑地选择勤奋。','爱因斯坦'],
+    ['天才是百分之一的灵感加百分之九十九的汗水。','爱迪生'],
+    ['如果说我看得更远，那是因为我站在巨人的肩膀上。','牛顿'],
+    ['读书是易事，思索是难事，但两者缺一，便全无用处。','富兰克林'],
+    ['你热爱生命吗？那么别浪费时间，因为时间是组成生命的材料。','富兰克林'],
+    ['我唯一知道的，就是我一无所知。','苏格拉底'],
+    ['我们应该有恒心，尤其要有自信心。','居里夫人'],
+    ['一本书像一艘船，带领我们从狭隘的地方，驶向生活的无限广阔的海洋。','海伦·凯勒'],
+    ['读一本好书，就是和许多高尚的人谈话。','歌德'],
+    ['光有知识是不够的，还应当运用；光有愿望是不够的，还应当行动。','歌德'],
+    ['勤劳一日，可得一夜安眠；勤劳一生，可得幸福长眠。','达·芬奇'],
+    ['好的书籍是最贵重的珍宝。','别林斯基'],
+    ['让孩子变聪明的办法，不是补课，不是增加作业量，而是阅读、阅读、再阅读。','苏霍姆林斯基']
+  ];
+  var QKEY = 'yy_quotes_shown_v1';
+  var shown = {};
+  try { shown = JSON.parse(localStorage.getItem(QKEY) || '{}') || {}; } catch(e){ shown = {}; }
+  function dayTime(k){ var p = k.split('-'); return new Date(+p[0], +p[1]-1, +p[2]).getTime(); }
+  var pick = -1;
+  for(var qi in shown){ if(shown[qi] === todayKey){ pick = +qi; break; } }
+  if(pick < 0){
+    var cand = [];
+    for(var qi2 = 0; qi2 < QUOTES.length; qi2++){
+      var last = shown[qi2];
+      if(!last || (dayTime(todayKey) - dayTime(last)) >= 365 * 86400000){ cand.push(qi2); }
+    }
+    if(cand.length === 0){
+      var oldest = 0, oldestT = Infinity;
+      for(var qi3 = 0; qi3 < QUOTES.length; qi3++){
+        var t = shown[qi3] ? dayTime(shown[qi3]) : -Infinity;
+        if(t < oldestT){ oldestT = t; oldest = qi3; }
+      }
+      cand = [oldest];
+    }
+    pick = cand[Math.floor(Math.random() * cand.length)];
+    shown[pick] = todayKey;
+    try { localStorage.setItem(QKEY, JSON.stringify(shown)); } catch(e){}
+  }
+  document.getElementById('quoteText').textContent = QUOTES[pick][0];
+  document.getElementById('quoteAuthor').textContent = '—— ' + QUOTES[pick][1];
+
+  /* ---------- 卡片区横向滑动（通用）：一行 3 张，左右箭头切换，scroll-snap 对齐 ---------- */
+  function setupCarousel(gridId, prevId, nextId, perSlide){
+    var grid = document.getElementById(gridId);
+    var prevBtn = document.getElementById(prevId);
+    var nextBtn = document.getElementById(nextId);
+    var step = perSlide || 1;
+    if(!grid || !prevBtn || !nextBtn) return function(){};
+    function slideStep(){
+      var c = grid.querySelector('.card');
+      var w = c ? c.getBoundingClientRect().width : grid.clientWidth;
+      var gap = parseFloat(getComputedStyle(grid).columnGap) || 14;
+      return (w + gap) * step;
+    }
+    function updateArrows(){
+      var maxScroll = grid.scrollWidth - grid.clientWidth;
+      prevBtn.disabled = grid.scrollLeft <= 1;
+      nextBtn.disabled = grid.scrollLeft >= maxScroll - 1;
+    }
+    prevBtn.addEventListener('click',function(){ grid.scrollBy({left:-slideStep(),behavior:'smooth'}); });
+    nextBtn.addEventListener('click',function(){ grid.scrollBy({left:slideStep(),behavior:'smooth'}); });
+    grid.addEventListener('scroll',updateArrows,{passive:true});
+    window.addEventListener('resize',updateArrows);
+    updateArrows();
+    return updateArrows;
+  }
+  var updBook = setupCarousel('bookGrid','bookPrev','bookNext', 3);
+  setupCarousel('knowGrid','knowPrev','knowNext');
+  var updToday = setupCarousel('todayGrid','todayPrev','todayNext');
+  renderToday();
+
+  /* 同步排班：重新读取排班表写入的 localStorage，刷新日历与所选日期书单 */
+  document.getElementById('syncSched').addEventListener('click', function(){
+    var btn = this;
+    btn.classList.add('busy'); btn.textContent = '↻ 读取中…';
+    setTimeout(function(){
+      readSchedule();
+      todayKey = iso(new Date());
+      /* 同步排班后仍停留在原来选中的日期；即使该日期不在新排班内也保留 */
+      var focusKey = selKey || todayKey;
+      selKey = focusKey;
+      if(focusKey){
+        var fp = focusKey.split('-').map(Number);
+        view = new Date(fp[0], fp[1]-1, 1);
+      }else{
+        var n = new Date();
+        view = new Date(n.getFullYear(), n.getMonth(), 1);
+      }
+      renderCal(); renderToday();
+      btn.classList.remove('busy'); btn.textContent = '✅ 已同步';
+      setTimeout(function(){ btn.textContent = '↻ 同步排班'; }, 1600);
+    }, 60);
+  });
+
+  /* ---------- Red Rocket Readers：按目录动态生成卡片 ---------- */
+  var dirSel = document.getElementById('dirSel'), bookGrid = document.getElementById('bookGrid');
+  var dirNames = Object.keys(DIRS);
+  dirSel.innerHTML = dirNames.map(function(d){
+    return '<option value="'+esc(d)+'">'+esc(d)+'（'+(DIRS[d]||[]).length+'）</option>';
+  }).join('');
+  var defaultDir = ('10 Early 3 非虚构（蓝色）' in DIRS) ? '10 Early 3 非虚构（蓝色）' :
+    (dirNames.filter(function(d){ return (DIRS[d]||[]).length; })[0] || dirNames[0]);
+  dirSel.value = defaultDir;
+
+  /* 让「英语知识」卡片与右侧 Red Rocket 卡片等高、顶部对齐。
+     右侧目录为空时恢复左侧卡片为自适应高度。窗口缩放/换目录后重算。 */
+  function alignKnowCards(){
+    var knowGrid = document.getElementById('knowGrid');
+    if(!knowGrid) return;
+    var knowCards = knowGrid.querySelectorAll('.card');
+    var knowArrows = [document.getElementById('knowPrev'),document.getElementById('knowNext')];
+    /* 窄屏时两板块上下堆叠，无需（也不能）并排对齐，恢复自适应 */
+    if(window.innerWidth <= 900){
+      Array.prototype.forEach.call(knowCards,function(c){ c.style.height=''; });
+      knowGrid.style.marginTop='';
+      knowArrows.forEach(function(a){ if(a) a.style.marginTop=''; });
+      return;
+    }
+    var ref = document.querySelector('#bookGrid .card');
+    if(!ref){
+      Array.prototype.forEach.call(knowCards,function(c){ c.style.height=''; });
+      knowGrid.style.marginTop='';
+      knowArrows.forEach(function(a){ if(a) a.style.marginTop=''; });
+      return;
+    }
+    var refH = ref.getBoundingClientRect().height;
+    Array.prototype.forEach.call(knowCards,function(c){ c.style.height = Math.round(refH)+'px'; });
+    /* 先清零位移再测，避免累积 */
+    knowGrid.style.marginTop='0px';
+    knowArrows.forEach(function(a){ if(a) a.style.marginTop='0px'; });
+    var kc = knowCards[0];
+    if(kc){
+      var d = ref.getBoundingClientRect().top - kc.getBoundingClientRect().top;
+      if(d > 1){
+        knowGrid.style.marginTop = Math.round(d)+'px';
+        /* 箭头与卡片一起下移，保持同一水平线 */
+        knowArrows.forEach(function(a){ if(a) a.style.marginTop = Math.round(d)+'px'; });
+      }
+    }
+  }
+  window.addEventListener('resize',alignKnowCards);
+  window.addEventListener('load',alignKnowCards);
+
+  function renderBooks(){
+    var dir = dirSel.value || '';
+    /* 文件名从小到大（前导编号按数值比较，避免 "9" 排到 "234" 之后） */
+    var fs = (DIRS[dir]||[]).slice().sort(function(a,b){
+      var na = parseInt((a.match(/^(\d+)/)||[])[1],10), nb = parseInt((b.match(/^(\d+)/)||[])[1],10);
+      if(!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
+    document.getElementById('bookCount').textContent = '共 '+fs.length+' 个页面';
+    if(!fs.length){
+      bookGrid.innerHTML = '<div class="emptybook">这个目录还没有复习页面<br><span>可先用「英语知识」里的学习手册</span></div>';
+      updBook();
+      alignKnowCards();
+      return;
+    }
+    /* 00 Fundation 26字母：独立数据，不进 BOOKS，故不影响打卡日历与排班 */
+    if(dir === '00 Fundation 26字母'){
+      var FB = RR.foundBooks || [];
+      bookGrid.innerHTML = FB.map(function(fb){
+        var href = 'RRR/'+encodeURIComponent(dir)+'/'+encPath(fb.file);
+        return '<a class="card" href="'+esc(href)+'" aria-label="打开 '+esc(fb.title)+'">'+
+          '<img src="covers/'+encodeURIComponent(fb.cover)+'" alt="'+esc(fb.title)+' 封面" loading="lazy">'+
+          '<span class="card-tag">'+esc(fb.title)+' →</span></a>';
+      }).join('');
+      updBook();
+      alignKnowCards();
+      return;
+    }
+    bookGrid.innerHTML = fs.map(function(f){
+      var m = f.match(/^(\d+)_/), n = m ? m[1] : '0';
+      var cover = NUM2COVER[n], b = BOOKS[n];
+      var title = b ? b.t : f.replace(/\.html$/i,'');
+      var href = 'RRR/'+encodeURIComponent(dir)+'/'+encPath(f);
+      var on = ONLINE[f] || '';
+      return '<a class="card" href="'+esc(href)+'"'+(on?' data-online="'+esc(on)+'"':'')+
+        ' aria-label="打开 '+esc(title)+'">'+
+        (cover ? '<img src="covers/'+encodeURIComponent(cover)+'" alt="'+esc(title)+' 封面" loading="lazy">' :
+                 '<div class="nocover"><b>#'+pad3(+n)+'</b><span>'+esc(title)+'</span></div>')+
+        '<span class="card-tag">'+esc(title)+' →</span></a>';
+    }).join('');
+    updBook();
+    alignKnowCards();
+  }
+  dirSel.addEventListener('change',renderBooks);
+  renderBooks();
+
+  /* 卡片点击（事件委托，兼容动态生成）：按点击位置 3D 倾斜，0.5 秒后跳转 */
+  document.querySelectorAll('.book-grid').forEach(function(grid){
+    grid.addEventListener('click',function(ev){
+      var card = ev.target.closest('.card');
+      if(!card || !grid.contains(card)) return;
+      var href = card.getAttribute('href');
+      ev.preventDefault();
+      if(!href) return;
+      if(card.dataset.tilting) return;
+      card.dataset.tilting = '1';
+      var r = card.getBoundingClientRect();
+      var w = r.width || card.offsetWidth || 1, h = r.height || card.offsetHeight || 1;
+      var hasPoint = (ev.detail !== 0) || !!(ev.clientX || ev.clientY);
+      var px = hasPoint ? (ev.clientX-r.left)/w : 0.5, py = hasPoint ? (ev.clientY-r.top)/h : 0.5;
+      px = Math.max(0,Math.min(1,px)); py = Math.max(0,Math.min(1,py));
+      var rx = ((0.5-py)*16).toFixed(2), ry = ((px-0.5)*16).toFixed(2);
+      card.style.transition = 'transform .12s ease-out, box-shadow .12s ease-out';
+      card.style.transform = 'perspective(1000px) rotateX('+rx+'deg) rotateY('+ry+'deg) scale(1.02)';
+      card.style.boxShadow = '0 18px 40px rgba(91,66,160,.32), 0 0 0 4px rgba(255,214,110,.4)';
+      card.style.zIndex = '5';
+      var onLibCdn = location.protocol !== 'file:' && location.pathname.indexOf('/page/') === 0;
+      var tOn = card.getAttribute('data-online');
+      var target = onLibCdn ? (tOn || href) : href;
+      setTimeout(function(){ location.href = target; }, 500);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
