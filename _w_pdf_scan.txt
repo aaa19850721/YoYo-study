@@ -1,0 +1,78 @@
+== PP_level1_字母音
+  1 Adam and the Bear                    | 1 | Adam and the Bear.pdf
+  10 Tess and the Swans                  | 1 | Tess and the Swans.pdf
+  11 Uncle Vic‘s Wagon                   | 2 | Uncle Vic Wagon (u,v,w).pdf ;; Uncle Vic's Wagon.pdf
+  12 Ox, Yak and Zebra                   | 2 | Ox, Yak and Zebra (x,y,z ).pdf ;; Ox，Yak and Zebra.pdf
+  2 Ted's Cat                            | 1 | Ted's cat（c,d）绘本.pdf
+  3 Elephant's Friends                   | 1 | Elephant's Friends（原生）.pdf
+  4 Grandpa and Holly                    | 2 | Grandpa and Holly(g,h ).pdf ;; Grandpa and Holly（原生）.pdf
+  5 Spin, Jenny, Spin!                   | 1 | Spin , Jenny, Spin (i,j ).pdf
+  6 Lola and the King                    | 2 | Lola and the king ( k,l  ).pdf ;; Lola and the King.pdf
+  7 Ned, Mum and Nan                     | 2 | Ned , mum and Nen (m,n ).pdf ;; Ned， Mum and Nan.pdf
+  8 Ollie and Puppy                      | 2 | Ollie and Puppy (o,p).pdf ;; Ollie and Puppy.pdf
+  9 Roses for the Queen                  | 2 | Roses for the queen (q,r ).pdf ;; Roses for the Queen.pdf
+== PP_level2_短元音
+  01 Pad, Pad, Pad!                      | 1 | Pad pad pad （a）.pdf
+  02 Eggs for Ben                        | 1 | Eggs for Ben（e）.pdf
+  03 Tim Is Ill                          | 1 | Tim is ill (i).pdf
+  04 Fox Hops                            | 1 | Fox Hops ( o ).pdf
+  05 Cub in the Sun                      | 2 | Cub in the Sun ( u ).pdf ;; Cub in the Sun_（原生）pdf_1.pdf
+  06 My Mum, the Vet                     | 1 | My mum,the vet（a,b,c,d）.pdf
+  07 Fat Cat                             | 2 | Fat Cat _（原生）pdf_3.pdf ;; Fat cat （a）.pdf
+  08 Zeb's Web                           | 1 | ZEB'S WEB (e).pdf
+  09 Pip and Kit                         | 1 | Pip and Kit ( i ).pdf
+  10 Frog in the Fog                     | 2 | Frog in the Fog ( o ).pdf ;; Frog in the Fog_（原生）pdf_4.pdf
+  11 Buddy and Pup                       | 1 | Buddy and Pup ( u ).pdf
+  12 Bugs! Bugs!                         | 1 | Bugs bugs（a,e,i,o,u）.pdf
+== PP_level3_magic e
+  01 A Brave Dog                         | 1 | A brave dog（a-e）.pdf
+  02 A Box for Me                        | 1 | A box for me (e,e-e).pdf
+  03  I Like the Pipe                    | 2 | I Like the Pipe_（原生）pdf_1.pdf ;; I Like the Pipe（i-e）.pdf
+  04  The Closed Door                    | 2 | The Closed Door_（原生）pdf_3.pdf ;; The Closed Door（o-e）.pdf
+  05  Dune on the Moon                   | 1 | Dune on the moon ( u-e ).pdf
+  06  Gabe and Pete                      | 1 | Gabe and Pete (magic e ).pdf
+  07 Jake Can Bake                       | 1 | Jake can bake（a-e）.pdf
+  08 Be Quiet                            | 1 | Be quiet （e,e-e）.pdf
+  09  Planet Five                        | 1 | Planet Five(i-e).pdf
+  10  The Joke                           | 2 | The Joke_（原生）pdf_4.pdf ;; The Joke（o-e）.pdf
+  11 June Sings                          | 1 | June Sings (u-e).pdf
+  12 The Tiger by the Lake               | 1 | The tiger by the lake（magic e）.pdf
+== PP_level4_辅音丛二合辅音
+  01 Flora in the City                   | 1 | Flora in the City（bl,cl,fl） 绘本.pdf
+  02 The Glass Globe                     | 0 | 
+  03 King Crocodile                      | 1 | King Crocodile_（原生）pdf_3.pdf
+  04 Grumpy Grandpa                      | 1 | Grumpy Grandpa（gr,pr）绘本.pdf
+  05 Little Dragon's Dream               | 1 | Little Dragon's Dream_（原生）pdf_4.pdf
+  06 Stacey's Bike Test                  | 1 | Stacey's Bike Test（sm,sn.sp,st）绘本.pdf
+  07 The Lion Who Wept                   | 1 | The Lion Who Wept（ct,ft,pt）绘本.pdf
+  08 The Clever Child                    | 1 | The Clever Child（ld,lp,lt）绘本.pdf
+  09 Six Blind Men and an Elephant       | 1 | Six Bline Men and an Elephant（nd,nk,nt）绘本.pdf
+  10 Charlie's Paintbrush                | 1 | Charlie's Paint brush_（原生）pdf_1.pdf
+  11 Who Is Stronger？                    | 1 | Who Is Stronger？（th,ph,wh）绘本.pdf
+  12  Nick's Concert                     | 1 | Nick's Concert（ck,ng,gh）绘本.pdf
+== PP_level5_长元音双元音
+  01 Snail Trail                         | 1 | Snail Trail（ai）绘本.pdf
+  02 The Holiday                         | 1 | The Holiday（ay）绘本.pdf
+  03 Teamwork                            | 1 | Teamwork（ea）绘本.pdf
+  04 Meena and the Box                   | 2 | Meena and the Box（ee）绘本.pdf ;; Meena and the Box.pdf
+  05 A New Hobby                         | 1 | A New Hobby（y）绘本.pdf
+  06 Simon and the Otter                 | 1 | Simon and the Otter（ie,i）绘本.pdf
+  07 Fly, Crane, Fly!                    | 1 | Fly, Crane, Fly! （y,igh）绘本.pdf
+  08 Joe's New Coat                      | 1 | Joe's New Coat（oa,oe）绘本.pdf
+  09 Shadow                              | 1 | Shadow（o,ow）绘本.pdf
+  10  Zak to the Rescue                  | 1 | Zak to the Rescue（ue,u）绘本.pdf
+  11 A Voice in the Dark                 | 1 | A Voice in the Dark（oi）绘本.pdf
+  12 Cowboy Roy                          | 1 | Cowboy Roy（oy）绘本.pdf
+== PP_level6_双元音二合元音r控制的元音
+  01 Maggie Mouse                        | 1 | Maggie Mouse（ou）绘本.pdf
+  02 The Brown Cow                       | 1 | The Brown Cow（ow）绘本.pdf
+  03 Annie's Autos                       | 1 | Annie's Autos（au）绘本.pdf
+  04 What Shall I Draw                   | 1 | What Shall I Draw（aw）绘本.pdf
+  05 The Geese and the Balloon           | 1 | The Geese and the Balloon（oo）绘本.pdf
+  06 Goodbye, Bus!                       | 1 | Goodbye, Bus!（oo）绘本.pdf
+  07 The Clever Beaver                   | 1 | The Clever Beaver (er)绘本.pdf
+  08 Turtle in a Tank                    | 1 | Turtle in a Tank（ir,ur）绘本.pdf
+  09 Mark at the Park                    | 1 | Mark at the Park（ar）绘本.pdf
+  10 Sports Day                          | 1 | Sports Day（or）绘本.pdf
+  11 Blair and the Nest                  | 1 | Sports Day（air）绘本.pdf
+  12 Clare Comes to Play                 | 1 | Clare Comes to Play（are,ear）绘本.pdf

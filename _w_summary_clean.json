@@ -1,0 +1,2438 @@
+[
+ {
+  "idx": 1,
+  "level": "第一级",
+  "eng": "Adam and the Bear",
+  "pdf": "Adam and the Bear.html",
+  "keys": [
+   "Adam",
+   "Bear",
+   "Apple",
+   "Brown",
+   "Back",
+   "Bag"
+  ],
+  "sights": [
+   "Big",
+   "A"
+  ],
+  "body": [
+   "Adam is picking apples.",
+   "Big Brown Bear is picking apples.",
+   "Big Brown Bear sees Adam.",
+   "Adam sees Big Brown Bear.",
+   "Adam runs and runs.",
+   "Big Brown Bear runs and runs.",
+   "Adam is back home.",
+   "So is Big Brown Bear."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "1 Adam and the Bear"
+ },
+ {
+  "idx": 2,
+  "level": "第一级",
+  "eng": "Ted's Cat",
+  "pdf": "Ted's Cat.html",
+  "keys": [
+   "Ted",
+   "Cat",
+   "Dot",
+   "Car",
+   "Mud",
+   "Crayon",
+   "Desk",
+   "Cut"
+  ],
+  "sights": [
+   "In",
+   "The",
+   "Where"
+  ],
+  "body": [
+   "This is Ted's cat, Dot.",
+   "Dot is in the car.",
+   "Dot is in the mud.",
+   "Where is Dot now.",
+   "Ted gets cards and crayons.",
+   "He sits at his desk.",
+   "He draws. He colours and cuts.",
+   "Dot is home now. Clever Ted."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "2 Ted's Cat"
+ },
+ {
+  "idx": 3,
+  "level": "第一级",
+  "eng": "Elephant's Friends",
+  "pdf": "Elephant's Friends.html",
+  "keys": [
+   "Elephant",
+   "Egg",
+   "Fan",
+   "Fox",
+   "Elk",
+   "Foot"
+  ],
+  "sights": [
+   "Find",
+   "An"
+  ],
+  "body": [
+   "Ella the elephant finds an egg.",
+   "\"Is it coming out?\" say the friends.",
+   "\"I can fan it with my ears\"says Finn the fox.",
+   "\"No!\" says Ed the elk.",
+   "\"I can pat it with my foot' he says.",
+   "\"No!\" says Ella the elephant.",
+   "\"I can sit on it\"she says.",
+   "\"No!\" says the egg."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "3 Elephant's Friends"
+ },
+ {
+  "idx": 4,
+  "level": "第一级",
+  "eng": "Grandpa and Holly",
+  "pdf": "Grandpa and Holly.html",
+  "keys": [
+   "Holly",
+   "Good",
+   "Dog",
+   "Help",
+   "Get",
+   "Hay",
+   "Hen",
+   "Goat",
+   "Hat",
+   "Girl"
+  ],
+  "sights": [
+   "And",
+   "Go"
+  ],
+  "body": [
+   "Holly is a good dog. She helps Grandpa.",
+   "They go to see the horse.",
+   "Holly gets the hay.",
+   "They go to see the hens.",
+   "Holly gets the eggs.",
+   "They go to see the goats.",
+   "A goat gets Grandpa's hat.",
+   "A goat gets Grandpa's hat.",
+   "But Holly gets it back."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "4 Grandpa and Holly"
+ },
+ {
+  "idx": 5,
+  "level": "第一级",
+  "eng": "Spin, Jenny, Spin!",
+  "pdf": "Spin, Jenny, Spin!.html",
+  "keys": [
+   "Spin",
+   "Jenny",
+   "Zip",
+   "Jog",
+   "Slip",
+   "Jump",
+   "Sip",
+   "Juice",
+   "Sit"
+  ],
+  "sights": [
+   "Up",
+   "To"
+  ],
+  "body": [
+   "Jenny sees a girl. The girl spins.",
+   "Jenny jogs up to the ice.",
+   "Jenny spins. She trips. She slips.",
+   "Jenny sees the girl. The girl jumps.",
+   "Jenny jumps. She trips. She slips.",
+   "Jenny'sees the girl. She gets off the ice.",
+   "The girl sips some juice.",
+   "They sit. They sip."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "5 Spin, Jenny, Spin!"
+ },
+ {
+  "idx": 6,
+  "level": "第一级",
+  "eng": "Lola and the King",
+  "pdf": "Lola and the King.html",
+  "keys": [
+   "Lola",
+   "King",
+   "Letter",
+   "Kim",
+   "Kind",
+   "Lady"
+  ],
+  "sights": [
+   "I",
+   "My",
+   "Look"
+  ],
+  "body": [
+   "-Lola sends a letter to the king.",
+   "\"Dear King Kim, I have lost my kitten\" says Lola.",
+   "King Kim is kind. He sends his men.",
+   "They look for the kitten.",
+   "King Kim sends his ladies.",
+   "They look for the kitten.",
+   "King Kim sends his mice.",
+   "The kitten looks for the mice."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "6 Lola and the King"
+ },
+ {
+  "idx": 7,
+  "level": "第一级",
+  "eng": "Ned, Mum and Nan",
+  "pdf": "Ned, Mum and Nan.html",
+  "keys": [
+   "Ned",
+   "Mum",
+   "Nan",
+   "Nest",
+   "Milk",
+   "Man",
+   "Mug",
+   "Pan",
+   "Nap"
+  ],
+  "sights": [
+   "Is"
+  ],
+  "body": [
+   "= Ned is at a farm.",
+   "He gets eggs from a nest.",
+   "Mum gets milk from a cow.",
+   "Nan gets a bag from the man.",
+   "Now Ned is at home.",
+   "He gets a mug.",
+   "Mum gets a pan.",
+   "Nan gets pancakes."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "7 Ned, Mum and Nan"
+ },
+ {
+  "idx": 8,
+  "level": "第一级",
+  "eng": "Ollie and Puppy",
+  "pdf": "Ollie and Puppy.html",
+  "keys": [
+   "Ollie",
+   "Puppy",
+   "Pat",
+   "Shop",
+   "Park",
+   "Penny",
+   "Dog"
+  ],
+  "sights": [
+   "It",
+   "Play"
+  ],
+  "body": [
+   "Ollie wants a friend.",
+   "He finds a puppy. He pats it.",
+   "Ollie plays in the park.",
+   "Puppy plays in the park.",
+   "Ollie eats pizza and an orange.",
+   "Puppy eats pizza and an orange.",
+   "Penny finds her puppy. She pats it.",
+   "Ollie finds a friend."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "8 Ollie and Puppy"
+ },
+ {
+  "idx": 9,
+  "level": "第一级",
+  "eng": "Roses for the Queen",
+  "pdf": "Roses for the Queen.html",
+  "keys": [
+   "Rose",
+   "Queen",
+   "Quiet",
+   "Rest",
+   "Quilt"
+  ],
+  "sights": [
+   "For",
+   "Red",
+   "Not"
+  ],
+  "body": [
+   "=This is the royal castle.",
+   "It is very quiet.",
+   "The queen is resting.",
+   "The maid brings a quilt.",
+   "The king brings red roses.",
+   "The doctor brings his bag.",
+   "This is the royal castle.",
+   "It is not quiet now."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "9 Roses for the Queen"
+ },
+ {
+  "idx": 10,
+  "level": "第一级",
+  "eng": "Tess and the Swans",
+  "pdf": "Tess and the Swans.html",
+  "keys": [
+   "Tess",
+   "Swan",
+   "Sun",
+   "Six",
+   "Tub",
+   "Tent",
+   "Foot",
+   "Tin",
+   "Tug"
+  ],
+  "sights": [
+   "Down",
+   "Little"
+  ],
+  "body": [
+   "Tess and Dad live on a boat.",
+   "The sun goes down. Tess sits with Dad.",
+   "The sun comes up. It is a new day.",
+   "Tess looks for the little swan.",
+   "Dad looks for the little swan.",
+   "Her foot is in a tin.",
+   "Dad tugs and tugs.",
+   "The sun goes down. Tess sits with Dad."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "10 Tess and the Swans"
+ },
+ {
+  "idx": 11,
+  "level": "第一级",
+  "eng": "Uncle Vic's Wagon",
+  "pdf": "Uncle Vic's Wagon.html",
+  "keys": [
+   "Uncle",
+   "Vic",
+   "Wagon",
+   "Wood",
+   "Van",
+   "Up",
+   "Work"
+  ],
+  "sights": [
+   "Come",
+   "We"
+  ],
+  "body": [
+   "Uncle Vic is in the woods.",
+   "He finds a wagon.",
+   "Uncle Vic gets his van.",
+   "He puts the wagon in it.",
+   "Uncle Vic works on the wagon.",
+   "We put the wheel back on.",
+   "We are in the woods.",
+   "Uncle Vic finds a van."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "11 Uncle Vic‘s Wagon"
+ },
+ {
+  "idx": 12,
+  "level": "第一级",
+  "eng": "Ox, Yak and Zebra",
+  "pdf": "Ox, Yak and Zebra.html",
+  "keys": [
+   "Ox",
+   "Yak",
+   "Zebra",
+   "Fox",
+   "Taxi",
+   "Zoo"
+  ],
+  "sights": [
+   "Yellow"
+  ],
+  "body": [
+   "This is Fox in his yellow taxi.",
+   "To the zoo, Fox.",
+   "To the zoo, Fox.",
+   "To the zoo, Fox! Yes. Get in.",
+   "Ox, Yak and Zebra want a party.",
+   "This is the zoo keeper. He wants more animals.",
+   "Ox, Yak and Zebra run and run.",
+   "Ox, Yak and Zebra want a taxi."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "12 Ox, Yak and Zebra"
+ },
+ {
+  "idx": 13,
+  "level": "第二级",
+  "eng": "Pad, Pad, Pad!",
+  "pdf": "Pad, Pad, Pad!.html",
+  "keys": [
+   "Pad",
+   "Dad",
+   "Cap",
+   "BAT",
+   "Hand",
+   "Pan"
+  ],
+  "sights": [
+   "On",
+   "Get"
+  ],
+  "body": [
+   "Dad in a cap.",
+   "A BAT in hand. Go on, dad.",
+   "Pad, pad, pad.",
+   "Heat it, dad.",
+   "Go and get it, dad.",
+   "Pad, pad, pad.",
+   "Can dad get the ball?",
+   "Pad, pad, pad.",
+   "A pan in hand.",
+   "Run, dad, run."
+  ],
+  "body_src": "seg",
+  "ocr_key": "01 Pad, Pad, Pad!"
+ },
+ {
+  "idx": 14,
+  "level": "第二级",
+  "eng": "Eggs for Ben",
+  "pdf": "Eggs for Ben.html",
+  "keys": [
+   "AG",
+   "Ben",
+   "Get",
+   "Hen",
+   "Pen",
+   "Dad",
+   "That"
+  ],
+  "sights": [
+   "Well",
+   "Yes"
+  ],
+  "body": [
+   "Ben gets a hen.",
+   "Hen gets a pen.",
+   "Eggs for Ben. Not yet.",
+   "Hen gets a bed.",
+   "X for Ben. Not yet.",
+   "Ben gets the vet. Hen is well.",
+   "Eggs for Ben. Not yet.",
+   "A cat is in the hen's pen.",
+   "A cat in the pen. Cat cat.",
+   "Eggs for Ben. Yes, yes."
+  ],
+  "body_src": "seg",
+  "ocr_key": "02 Eggs for Ben"
+ },
+ {
+  "idx": 15,
+  "level": "第二级",
+  "eng": "Tim Is Ill",
+  "pdf": "Tim Is Ill.html",
+  "keys": [
+   "Tim",
+   "Ill",
+   "Chill",
+   "Sit",
+   "Milk",
+   "Big",
+   "Sip",
+   "Pill"
+  ],
+  "sights": [
+   "A",
+   "Me"
+  ],
+  "body": [
+   "Words ill, chill, sit, milk, big, sip, pill.",
+   "Tim is in bed.",
+   "He has a chill.",
+   "\"I'm ill,\" says Tim.",
+   "Mum sits with Tim.",
+   "She gets some milk forTim.",
+   "He has a big sip.",
+   "But Tim is still ill.",
+   "Mum gets some pills for Tim.",
+   "Is Tim still ill? No.",
+   "Get me a pil."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "03 Tim Is Ill"
+ },
+ {
+  "idx": 16,
+  "level": "第二级",
+  "eng": "Fox Hops",
+  "pdf": "Fox Hops.html",
+  "keys": [
+   "Fox",
+   "Hop",
+   "Log",
+   "Hot",
+   "Pot",
+   "Box",
+   "Mop",
+   "Dog"
+  ],
+  "sights": [
+   "What? C",
+   "No"
+  ],
+  "body": [
+   "Fox hops on a log.",
+   "What can he see?",
+   "Hot pot for tea.",
+   "Fox hops on a bin.",
+   "Can he get in? No.",
+   "Fox hops on a box.",
+   "Can he get in? No.",
+   "Fox gets a mop. Then he hops on the box.",
+   "Can he get the hot pot? Stop, drop the pot.",
+   "Dog gets the hot pot."
+  ],
+  "body_src": "seg",
+  "ocr_key": "04 Fox Hops"
+ },
+ {
+  "idx": 17,
+  "level": "第二级",
+  "eng": "Cub in the Sun",
+  "pdf": "Cub in the Sun.html",
+  "keys": [
+   "Cup",
+   "Son",
+   "Rob",
+   "Tum",
+   "Stuck",
+   "Mum",
+   "Run",
+   "Tag"
+  ],
+  "sights": [
+   "She",
+   "Jump",
+   "They"
+  ],
+  "body": [
+   "This is cub. She sits in the sun.",
+   "Hum, hum. Cub looks up. She rubs her tnum.",
+   "Cub jumps up. Up, up.",
+   "But cub gets stuck.",
+   "This is mum. She sits in the sun. Mum, mum.",
+   "Is that cub? Mum jumps up.",
+   "She runs to cub.",
+   "She gets to her. Then she tugs and tugs.",
+   "Mum and cub sit in the sun.",
+   "They both look up. Yum Yum."
+  ],
+  "body_src": "seg",
+  "ocr_key": "05 Cub in the Sun"
+ },
+ {
+  "idx": 18,
+  "level": "第二级",
+  "eng": "My Mum, the Vet",
+  "pdf": "My Mum, the Vet.html",
+  "keys": [
+   "Mum",
+   "Rats",
+   "Pets",
+   "Hop",
+   "Bad",
+   "Leg",
+   "Kit",
+   "Run",
+   "Dead"
+  ],
+  "sights": [
+   "You",
+   "Please"
+  ],
+  "body": [
+   "This is mum.",
+   "She is a vet.",
+   "This is rat. He is my pet.",
+   "Hop, hop, hop. Oh, rat has a bad leg.",
+   "Can you fix it please? Yes, says mum.",
+   "She gets her kit.",
+   "Rat gets a jab. Rat runs and jumps.",
+   "He hops off the bed.",
+   "Oh no, he's got a bad leg.",
+   "Mum."
+  ],
+  "body_src": "seg",
+  "ocr_key": "06 My Mum, the Vet"
+ },
+ {
+  "idx": 19,
+  "level": "第二级",
+  "eng": "Fat Cat",
+  "pdf": "Fat Cat.html",
+  "keys": [
+   "Fat",
+   "Cat",
+   "Mat",
+   "Nap",
+   "Snack",
+   "Grab",
+   "Mad",
+   "Man",
+   "Sad"
+  ],
+  "sights": [
+   "Eat",
+   "That",
+   "But"
+  ],
+  "body": [
+   "This is Fat Cat's mat.",
+   "Fat Cat naps on it.",
+   "Dad grabs the mat.",
+   "Fat Cat is mad at Dad.",
+   "A man gets the mat.",
+   "Sad Fat Cat.",
+   "This is Fat Cat's mat.",
+   "She naps on it."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "07 Fat Cat"
+ },
+ {
+  "idx": 20,
+  "level": "第二级",
+  "eng": "Zeb's Web",
+  "pdf": "Zeb's Web.html",
+  "keys": [
+   "Zeb",
+   "Webb",
+   "Ned",
+   "Bed",
+   "Red",
+   "Leg",
+   "Ten",
+   "AG"
+  ],
+  "sights": [
+   "This",
+   "Help"
+  ],
+  "body": [
+   "This is Ned. He is in bed.",
+   "This is Zeb.",
+   "Zeb is in her web. Zebs web. Let's bed.",
+   "Zeb has red legs.",
+   "Zeb has 10 eggs.",
+   "Zeb is not in her web.",
+   "Zeb is in Ned's bed.",
+   "Ned is not in his bed.",
+   "Ned is in Zeb's web. Help."
+  ],
+  "body_src": "seg",
+  "ocr_key": "08 Zeb's Web"
+ },
+ {
+  "idx": 21,
+  "level": "第二级",
+  "eng": "Pip and Kit",
+  "pdf": "Pip and Kit.html",
+  "keys": [
+   "Pip",
+   "Kit",
+   "Dig",
+   "Bin",
+   "Lid",
+   "Fish",
+   "Tin",
+   "Lip"
+  ],
+  "sights": [
+   "Get"
+  ],
+  "body": [
+   "Kit digs in the bin.",
+   "Pip gets the lid off a tin.",
+   "Kit gets some fish.",
+   "Pip gets the lid off a box.",
+   "Kit gets some milk.",
+   "Kit sits and licks her lips.",
+   "The milk tips.",
+   "Pip slips ... in the mix.",
+   "Yum, yum. Lick, lick. Sip, sip."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "09 Pip and Kit"
+ },
+ {
+  "idx": 22,
+  "level": "第二级",
+  "eng": "Frog in the Fog",
+  "pdf": "Frog in the Fog.html",
+  "keys": [
+   "Frog",
+   "Fog",
+   "Fox",
+   "Hop",
+   "Log",
+   "Pot",
+   "Rock",
+   "Pond"
+  ],
+  "sights": [
+   "Into"
+  ],
+  "body": [
+   "This is Frog.",
+   "This is Frog in the fog.",
+   "Fox spots Frog.",
+   "Frog hops onto a log.",
+   "Fox spots Frog on the log.",
+   "Frog hops into a pot.",
+   "Fox spots Frog in the pot.",
+   "Frog hops behind a rock.",
+   "Fox spots Frog behind the rock.",
+   "Frog hops into the pond."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "10 Frog in the Fog"
+ },
+ {
+  "idx": 23,
+  "level": "第二级",
+  "eng": "Buddy and Pup",
+  "pdf": "Buddy and Pup.html",
+  "keys": [
+   "Buddy",
+   "Pup",
+   "Bus",
+   "Run",
+   "Jump",
+   "Cup"
+  ],
+  "sights": [
+   "Am",
+   "Now"
+  ],
+  "body": [
+   "I am Buddy! This is Pup.",
+   "Come on,Pup.",
+   "Get on the bus.",
+   "This is fun.",
+   "I run. Pup runs.",
+   "I jump. Pup jumps.",
+   "Go up, Pup.",
+   "Come on, Pup.",
+   "Now, run, run, run.",
+   "I am Buddy. This is Pup. Pup got the cup."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "11 Buddy and Pup"
+ },
+ {
+  "idx": 24,
+  "level": "第二级",
+  "eng": "Bugs! Bugs!",
+  "pdf": "Bugs! Bugs!.html",
+  "keys": [
+   "BG",
+   "Jug",
+   "Bag",
+   "Can",
+   "Box",
+   "TIM",
+   "Pot",
+   "Bin",
+   "Lag"
+  ],
+  "sights": [
+   "Three",
+   "O",
+   "Have"
+  ],
+  "body": [
+   "A bug hops in a jug.",
+   "A bug hops in a pan.",
+   "A bug hops in a bag.",
+   "A bug hops in a can.",
+   "A bug jumps in a box. Then it hops into a tin.",
+   "A bug jumps in a pot. Then it jumps into a bin.",
+   "A bug hops on dad's leg.",
+   "Then the clock says three.",
+   "They all hop on the table.",
+   "The bugs have come for tea."
+  ],
+  "body_src": "seg",
+  "ocr_key": "12 Bugs! Bugs!"
+ },
+ {
+  "idx": 25,
+  "level": "第三级",
+  "eng": "A Brave Dog",
+  "pdf": "A Brave Dog.html",
+  "keys": [
+   "Brave",
+   "Kate",
+   "Game",
+   "Lake",
+   "Chase",
+   "Race",
+   "Snake",
+   "Face"
+  ],
+  "sights": [
+   "Will",
+   "There",
+   "Good"
+  ],
+  "body": [
+   "Kate takes her dog for a walk.",
+   "They play games by the lake.",
+   "Quack quack. The dog chases a duck. Kate chases the dog.",
+   "But then the dog stops his game.",
+   "He races back to Kate. He tugs her. Stop it says Kate. Woof woof.",
+   "But the dog will not stop.",
+   "Then he jumps up.",
+   "There is a snake. It is by Kate's face.",
+   "The dog hates snakes. But he is brave.",
+   "Good dog. Kate is safe."
+  ],
+  "body_src": "seg",
+  "ocr_key": "01 A Brave Dog"
+ },
+ {
+  "idx": 26,
+  "level": "第三级",
+  "eng": "A Box for Me",
+  "pdf": "A Box for Me.html",
+  "keys": [
+   "Me",
+   "Chinese",
+   "Eve",
+   "Pete",
+   "He",
+   "We",
+   "She"
+  ],
+  "sights": [
+   "New",
+   "Give",
+   "Eat"
+  ],
+  "body": [
+   "It is Chinese New year. On new Year's Eve mum gives me a dress.",
+   "Uncle Pete gives me a box. He says. Don't open it.",
+   "We meet family. We eat.",
+   "What can it be? I look at the box. Uncle Pete says. don't open it.",
+   "We go for a walk. We see fireworks.",
+   "We all look at the box.",
+   "Why can't she open it? Asks mom.",
+   "A puppy peeps out of the box.",
+   "Because he was asleep. Says uncle Pete."
+  ],
+  "body_src": "seg",
+  "ocr_key": "02 A Box for Me"
+ },
+ {
+  "idx": 27,
+  "level": "第三级",
+  "eng": "I Like the Pipe",
+  "pdf": "I Like the Pipe.html",
+  "keys": [
+   "Like",
+   "Pipe",
+   "Mike",
+   "Bike",
+   "Side",
+   "Fine",
+   "Five",
+   "Slide",
+   "Smile"
+  ],
+  "sights": [
+   "Ride",
+   "His"
+  ],
+  "body": [
+   "YMike rides his bike He sees an animal.",
+   "It is at the side of the road.",
+   "Mike takes it to the vet. She is nice.",
+   "But the road is not safe. Animals get hurt all the time.",
+   "Mike asks for help.",
+   "Five men come. They dig up the road.",
+   "Mike rides his bike.",
+   "It slides into the pipe.",
+   "Mike smiles. The animal likes the pipe.",
+   "It can save its life."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "03  I Like the Pipe"
+ },
+ {
+  "idx": 28,
+  "level": "第三级",
+  "eng": "The Closed Door",
+  "pdf": "The Closed Door.html",
+  "keys": [
+   "Close",
+   "Stone",
+   "Code",
+   "Bone",
+   "Smoke"
+  ],
+  "sights": [
+   "Make",
+   "Are"
+  ],
+  "body": [
+   "The wizard closes the door.",
+   "He puts the key under a stone.",
+   "A girl looks. She waits.",
+   "She gets the key and goes in.",
+   "She opens thebook on thetable.",
+   "It's in code. But the girl reads it.",
+   "She puts bones, bugs and bats in the pot Thenshemakesa spell.",
+   "Thereis lots of smoke Then... BANG.",
+   "The door opens. It is the wizard.",
+   "\"Happy birthday, Dad! I've made you a cake!\""
+  ],
+  "body_src": "ocr",
+  "ocr_key": "04  The Closed Door"
+ },
+ {
+  "idx": 29,
+  "level": "第三级",
+  "eng": "Dune on the Moon",
+  "pdf": "Dune on the Moon.html",
+  "keys": [
+   "Dune",
+   "Cube",
+   "Tune",
+   "Cute",
+   "Tube",
+   "Huge"
+  ],
+  "sights": [
+   "So",
+   "At",
+   "Do"
+  ],
+  "body": [
+   "He lives in a cube on the moon.",
+   "Una hears a tune. \"What is that?\"",
+   "\"It's the moon cat,\" says Dune.",
+   "Dune feeds the cat from a tube.",
+   "They get on the cat's back.",
+   "Then they go for a walk on the moon.",
+   "It's time to get back. But where is the cat.",
+   "It's small. Look at that.",
+   "Yes. They all do that on the moon."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "05  Dune on the Moon"
+ },
+ {
+  "idx": 30,
+  "level": "第三级",
+  "eng": "Gabe and Pete",
+  "pdf": "Gabe and Pete.html",
+  "keys": [
+   "Gabe",
+   "Pete",
+   "Complete",
+   "Hike",
+   "Cave",
+   "Use",
+   "Rope",
+   "Shake"
+  ],
+  "sights": [
+   "Our",
+   "Just"
+  ],
+  "body": [
+   "I am Gabe. This is Pete. Side by side we are complete. We race our bikes.",
+   "Whiz whiz. We hike up hills. Up, up.",
+   "We see a cave.",
+   "Peak, peak. We use a rope. Down, down.",
+   "We move a stone. Push. Push.",
+   "Is there a huge bear? Shake, shake.",
+   "No, just bats in our hair. Flap, flap.",
+   "We jump. We slide. Then side by side.",
+   "We race back home."
+  ],
+  "body_src": "seg",
+  "ocr_key": "06  Gabe and Pete"
+ },
+ {
+  "idx": 31,
+  "level": "第三级",
+  "eng": "Jake Can Bake",
+  "pdf": "Jake Can Bake.html",
+  "keys": [
+   "Jake",
+   "Bake",
+   "Dates",
+   "Cake",
+   "Late",
+   "Face",
+   "Plate"
+  ],
+  "sights": [
+   "Ask",
+   "Take"
+  ],
+  "body": [
+   "Jake looks at the date.",
+   "Nan says Jake can we make mamma cake? But Jake, I can't bake says nan.",
+   "Jake asks dad, but dad is late for work.",
+   "Sorry, Jake.",
+   "Jake is sad.",
+   "HMM, I will make a cake.",
+   "Happy birthday mum.",
+   "He takes nan's hands.",
+   "We can bake he says.",
+   "They get a book. They look and look.",
+   "They mix and mix. They bake and bake.",
+   "They make a mess. A very big mess.",
+   "Oh, Jake. Look at mum's face. She sees.",
+   "A cake on a plate. Wow."
+  ],
+  "body_src": "seg",
+  "ocr_key": "07 Jake Can Bake"
+ },
+ {
+  "idx": 32,
+  "level": "第三级",
+  "eng": "Be Quiet",
+  "pdf": "Be Quiet.html",
+  "keys": [
+   "Steve",
+   "We",
+   "Me",
+   "Eve"
+  ],
+  "sights": [
+   "Be",
+   "Out",
+   "Black"
+  ],
+  "body": [
+   "It is dark. Mum and dad are out. Says Steve, someone's in the kitchen.",
+   "We listen. We hide under the bed.",
+   "Thump thud. Someone is coming up the stairs. We need a better place to hide.",
+   "Steve tells me to be quiet.",
+   "The bedroom door opens.",
+   "We see a pair of black boots.",
+   "We see a sack. A burglar says Steve.",
+   "No, it's not I say.",
+   "It's Christmas Eve and it's Santa. Ho ho ho, Merry Christmas."
+  ],
+  "body_src": "seg",
+  "ocr_key": "08 Be Quiet"
+ },
+ {
+  "idx": 33,
+  "level": "第三级",
+  "eng": "Planet Five",
+  "pdf": "Planet Five.html",
+  "keys": [
+   "Five",
+   "Nice",
+   "Ice",
+   "Ike",
+   "Tike",
+   "Nine",
+   "Shine",
+   "Time"
+  ],
+  "sights": [
+   "Has",
+   "Of",
+   "From"
+  ],
+  "body": [
+   "This is Planet Five. It is nice. It has a lot of ice.",
+   "Ike slides and slides on Planet Five.",
+   "Ike sends Tike a letter.",
+   "The sun shines all the time.",
+   "Tike doesn't like ice.",
+   "She sends a letter back to Ike.",
+   "Ike doesn't like the sun.",
+   "But Tike likes Ike, and ike likes Tike.",
+   "So, they spend half the time on Planet Five.",
+   "And half onPlanetNine."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "09  Planet Five"
+ },
+ {
+  "idx": 34,
+  "level": "第三级",
+  "eng": "The Joke",
+  "pdf": "The Joke.html",
+  "keys": [
+   "Jobe",
+   "Hose",
+   "Nose",
+   "Rope",
+   "Home",
+   "Note",
+   "Code"
+  ],
+  "sights": [
+   "Like",
+   "One"
+  ],
+  "body": [
+   "Jobe likes to play jokes.",
+   "He plays jokes on Mum.",
+   "He plays jokes on Dad.",
+   "He plays jokes on the cat.",
+   "I hope I get α joke book.",
+   "He goes into the kitchen. But no one is home.",
+   "Jobe finds a note. But it is in code.",
+   "What does the note say.",
+   "It says,\"Jobe,look in the garden!\""
+  ],
+  "body_src": "ocr",
+  "ocr_key": "10  The Joke"
+ },
+ {
+  "idx": 35,
+  "level": "第三级",
+  "eng": "June Sings",
+  "pdf": "June Sings.html",
+  "keys": [
+   "June",
+   "Flute",
+   "Luke",
+   "Jude",
+   "Lute",
+   "Rude",
+   "Rule"
+  ],
+  "sights": [
+   "Her",
+   "Then"
+  ],
+  "body": [
+   "This is June and her family.",
+   "Dad plays the drums. Mum plays the flute.",
+   "Luke plays the violin. Jude plays the lute.",
+   "La, la, la, la.",
+   "But Jude is rude. “You sing like a frog!\"",
+   "You sing like the cat.",
+   "June is sad. She cries, and then gets mad.",
+   "\"Don't be rude. Don't be mean to me. I am partof thefamily.\"",
+   "So now ... June plays the drums.",
+   "La, la, la, la."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "11 June Sings"
+ },
+ {
+  "idx": 36,
+  "level": "第三级",
+  "eng": "The Tiger by the Lake",
+  "pdf": "The Tiger by the Lake.html",
+  "keys": [
+   "Link? Slide",
+   "Huge",
+   "Stone",
+   "Crane",
+   "谬",
+   "Cage"
+  ],
+  "sights": [
+   "Bye",
+   "Want",
+   "Two"
+  ],
+  "body": [
+   "A tiger is by the lake. She is very hungry.",
+   "She sees a snake. I want to eat you.",
+   "The snake slides under a huge stone.",
+   "Not me. The tiger sees a crane. I want to eat you.",
+   "The crane runs into the lake.",
+   "Not me. The tiger sees a boy and his mule. Which one shall I eat?",
+   "I could eat the boy. But then men will put me in a cage. Says the tiger. I will eat the mule.",
+   "You can't eat the mule. Says the boy. He is my friend.",
+   "But I am hungry, says the tiger.",
+   "Me too. Says the boy. Look at this food. Let's eat."
+  ],
+  "body_src": "seg",
+  "ocr_key": "12 The Tiger by the Lake"
+ },
+ {
+  "idx": 37,
+  "level": "第四级",
+  "eng": "Flora in the City",
+  "pdf": "Flora in the City.html",
+  "keys": [
+   "Flora",
+   "Flower",
+   "Flat",
+   "Blank",
+   "Cloud"
+  ],
+  "sights": [
+   "Blue",
+   "Put",
+   "Know"
+  ],
+  "body": [
+   "Flora's mum has got a new job in the city.",
+   "Flora says goodbye to the country.",
+   "Flora will miss the blue skies, trees and flowers.",
+   "The city flat is clean. But it is cold and empty.",
+   "Flora puts pictures on the blank walls.",
+   "She hangs paper clouds from the ceiling.",
+   "She puts flower pots on the floor.",
+   "But Flora is still sad.",
+   "Flora looks at the flat. She doesn't want to leave Mum.",
+   "“\"What do you miss most about the country?\" asks Mum.",
+   "Flora doesn't know. But Mum does.",
+   "The doorbell rings."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "01 Flora in the City"
+ },
+ {
+  "idx": 38,
+  "level": "第四级",
+  "eng": "The Glass Globe",
+  "pdf": "The Glass Globe.html",
+  "keys": [
+   "Glass",
+   "Globe",
+   "Plan",
+   "Slug",
+   "Slide",
+   "Glad"
+  ],
+  "sights": [
+   "Here",
+   "Tell",
+   "Us"
+  ],
+  "body": [
+   "-Dad puts a new light in the shed.",
+   "It is a big glass globe.",
+   "Beetle goes to see it. But he gets stuck.",
+   "Dragonfly comes to help.",
+   "She flies inside the globe. But she can't get Beetle out.",
+   "Worm comes to help.",
+   "He tries to get Beetle out. But he is too short.",
+   "Slug comes next.",
+   "He slowly slides into the globe.",
+   "“I'm so glad you are here!\" says Beetle “Let's get out of this place!\"",
+   "“\"No!\" says Slug.",
+   "“Dad's going to tell us a story!\""
+  ],
+  "body_src": "ocr",
+  "ocr_key": "02 The Glass Globe"
+ },
+ {
+  "idx": 39,
+  "level": "第四级",
+  "eng": "King Crocodile",
+  "pdf": "King Crocodile.html",
+  "keys": [
+   "Crocodile",
+   "Frog",
+   "Breakfast",
+   "Brush",
+   "Cross",
+   "Fruit",
+   "Crazy"
+  ],
+  "sights": [
+   "Very",
+   "Some"
+  ],
+  "body": [
+   "Crocodile is King of the Rainforest.",
+   "He is a very bossy king.",
+   "One day Crocodile has a new job for Frog.",
+   "Frog doesn't have a crown. But he looks and looks.",
+   "He finds some yellow flowers and makes a crown.",
+   "Crocodile is cross.\"Crowns are gold not yellow!\"",
+   "So Frog finds a golden fruit and makes a crown.",
+   "Crocodile is very cross. “I want real gold!\"",
+   "So Frog looks and looks. He finds a golden ring.",
+   "\"That won't fit me!\" says Crocodile.",
+   "Frog takes the ring from Crocodile.",
+   "“\"No. But it will fit me."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "03 King Crocodile"
+ },
+ {
+  "idx": 40,
+  "level": "第四级",
+  "eng": "Grumpy Grandpa",
+  "pdf": "Grumpy Grandpa.html",
+  "keys": [
+   "Grumpy",
+   "Grandpa",
+   "Problem",
+   "Print",
+   "Grab"
+  ],
+  "sights": [
+   "Read",
+   "Your",
+   "Which"
+  ],
+  "body": [
+   "=Grandpa has a problem.",
+   "He can only read the BIG PRINT in books.",
+   "“\"You need glasses,\" I say But Grandpa says NO.",
+   "He is so grumpy.",
+   "Hmm. How can I help? I think and think.",
+   "The next day, after school, Grandpa comes to get me.",
+   "\"Grandpa, I can't see the words on the blackboard.\"",
+   "Grandpa grabs my hand. He takes me for an eye test.",
+   "My eyes are fine. BUT.",
+   "Grandpa has an eye test. He needs glasses.",
+   "“\"Green for a grumpy grandpa,\" he says."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "04 Grumpy Grandpa"
+ },
+ {
+  "idx": 41,
+  "level": "第四级",
+  "eng": "Little Dragon's Dream",
+  "pdf": "Little Dragon's Dream.html",
+  "keys": [
+   "Dragon",
+   "Travel",
+   "Truck",
+   "Drink",
+   "Driver"
+  ],
+  "sights": [
+   "Soon",
+   "Again",
+   "Dont"
+  ],
+  "body": [
+   "Little Dragon has a big dream He wants to travel the world.",
+   "Early one morning he packs his bag... kisses his mum.",
+   "And jumps on the back of a truck.",
+   "Can I have a drink.",
+   "“\"AAGH! A dragon!\" says the truck driver.",
+   "Little Dragon tries again. He jumps onto a train.",
+   "CanI have some food.",
+   "“\"AAGH! Don't eat me!\" says the driver.",
+   "Little Dragon tries again. He gets onto a plane.",
+   "A little boy sees him, “Mum! Can I play with the toy dragon?\"",
+   "The little boy plays with the dragon.",
+   "And together they see the world."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "05 Little Dragon's Dream"
+ },
+ {
+  "idx": 42,
+  "level": "第四级",
+  "eng": "Stacey's Bike Test",
+  "pdf": "Stacey's Bike Test.html",
+  "keys": [
+   "Stacey",
+   "Test",
+   "Last",
+   "Small",
+   "Spot",
+   "Snow",
+   "Smile"
+  ],
+  "sights": [
+   "Fast",
+   "As",
+   "Best"
+  ],
+  "body": [
+   "-Stacey rides her bike .. but not very fast.",
+   "Tod wins each race. Stacey is last.",
+   "Today is the Bike Test. Stacey thinks she will fail.",
+   "Tod rides like the wind. Stacey rides like a snail.",
+   "Stacey goes slow as she starts the test.",
+   "Tod's at the front, ahead of the rest.",
+   "But his speed makes him fall His small dog is lost.",
+   "Poor little dog, in the cold and the frost.",
+   "Stacey can help. She is smart. She goes slow.",
+   "She spots the paw prints in the cold snow.",
+   "She gives a big smile. She's passed the test.",
+   "She isn't the first. But she is the best."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "06 Stacey's Bike Test"
+ },
+ {
+  "idx": 43,
+  "level": "第四级",
+  "eng": "The Lion Who Wept",
+  "pdf": "The Lion Who Wept.html",
+  "keys": [
+   "Wept",
+   "Lift",
+   "Object",
+   "Raft",
+   "Kept",
+   "Crept"
+  ],
+  "sights": [
+   "Saw",
+   "Went",
+   "May"
+  ],
+  "body": [
+   "-A lion caught a mouse.",
+   "The mouse was very calm.",
+   "The lion saw a rock \"I'm strong,\" he said. “I can lift this big object.'",
+   "A man went by with a raft The lion broke the raft.",
+   "The lion opened his mouth “\"I can eat you up,\"he said.",
+   "“\"No. Let me go,\" said the mouse. \"One day, I may help you.",
+   "The lion didn't believe him But he let the mouse go.",
+   "One day, the lion was caught He was kept in a net.",
+   "The lion roared.",
+   "The lion wept.",
+   "The mouse crept up to the net. He bit it and freed the lion.",
+   "After this kind act, the lion and the mouse became friends."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "07 The Lion Who Wept"
+ },
+ {
+  "idx": 44,
+  "level": "第四级",
+  "eng": "The Clever Child",
+  "pdf": "The Clever Child.html",
+  "keys": [
+   "Child",
+   "Old",
+   "Help",
+   "Gulp",
+   "Gold",
+   "Adult"
+  ],
+  "sights": [
+   "With",
+   "Made",
+   "Because"
+  ],
+  "body": [
+   "-John is on holiday with his family.",
+   "John gulps down his breakfast.",
+   "Help! My ring has gone.",
+   "And rushes out.",
+   "The old lady has lost her ring It's made of gold.",
+   "The adults laugh But John talks to the old lady.",
+   "“\"Please help me find my ring,\" says the old lady.",
+   "John asks for a shiny coin He puts it by the window.",
+   "They hide. They wait. Soon a magpie comes and takes away the coin.",
+   "The magpie lands on a tree.",
+   "John runs to the tree. The golden ring is in the nest.",
+   "Know it was a."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "08 The Clever Child"
+ },
+ {
+  "idx": 45,
+  "level": "第四级",
+  "eng": "Six Blind Men and an Elephant",
+  "pdf": "Six Blind Men and an Elephant.html",
+  "keys": [
+   "Blind",
+   "Elephant",
+   "Stand",
+   "Bank",
+   "Hand",
+   "Trunk",
+   "Second",
+   "Think"
+  ],
+  "sights": [
+   "Their",
+   "First",
+   "Them"
+  ],
+  "body": [
+   "-An elephant stands by a river bank.",
+   "Some blind men hear the elephant.",
+   "They want to know what it looks like.",
+   "So they feel it with their hands.",
+   "The first man touches the trunk.",
+   "The second man touches its ear.",
+   "The third man touches its leg.",
+   "The fourth man touches its side.",
+   "The fifth man touches its tail.",
+   "The last man touches its tusk.",
+   "Someone tells them it's an elephant.",
+   "The blind men are happy Each thinks he knows what an elephant looks like."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "09 Six Blind Men and an Elephant"
+ },
+ {
+  "idx": 46,
+  "level": "第四级",
+  "eng": "Charlie's Paintbrush",
+  "pdf": "Charlie's Paintbrush.html",
+  "keys": [
+   "Charlie",
+   "She",
+   "Teacher",
+   "Mother",
+   "Fish"
+  ],
+  "sights": [
+   "Its",
+   "Under",
+   "Must"
+  ],
+  "body": [
+   "-The teacher talks. She talks about forests.",
+   "Charlie draws with his paintbrush.",
+   "A forest appears. Charlie walks in.",
+   "He waves to a baby monkey and its mother.",
+   "The baby monkey throws him a peach.",
+   "A bear is catching fish in a lake.",
+   "Charlie draws a boat and two fishing rods. They appear.",
+   "Charlie and the bear go fishing together.",
+   "The boat rocks. Something is under the boat.",
+   "Oh no, a big crocodile! Quick, Charlie, you must get out.",
+   "\"Charlie, can you answer this question, please?\" asks the teacher.",
+   "What is the biggest reptile."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "10 Charlie's Paintbrush"
+ },
+ {
+  "idx": 47,
+  "level": "第四级",
+  "eng": "Who Is Stronger?",
+  "pdf": "Who Is Stronger.html",
+  "keys": [
+   "Elephant",
+   "Thin",
+   "Whale",
+   "Dolphin",
+   "Three"
+  ],
+  "sights": [
+   "Who",
+   "Pull",
+   "Think"
+  ],
+  "body": [
+   "An elephant laughs at a rabbit.",
+   "I'm small, but I'm strong.",
+   "“\"Let's have a tug of war,\" says the rabbit, “\"and see who's stronger.",
+   "A whale is playing with some dolphins. He sees the rabbit and laughs at him.",
+   "The rabbit isn't happy.",
+   "\"Let's have a tug of war, says the rabbit.",
+   "The rabbit finds a long rope.",
+   "He asks the elephant to hold one end of the rope.",
+   "The whale holds the other end of the rope.",
+   "The rabbit hides in the bushes.",
+   "The elephant pulls and pulls The whale pulls and pulls.",
+   "No one wins. Everyone thinks that the rabbit is very strong."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "11 Who Is Stronger？"
+ },
+ {
+  "idx": 48,
+  "level": "第四级",
+  "eng": "Nick's Concert",
+  "pdf": "Nick's Concert.html",
+  "keys": [
+   "Nick",
+   "Ticket",
+   "Kick",
+   "Rock",
+   "Ring",
+   "Laugh",
+   "Song"
+  ],
+  "sights": [
+   "Walk",
+   "Every",
+   "Sing"
+  ],
+  "body": [
+   "This is my favourite band. Good Guy Band Saturday6pm.",
+   "Nick and his mum rush to get some tickets.",
+   "Nick can't wait for Saturday to come.",
+   "On Tuesday, Nick plays football.",
+   "He kicks the ball and trips on a rock He hurts his ankle.",
+   "Mum takes Nick to the hospital.",
+   "The doctor says, “You must not walk for two weeks.\"",
+   "Poor Nick, he stays in bed and has nothing to do.",
+   "Saturday comes quickly. Nick can't walk. He can't go to the concert.",
+   "The doorbell rings.",
+   "It's a delivery man.\"Just in time for the concert,laughs Mum.",
+   "What a fantastic show! Nick loves every song the band sings."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "12  Nick's Concert"
+ },
+ {
+  "idx": 49,
+  "level": "第五级",
+  "eng": "Snail Trail",
+  "pdf": "Snail Trail.html",
+  "keys": [
+   "Snail",
+   "Trail",
+   "Rain",
+   "Paint",
+   "Railing",
+   "Tail",
+   "Train",
+   "Waist"
+  ],
+  "sights": [
+   "Let",
+   "Stop"
+  ],
+  "body": [
+   "It's about to rain.",
+   "Mr Bailey wants to paint his railings.",
+   "Mother Snail wants to go outside.",
+   "\"Come in!\"' says Mrs Bailey.",
+   "The little snails go out.",
+   "They get their tails in the pdint.",
+   "They make gold trails on the/black railings.",
+   "They make black trails on the gold railings.",
+   "The rain stops.",
+   "Mr Bailey puts his hands on his face.",
+   "Mrs Bailey puts her hands on her waist.",
+   "I liked it plain."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "01 Snail Trail"
+ },
+ {
+  "idx": 50,
+  "level": "第五级",
+  "eng": "The Holiday",
+  "pdf": "The Holiday.html",
+  "keys": [
+   "Holiday",
+   "Monday",
+   "May",
+   "Hallway",
+   "Railway",
+   "Stay",
+   "Bay",
+   "Ray"
+  ],
+  "sights": [
+   "Find",
+   "Want"
+  ],
+  "body": [
+   "Today, we go on holiday.",
+   "Our bags are in the hallway.",
+   "We travel on the railway.",
+   "We're here. We find a place to stay.",
+   "Then at the beach, we play all day.",
+   "I swim. I splash. It's fun! Hooray.",
+   "But there's a shadow in the bay.",
+   "It leaps. I scream. I swim away.",
+   "\"That's not a shark!\"' I hear Dad say.",
+   "It's just a boy who wants to play!\""
+  ],
+  "body_src": "ocr",
+  "ocr_key": "02 The Holiday"
+ },
+ {
+  "idx": 51,
+  "level": "第五级",
+  "eng": "Team Work",
+  "pdf": "Team Work.html",
+  "keys": [
+   "teamwork",
+   "leak",
+   "speak",
+   "beach",
+   "seabird",
+   "clean",
+   "teach",
+   "easy",
+   "read"
+  ],
+  "sights": [
+   "run",
+   "how"
+  ],
+  "body": [
+   "Izzy can't sleep. There is a big storm.",
+   "A ship is on the rocks. In the morning she hears the bad news.",
+   "The crew are safe but there is an oil leak. No one speaks.",
+   "Oh no! The sea! Izzy goes to the beach. Oil is everywhere.",
+   "Please help us. Izzy runs to the vet.",
+   "You have to clean them. The vet looks at the birds.",
+   "Izzy gets lots of people to help. They work in teams.",
+   "The vet teaches them how to clean the birds.",
+   "It is not easy. The birds are very sick.",
+   "That night Izzy can't sleep. She is worried about the birds.",
+   "But in the morning she reads the good news.",
+   "Izzy's teamwork saves the day!"
+  ],
+  "body_src": "seg",
+  "ocr_key": "03 Teamwork"
+ },
+ {
+  "idx": 52,
+  "level": "第五级",
+  "eng": "Meena and the Box",
+  "pdf": "Meena and the Box.html",
+  "keys": [
+   "Meena",
+   "Feed",
+   "Three",
+   "Sheep",
+   "Jeep",
+   "Green",
+   "Tree",
+   "Bee"
+  ],
+  "sights": [
+   "Fall",
+   "Off",
+   "Did"
+  ],
+  "body": [
+   "Dad and Meena go to feed the animals.",
+   "Three sheep run in front of the jeep.",
+   "Dad stops the old green jeep. A box falls off the back.",
+   "Dad and Meena zoom off in the jeep.",
+   "They see Mum.“Don't touch the box over there!\"",
+   "Dad runs to the barn. Meena runs to the house.",
+   "They get back in the jeep.",
+   "Ed meets them by the sheep.",
+   "Dad and Ed pick up the box.",
+   "They put it by the trees.",
+   "\"Is it OK?\"' asks Meena. Dad nods.",
+   "\"Safe at last!\" says Meena.\"Our new bees!\""
+  ],
+  "body_src": "ocr",
+  "ocr_key": "04 Meena and the Box"
+ },
+ {
+  "idx": 53,
+  "level": "第五级",
+  "eng": "A New Hobby",
+  "pdf": "A New Hobby.html",
+  "keys": [
+   "hobby",
+   "baby",
+   "mummy",
+   "puppy",
+   "windy",
+   "sunny",
+   "happy",
+   "candy",
+   "family"
+  ],
+  "sights": [
+   "goes"
+  ],
+  "body": [
+   "Monica has a new hobby - taking photos!",
+   "Dad gives her a camera. Mum gives her a photo book. Ooh! Lucky Monica!",
+   "Monica tries to take photos of the baby. But he wants Mummy.",
+   "She tries to take photos of the puppy. But he makes her dizzy.",
+   "She tries to take photos of Alex. But he's too busy. Later Monica!",
+   "Monica goes outside to take photos of Mum. But it's too windy.",
+   "Monica tries to take photos of Dad. But it's too sunny!",
+   "Monica is not very happy. She goes upstairs and lies on her bed.",
+   "Mum comes to find her. 'Are you hungry?' she says.",
+   "But what's this? Sandwiches! Fruit! Jelly! Candy! And a cake with candles! Happy birthday, Monica!",
+   "Monica grabs her camera and ...",
+   "... takes a funny photo of her lovely family!"
+  ],
+  "body_src": "seg",
+  "ocr_key": "05 A New Hobby"
+ },
+ {
+  "idx": 54,
+  "level": "第五级",
+  "eng": "Simon and the Otter",
+  "pdf": "Simon and the Otter.html",
+  "keys": [
+   "Simon",
+   "Lie",
+   "Cries",
+   "Skies",
+   "Wild",
+   "Climb",
+   "Find"
+  ],
+  "sights": [
+   "Keep",
+   "Can",
+   "Does"
+  ],
+  "body": [
+   "Simon watches the otter from the summerhouse.",
+   "On sunny days she is lazy and lies on the rocks.",
+   "But today she keeps swimming to her den.",
+   "Simon can hear little cries. He thinks she has babies in there.",
+   "He looks up at the dark skies It rains and rains.",
+   "Simon runs to the river bank. The den is filling with water.",
+   "Suddenly, he sees the otter with a baby in her mouth. She climbs onto the bank.",
+   "She tries to go back for another baby. But the water is too strong.",
+   "She rests. Then she tries again.",
+   "The brave otter saves her babies. But her den has gone.",
+   "Simon hopes that she will find a new den soon.",
+   "She does! She finds the summerhouse."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "06 Simon and the Otter"
+ },
+ {
+  "idx": 55,
+  "level": "第五级",
+  "eng": "Ready to Fly",
+  "pdf": "Ready to Fly.html",
+  "keys": [
+   "Fly",
+   "Sky",
+   "Bright",
+   "Tonight",
+   "Sight",
+   "Light",
+   "By",
+   "My"
+  ],
+  "sights": [
+   "Long",
+   "If",
+   "Never"
+  ],
+  "body": [
+   "The sky is dark. The moon is bright. A million stars shine tonight.",
+   "Moon Hare tells a story of long, long ago, when he lived in a land of ice and snow.",
+   "He hated the cold and the dark of the night. He wanted to live somewhere shiny and bright.",
+   "He looked at the moon. Oh what a sight! He wanted to live in its silvery light.",
+   "He asked every creature that ever passed by, \"I want to go to the moon. Do you know how to fly?\"",
+   "Crane heard the question. He said to the hare, \"I'm a bird. I can fly. I'll soon take you there.",
+   "But Hare was so heavy that as Crane flew and flew, his legs got longer. They grew and they grew.",
+   "When they got to the moon, Crane bowed his head. \"You're my friend forever. Thank you!\"' Hare said.",
+   "He lifted his paw and wiped a tear from Crane's face. and left a red mark, there in its place.",
+   "So today if you see a crane by a lake, look at his long legs and the big steps he takes.",
+   "Look at him dance and bow his head. And look by his eyes for the mark of red.",
+   "And look for a friendship that never ends. Moon Hare and Crane ... forever best friends."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "07 Fly, Crane, Fly!"
+ },
+ {
+  "idx": 56,
+  "level": "第五级",
+  "eng": "The New Coat",
+  "pdf": "The New Coat.html",
+  "keys": [
+   "Joe",
+   "Coat",
+   "Goes",
+   "Goat",
+   "Road",
+   "Coast",
+   "Load",
+   "Boat"
+  ],
+  "sights": [
+   "Buy",
+   "Carry",
+   "Old"
+  ],
+  "body": [
+   "Every morning he goes up the hill to feed his goats.",
+   "On Mondays he goes to the mainland to buy supplies.",
+   "He carries them down the road towards the coast.",
+   "Then he loads them onto his little boat.",
+   "This week Joe needs a new coat.",
+   "The goats like Joe's coat. In fact, they love it.",
+   "Soon Joe has to get another coat.",
+   "Joe thinks of a plan. He empties the box of goat food and fills it with bits of his old coats.",
+   "The goats do not like this new goat food. They don't like it at all.",
+   "Joe's plan works. The next time he gets a new coat, the goats don't eat it.",
+   "They eat his trousers instead."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "08 Joe's New Coat"
+ },
+ {
+  "idx": 57,
+  "level": "第五级",
+  "eng": "Shadow",
+  "pdf": "Shadow.html",
+  "keys": [
+   "shadow",
+   "follow",
+   "old",
+   "slow",
+   "cold",
+   "snow",
+   "window"
+  ],
+  "sights": [
+   "him",
+   "warm",
+   "work"
+  ],
+  "body": [
+   "This dog is my shadow. He follows me all day.",
+   "He's always at the school gate. He's beside me when I play.",
+   "But he is getting old now. He is stiff and he is slow.",
+   "He shivers when it's cold outside. He hides when there is snow.",
+   "I take him back inside the house.",
+   "But he puts his nose against the window. Then he comes out in the storm.",
+   "I know I have to keep him safe. I have to shut him in.",
+   "Because his hair is getting grey now and his coat is getting thin.",
+   "But I can help my little shadow. I know that I can.",
+   "There is a job I have to do. I've got a clever plan.",
+   "I work and work for many days, inside the garden shed.",
+   "I make my dog a kennel, with a soft and cosy bed!"
+  ],
+  "body_src": "seg",
+  "ocr_key": "09 Shadow"
+ },
+ {
+  "idx": 58,
+  "level": "第五级",
+  "eng": "Zak to the Rescue!",
+  "pdf": "Zak to the Rescue!.html",
+  "keys": [
+   "Rescue",
+   "Human",
+   "Pupil",
+   "User",
+   "Humour",
+   "Music"
+  ],
+  "sights": [
+   "Open",
+   "Laugh",
+   "Much"
+  ],
+  "body": [
+   "Mr Roberts is our new teacher. He is a robot.",
+   "Mr Roberts likes rules. He is cold and strict.",
+   "Class 5B pupils are not happy.",
+   "\"This is horrible,\" say the children. \"We want a human teacher!\"",
+   "Zak comes to the rescue. He always has bright ideas.",
+   "Zak finds the user guide for Mr Roberts.",
+   "He switches off Mr Roberts.",
+   "Zak opens the cover in the robot's back.",
+   "Mr Roberts changes. He tells jokes, sings songs and laughs a lot.",
+   "He even gets sad when the children are going home every day.",
+   "I think I need."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "10  Zak to the Rescue"
+ },
+ {
+  "idx": 59,
+  "level": "第五级",
+  "eng": "A Voice in the Dark",
+  "pdf": "A Voice in the Dark.html",
+  "keys": [
+   "Voice",
+   "Noise",
+   "Point",
+   "Oil",
+   "Join"
+  ],
+  "sights": [
+   "Live",
+   "White",
+   "Light"
+  ],
+  "body": [
+   "Emma lives in a tall white house by the sea.",
+   "One night there is a storm. Emma wakes up. She hears a noise.",
+   "Dad is by the back door. He is putting his coat and boots on.",
+   "Dad is in a hurry. He runs outside into the storm. Emma is afraid.",
+   "Suddenly she hears his voice. Emma! We need a light! Dad points out to sea. A ship is by the rocks.",
+   "Emma runs to the storeroom. She gets a big oil lamp.",
+   "Dad joins Emma. He lights the lamp and takes it to the cliff.",
+   "But the ship doesn't see the light. It doesn't see the rocks.",
+   "Dad doesn't know how to help the ship. But Emma does.",
+   "She runs from room to room. She turns on every light in the house.",
+   "The ship sees the lights. It steers away from the rocks.",
+   "Wow!\"' says Dad. You made a lighthouse!\""
+  ],
+  "body_src": "ocr",
+  "ocr_key": "11 A Voice in the Dark"
+ },
+ {
+  "idx": 60,
+  "level": "第五级",
+  "eng": "Cowboy Roy",
+  "pdf": "Cowboy Roy.html",
+  "keys": [
+   "Cowboy",
+   "Roy",
+   "Enjoy",
+   "Loyal",
+   "Joy"
+  ],
+  "sights": [
+   "Around",
+   "After"
+  ],
+  "body": [
+   "Roy wants to be a cowboy.",
+   "He puts Grandpa's hat on his head.",
+   "He ties Mum's red scarf around his neck.",
+   "He puts Dad's belt around his waist.",
+   "His brother gives him some boots. Roy puts them on his feet.",
+   "Grandpa looks at Roy. \"You're a great cowboy,\" he says.",
+   "Cowboy Roy enjoys riding his loyal horse.",
+   "He rides over hills and plains.",
+   "And chases away the wild animals.",
+   "Roy shouts with joy. He is the bravest cowboy that there has ever been.",
+   "Cowboy Roy sees his best friend.",
+   "But it's just a hamster."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "12 Cowboy Roy"
+ },
+ {
+  "idx": 61,
+  "level": "第六级",
+  "eng": "Maggie Mouse",
+  "pdf": "Maggie Mouse.html",
+  "keys": [
+   "Mouse",
+   "House",
+   "Sound",
+   "Around",
+   "Loud",
+   "Found",
+   "Out",
+   "Shout"
+  ],
+  "sights": [
+   "Sit",
+   "Small",
+   "Been"
+  ],
+  "body": [
+   "Hi! My name is Maggie Mouse. I'm coming to live in YOUR house.",
+   "Did you hear that sound? It's me - running around.",
+   "I sit on your chair. But you don't see me there.",
+   "I eat snacks from your drawer. Then I come back for more.",
+   "I jump on your cat. He's asleep on his mat.",
+   "I find a hole in your wall. It's dark and it's small.",
+   "I hop on your bed. I sleep by your head.",
+   "I curl up in your vest. It makes a great nest.",
+   "“EEK!\"\"... Oh no! That loud sound means that I have been found.",
+   "\"It's a mouse! It's a mouse! Get it out of my house!\"",
+   "But please Ma'am, don't shout. We don't want to get out.",
+   "Your house is so nice for ten little mice."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "01 Maggie Mouse"
+ },
+ {
+  "idx": 62,
+  "level": "第六级",
+  "eng": "The Brown Cow",
+  "pdf": "The Brown Cow.html",
+  "keys": [
+   "Brown",
+   "Cow",
+   "Town",
+   "Power",
+   "Down"
+  ],
+  "sights": [
+   "Call",
+   "Drink"
+  ],
+  "body": [
+   "The wind is very strong. Jonas runs quickly to the barn.",
+   "Dad is already there. How is she doing?\"' asks Jonas.",
+   "\"Not too good,\" says Dad. \"I'm going to call the vet.\"",
+   "Jonas pats the lovely brown cow on her head.",
+   "He gives her some water but she doesn't want to drink.",
+   "I'll have to drive to town and get the vet.",
+   "Jonas strokes the cow. \"I will look after you now, Daisy.",
+   "But as Dad leaves, the power lines blow down.",
+   "Jonas has to help the cow in the dark.",
+   "An hour passes. Finally Jonas hears a car.",
+   "Dad and the vet run into the barn.",
+   "\"No. You're just in time. Come and meet our new calf - STORM."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "02 The Brown Cow"
+ },
+ {
+  "idx": 63,
+  "level": "第六级",
+  "eng": "Annie's Autos",
+  "pdf": "Annie's Autos.html",
+  "keys": [
+   "Auto",
+   "Daughter",
+   "Paula",
+   "Because",
+   "Autumn",
+   "Saucer"
+  ],
+  "sights": [
+   "Together",
+   "Why"
+  ],
+  "body": [
+   "Annie loves cars. She buys them, mends them and then sells them.",
+   "Her daughter Paula loves cats. She finds them, feeds them and then keeps them.",
+   "The cats love Annie's garage because there are lotsof niceplaces tosleep.",
+   "In the autumn, Annie and Paula often go on walks together.",
+   "One day, Annie finds an old car, and Paula finds a new cat.",
+   "The next day, Annie tries to mend the old car. She uses everything in her toolbox.",
+   "Paula tries to find her new cat. She looks everywhere in the garage.",
+   "But Paula can't find the cat and.",
+   "They are both very upset, so Paula makes her mum a cup of tea.",
+   "And Annie gives Paula some milk and cookies.",
+   "Then Paula has an idea. She pours some milk into hersaucer.",
+   "The cat comes to drink the milk. It was hiding in the engine of Annie's car."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "03 Annie's Autos"
+ },
+ {
+  "idx": 64,
+  "level": "第六级",
+  "eng": "What to Draw",
+  "pdf": "What to Draw.html",
+  "keys": [
+   "Draw",
+   "Lawn",
+   "Hawk",
+   "Saw"
+  ],
+  "sights": [
+   "Shall",
+   "Many"
+  ],
+  "body": [
+   "I need to draw something from nature for my class. But I don't know what to draw.",
+   "The lawn looks nice. Perhaps I'll draw some grass.",
+   "A cricket hops out and eats the grass.",
+   "Perhaps I'll draw the cricket.",
+   "A frog sticks its tongue out and catches the cricket.",
+   "Perhaps I'll draw the frog.",
+   "A snake comes out and catches the frog.",
+   "Perhaps I'll draw the snake.",
+   "A hawk swoops down and takes away the snake.",
+   "12",
+   "\"I saw so many things,\" I say to Mrs Johns. Itwas hard todecidewhat to draw, so I drew a."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "04 What Shall I Draw"
+ },
+ {
+  "idx": 65,
+  "level": "第六级",
+  "eng": "The Geese and the Balloon",
+  "pdf": "The Geese and the Balloon.html",
+  "keys": [
+   "Balloon",
+   "Pool",
+   "Loop",
+   "Moon",
+   "Goose",
+   "Afternoon"
+  ],
+  "sights": [
+   "Round",
+   "About",
+   "Was"
+  ],
+  "body": [
+   "A family of geese live by a pool.",
+   "A balloon flies over the pool. It does a loop.",
+   "What is it?\"' asks the gosling. 'Is it another moon?\"",
+   "It can't be a moon. It's not even round,' says Dad.",
+   "\"Whatever it is, it's here for a reason, says Mum.",
+   "The wind blows and the balloon comes down.",
+   "\"Cool,' cries the young goose. \"Now it's joining us.\"'",
+   "The balloon stays.",
+   "It becomes the gosling's best friend.",
+   "One afternoon, a fox comes. He is about to attack the gosling.",
+   "The balloon pops. It scares the fox away.",
+   "\"I told you it was here for a reason,' says Mum."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "05 The Geese and the Balloon"
+ },
+ {
+  "idx": 66,
+  "level": "第六级",
+  "eng": "Goodbye, Bus!",
+  "pdf": "Goodbye, Bus!.html",
+  "keys": [
+   "Goodbye",
+   "Football",
+   "Shook",
+   "Look",
+   "Hook",
+   "Wood",
+   "Book"
+  ],
+  "sights": [
+   "Had",
+   "Came",
+   "Got"
+  ],
+  "body": [
+   "Our school had an old yellow bus.",
+   "It took us everywhere ... the swimming baths. football matches and the library.",
+   "The bus didn't go very fast and it didn't like big hills. But we loved it.",
+   "Then one day, it bumped and shook. Then it stopped.",
+   "Mr Jones looked at it. The man from the garage looked at it and shook his head.",
+   "A truck came with a big hook and took the bus away.",
+   "\"Stop!\" I cried, “\"We want to keep it!\" \"What for?\" asked Mr Jones.",
+   "We thought. We talked. We had a plan. Mr Jones listened. He nodded his head.",
+   "We got paint. We got tools. We got wood. We took things out ... We put things in.",
+   "Then we filled it with lots and lots of.",
+   "Our school has a new yellow library. It can take us anywhere."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "06 Goodbye, Bus!"
+ },
+ {
+  "idx": 67,
+  "level": "第六级",
+  "eng": "The Clever Beaver",
+  "pdf": "The Clever Beaver.html",
+  "keys": [
+   "Beaver",
+   "Winter",
+   "River",
+   "Dinner",
+   "Father",
+   "Brother",
+   "Water",
+   "Under",
+   "Mother"
+  ],
+  "sights": [
+   "Cold"
+  ],
+  "body": [
+   "One morning, a hungry wolf comes by He stands on the top of the den.",
+   "In winter the river freezes. But the beaver family is safe in their den.",
+   "The wolf starts to dig with his claws. He can't get in,\" says Father Beaver, ‘The roof is strong.\"",
+   "But the wolf.",
+   "The beavers are in danger now. They swim into the cold water.",
+   "They have to swim back to the den.",
+   "The youngest beaver is scared. But she has a plan.",
+   "She grabs a log from the roof of the den. She pulls and pulls.",
+   "But Mother Beaver understands. \"Help her!\" she shouts.",
+   "Everyone helps. They bite the logs with their strong teeth.",
+   "CRACK! The roof of the den breaks.",
+   "The wolves crash into the cold water."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "07 The Clever Beaver"
+ },
+ {
+  "idx": 68,
+  "level": "第六级",
+  "eng": "Turtle in a Tank",
+  "pdf": "Turtle in a Tank.html",
+  "keys": [
+   "Turtle",
+   "First",
+   "Stir",
+   "Circle",
+   "Surprise",
+   "Purple"
+  ],
+  "sights": [
+   "When",
+   "Show"
+  ],
+  "body": [
+   "John's pet turtle lives in a tank on his desk.",
+   "When John does his homework, Turtle watches him.",
+   "When John goes to school, Turtle wants to go too. Dad puts him back in his tank.",
+   "Today, Dad is painting John's bedroom. First he gets the paint ready. Stir. Stir.",
+   "It takes all morning to paint the walls.",
+   "Dad puts his brush down while he has a cup of tea.",
+   "Drip. Drip. Red paint goes into the tank.",
+   "Dad paints blue circles on the ceiling.",
+   "Splash. Splash. Blue paint goes into the tank.",
+   "When John returns from school, Dad shows him the room.",
+   "\"Wow!\"' says John. \"I knew you'd like it,\" says Dad.",
+   "\"I love it!\" says John. “A purple turtle!\""
+  ],
+  "body_src": "ocr",
+  "ocr_key": "08 Turtle in a Tank"
+ },
+ {
+  "idx": 69,
+  "level": "第六级",
+  "eng": "Sports Day",
+  "pdf": "Mark at the Park.html",
+  "keys": [
+   "Mark",
+   "Park",
+   "Jar",
+   "Scarf",
+   "Large",
+   "Arm",
+   "Dark"
+  ],
+  "sights": [
+   "Try"
+  ],
+  "body": [
+   "Today, Mark and I are helping to clean the park.",
+   "Mark finds paper, jars and bottles. I find a scarf and a large glove.",
+   "We go to the recycling bins.",
+   "But I put the glove in the wrong bin.",
+   "Mark tries to get it back.",
+   "I try to help Mark. I pull. I tug “Ow! Stop it!\" says Mark.",
+   "We shout for help. But nobody hears.",
+   "It starts to get dark. The park will be closing soon.",
+   "We hear a noise. BANG! CLANG! It is the park gates.",
+   "I try to help. But the Park Keeper doesn't understand. He grabs me.",
+   "\"Stop it!\"' shouts Mark. He pulls. He tugs. He twists.",
+   "POP! Mark's arm is free."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "09 Mark at the Park"
+ },
+ {
+  "idx": 70,
+  "level": "第六级",
+  "eng": "Mark at the Park",
+  "pdf": "Sports Day.html",
+  "keys": [
+   "Sport",
+   "Lorna",
+   "Shorts",
+   "Torn",
+   "Morning"
+  ],
+  "sights": [
+   "Both",
+   "Always"
+  ],
+  "body": [
+   "Mum gets a letter from school. It's Sports Day next week.",
+   "\"Great!\" says Mum.“\"I'll get time off work so that I can come.\"",
+   "But Lorna doesn't want Mum to come. \"Sports Day is boring,\" she says.",
+   "Lorna gets her sports bag. “I can't go to Sports Day. My shorts are torn.",
+   "\"I'll get you some new shorts,\" says Mum.",
+   "Lorna is upset. \"What's wrong?\" asks Megan. But her little sister won't say.",
+   "On Saturday morning, Megan has a surprise for Lorna.",
+   "They go into the garden. Lorna sees eggs, spoons and sacks.",
+   "\"I'll show you what to do,\"' says Megan. Lorna gives her big sister a hug.",
+   "On Sports Day, Megan and Mum go to watch Lorna.",
+   "She wins both her races. \"What a lovely surprise!\"' says Mum.",
+   "But you helped me to come first! Thank you."
+  ],
+  "body_src": "ocr",
+  "ocr_key": "10 Sports Day"
+ },
+ {
+  "idx": 71,
+  "level": "第六级",
+  "eng": "Blair's Nest",
+  "pdf": "Blair's Nest.html",
+  "keys": [
+   "Blair",
+   "fair",
+   "air",
+   "upstairs",
+   "chair",
+   "pair"
+  ],
+  "sights": [
+   "wish",
+   "could",
+   "thank"
+  ],
+  "body": [
+   "Every winter, Blair goes to visit his aunt and uncle.",
+   "There is a big nest on the roof of their farmhouse.",
+   "Blair looks up sadly. It is not fair! The nest is empty again. I never get to see the storks.",
+   "But they can't stay here in the winter, says Aunt Esme. The air is too cold.",
+   "Where do they go? says Blair. They fly to Africa for the winter, says Uncle Tom.",
+   "Blair goes upstairs. He stands on a chair and looks out of the window.",
+   "He wishes he could visit in the summer, but the farm is too busy then. Soon it's time for Blair to go home. I will send you photos. Thank you.",
+   "In the spring his aunt sends some photos of the storks.",
+   "In the summer she sends some more. A pair of chicks!",
+   "Blair is sad that he can't see the chicks.",
+   "But what's that outside? Blair can't believe what he sees.",
+   "The next day Aunt Esme gets a message. It says, You may have storks, but we've got squirrels!"
+  ],
+  "body_src": "seg",
+  "ocr_key": "11 Blair and the Nest"
+ },
+ {
+  "idx": 72,
+  "level": "第六级",
+  "eng": "Clare Comes to Play",
+  "pdf": "Clare Comes to Play.html",
+  "keys": [
+   "Clare",
+   "hare",
+   "bear",
+   "scared",
+   "pear",
+   "share"
+  ],
+  "sights": [
+   "pick",
+   "why"
+  ],
+  "body": [
+   "\"I'm bored. All my friends are away.\" \"I've asked Clare to play with you,\" says Mum.",
+   "\"Oh! But we don't like the same things,\" says Anna.",
+   "Clare comes. They start by doing some drawings. \"I hate pink!\" \"I like pink!\"",
+   "I like big animals. I like small animals. Anna draws a hare. Clare draws a bear.",
+   "Look! The hare is dancing with the bear!",
+   "I love being a princess. I hate being a princess. They play dressing-up.",
+   "Anna, the princess, is captured by a dragon. She is scared.",
+   "Clare, the knight, attacks the dragon and saves the princess.",
+   "I love climbing trees. Clare climbs up a pear tree for snacks. I hate climbing trees.",
+   "She picks three pears. One for herself, one for Anna, and the third one to share. \"Pears are my favourite too!\"",
+   "\"I had so much fun,\" says Anna. \"But you said you don't like to do the same things,\" says Mum.",
+   "\"Maybe that's why I like to play with her!\""
+  ],
+  "body_src": "seg",
+  "ocr_key": "12 Clare Comes to Play"
+ }
+]
