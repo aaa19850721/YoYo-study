@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dining with Dragons · 互动复习</title>
+<style>
+:root{--bg:#f7f4ff;--ink:#2b2233;--muted:#7b7180;--card:#fff;--red:#e5484d;--green:#3fae7a;--blue:#4a8fe7;--purple:#8b6fd6;--pink:#f2779a;--line:#e7dff3;--shadow:0 6px 22px rgba(90,60,140,.10);--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;background-image:radial-gradient(#e8ddff 1.5px,transparent 1.5px);background-size:26px 26px}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 70px}
+header{text-align:center;padding:12px 8px 14px}
+.title{font-size:30px;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--muted);font-size:12pt;margin-top:2px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12pt;color:var(--muted);box-shadow:var(--shadow)}
+.badge b{color:var(--purple)}
+.review-banner{background:linear-gradient(135deg,#efe7ff,#fdeaf3);border:2px solid #d9c8f5;border-radius:var(--radius);padding:12px 18px;margin:14px 0;text-align:center;font-size:12pt;color:#5b4478}
+.review-banner b{color:var(--purple)}
+.stepper{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px}
+.step{flex:1;min-width:130px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;transition:.18s;position:relative}
+.step:hover{transform:translateY(-2px)}
+.step .si{font-size:20px}
+.step .sn{font-size:12pt;font-weight:700;margin-top:2px}
+.step .st{font-size:12pt;color:var(--muted)}
+.step.active{border-color:var(--purple);box-shadow:var(--shadow)}
+.step.done{background:linear-gradient(160deg,#eefaf3,#dcf3e7);border-color:var(--green)}
+.step.done::after{content:"✓";position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12pt;font-weight:900;display:flex;align-items:center;justify-content:center}
+.sp{display:none;animation:fade .3s ease}
+.sp.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;border:2px solid var(--line)}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.step-head .big{font-size:34px}
+.step-head h2{font-size:22px;font-weight:900}
+.step-meta{display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap}
+.chip-t{background:#f3eaff;color:#7c3fa8;border-radius:999px;padding:3px 11px;font-size:12pt;font-weight:700}
+.chip-t.g{background:#e7f7ef;color:#1f8a5c}
+.step-desc{color:var(--muted);font-size:12pt;margin-bottom:16px}
+.keypoint{background:#faf7ff;border-left:4px solid var(--purple);border-radius:8px;padding:10px 14px;font-size:12pt;color:#6a5288;margin:14px 0}
+.keypoint b{color:var(--purple)}
+.done-btn{display:block;margin:20px auto 0;border:none;border-radius:12px;padding:11px 26px;font-weight:800;font-size:12pt;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--green),#63c996);box-shadow:var(--shadow)}
+.done-btn:hover{filter:brightness(1.05)}
+.done-btn.marked{background:#e7f7ef;color:var(--green);border:2px solid var(--green)}
+.btn{border:none;border-radius:12px;padding:10px 18px;font-weight:700;font-size:12pt;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:var(--shadow);transition:.15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.ghost{background:#fff;color:#6d28d9;border:2px solid var(--purple)}
+.btn.sm{padding:7px 12px;font-size:12pt}
+.toolrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.blind-toggle{display:flex;align-items:center;gap:10px;justify-content:center;background:#eef4fd;border-radius:12px;padding:10px;margin-bottom:14px;font-size:12pt;color:#2c6fc4;font-weight:700}
+.switch{position:relative;width:46px;height:26px;background:#cbd5e1;border-radius:999px;cursor:pointer;transition:.2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
+.switch.on{background:var(--blue)}.switch.on::after{left:23px}
+.listen-stage{background:linear-gradient(160deg,#eef4fd,#f0e9ff);border-radius:16px;padding:18px 16px}
+.listen-text{font-size:22px;font-weight:900;line-height:1.6;text-align:center;margin:6px 0 4px}
+.listen-text.blur{filter:blur(9px);user-select:none;color:#9bb4d6}
+.seg-view{overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-ms-overflow-style:none}
+.seg-view::-webkit-scrollbar{display:none}
+.seg-track{display:flex;gap:14px}
+.seg-card{position:relative;flex:0 0 100%;scroll-snap-align:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;box-sizing:border-box}
+.slider-wrap{display:flex;align-items:center;gap:8px}
+.slider-wrap .seg-view{flex:1;min-width:0}
+.slider-arrow{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:24px;color:var(--ink);cursor:pointer;transition:.15s;user-select:none;line-height:1}
+.slider-arrow:hover:not(:disabled){transform:scale(1.1);border-color:var(--purple);color:var(--purple)}
+.slider-arrow:disabled{opacity:.3;cursor:default}
+.seg-pos{display:block;margin:10px auto 0;font-size:12pt;font-weight:800;color:var(--purple);min-width:110px;text-align:center}
+.seg-card .seg-t{font-size:12pt;font-weight:800;color:var(--purple);margin-bottom:8px}
+.seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.seg-pics img{width:100%;max-width:520px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
+.seg-en{font-size:22px;font-weight:900;line-height:1.7;text-align:center;margin:4px 0 2px}
+.seg-cn{font-size:12pt;color:var(--muted);font-weight:600;text-align:center;line-height:1.5;margin-top:8px}
+.seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.icon-btn{width:42px;height:42px;flex:none;border:none;border-radius:50%;background:var(--blue);color:#fff;font-size:12pt;cursor:pointer;box-shadow:var(--shadow)}
+.icon-btn.bookaudio{background:#0ea5e9}
+.icon-btn.playing{animation:pulse .8s infinite;background:#0284c7}
+.icon-btn.score{background:#8b5cf6}
+.noaudio{display:inline-block;font-size:11pt;color:var(--muted);background:#f3f0f8;border-radius:999px;padding:9px 15px}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.gloss-tok{cursor:pointer;border-bottom:1px dashed var(--purple);padding-bottom:1px;border-radius:3px}
+.gloss-tok:hover{background:#faf7ff}
+.gloss-card{position:absolute;display:none;width:280px;max-width:calc(100% - 16px);background:#EAF3DE;border:1px solid #C0DD97;border-radius:14px;padding:12px 14px;z-index:20;box-shadow:0 8px 24px rgba(60,100,30,.16)}
+.gc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gc-term{font-size:18px;font-weight:900;color:#173404}
+.gc-spk{flex:none;width:28px;height:28px;border:1px solid #C0DD97;background:#fff;color:#3B6D11;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gc-spk.playing{background:#3B6D11;color:#fff}
+.gc-meta{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
+.gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
+.gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
+.retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
+.book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
+.book-closed h4{font-size:12pt;margin-bottom:10px}
+.seg-card .story-cn{font-size:12pt;color:var(--muted);font-weight:700;text-align:center;line-height:1.5;margin-top:8px}
+.seg-card .story-reveal{display:none;margin-top:8px;background:#fff8f8;border-radius:10px;padding:10px}
+.seg-card.revealed .story-reveal{display:block}
+.seg-card .story-en{font-size:12pt;font-weight:800;color:#b91c1c;text-align:center;line-height:1.5;word-break:break-word}
+.story-hide{display:block;margin:8px auto 0;border:1.5px solid var(--purple);background:#fff;color:var(--purple);border-radius:8px;padding:3px 9px;font-size:12pt;font-weight:700;cursor:pointer}
+#storyTrack .seg-pics img{cursor:pointer}
+.retell-word{font-size:12pt;color:var(--muted);margin-top:10px;min-height:24px;font-weight:700;text-align:center}
+@media(max-width:640px){.slider-arrow{width:40px;height:40px;font-size:20px}.title{font-size:24px}.step{min-width:115px}}
+</style>
+<style id="yyHomeStyle">
+#yyHomeBtn{position:fixed;right:18px;top:16px;z-index:9999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;background:#fff;color:#6b4fc4;border:2px solid #ded0ff;box-shadow:0 6px 18px rgba(80,55,150,.18);font-size:14pt;font-weight:800;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s;-webkit-tap-highlight-color:transparent}
+#yyHomeBtn:hover{transform:translateY(-2px);background:#f8f4ff;box-shadow:0 10px 24px rgba(80,55,150,.26)}
+#yyHomeBtn:active{transform:translateY(0)}
+#yyHomeBtn svg{width:16px;height:16px;flex:none}
+@media(max-width:520px){#yyHomeBtn{right:10px;top:10px;padding:9px 12px;font-size:14pt}}
+</style>
+</head>
+<body>
+<a id="yyHomeBtn" href="https://aaa19850721.github.io/YoYo-study/Polaris.html" title="返回主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6 2.5 11h2.8v9.4h5.3v-6h3v6h5.3V11h2.8L12 2.6z"/></svg>返回主页</a>
+<div class="wrap">
+<header>
+<div class="title">Dining with Dragons</div>
+<div class="subtitle">跟火龙一起进餐 · 丽声北极星分级绘本 · 互动复习</div>
+<div class="badges"><span class="badge">第四级 · 05</span><span class="badge">主题：<b>就餐</b></span><span class="badge">德育：<b>礼貌待人</b></span><span class="badge">阅读量 <b>403</b> 词</span></div>
+</header>
+<div class="review-banner">📚 <b>这本书</b>：跟火龙一起进餐 ｜ <b>Key words</b>：pizza, hot dog, restaurant, breakfast, menu, hamburger, lunch, dinner, book, cola, soup, pie ｜ <b>核心句型</b>：How can I help you? I want three hamburgers, please. Can I book a table, please? Of course, madam.</div>
+<div class="stepper" id="stepper">
+  <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
+  <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
+  <div class="step" data-s="2"><div class="si">💬</div><div class="sn">9 合书复述</div><div class="st">5 分钟</div></div>
+</div>
+
+<!-- ===== STEP 1 盲听整本 ===== -->
+<section class="sp active" data-s="0">
+<div class="step-card">
+  <div class="step-head"><span class="big">👂</span><h2>第一步 · 盲听整本</h2></div>
+  <div class="step-meta"><span class="chip-t b">5 分钟</span><span class="chip-t g">听力</span></div>
+  <div class="step-desc">复习先练耳朵：图片里的正文已擦除，只看图听音，整本连贯听 1–2 遍，再点开关看文字核对。能听懂大意就算过关，不逐词翻译。</div>
+  <div class="blind-toggle"><span>🙈 盲听模式（遮住文字，只看图听音）</span><div class="switch on" id="blindSw"></div></div>
+  <div class="listen-stage">
+    <div class="slider-wrap">
+      <button type="button" class="slider-arrow" id="lPrev" aria-label="上一段">←</button>
+      <div class="seg-view" id="lView"><div class="seg-track" id="lTrack"></div></div>
+      <button type="button" class="slider-arrow" id="lNext" aria-label="下一段">→</button>
+    </div>
+    <span class="seg-pos" id="lPos"></span>
+    <div class="toolrow">
+      <button type="button" class="btn sm" id="listenAll">▶ 盲听整本（1 遍）</button>
+      <button type="button" class="btn ghost sm" id="listenStop">⏹ 停止</button>
+    </div>
+  </div>
+  <div class="keypoint"><b>复习要点：故意遮住文字制造适度难度，逼大脑靠声音和图回忆——这是从"看懂"到"听懂"的关键。</b></div>
+  <button type="button" class="done-btn" data-step="0">✓ 完成这一步</button>
+</div>
+</section>
+
+<!-- ===== STEP 2 连贯跟读 ===== -->
+<section class="sp" data-s="1">
+<div class="step-card">
+  <div class="step-head"><span class="big">🗣️</span><h2>第二步 · 连贯跟读</h2></div>
+  <div class="step-meta"><span class="chip-t">8 分钟</span><span class="chip-t g">流利度</span><span class="chip-t">19 句正文</span></div>
+  <div class="step-desc">一句一句看图听音，跟着读出声音。点正文里<b>带虚线的单词</b>可弹出浅绿色词条卡（音标+词性+中文），点小喇叭听发音。先听范读，再自己读一遍，注意语音语调。</div>
+  <div class="slider-wrap">
+    <button type="button" class="slider-arrow" id="segPrev" aria-label="上一段">←</button>
+    <div class="seg-view" id="segView"><div class="seg-track" id="segTrack"></div></div>
+    <button type="button" class="slider-arrow" id="segNext" aria-label="下一段">→</button>
+  </div>
+  <span class="seg-pos" id="segPos"></span>
+  <div class="toolrow"><button type="button" class="btn sm" id="playAll">🔊 播放整本范读</button></div>
+  <div class="keypoint"><b>复习要点：从"读对"升级到"读顺"：按故事顺序连贯朗读，注意语气和节奏，不要一句一停。录一遍回听，听自己是否流畅、有感情。</b></div>
+  <button type="button" class="done-btn" data-step="1">✓ 完成这一步</button>
+</div>
+</section>
+
+<!-- ===== STEP 9 合书复述 ===== -->
+<section class="sp" data-s="2">
+<div class="step-card">
+  <div class="step-head"><span class="big">💬</span><h2>第九步 · 合书复述</h2></div>
+  <div class="step-meta"><span class="chip-t g">5 分钟</span><span class="chip-t">输出</span></div>
+  <div class="step-desc">合上书，<b>用自己的话把整个故事讲一遍</b>。先看无字图回忆；卡住时再点图片显示英文。允许中英混说，重在敢讲、讲完整。</div>
+  <div class="retell-box">
+    <div class="book-closed">
+      <h4>看图提示（点图片显示英文，试着按顺序讲出来）</h4>
+      <div class="slider-wrap">
+        <button type="button" class="slider-arrow" id="storyPrev" aria-label="上一段">←</button>
+        <div class="seg-view" id="storyView"><div class="seg-track" id="storyTrack"></div></div>
+        <button type="button" class="slider-arrow" id="storyNext" aria-label="下一段">→</button>
+      </div>
+      <span class="seg-pos" id="storyPos"></span>
+      <div class="retell-word" id="retellWord">点每张图看句子文字，试着自己按顺序讲出来</div>
+    </div>
+  </div>
+  <div class="keypoint"><b>复习要点：先敢说，再说准——用自己的话串起故事主线就是成功。允许中英混说，重点是把故事按顺序讲完整。</b></div>
+  <button type="button" class="done-btn" data-step="2">✓ 完成这一步</button>
+</div>
+</section>
+</div>
+<script>
+
+const TITLE="Dining with Dragons";
+const PAGES=[];
+const SEGS=["These are the things that dragons usually like to eat ... cows, sheep, fish and rabbits.", "But today is Drago's birthday He wants to eat something different.", "So the dragon family fly to a little restaurant for breakfast. There is a line of cars outside it.", "This is where we have to wait,\"' says Father Dragon. Drago nods. He looks at the menu.", "The cars move forward. People shout into a box. Father Dragon does the same.", "I want three.", "But when they get to the cash window, Drago hears a scream. The window slams shut. BANG.", "Drago is sad. But Mother Dragon says they can go out for lunch instead. They fly to the next town.", "At the pizza restaurant there is a sign by the door It says WAIT HERE. The dragon family wait. But a man takes the sign down.", "Now there is a new sign. It says NO TABLES. But there are lots of tables,\" says Father Dragon. The man changes the sign. Now it says.", "Drago wants to cry. But Mother Dragon says they will go out for dinner instead. This time she books a table.", "The dragon family fly to the big city. No one is waiting outside the restaurant. The door is open There are lots of empty tables. Drago smiles.", "They sit down at a big round table. There is no menu. You can eat anything you want.", "Drago wants a drink first. \"Can I have a cola, please?\"' he asks. But the waiter has disappeared.", "Father Dragon sees the buffet table. Look! There is so much food!\"' The dragon family fill their plates. They eat and eat.", "Soon it is time to go home. Father Dragon wants to pay the bill. But he can't find the cashier.", "Father Dragon gives the cashier a pile of gold coins and jewels. \"Is dragon treasure OK?\"' he says.", "Drago smiles. People like dragon treasure. The next time the dragon family go out to eat - they will be welcome everywhere.", "0O17V."];
+const SEG_IMGS=["pages/p01.webp", "pages/p02.webp", "pages/p03.webp", "pages/p04.webp", "pages/p05.webp", "pages/p05.webp", "pages/p06.webp", "pages/p07.webp", "pages/p08.webp", "pages/p09.webp", "pages/p10.webp", "pages/p11.webp", "pages/p12.webp", "pages/p13.webp", "pages/p14.webp", "pages/p15.webp", "pages/p16.webp", "pages/p17.webp", "pages/p17.webp"];
+const SEG_IMGS_CLEAN=["pages_clean/p01.webp", "pages_clean/p02.webp", "pages_clean/p03.webp", "pages_clean/p04.webp", "pages_clean/p05.webp", "pages_clean/p05.webp", "pages_clean/p06.webp", "pages_clean/p07.webp", "pages_clean/p08.webp", "pages_clean/p09.webp", "pages_clean/p10.webp", "pages_clean/p11.webp", "pages_clean/p12.webp", "pages_clean/p13.webp", "pages_clean/p14.webp", "pages_clean/p15.webp", "pages_clean/p16.webp", "pages_clean/p17.webp", "pages_clean/p17.webp"];
+const SEG_AUDIO=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""];
+const SEG_SILENT=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+const AUDIO_SRC="audio/audio.mp3";
+const GLOSS={
+  "pizza": {
+    "ipa": "/ˈpiːtsə/",
+    "pos": "n. 名词",
+    "mean": "比萨饼"
+  },
+  "breakfast": {
+    "ipa": "/ˈbrekfəst/",
+    "pos": "n. 名词",
+    "mean": "早餐"
+  },
+  "lunch": {
+    "ipa": "/lʌntʃ/",
+    "pos": "n. 名词",
+    "mean": "午餐"
+  },
+  "dinner": {
+    "ipa": "/ˈdɪnə/",
+    "pos": "n. 名词",
+    "mean": "正餐，晚餐"
+  },
+  "book": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本"
+  },
+  "soup": {
+    "ipa": "/suːp/",
+    "pos": "n. 名词",
+    "mean": "汤"
+  },
+  "pie": {
+    "ipa": "/paɪ/",
+    "pos": "n. 名词",
+    "mean": "馅饼，派"
+  }
+};
+/* ===== 通用工具 ===== */
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function markGloss(en){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  if(!keys.length)return en;
+  var re=new RegExp('\\b('+keys.map(escRe).join('|')+')\\b','gi');
+  return en.replace(re,function(m){
+    var k=m.toLowerCase();
+    return (k in GLOSS)?'<span class="gloss-tok" data-g="'+k+'">'+m+'</span>':m;
+  });
+}
+function placeGloss(el,card,host){
+  var r=el.getBoundingClientRect(),p=host.getBoundingClientRect();
+  var left=Math.max(8,Math.min(r.left-p.left,p.width-card.offsetWidth-8));
+  var above=r.top-p.top-card.offsetHeight-12;
+  var below=r.bottom-p.top+12;
+  var top=above>=8?above:Math.min(below,p.height-card.offsetHeight-8);
+  card.style.left=left+'px';card.style.top=Math.max(8,top)+'px';
+}
+var synth=window.speechSynthesis;
+function stopSpeak(){try{synth.cancel();}catch(e){}document.querySelectorAll('.playing').forEach(function(x){x.classList.remove('playing');});}
+function playOnline(text,btn){
+  try{
+    var a=new Audio('https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(text)+'&spd=3&source=web&t='+Date.now());
+    a.onended=function(){if(btn)btn.classList.remove('playing');};
+    a.onerror=function(){if(btn)btn.classList.remove('playing');};
+    if(btn)btn.classList.add('playing');
+    var p=a.play();if(p&&p.catch)p.catch(function(){if(btn)btn.classList.remove('playing');});
+  }catch(e){if(btn)btn.classList.remove('playing');}
+}
+function speak(text,btn){
+  stopSpeak();
+  if(!text)return;
+  var settled=false,started=false;
+  var fin=function(){if(settled)return;settled=true;if(btn)btn.classList.remove('playing');};
+  var fallback=function(){if(settled)return;settled=true;try{synth.cancel();}catch(e){}playOnline(text,btn);};
+  try{
+    if(synth.paused)synth.resume();
+    var u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=0.85;u.pitch=1.05;
+    if(btn)btn.classList.add('playing');
+    u.onstart=function(){started=true;};u.onend=fin;u.onerror=fallback;
+    synth.speak(u);
+    setTimeout(function(){if(!started&&!settled)fallback();},2000);
+    setTimeout(fin,Math.min(20000,5000+text.length*300));
+  }catch(e){fallback();}
+}
+/* ===== 步骤切换 ===== */
+var KEY='polaris_phonics_3step_'+TITLE;
+var state={steps:{}};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{"steps":{}}')||{steps:{}};}catch(e){state={steps:{}};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+var playbackToken=0;
+function showStep(i){
+  document.querySelectorAll('.step').forEach(function(s,k){s.classList.toggle('active',k===i);});
+  document.querySelectorAll('.sp').forEach(function(s,k){s.classList.toggle('active',k===i);});
+  playbackToken++;listeningAll=false;stopSpeak();stopAllAudio();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.step').forEach(function(s){s.onclick=function(){showStep(+s.dataset.s);};});
+function refreshProgress(){
+  document.querySelectorAll('.step').forEach(function(s,k){s.classList.toggle('done',!!state.steps[k]);});
+}
+document.querySelectorAll('.done-btn').forEach(function(b){
+  var i=+b.dataset.step;
+  if(state.steps[i]){b.classList.add('marked');b.textContent='✓ 已完成（点可取消）';}
+  b.onclick=function(){state.steps[i]=!state.steps[i];save();refreshProgress();b.classList.toggle('marked',!!state.steps[i]);b.textContent=state.steps[i]?'✓ 已完成（点可取消）':'✓ 完成这一步';};
+});
+refreshProgress();
+/* ===== 通用滑块 ===== */
+function makeSlider(viewId,prevId,posId,nextId,count){
+  var view=document.getElementById(viewId),pos=document.getElementById(posId),prev=document.getElementById(prevId),next=document.getElementById(nextId);
+  var GAP=14,idx=0,timer=null;
+  var X=function(i){return i*(view.clientWidth+GAP);};
+  var upd=function(){pos.textContent='第 '+(idx+1)+' / '+count+' 段';prev.disabled=idx<=0;next.disabled=idx>=count-1;};
+  var go=function(i){idx=Math.max(0,Math.min(count-1,i));view.scrollTo({left:X(idx),behavior:'smooth'});upd();};
+  prev.onclick=function(){go(idx-1);};next.onclick=function(){go(idx+1);};
+  view.addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(function(){idx=Math.max(0,Math.min(count-1,Math.round(view.scrollLeft/(view.clientWidth+GAP))));upd();},120);});
+  window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
+  upd();return go;
+}
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+/* ===== 第一步 盲听整本 ===== */
+var blind=true;
+document.getElementById('blindSw').classList.add('on');
+document.getElementById('blindSw').onclick=function(){blind=!blind;this.classList.toggle('on',blind);applyBlind();};
+function applyBlind(){document.querySelectorAll('#lTrack .listen-text').forEach(function(el){el.classList.toggle('blur',blind);});}
+document.getElementById('lTrack').innerHTML=SEGS.map(function(en,i){
+  var hasBook=SEG_AUDIO[i]&&!SEG_SILENT[i];
+  return '<div class="seg-card"><div class="seg-t">第 '+(i+1)+' 段 · 盲听</div>'+
+    '<div class="seg-pics"><img src="'+(SEG_IMGS_CLEAN[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
+    '<div class="listen-text'+(blind?' blur':'')+'">'+escHtml(en)+'</div>'+
+    '<div class="seg-ctrl">'+
+      '<button type="button" class="icon-btn" title="听这一段（在线发音）" data-ls="'+i+'">🔊</button>'+
+      (hasBook?'<button type="button" class="icon-btn bookaudio" title="播放本段原书音频" data-la="'+i+'">🎵</button>':'')+
+    '</div></div>';
+}).join('');
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var lGo=makeSlider('lView','lPrev','lPos','lNext',SEGS.length);
+var curAudio=null,listeningAll=false;
+function stopAllAudio(){
+  document.querySelectorAll('audio[data-seg]').forEach(function(a){try{a.pause();a.currentTime=0;}catch(e){}});
+  if(curAudio){try{curAudio.pause();curAudio.currentTime=0;}catch(e){}curAudio=null;}
+  document.querySelectorAll('.playing').forEach(function(x){x.classList.remove('playing');});
+}
+function playSeg(i,btn,onEnd){
+  stopSpeak();stopAllAudio();
+  var src=SEG_AUDIO[i];
+  if(!src||SEG_SILENT[i]){speak(SEGS[i],btn);if(btn)setTimeout(function(){btn.classList.remove('playing');if(onEnd)onEnd();},Math.min(9000,2200+SEGS[i].length*90));return;}
+  var a=new Audio(src);a.preload='none';a.dataset={seg:i};curAudio=a;
+  if(btn)btn.classList.add('playing');
+  a.onended=function(){if(btn)btn.classList.remove('playing');curAudio=null;if(onEnd)onEnd();};
+  a.play().catch(function(){if(btn)btn.classList.remove('playing');speak(SEGS[i],btn);if(onEnd)setTimeout(onEnd,Math.min(9000,2200+SEGS[i].length*90));});
+}
+document.querySelectorAll('[data-ls]').forEach(function(b){b.onclick=function(){stopAllAudio();speak(SEGS[+b.dataset.ls],b);};});
+document.querySelectorAll('[data-la]').forEach(function(b){b.onclick=function(){listeningAll=false;var i=+b.dataset.la;if(curAudio){stopAllAudio();return;}playSeg(i,b);};});
+document.getElementById('listenAll').onclick=function(){
+  listeningAll=true;var i=0;var tk=++playbackToken;
+  (function next(){
+    if(!listeningAll||i>=SEGS.length||tk!==playbackToken){listeningAll=false;return;}
+    lGo(i);
+    var b=document.querySelector('[data-la="'+i+'"]')||document.querySelector('[data-ls="'+i+'"]');
+    playSeg(i,b,function(){i++;next();});
+  })();
+};
+document.getElementById('listenStop').onclick=function(){listeningAll=false;stopAllAudio();stopSpeak();};
+/* ===== 第二步 连贯跟读 + 浮动词条卡 ===== */
+document.getElementById('segTrack').innerHTML=SEGS.map(function(en,i){
+  var hasBook=SEG_AUDIO[i]&&!SEG_SILENT[i];
+  return '<div class="seg-card"><div class="seg-t">第 '+(i+1)+' 句 · 连贯朗读</div>'+
+    '<div class="seg-pics"><img src="'+(SEG_IMGS[i]||'')+'" alt="第 '+(i+1)+' 句配图" loading="lazy"></div>'+
+    '<div class="seg-en">'+markGloss(en)+'</div>'+
+    '<div class="seg-ctrl">'+
+      '<button type="button" class="icon-btn bookaudio" title="听范读（原书音频）" data-fan="'+i+'">🔊</button>'+
+      (hasBook?'':'<span class="noaudio">在线发音</span>')+
+    '</div>'+glossCardHtml+'</div>';
+}).join('');
+makeSlider('segView','segPrev','segPos','segNext',SEGS.length);
+document.querySelectorAll('[data-fan]').forEach(function(b){b.onclick=function(){playSeg(+b.dataset.fan,b);};});
+function hideGlossCards(){document.querySelectorAll('#segTrack .gloss-card').forEach(function(c){c.style.display='none';});}
+document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
+  el.addEventListener('click',function(e){
+    e.stopPropagation();
+    var host=el.closest('.seg-card'),card=host.querySelector('.gloss-card');
+    var d=GLOSS[el.dataset.g];if(!d)return;
+    hideGlossCards();
+    card.querySelector('.gc-term').textContent=el.textContent;
+    card.querySelector('.gc-ipa').textContent=d.ipa;
+    card.querySelector('.gc-pos').textContent=d.pos;
+    card.querySelector('.gc-mean').textContent=d.mean;
+    card.style.display='block';placeGloss(el,card,host);
+  });
+});
+document.querySelectorAll('#segTrack .gc-spk').forEach(function(btn){
+  btn.addEventListener('click',function(e){e.stopPropagation();var t=btn.closest('.gloss-card').querySelector('.gc-term').textContent;speak(t,btn);});
+});
+document.addEventListener('click',hideGlossCards);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hideGlossCards();});
+var allBtn=document.getElementById('playAll');
+allBtn.onclick=function(){
+  if(AUDIO_SRC){
+    stopAllAudio();var tk=++playbackToken;var a=new Audio(AUDIO_SRC);a.preload='none';curAudio=a;
+    a.onended=function(){curAudio=null;};
+    a.play().catch(function(){curAudio=null;playAllTts();});
+  }else{playAllTts();}
+};
+function playAllTts(){
+  var k=0;var tk=++playbackToken;stopSpeak();
+  (function step(){
+    if(k>=SEGS.length||tk!==playbackToken)return;
+    var t=SEGS[k++];speak(t,null);
+    setTimeout(step,Math.min(9000,2200+t.length*90));
+  })();
+}
+/* ===== 第九步 合书复述 ===== */
+document.getElementById('storyTrack').innerHTML=SEGS.map(function(en,i){
+  return '<div class="seg-card" data-si="'+i+'"><div class="seg-t">第 '+(i+1)+' 段 · 合书复述（点图片看英文）</div>'+
+    '<div class="seg-pics"><img src="'+(SEG_IMGS_CLEAN[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
+    '<div class="story-cn">第 '+(i+1)+' 幅图 · 试着用自己的话讲出来</div>'+
+    '<div class="story-reveal"><div class="story-en">'+escHtml(en)+'</div><button type="button" class="story-hide">🙈 隐藏句子文字</button></div></div>';
+}).join('');
+document.querySelectorAll('#storyTrack .seg-card').forEach(function(card){
+  var i=+card.dataset.si;
+  var show=function(){
+    document.querySelectorAll('#storyTrack .seg-card').forEach(function(c){c.classList.remove('revealed');});
+    card.classList.add('revealed');
+    document.getElementById('retellWord').textContent='第 '+(i+1)+' 段：'+SEGS[i];
+  };
+  card.querySelector('.seg-pics').onclick=show;
+  card.querySelector('.story-cn').onclick=show;
+  card.querySelector('.story-hide').onclick=function(e){e.stopPropagation();card.classList.remove('revealed');document.getElementById('retellWord').textContent='🙈 已隐藏英文句子，点图片可再次显示。';};
+});
+makeSlider('storyView','storyPrev','storyPos','storyNext',SEGS.length);
+</script>
+</body>
+</html>
