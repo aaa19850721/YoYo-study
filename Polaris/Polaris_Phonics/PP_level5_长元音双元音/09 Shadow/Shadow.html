@@ -99,6 +99,12 @@ header{text-align:center;padding:12px 8px 14px}
 #storyTrack .seg-pics img{cursor:pointer}
 .retell-word{font-size:12pt;color:var(--muted);margin-top:10px;min-height:24px;font-weight:700;text-align:center}
 @media(max-width:640px){.slider-arrow{width:40px;height:40px;font-size:20px}.title{font-size:24px}.step{min-width:115px}}
+
+/* 学习记录 */
+.spaced-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.record-chip{flex:1;min-width:52px;text-align:center;border:2px solid var(--line);border-radius:10px;padding:9px 4px;font-size:12pt;cursor:pointer;background:#fff;transition:.18s}
+.record-chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.save-note{font-size:12pt;color:var(--muted);text-align:center;margin-top:10px}
 </style>
 <style id="yyHomeStyle">
 #yyHomeBtn{position:fixed;right:18px;top:16px;z-index:9999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;background:#fff;color:#6b4fc4;border:2px solid #ded0ff;box-shadow:0 6px 18px rgba(80,55,150,.18);font-size:14pt;font-weight:800;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s;-webkit-tap-highlight-color:transparent}
@@ -121,6 +127,7 @@ header{text-align:center;padding:12px 8px 14px}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">💬</div><div class="sn">9 合书复述</div><div class="st">5 分钟</div></div>
+  <div class="step" data-s="3"><div class="si">📝</div><div class="sn">学习记录</div><div class="st">打卡</div></div>
 </div>
 
 <!-- ===== STEP 1 盲听整本 ===== -->
@@ -187,9 +194,24 @@ header{text-align:center;padding:12px 8px 14px}
   <button type="button" class="done-btn" data-step="2">✓ 完成这一步</button>
 </div>
 </section>
+
+<!-- ===== STEP 4 学习记录 ===== -->
+<section class="sp" data-s="3">
+<div class="step-card">
+  <div class="step-head"><span class="big">📝</span><h2>学习记录</h2></div>
+  <div class="step-meta"><span class="chip-t">打卡</span><span class="chip-t g">自动保存</span></div>
+  <div class="step-desc">读完这一课后点亮下面的按钮。<b>点亮后</b>，红火箭排班表和首页阅读打卡日历里的这本书会显示 😊；再点一次可取消。</div>
+  <div class="spaced-days" id="readRecord">
+    <div class="record-chip" id="readChip">📖 已阅读本课</div>
+  </div>
+  <div class="save-note" id="readNote">✅ 自动保存 · 数据留在这台设备</div>
+</div>
+</section>
+
 </div>
 <script>
 
+const POLARIS_KEY="Polaris/Polaris_Phonics/PP_level5_长元音双元音/09 Shadow/Shadow.html";
 const TITLE="Shadow";
 const PAGES=["pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg", "pages/p13.jpg", "pages/p14.jpg", "pages/p15.jpg", "pages/p16.jpg"];
 const SEGS=["This dog is my shadow. He follows me all day.", "He's always at the school gate. He's beside me when I play.", "But he is getting old now. He is stiff and he is slow.", "He shivers when it's cold outside. He hides when there is snow.", "I take him back inside the house.", "But he puts his nose against the window. Then he comes out in the storm.", "I know I have to keep him safe. I have to shut him in.", "Because his hair is getting grey now and his coat is getting thin.", "But I can help my little shadow. I know that I can.", "There is a job I have to do. I've got a clever plan.", "I work and work for many days, inside the garden shed.", "I make my dog a kennel, with a soft and cosy bed!"];
@@ -475,6 +497,28 @@ document.querySelectorAll('#storyTrack .seg-card').forEach(function(card){
 makeSlider('storyView','storyPrev','storyPos','storyNext',SEGS.length);
 /* 拼读要点填充 */
 document.querySelectorAll('.kp-phonics').forEach(function(el){el.textContent=' '+PHONICS_TIP;});
+
+/* ===== 学习记录：点亮后同步排班表 / 首页日历 😊 ===== */
+(function(){
+  var READ_KEY='polaris_read_done_v1';
+  var BK=POLARIS_KEY;
+  function readMap(){try{return JSON.parse(localStorage.getItem(READ_KEY)||'{}')||{};}catch(e){return {};}}
+  var chip=document.getElementById('readChip'), note=document.getElementById('readNote');
+  function paint(){
+    var on=!!readMap()[BK];
+    chip.classList.toggle('on',on);
+    chip.textContent=on?'😊 已阅读本课（点可取消）':'📖 已阅读本课';
+    note.textContent=on?'✅ 已记录 · 排班表和首页日历同步显示 😊':'✅ 自动保存 · 数据留在这台设备';
+  }
+  chip.onclick=function(){
+    var m=readMap();
+    if(m[BK]) delete m[BK]; else m[BK]=true;
+    try{localStorage.setItem(READ_KEY,JSON.stringify(m));}catch(e){}
+    paint();
+  };
+  window.addEventListener('storage',function(e){ if(e && e.key===READ_KEY) paint(); });
+  paint();
+})();
 </script>
 </body>
 </html>

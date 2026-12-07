@@ -338,6 +338,10 @@ function polarisOf(d){
 
 function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).join('/'); }
 const DONE_KEY    = 'rocket_book_done_v1';
+/* 北极星学习记录：点亮「已阅读本课」后显示 😊 */
+const POLARIS_READ_KEY = 'polaris_read_done_v1';
+function polarisReadMap(){ try{ return JSON.parse(localStorage.getItem(POLARIS_READ_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function polarisIsRead(book){ return !!polarisReadMap()[book.p]; }
 function escPol(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function doneRead(){ try{ return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; }catch(e){ return {}; } }
 let DONE_MAP = doneRead();
@@ -470,7 +474,7 @@ function renderTable(){
       '<td>' + tags(t.second,'t2',2) + '</td>' +
       '<td>' + tags(t.third,'t3',3) + '</td>' +
       '<td>' + fourthTags(t.fourth,'t4') + '</td>' +
-      '<td>' + (pol ? '<span class="tag '+pol.cls+'" title="'+pol.kind+'"><a href="'+polarisHref(pol.book.p)+'" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">'+pol.kind.slice(2)+' '+escPol(pol.book.t)+'</a></span>' : '<span class="dash">—</span>') + '</td>' +
+      '<td>' + (pol ? '<span class="tag '+pol.cls+'" title="'+pol.kind+'"><a href="'+polarisHref(pol.book.p)+'" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">'+pol.kind.slice(2)+' '+escPol(pol.book.t)+(polarisIsRead(pol.book)?' 😊':'')+'</a></span>' : '<span class="dash">—</span>') + '</td>' +
       '<td class="cnt">' + (cnt + (pol ? 1 : 0)) + '</td>' +
     '</tr>');
   }
@@ -572,7 +576,7 @@ $('bookInput').addEventListener('keydown', e => { if(e.key === 'Enter') traceBoo
 
 /* 绘本互动页在另一个标签页点亮/取消打卡时，实时刷新笑脸 */
 window.addEventListener('storage', function(e){
-  if(e && e.key === DONE_KEY){
+  if(e && (e.key === DONE_KEY || e.key === POLARIS_READ_KEY)){
     DONE_MAP = doneRead();
     renderTable();
     if($('trace').classList.contains('show')) traceBook();

@@ -99,6 +99,12 @@ header{text-align:center;padding:12px 8px 14px}
 #storyTrack .seg-pics img{cursor:pointer}
 .retell-word{font-size:12pt;color:var(--muted);margin-top:10px;min-height:24px;font-weight:700;text-align:center}
 @media(max-width:640px){.slider-arrow{width:40px;height:40px;font-size:20px}.title{font-size:24px}.step{min-width:115px}}
+
+/* 学习记录 */
+.spaced-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.record-chip{flex:1;min-width:52px;text-align:center;border:2px solid var(--line);border-radius:10px;padding:9px 4px;font-size:12pt;cursor:pointer;background:#fff;transition:.18s}
+.record-chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.save-note{font-size:12pt;color:var(--muted);text-align:center;margin-top:10px}
 </style>
 <style id="yyHomeStyle">
 #yyHomeBtn{position:fixed;right:18px;top:16px;z-index:9999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;background:#fff;color:#6b4fc4;border:2px solid #ded0ff;box-shadow:0 6px 18px rgba(80,55,150,.18);font-size:14pt;font-weight:800;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s;-webkit-tap-highlight-color:transparent}
@@ -121,6 +127,7 @@ header{text-align:center;padding:12px 8px 14px}
   <div class="step active" data-s="0"><div class="si">👂</div><div class="sn">1 盲听整本</div><div class="st">5 分钟</div></div>
   <div class="step" data-s="1"><div class="si">🗣️</div><div class="sn">2 连贯跟读</div><div class="st">8 分钟</div></div>
   <div class="step" data-s="2"><div class="si">💬</div><div class="sn">9 合书复述</div><div class="st">5 分钟</div></div>
+  <div class="step" data-s="3"><div class="si">📝</div><div class="sn">学习记录</div><div class="st">打卡</div></div>
 </div>
 
 <!-- ===== STEP 1 盲听整本 ===== -->
@@ -187,9 +194,24 @@ header{text-align:center;padding:12px 8px 14px}
   <button type="button" class="done-btn" data-step="2">✓ 完成这一步</button>
 </div>
 </section>
+
+<!-- ===== STEP 4 学习记录 ===== -->
+<section class="sp" data-s="3">
+<div class="step-card">
+  <div class="step-head"><span class="big">📝</span><h2>学习记录</h2></div>
+  <div class="step-meta"><span class="chip-t">打卡</span><span class="chip-t g">自动保存</span></div>
+  <div class="step-desc">读完这一课后点亮下面的按钮。<b>点亮后</b>，红火箭排班表和首页阅读打卡日历里的这本书会显示 😊；再点一次可取消。</div>
+  <div class="spaced-days" id="readRecord">
+    <div class="record-chip" id="readChip">📖 已阅读本课</div>
+  </div>
+  <div class="save-note" id="readNote">✅ 自动保存 · 数据留在这台设备</div>
+</div>
+</section>
+
 </div>
 <script>
 
+const POLARIS_KEY="Polaris/Polaris_Graded/PG_level3/PG_level3_A/04 Emma's Birthday/Emma's Birthday.html";
 const TITLE="Emma's Birthday";
 const PAGES=[];
 const SEGS=["Today is Emma's birthday. She can't wait to see her presents.", "When she gets up, the breakfast is ready. There's a note on the table.", "Emma is sad. It seems that her parents have forgottenherbirthday.", "Emma waits fortheschool bus. Some say hello to her, but no one says.", "At the school gate, she meets her best friend Alice. Even Aliceforgetsherbirthday.", "Are you going to the Ping-Pong club later?\" asks Alice. Emma loves to play Ping-Pong City.", "At school Emma feels unhappy all day. No one remembers her birthday.", "At last schoolfinishes. Her mum is waiting outside the school.", "Emmahopesthat Mum will sayhappybirthday to her. But Mum only rushes to get in the car.", "There's a big box in the car. Emma wonders what it is. Please don't.", "Mum is not driving back home. \"Where are we going?\"asks Emma. “lt's not very far,\" Mum smiles.", "On the way Emma sees the new swimming pool. She can swim really well. Are theygoing to the new pool.", "Emma also likes to play basketball. But they don't stop at the basketball court.", "We're going to a concert!\"says Emma, who loves to sing and play the guitar. But Mumdrives on.", "At last Mum stops at the Ping-Pong club. “\"But the club is closed today!\"says Emma.", "Mum carries the box into the club. Emma follows her. \"Whyarewehere?\"asks Emma.", "Mum turnson the light and Emma gets a big surprise.", "Inside thebox is a beautifulcake. “\"Sorry for our trick,'Dad smiles.“You know we'd never really forget your birthday."];
@@ -390,6 +412,28 @@ document.querySelectorAll('#storyTrack .seg-card').forEach(function(card){
   card.querySelector('.story-hide').onclick=function(e){e.stopPropagation();card.classList.remove('revealed');document.getElementById('retellWord').textContent='🙈 已隐藏英文句子，点图片可再次显示。';};
 });
 makeSlider('storyView','storyPrev','storyPos','storyNext',SEGS.length);
+
+/* ===== 学习记录：点亮后同步排班表 / 首页日历 😊 ===== */
+(function(){
+  var READ_KEY='polaris_read_done_v1';
+  var BK=POLARIS_KEY;
+  function readMap(){try{return JSON.parse(localStorage.getItem(READ_KEY)||'{}')||{};}catch(e){return {};}}
+  var chip=document.getElementById('readChip'), note=document.getElementById('readNote');
+  function paint(){
+    var on=!!readMap()[BK];
+    chip.classList.toggle('on',on);
+    chip.textContent=on?'😊 已阅读本课（点可取消）':'📖 已阅读本课';
+    note.textContent=on?'✅ 已记录 · 排班表和首页日历同步显示 😊':'✅ 自动保存 · 数据留在这台设备';
+  }
+  chip.onclick=function(){
+    var m=readMap();
+    if(m[BK]) delete m[BK]; else m[BK]=true;
+    try{localStorage.setItem(READ_KEY,JSON.stringify(m));}catch(e){}
+    paint();
+  };
+  window.addEventListener('storage',function(e){ if(e && e.key===READ_KEY) paint(); });
+  paint();
+})();
 </script>
 </body>
 </html>

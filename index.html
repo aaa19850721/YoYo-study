@@ -553,6 +553,10 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     var ok = function(x){ return x >= 1 && x <= TOTAL_BOOKS; };
     return { first: ok(f) ? f : null, second: second.filter(ok), third: third.filter(ok), fourth: fourth.filter(ok) };
   }
+  /* 北极星学习记录：点亮「已阅读本课」后显示 😊 */
+  var POLARIS_READ_KEY = 'polaris_read_done_v1';
+  function polarisReadMap(){ try{ return JSON.parse(localStorage.getItem(POLARIS_READ_KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function polarisIsRead(book){ return !!polarisReadMap()[book.p]; }
   function bookHtml(n, round){
     var b = BOOKS[n], pg = NUM2PAGE[n], name = b ? b.t : ('第 '+n+' 本');
     var smile = bookDone(n, round) ? ' 😊' : '';
@@ -563,7 +567,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   }
   function polarisHtml(item){
     if(!item) return '<span class="plan-none">—</span>';
-    return '<a class="pbook-link" href="'+esc(polarisHref(item.book.p))+'" target="_blank" rel="noopener">'+esc(item.book.t)+' ↗</a>';
+    return '<a class="pbook-link" href="'+esc(polarisHref(item.book.p))+'" target="_blank" rel="noopener">'+esc(item.book.t)+(polarisIsRead(item.book)?' 😊':'')+' ↗</a>';
   }
   function renderPlan(ds){
     var box = document.getElementById('dayPlan'), k = date2day[ds];
@@ -619,7 +623,9 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   renderCal();
   /* 绘本互动页点亮/取消打卡时，实时刷新日历书单上的笑脸 */
   window.addEventListener('storage', function(e){
-    if(e && e.key === DONE_KEY){ DONE_MAP = doneRead(); renderPlan(selKey); }
+    if(e && (e.key === DONE_KEY || e.key === POLARIS_READ_KEY)){
+      DONE_MAP = doneRead(); renderPlan(selKey); renderToday();
+    }
   });
 
   /* ---------- 今天该读哪一本：按当天排班生成绘本卡片 ---------- */
@@ -633,7 +639,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     return (href ? '<a class="card today-card" href="'+esc(href)+'"' : '<div class="card today-card"')+
       ' aria-label="'+esc(label+' '+title)+'">'+
       '<span class="today-flag '+cls+'">'+esc(label)+'</span>'+inner+
-      '<span class="card-tag">'+esc(title)+(href?' →':' · 暂无互动页')+'</span>'+
+      '<span class="card-tag">'+esc(title)+(alt && polarisIsRead(alt) ? ' 😊' : '')+(href?' →':' · 暂无互动页')+'</span>'+
       (href ? '</a>' : '</div>');
   }
   function renderToday(){
