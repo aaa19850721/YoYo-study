@@ -194,6 +194,7 @@ const TITLE="Zeb's Web";
 const PAGES=["pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg"];
 const SEGS=["This is Ned. He is in bed.", "This is Zeb.", "Zeb is in her web. Zebs web. Let's bed.", "Zeb has red legs.", "Zeb has 10 eggs.", "Zeb is not in her web.", "Zeb is in Ned's bed.", "Ned is not in his bed.", "Ned is in Zeb's web. Help."];
 const SEG_IMGS=["pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg"];
+const SEG_IMGS_CLEAN=["pages_clean/p03.webp", "pages_clean/p04.webp", "pages_clean/p05.webp", "pages_clean/p07.webp", "pages_clean/p08.webp", "pages_clean/p09.webp", "pages_clean/p10.webp", "pages_clean/p11.webp", "pages_clean/p12.webp"];
 const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p07.mp3", "audio/p08.mp3", "audio/p09.mp3", "audio/p10.mp3", "audio/p11.mp3", "audio/p12.mp3"];
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
@@ -312,7 +313,7 @@ function applyBlind(){document.querySelectorAll('#lTrack .listen-text').forEach(
 document.getElementById('lTrack').innerHTML=SEGS.map(function(en,i){
   var hasBook=SEG_AUDIO[i]&&!SEG_SILENT[i];
   return '<div class="seg-card"><div class="seg-t">第 '+(i+1)+' 段 · 盲听</div>'+
-    '<div class="seg-pics"><img src="'+(SEG_IMGS[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
+    '<div class="seg-pics"><img src="'+(SEG_IMGS_CLEAN[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
     '<div class="listen-text'+(blind?' blur':'')+'">'+escHtml(en)+'</div>'+
     '<div class="seg-ctrl">'+
       '<button type="button" class="icon-btn" title="听这一段（在线发音）" data-ls="'+i+'">🔊</button>'+
@@ -399,7 +400,7 @@ function playAllTts(){
 /* ===== 第九步 合书复述 ===== */
 document.getElementById('storyTrack').innerHTML=SEGS.map(function(en,i){
   return '<div class="seg-card" data-si="'+i+'"><div class="seg-t">第 '+(i+1)+' 段 · 合书复述（点图片看英文）</div>'+
-    '<div class="seg-pics"><img src="'+(SEG_IMGS[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
+    '<div class="seg-pics"><img src="'+(SEG_IMGS_CLEAN[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
     '<div class="story-cn">第 '+(i+1)+' 幅图 · 试着用自己的话讲出来</div>'+
     '<div class="story-reveal"><div class="story-en">'+escHtml(en)+'</div><button type="button" class="story-hide">🙈 隐藏句子文字</button></div></div>';
 }).join('');

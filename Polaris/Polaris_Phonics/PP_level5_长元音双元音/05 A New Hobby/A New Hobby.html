@@ -194,6 +194,7 @@ const TITLE="A New Hobby";
 const PAGES=["pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg", "pages/p13.jpg", "pages/p14.jpg", "pages/p15.jpg", "pages/p16.jpg"];
 const SEGS=["Monica has a new hobby - taking photos!", "Dad gives her a camera. Mum gives her a photo book. Ooh! Lucky Monica!", "Monica tries to take photos of the baby. But he wants Mummy.", "She tries to take photos of the puppy. But he makes her dizzy.", "She tries to take photos of Alex. But he's too busy. Later Monica!", "Monica goes outside to take photos of Mum. But it's too windy.", "Monica tries to take photos of Dad. But it's too sunny!", "Monica is not very happy. She goes upstairs and lies on her bed.", "Mum comes to find her. 'Are you hungry?' she says.", "But what's this? Sandwiches! Fruit! Jelly! Candy! And a cake with candles! Happy birthday, Monica!", "Monica grabs her camera and ...", "... takes a funny photo of her lovely family!"];
 const SEG_IMGS=["pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg", "pages/p13.jpg", "pages/p14.jpg"];
+const SEG_IMGS_CLEAN=["pages_clean/p03.webp", "pages_clean/p04.webp", "pages_clean/p05.webp", "pages_clean/p06.webp", "pages_clean/p07.webp", "pages_clean/p08.webp", "pages_clean/p09.webp", "pages_clean/p10.webp", "pages_clean/p11.webp", "pages_clean/p12.webp", "pages_clean/p13.webp", "pages_clean/p14.webp"];
 const SEG_AUDIO=["", "", "", "", "", "", "", "", "", "", "", ""];
 const SEG_SILENT=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const AUDIO_SRC="";
@@ -356,7 +357,7 @@ function applyBlind(){document.querySelectorAll('#lTrack .listen-text').forEach(
 document.getElementById('lTrack').innerHTML=SEGS.map(function(en,i){
   var hasBook=SEG_AUDIO[i]&&!SEG_SILENT[i];
   return '<div class="seg-card"><div class="seg-t">第 '+(i+1)+' 段 · 盲听</div>'+
-    '<div class="seg-pics"><img src="'+(SEG_IMGS[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
+    '<div class="seg-pics"><img src="'+(SEG_IMGS_CLEAN[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
     '<div class="listen-text'+(blind?' blur':'')+'">'+escHtml(en)+'</div>'+
     '<div class="seg-ctrl">'+
       '<button type="button" class="icon-btn" title="听这一段（在线发音）" data-ls="'+i+'">🔊</button>'+
@@ -443,7 +444,7 @@ function playAllTts(){
 /* ===== 第九步 合书复述 ===== */
 document.getElementById('storyTrack').innerHTML=SEGS.map(function(en,i){
   return '<div class="seg-card" data-si="'+i+'"><div class="seg-t">第 '+(i+1)+' 段 · 合书复述（点图片看英文）</div>'+
-    '<div class="seg-pics"><img src="'+(SEG_IMGS[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
+    '<div class="seg-pics"><img src="'+(SEG_IMGS_CLEAN[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
     '<div class="story-cn">第 '+(i+1)+' 幅图 · 试着用自己的话讲出来</div>'+
     '<div class="story-reveal"><div class="story-en">'+escHtml(en)+'</div><button type="button" class="story-hide">🙈 隐藏句子文字</button></div></div>';
 }).join('');
