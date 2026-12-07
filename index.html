@@ -90,7 +90,7 @@ body{
 .plan-tag.t1{background:#e9f6ee;color:#27865a}
 .plan-tag.t2{background:#fff2df;color:#b37716}
 .plan-tag.t3{background:#eee9ff;color:#6b4fc4}
-.plan-tag.t4{background:#dff3e9;color:#1f8059;min-width:130px}
+.plan-tag.t4{background:#dff3e9;color:#1f8059;min-width:130px}.plan-tag.t5{background:#ffedd5;color:#9a3412}.plan-tag.t6{background:#cffafe;color:#0e7490}
 .plan-books{line-height:1.7;word-break:break-word;color:#4c4465}
 .pbook-link{color:#4b3a8f;font-weight:700;text-decoration:none;border-bottom:1px dotted #b7a6e8}
 .pbook-link:hover{color:var(--purple)}
@@ -197,7 +197,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
 .today-flag.t1{background:#2ea66a}
 .today-flag.t2{background:#d68b1e}
 .today-flag.t3{background:#6b4fc4}
-.today-flag.t4{background:#2f9e6f}
+.today-flag.t4{background:#2f9e6f}.today-flag.t5{background:#c2410c}.today-flag.t6{background:#0e7490}
 .today-card .card-tag{font-size:11.5px}
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;grid-template-rows:auto}
@@ -252,7 +252,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
         </div>
         <div class="days" id="days"></div>
         <div class="cal-foot">
-          <span>排班起始 <b id="startDateLabel">—</b> · 共 288 本</span>
+          <span>排班起始 <b id="startDateLabel">—</b> · 共 288 本 + 北极星 96 本</span>
           <span class="legend"><i></i>有排班&nbsp;&nbsp;<i class="sel"></i>已选中</span>
         </div>
         <div class="day-plan" id="dayPlan"></div>
@@ -274,7 +274,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
           <div class="book-grid" id="todayGrid"></div>
           <button type="button" class="slider-arrow" id="todayNext" aria-label="向右滑动">›</button>
         </div>
-        <div class="hint">书单来自左侧日历；点封面打开复习页。排班有变时点日历上的「同步排班」。</div>
+        <div class="hint">书单来自左侧日历；点封面打开复习页。第 1～96 个学习日含北极星加读（拼读 / 分级交替）；排班有变时点日历上的「同步排班」。</div>
       </div>
     </section>
 
@@ -369,6 +369,115 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   var BOOKS = RR.books, DIRS = RR.dirs, NUM2PAGE = RR.num2page, NUM2COVER = RR.num2cover, ONLINE = RR.online;
   var TOTAL_BOOKS = 288, TOTAL_DAYS = 437;
   var STORE_KEY = 'rocket_weekday_schedule_v2';
+/* 北极星 96 本交替排班：奇数天自然拼读（第三级起 48 本），偶数天分级阅读（48 本） */
+var PHONICS48 = [
+  {t:"A Brave Dog",p:"Polaris/Polaris_Phonics/PP_level3_magic e/01 A Brave Dog/A Brave Dog.html"},
+  {t:"A Box for Me",p:"Polaris/Polaris_Phonics/PP_level3_magic e/02 A Box for Me/A Box for Me.html"},
+  {t:"I Like the Pipe",p:"Polaris/Polaris_Phonics/PP_level3_magic e/03  I Like the Pipe/I Like the Pipe.html"},
+  {t:"The Closed Door",p:"Polaris/Polaris_Phonics/PP_level3_magic e/04  The Closed Door/The Closed Door.html"},
+  {t:"Dune on the Moon",p:"Polaris/Polaris_Phonics/PP_level3_magic e/05  Dune on the Moon/Dune on the Moon.html"},
+  {t:"Gabe and Pete",p:"Polaris/Polaris_Phonics/PP_level3_magic e/06  Gabe and Pete/Gabe and Pete.html"},
+  {t:"Jake Can Bake",p:"Polaris/Polaris_Phonics/PP_level3_magic e/07 Jake Can Bake/Jake Can Bake.html"},
+  {t:"Be Quiet",p:"Polaris/Polaris_Phonics/PP_level3_magic e/08 Be Quiet/Be Quiet.html"},
+  {t:"Planet Five",p:"Polaris/Polaris_Phonics/PP_level3_magic e/09  Planet Five/Planet Five.html"},
+  {t:"The Joke",p:"Polaris/Polaris_Phonics/PP_level3_magic e/10  The Joke/The Joke.html"},
+  {t:"June Sings",p:"Polaris/Polaris_Phonics/PP_level3_magic e/11 June Sings/June Sings.html"},
+  {t:"The Tiger by the Lake",p:"Polaris/Polaris_Phonics/PP_level3_magic e/12 The Tiger by the Lake/The Tiger by the Lake.html"},
+  {t:"Flora in the City",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/01 Flora in the City/Flora in the City.html"},
+  {t:"The Glass Globe",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/02 The Glass Globe/The Glass Globe.html"},
+  {t:"King Crocodile",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/03 King Crocodile/King Crocodile.html"},
+  {t:"Grumpy Grandpa",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/04 Grumpy Grandpa/Grumpy Grandpa.html"},
+  {t:"Little Dragon's Dream",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/05 Little Dragon's Dream/Little Dragon's Dream.html"},
+  {t:"Stacey's Bike Test",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/06 Stacey's Bike Test/Stacey's Bike Test.html"},
+  {t:"The Lion Who Wept",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/07 The Lion Who Wept/The Lion Who Wept.html"},
+  {t:"The Clever Child",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/08 The Clever Child/The Clever Child.html"},
+  {t:"Six Blind Men and an Elephant",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/09 Six Blind Men and an Elephant/Six Blind Men and an Elephant.html"},
+  {t:"Charlie's Paintbrush",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/10 Charlie's Paintbrush/Charlie's Paintbrush.html"},
+  {t:"Who Is Stronger?",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/11 Who Is Stronger？/Who Is Stronger.html"},
+  {t:"Nick's Concert",p:"Polaris/Polaris_Phonics/PP_level4_辅音丛二合辅音/12  Nick's Concert/Nick's Concert.html"},
+  {t:"Snail Trail",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/01 Snail Trail/Snail Trail.html"},
+  {t:"The Holiday",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/02 The Holiday/The Holiday.html"},
+  {t:"Team Work",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/03 Teamwork/Team Work.html"},
+  {t:"Meena and the Box",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/04 Meena and the Box/Meena and the Box.html"},
+  {t:"A New Hobby",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/05 A New Hobby/A New Hobby.html"},
+  {t:"Simon and the Otter",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/06 Simon and the Otter/Simon and the Otter.html"},
+  {t:"Ready to Fly",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/07 Fly, Crane, Fly!/Ready to Fly.html"},
+  {t:"The New Coat",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/08 Joe's New Coat/The New Coat.html"},
+  {t:"Shadow",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/09 Shadow/Shadow.html"},
+  {t:"Zak to the Rescue!",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/10  Zak to the Rescue/Zak to the Rescue!.html"},
+  {t:"A Voice in the Dark",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/11 A Voice in the Dark/A Voice in the Dark.html"},
+  {t:"Cowboy Roy",p:"Polaris/Polaris_Phonics/PP_level5_长元音双元音/12 Cowboy Roy/Cowboy Roy.html"},
+  {t:"Maggie Mouse",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/01 Maggie Mouse/Maggie Mouse.html"},
+  {t:"The Brown Cow",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/02 The Brown Cow/The Brown Cow.html"},
+  {t:"Annie's Autos",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/03 Annie's Autos/Annie's Autos.html"},
+  {t:"What to Draw",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/04 What Shall I Draw/What to Draw.html"},
+  {t:"The Geese and the Balloon",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/05 The Geese and the Balloon/The Geese and the Balloon.html"},
+  {t:"Goodbye, Bus!",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/06 Goodbye, Bus!/Goodbye, Bus!.html"},
+  {t:"The Clever Beaver",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/07 The Clever Beaver/The Clever Beaver.html"},
+  {t:"Turtle in a Tank",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/08 Turtle in a Tank/Turtle in a Tank.html"},
+  {t:"Mark at the Park",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/09 Mark at the Park/Mark at the Park.html"},
+  {t:"Sports Day",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/10 Sports Day/Sports Day.html"},
+  {t:"Blair's Nest",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/11 Blair and the Nest/Blair's Nest.html"},
+  {t:"Clare Comes to Play",p:"Polaris/Polaris_Phonics/PP_level6_双元音二合元音r控制的元音/12 Clare Comes to Play/Clare Comes to Play.html"}
+];
+var GRADED48 = [
+  {t:"A Day with Monster Toon",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_A/01 A Day with Monster Toon/A Day with Monster Toon.html"},
+  {t:"Fox and Mother Hen",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_A/02 Fox and Mother Hen/Fox and Mother Hen.html"},
+  {t:"My Noisy Schoolbag",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_A/03 My Noisy Schoolbag/My Noisy Schoolbag.html"},
+  {t:"Tiger Is Coming",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_A/04 Tiger Is Coming/Tiger Is Coming.html"},
+  {t:"What Are You Drawing?",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_A/05 What Are You Drawing？/What Are You Drawing？.html"},
+  {t:"I Can See",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_A/06 I Can See/I Can See.html"},
+  {t:"Can You Play with Me?",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_B/01 Can You Play with Me ？/Can You Play with Me？.html"},
+  {t:"Caterpillar's Home",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_B/02 Caterpillar's Home/Caterpillar's Home.html"},
+  {t:"Prince Seb's Pet",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_B/03 Prince Seb's Pet/Prince Seb's Pet.html"},
+  {t:"Snail's Adventure",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_B/04 Snail's Adventure/Snail's Adventure.html"},
+  {t:"The King's Yu Player",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_B/05 The King's Yu Player/The King's Yu Player.html"},
+  {t:"What Did You Get?",p:"Polaris/Polaris_Graded/PG_level1/PG_level1_B/06 What Did You Get？/What Did You Get？.html"},
+  {t:"Zob at School",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_A/01 Zob at School/Zob at School.html"},
+  {t:"Mimi the Superhero",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_A/02 Mimi the Superhero/Mimi the Superhero.html"},
+  {t:"Tortoise and His Friends",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_A/03 Tortoise and His Friends/Tortoise and His Friends.html"},
+  {t:"A Quiet House",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_A/04 A Quiet House/A Quiet House.html"},
+  {t:"Dinner for a Dragon",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_A/05 Dinner for a Dragon/Dinner for a Dragon.html"},
+  {t:"Puppy in a Box",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_A/06 Puppy in a Box/Puppy in a Box.html"},
+  {t:"Are You Lost, Zob?",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_B/01 Are You Lost, Zob/Are You Lost, Zob？.html"},
+  {t:"The Angry Dragon",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_B/02 The Angry Dargon/The Angry Dragon.html"},
+  {t:"Eek, Spider!",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_B/03 Eek, Spider/Eek, Spider!.html"},
+  {t:"The Village Show",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_B/04 The Village Show/The Village Show.html"},
+  {t:"World Book Day",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_B/05 World Book Day/World Book Day.html"},
+  {t:"Sara's Medicine",p:"Polaris/Polaris_Graded/PG_level2/PG_level2_B/06 Sara's Medicine/Sara's Medicine.html"},
+  {t:"The New Teacher",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_A/01 The New Teacher/The New Teacher.html"},
+  {t:"Zob is Bored",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_A/02 Zob is Bored/Zob is Bored.html"},
+  {t:"The Street Party",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_A/03  The Street Party/The Street Party.html"},
+  {t:"Emma's Birthday",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_A/04 Emma's Birthday/Emma's Birthday.html"},
+  {t:"The Empty Room",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_A/05 The Empty Room/The Empty Room.html"},
+  {t:"Toby and the Eagle",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_A/06 Toby and the Eagle/Toby and the Eagle.html"},
+  {t:"Fish!",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_B/01 Fish!/Fish!.html"},
+  {t:"A Long Wait",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_B/02  A Long Wait/A Long Wait.html"},
+  {t:"The Best Time of All",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_B/03 The Best Time of All/The Best Time of All.html"},
+  {t:"Whose Dog",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_B/04 Whose Dog/Whose Dog.html"},
+  {t:"Don't Forget Your Homework",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_B/05  Don't Forget Your Homework/Don't Forget Your Homework.html"},
+  {t:"The Class Trip",p:"Polaris/Polaris_Graded/PG_level3/PG_level3_B/06  The Class Trip/The Class Trip.html"},
+  {t:"The Box of Books",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_A/01 The Box of Books/The Box of Books.html"},
+  {t:"Lorna Is Upset",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_A/02 Lorna Is Upset/Lorna Is Upset.html"},
+  {t:"Don't Forget!",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_A/03 Don't Forget!/Don't Forget!.html"},
+  {t:"Stop! Everyone Stop!!",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_A/04 Stop! Everyone Stop!!/Stop! Everyone Stop!!.html"},
+  {t:"Zob at Work",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_A/05 Zob at Work/Zob at Work.html"},
+  {t:"Eliza Jane's Bad Day",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_A/06  Eliza Jane's Bad Day/Eliza Jane's Bad Day.html"},
+  {t:"The New King",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_B/01 The New King/The New King.html"},
+  {t:"The Weekend Bear",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_B/02 The Weekend Bear/The Weekend Bear.html"},
+  {t:"The Camping Trip",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_B/03 The Camping Trip/The Camping Trip.html"},
+  {t:"The Tiny TV",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_B/04 The Tiny TV/The Tiny TV.html"},
+  {t:"Dining with Dragons",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_B/05 Dining with Dragons/Dining with Dragons.html"},
+  {t:"Bella's Bike",p:"Polaris/Polaris_Graded/PG_level4/PG_level4_B/06  Bella's Bike/Bella's Bike.html"}
+];
+function polarisOf(d){
+  if(d < 1 || d > 96) return null;
+  var odd = (d % 2 === 1);
+  return { kind: odd ? '自然拼读' : '分级阅读', cls: odd ? 't5' : 't6',
+           book: odd ? PHONICS48[(d-1)/2] : GRADED48[Math.floor(d/2)-1] };
+}
+
+function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).join('/'); }
   /* 跨页打卡完成状态：绘本互动页点亮第X次后写入，这里按「书号+轮次」显示 😊 */
   var DONE_KEY = 'rocket_book_done_v1';
   function doneRead(){ try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch(e) { return {}; } }
@@ -452,6 +561,10 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     var href = 'RRR/'+encodeURIComponent(pg.dir)+'/'+encPath(pg.file);
     return '<a class="pbook-link" href="'+esc(href)+'" target="_blank" rel="noopener">#'+pad3(n)+' '+esc(name)+' ↗'+smile+'</a>';
   }
+  function polarisHtml(item){
+    if(!item) return '<span class="plan-none">—</span>';
+    return '<a class="pbook-link" href="'+esc(polarisHref(item.book.p))+'" target="_blank" rel="noopener">'+esc(item.book.t)+' ↗</a>';
+  }
   function renderPlan(ds){
     var box = document.getElementById('dayPlan'), k = date2day[ds];
     if(!k){
@@ -468,6 +581,8 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
       (t.third.length ? t.third.map(function(n){ return bookHtml(n,3); }).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
     rows.push('<div class="plan-row"><span class="plan-tag t4">第四次·二选一</span><span class="plan-books">'+
       (t.fourth.length ? t.fourth.map(function(n){ return bookHtml(n,4); }).join('　') : '<span class="plan-none">—</span>')+'</span></div>');
+    var pol = polarisOf(k);
+    rows.push('<div class="plan-row"><span class="plan-tag '+(pol ? pol.cls : 't5')+'">'+(pol ? pol.kind : '北极星')+'</span><span class="plan-books">'+polarisHtml(pol)+'</span></div>');
     box.innerHTML = rows.join('');
   }
 
@@ -508,13 +623,13 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
   });
 
   /* ---------- 今天该读哪一本：按当天排班生成绘本卡片 ---------- */
-  function todayCardHtml(n, label, cls){
-    var b = BOOKS[n], pg = NUM2PAGE[n], cover = NUM2COVER[n];
-    var title = b ? b.t : ('第 '+n+' 本');
-    var href = pg ? 'RRR/'+encodeURIComponent(pg.dir)+'/'+encPath(pg.file) : '';
+  function todayCardHtml(n, label, cls, alt){
+    var b = alt ? null : BOOKS[n], pg = alt ? null : NUM2PAGE[n], cover = alt ? null : NUM2COVER[n];
+    var title = alt ? alt.t : (b ? b.t : ('第 '+n+' 本'));
+    var href = alt ? polarisHref(alt.p) : (pg ? 'RRR/'+encodeURIComponent(pg.dir)+'/'+encPath(pg.file) : '');
     var inner = cover
       ? '<img src="covers/'+encodeURIComponent(cover)+'" alt="'+esc(title)+' 封面" loading="lazy">'
-      : '<div class="nocover"><b>#'+pad3(n)+'</b><span>'+esc(title)+'</span></div>';
+      : '<div class="nocover"><b>'+(alt ? (label === '自然拼读' ? '拼读' : '分级') : '#'+pad3(n))+'</b><span>'+esc(title)+'</span></div>';
     return (href ? '<a class="card today-card" href="'+esc(href)+'"' : '<div class="card today-card"')+
       ' aria-label="'+esc(label+' '+title)+'">'+
       '<span class="today-flag '+cls+'">'+esc(label)+'</span>'+inner+
@@ -534,14 +649,15 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
       if(typeof updToday === 'function') updToday();
       return;
     }
-    var t = tasksOf(k), list = [];
+    var t = tasksOf(k), list = [], pol = polarisOf(k);
+    if(pol) list.push([0, pol.kind, pol.cls, pol.book]);
     if(t.first) list.push([t.first,'新学','t1']);
     t.second.forEach(function(n){ list.push([n,'第二次','t2']); });
     t.third.forEach(function(n){ list.push([n,'第三次','t3']); });
     t.fourth.forEach(function(n){ list.push([n,'第四次','t4']); });
     document.getElementById('todaySub').textContent =
-      '共 '+list.length+' 本'+(t.fourth.length ? ' · 第四次两本任选其一' : '');
-    box.innerHTML = list.map(function(x){ return todayCardHtml(x[0],x[1],x[2]); }).join('');
+      '共 '+list.length+' 本'+(t.fourth.length ? ' · 第四次两本任选其一' : '')+(pol ? ' · 含北极星'+pol.kind : '');
+    box.innerHTML = list.map(function(x){ return todayCardHtml(x[0],x[1],x[2],x[3]); }).join('');
     if(typeof updToday === 'function') updToday();
   }
 
