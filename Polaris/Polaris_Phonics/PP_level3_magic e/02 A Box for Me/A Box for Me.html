@@ -85,7 +85,7 @@ header{text-align:center;padding:12px 8px 14px}
 </header>
 <section class="sp active"><div class="step-card">
 <div class="step-head"><span class="big">🗣️</span><h2>第二步 · 连贯跟读</h2></div>
-<div class="step-meta"><span class="chip-t">8 页</span><span class="chip-t g">流利度</span></div>
+<div class="step-meta"><span class="chip-t">15 页</span><span class="chip-t g">流利度</span></div>
 <div class="step-desc">一页一段，看图听音，跟着读出声音。先听范读，再自己读一遍，注意模仿语音语调，不要一页一停。</div>
 <div class="voicebar"><button type="button" class="play-all" id="playAll">🔊 播放整本范读</button><span>整本原声音频</span></div>
 <div class="slider-wrap">
@@ -100,12 +100,12 @@ header{text-align:center;padding:12px 8px 14px}
 </div>
 <script>
 
-const PAGES=["pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg"];
-const SEG_TEXTS=[];
+const PAGES=["pages/p01.jpg", "pages/p02.jpg", "pages/p03.jpg", "pages/p04.jpg", "pages/p05.jpg", "pages/p06.jpg", "pages/p07.jpg", "pages/p08.jpg", "pages/p09.jpg", "pages/p10.jpg", "pages/p11.jpg", "pages/p12.jpg", "pages/p13.jpg", "pages/p14.jpg", "pages/p15.jpg"];
+const SEG_TEXTS=["", "", "Keywords. Me. Chinese. Eve. Pete. He. We. She. Sight words. New. Give. Eat.", "", "It is Chinese New year. On new Year's Eve mum gives me a dress.", "Uncle Pete gives me a box. He says. Don't open it.", "We meet family. We eat.", "What can it be? I look at the box. Uncle Pete says. don't open it.", "We go for a walk. We see fireworks.", "We all look at the box.", "Why can't she open it? Asks mom.", "A puppy peeps out of the box.", "Because he was asleep. Says uncle Pete.", "", ""];
 const AUDIO_SRC="audio/audio.mp3";
 // 每页独立音频：无朗读原声的页用短静音占位
 const PAGE_AUDIO=PAGES.map((_,i)=>"audio/p"+String(i+1).padStart(2,"0")+".mp3");
-const SILENT_PAGES=new Set([0, 7]);
+const SILENT_PAGES=new Set([0,1,3,13,14]);
 const TITLE="A Box for Me";
 const track=document.getElementById('segTrack');
 track.innerHTML=PAGES.map((src,i)=>`<div class="seg-card"><div class="seg-t">第 ${i+1} 页 · 连贯跟读</div>

@@ -1,0 +1,28 @@
+[0:8.580,0:13.130,0]  丽声北极星自然拼读绘本第三集。
+[0:15.160,0:15.860,0]  安静。
+[0:16.780,0:17.630,1]  Be quiet.
+[0:19.660,0:20.935,1]  Keywords.
+[0:23.590,0:23.990,1]  Steve.
+[0:26.940,0:27.340,1]  We.
+[0:30.180,0:30.580,1]  Me.
+[0:33.320,0:34.170,1]  Eve.
+[0:36.750,0:37.600,1]  Sight words.
+[0:40.440,0:40.840,1]  Be.
+[0:43.500,0:43.900,1]  Out.
+[0:46.820,0:47.220,1]  Black.
+[0:53.040,0:54.040,2]  It is dark.
+[0:55.930,0:57.330,2]  Mum and dad are out.
+[1:0.860,1:4.060,2]  Says Steve, someone's in the kitchen.
+[1:7.060,1:7.810,2]  We listen.
+[1:9.580,1:11.330,2]  We hide under the bed.
+[1:14.040,1:15.740,2]  Thump thud.
+[1:17.220,1:19.870,2]  Someone is coming up the stairs.
+[1:22.360,1:25.035,2]  We need a better place to hide.
+[1:27.720,1:29.770,2]  Steve tells me to be quiet.
+[1:32.600,1:34.825,2]  The bedroom door opens.
+[1:37.310,1:39.985,2]  We see a pair of black boots.
+[1:42.420,1:43.995,2]  We see a sack.
+[1:46.360,1:48.660,2]  A burglar says Steve.
+[1:51.300,1:53.450,2]  No, it's not I say.
+[1:56.000,1:59.075,2]  It's Christmas Eve and it's Santa.
+[2:1.460,2:3.810,2]  Ho ho ho, Merry Christmas.

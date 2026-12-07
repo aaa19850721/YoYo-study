@@ -1,0 +1,39 @@
+[0:9.160,0:13.710,0]  丽声北极星自然拼读绘本第三集。
+[0:14.600,0:15.850,0]  5号星球。
+[0:16.000,0:17.850,1]  Planet five.
+[0:20.880,0:21.830,1]  Key words.
+[0:24.940,0:25.240,1]  Five.
+[0:28.370,0:28.770,1]  Nice.
+[0:31.620,0:32.495,1]  Ice.
+[0:34.920,0:35.745,1]  Ike.
+[0:38.210,0:39.085,1]  Tyke.
+[0:41.670,0:42.070,1]  Nine.
+[0:45.180,0:46.230,1]  Shine.
+[0:48.740,0:49.140,1]  Time.
+[0:52.100,0:53.150,1]  Sight words.
+[0:56.040,0:56.440,1]  Has.
+[0:59.340,0:59.740,1]  Of.
+[1:2.760,1:3.060,1]  From.
+[1:8.930,1:11.380,1]  This is planet five.
+[1:14.300,1:15.250,1]  It is nice.
+[1:18.110,1:20.710,1]  It has a lot of ice.
+[1:23.280,1:27.880,1]  Ike slides and slides on planet five.
+[1:30.780,1:33.030,1]  Ike sends tyke a letter.
+[1:35.720,1:36.970,1]  Dear tyke.
+[1:37.820,1:39.620,1]  Come to planet five.
+[1:40.860,1:42.560,0]  The ice is nice.
+[1:43.920,1:45.895,0]  Love from ike.
+[1:48.330,1:50.830,1]  Tyke comes from Planet Nine.
+[1:53.620,1:55.920,1]  The sun shines all the time.
+[1:58.860,2:1.035,1]  Tyke doesn't like ice.
+[2:3.570,2:6.270,1]  She sends a letter back to ike.
+[2:8.720,2:9.895,1]  Dear ike.
+[2:10.760,2:12.460,1]  Come to Planet Nine.
+[2:13.640,2:15.390,1]  The sun is fun.
+[2:16.770,2:18.820,1]  Love from tyke.
+[2:21.240,2:23.190,1]  Ike doesn't like the sun.
+[2:25.940,2:27.840,1]  But tyke likes ike.
+[2:30.220,2:32.120,1]  And ike likes tyke.
+[2:34.660,2:35.060,1]  So.
+[2:36.120,2:38.970,1]  They spend half the time on planet five.
+[2:41.780,2:43.880,1]  And half on Planet Nine.
