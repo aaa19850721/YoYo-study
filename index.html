@@ -639,7 +639,7 @@ a.sync-btn{display:inline-flex;align-items:center;text-decoration:none}
     histTitleEl.textContent = '历史上的今天';
     histTextEl.textContent = pool[hash(todayKey) % pool.length];
   } else {
-    histTitleEl.textContent = '历史上的大事件';
+    histTitleEl.textContent = '历史上今天的大事件';
     var allE = [];
     for(var ek in EVENTS){ for(var ei=0; ei<EVENTS[ek].length; ei++){ allE.push(EVENTS[ek][ei]); } }
     histTextEl.textContent = allE[hash(todayKey) % allE.length];
