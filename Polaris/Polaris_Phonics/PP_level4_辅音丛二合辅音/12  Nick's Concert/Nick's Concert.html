@@ -331,7 +331,8 @@ function pickVoice(){
     ||ms[0];
   return natural||voices.find(function(v){return isEn(v)&&v.lang.toLowerCase().replace('_','-')===wantLang;})||voices.find(isEn)||null;
 }
-function stopSpeak(){try{synth.cancel();}catch(e){}document.querySelectorAll('.playing').forEach(function(x){x.classList.remove('playing');});}
+var speakGen=0; /* 发言代次：stopSpeak 递增，令旧 utterance 的回调失效，避免 cancel 触发 onerror 误切在线 */
+function stopSpeak(){speakGen++;try{synth.cancel();}catch(e){}document.querySelectorAll('.playing').forEach(function(x){x.classList.remove('playing');});}
 /* 在线兜底：有道词典 TTS（不受外部 Referer 限制），句子按词串行播放；百度作后备 */
 function playOnline(text,btn){
   return new Promise(function(res){
@@ -365,14 +366,19 @@ function playOnline(text,btn){
 /* 微软语音优先朗读；2 秒未真正发声或朗读失败 → 切在线兜底（与 234 页一致的看门狗逻辑） */
 function speakLocal(text,btn){
   return new Promise(function(res){
-    var settled=false,started=false;
+    var myGen=speakGen,settled=false,started=false;
+    var valid=function(){return myGen===speakGen&&!settled;}; /* 仅当代次有效时才允许回调生效 */
     var cleanup=function(){
       if(settled)return;settled=true;
-      try{synth.cancel();}catch(e){}
       if(btn)btn.classList.remove('playing');
     };
-    var finish=function(){if(settled)return;cleanup();res();};
-    var fallback=function(){if(settled)return;cleanup();playOnline(text,btn).then(res);};
+    var finish=function(){if(!valid())return;cleanup();res();};
+    var fallback=function(ev){
+      if(!valid())return;
+      /* 人为 cancel/打断（点原书音频、切步骤等）导致的 error 不算朗读失败，不切在线 */
+      if(ev&&(ev.error==='interrupted'||ev.error==='canceled')){cleanup();res();return;}
+      cleanup();playOnline(text,btn).then(res);
+    };
     try{
       if(synth.paused)synth.resume();
       loadVoices();
@@ -383,9 +389,9 @@ function speakLocal(text,btn){
       u.onstart=function(){started=true;};
       u.onend=finish;
       u.onerror=fallback;
-      setTimeout(function(){try{synth.speak(u);}catch(e){fallback();}},30);
-      setTimeout(function(){if(!started&&!settled)fallback();},2000);
-      setTimeout(function(){if(!settled)finish();},Math.min(30000,6000+text.length*400));
+      setTimeout(function(){if(!valid())return;try{synth.speak(u);}catch(e){fallback();}},30);
+      setTimeout(function(){if(valid()&&!started)fallback();},2000);
+      setTimeout(function(){if(valid())finish();},Math.min(30000,6000+text.length*400));
     }catch(e){fallback();}
   });
 }
