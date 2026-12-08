@@ -315,48 +315,83 @@ function placeGloss(el,card,host){
   card.style.left=left+'px';card.style.top=Math.max(8,top)+'px';
 }
 var synth=window.speechSynthesis;
+/* ===== SPEECH 微软神经语音优先（与 234 页一致），在线发音兜底 ===== */
+var accent="en-GB",rate=0.9;
+var voices=[],onlineAudio=null;
+function loadVoices(){try{voices=synth?synth.getVoices():[];}catch(e){voices=[];}}
+if(synth){loadVoices();if('onvoiceschanged' in synth)synth.onvoiceschanged=loadVoices;}
+function pickVoice(){
+  var wantLang=accent.toLowerCase().replace('_','-');
+  var isEn=function(v){return v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('en');};
+  var ms=voices.filter(function(v){return isEn(v)&&/microsoft/i.test(v.name||'');});
+  var natural=ms.find(function(v){return /natural|online/i.test(v.name||'')&&v.lang.toLowerCase().replace('_','-')===wantLang;})
+    ||ms.find(function(v){return /natural|online/i.test(v.name||'');})
+    ||ms.find(function(v){return v.lang.toLowerCase().replace('_','-')===wantLang;})
+    ||ms[0];
+  return natural||voices.find(function(v){return isEn(v)&&v.lang.toLowerCase().replace('_','-')===wantLang;})||voices.find(isEn)||null;
+}
 function stopSpeak(){try{synth.cancel();}catch(e){}document.querySelectorAll('.playing').forEach(function(x){x.classList.remove('playing');});}
+/* 在线兜底：有道词典 TTS（不受外部 Referer 限制），句子按词串行播放；百度作后备 */
 function playOnline(text,btn){
-  /* 有道词典 TTS：不受浏览器外部 Referer 限制；句子按词串行播放，单词直接播放 */
-  try{
-    var words=String(text).trim().split(/\s+/).filter(function(w){return /[A-Za-z]/.test(w);});
-    if(!words.length) words=String(text).trim().split(/\s+/).filter(Boolean);
-    if(!words.length) return;
-    var i=0,cur=null;
-    var finish=function(){if(btn)btn.classList.remove('playing');cur=null;};
-    var baidu=function(w,next){
-      var b=new Audio('https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(w)+'&spd=3&source=web&t='+Date.now());
-      b.onended=next;b.onerror=next;
-      try{var p=b.play();if(p&&p.catch)p.catch(next);}catch(e){next();}
+  return new Promise(function(res){
+    if(!text){res();return;}
+    try{
+      var words=String(text).trim().split(/\s+/).filter(function(w){return /[A-Za-z]/.test(w);});
+      if(!words.length)words=String(text).trim().split(/\s+/).filter(Boolean);
+      if(!words.length){res();return;}
+      var i=0,done=false;
+      var fin=function(){if(done)return;done=true;if(btn)btn.classList.remove('playing');res();};
+      var baidu=function(w,next){
+        var b=new Audio('https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(w)+'&spd=3&source=web&t='+Date.now());
+        b.onended=next;b.onerror=next;
+        try{var p=b.play();if(p&&p.catch)p.catch(next);}catch(e){next();}
+      };
+      var next=function(){
+        if(i>=words.length){fin();return;}
+        var w=words[i++];
+        var a=new Audio('https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(w)+'&type=2');
+        a.playbackRate=Math.max(0.6,Math.min(1.3,rate/0.9));
+        onlineAudio=a;
+        a.onended=next;
+        a.onerror=function(){baidu(w,next);};
+        try{var p=a.play();if(p&&p.catch)p.catch(function(){baidu(w,next);});}catch(e){baidu(w,next);}
+      };
+      if(btn)btn.classList.add('playing');
+      next();
+    }catch(e){if(btn)btn.classList.remove('playing');res();}
+  });
+}
+/* 微软语音优先朗读；2 秒未真正发声或朗读失败 → 切在线兜底（与 234 页一致的看门狗逻辑） */
+function speakLocal(text,btn){
+  return new Promise(function(res){
+    var settled=false,started=false;
+    var cleanup=function(){
+      if(settled)return;settled=true;
+      try{synth.cancel();}catch(e){}
+      if(btn)btn.classList.remove('playing');
     };
-    var next=function(){
-      if(i>=words.length){finish();return;}
-      var w=words[i++];
-      var a=new Audio('https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(w)+'&type=2');
-      cur=a;
-      a.onended=next;
-      a.onerror=function(){baidu(w,next);};
-      try{var p=a.play();if(p&&p.catch)p.catch(function(){baidu(w,next);});}catch(e){baidu(w,next);}
-    };
-    if(btn)btn.classList.add('playing');
-    next();
-  }catch(e){if(btn)btn.classList.remove('playing');}
+    var finish=function(){if(settled)return;cleanup();res();};
+    var fallback=function(){if(settled)return;cleanup();playOnline(text,btn).then(res);};
+    try{
+      if(synth.paused)synth.resume();
+      loadVoices();
+      var u=new SpeechSynthesisUtterance(text);u.lang=accent;u.rate=rate;u.pitch=1.05;
+      var match=pickVoice();
+      if(match)u.voice=match;
+      if(btn)btn.classList.add('playing');
+      u.onstart=function(){started=true;};
+      u.onend=finish;
+      u.onerror=fallback;
+      setTimeout(function(){try{synth.speak(u);}catch(e){fallback();}},30);
+      setTimeout(function(){if(!started&&!settled)fallback();},2000);
+      setTimeout(function(){if(!settled)finish();},Math.min(30000,6000+text.length*400));
+    }catch(e){fallback();}
+  });
 }
 function speak(text,btn){
   stopSpeak();
-  if(!text)return;
-  var settled=false,started=false;
-  var fin=function(){if(settled)return;settled=true;if(btn)btn.classList.remove('playing');};
-  var fallback=function(){if(settled)return;settled=true;try{synth.cancel();}catch(e){}playOnline(text,btn);};
-  try{
-    if(synth.paused)synth.resume();
-    var u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=0.85;u.pitch=1.05;
-    if(btn)btn.classList.add('playing');
-    u.onstart=function(){started=true;};u.onend=fin;u.onerror=fallback;
-    synth.speak(u);
-    setTimeout(function(){if(!started&&!settled)fallback();},2000);
-    setTimeout(fin,Math.min(20000,5000+text.length*300));
-  }catch(e){fallback();}
+  if(!text)return Promise.resolve();
+  return speakLocal(text,btn);
 }
 /* ===== 步骤切换 ===== */
 var KEY='polaris_phonics_3step_'+TITLE;
