@@ -250,12 +250,29 @@ function placeGloss(el,card,host){
 var synth=window.speechSynthesis;
 function stopSpeak(){try{synth.cancel();}catch(e){}document.querySelectorAll('.playing').forEach(function(x){x.classList.remove('playing');});}
 function playOnline(text,btn){
+  /* 有道词典 TTS：不受浏览器外部 Referer 限制；句子按词串行播放，单词直接播放 */
   try{
-    var a=new Audio('https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(text)+'&spd=3&source=web&t='+Date.now());
-    a.onended=function(){if(btn)btn.classList.remove('playing');};
-    a.onerror=function(){if(btn)btn.classList.remove('playing');};
+    var words=String(text).trim().split(/\s+/).filter(function(w){return /[A-Za-z]/.test(w);});
+    if(!words.length) words=String(text).trim().split(/\s+/).filter(Boolean);
+    if(!words.length) return;
+    var i=0,cur=null;
+    var finish=function(){if(btn)btn.classList.remove('playing');cur=null;};
+    var baidu=function(w,next){
+      var b=new Audio('https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(w)+'&spd=3&source=web&t='+Date.now());
+      b.onended=next;b.onerror=next;
+      try{var p=b.play();if(p&&p.catch)p.catch(next);}catch(e){next();}
+    };
+    var next=function(){
+      if(i>=words.length){finish();return;}
+      var w=words[i++];
+      var a=new Audio('https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(w)+'&type=2');
+      cur=a;
+      a.onended=next;
+      a.onerror=function(){baidu(w,next);};
+      try{var p=a.play();if(p&&p.catch)p.catch(function(){baidu(w,next);});}catch(e){baidu(w,next);}
+    };
     if(btn)btn.classList.add('playing');
-    var p=a.play();if(p&&p.catch)p.catch(function(){if(btn)btn.classList.remove('playing');});
+    next();
   }catch(e){if(btn)btn.classList.remove('playing');}
 }
 function speak(text,btn){
