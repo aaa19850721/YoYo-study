@@ -900,56 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "dinosaur": {
-    "ipa": "/ˈdaɪnəsɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "恐龙",
-    "en": "A dinosaur is a huge animal that lived on Earth long, long ago."
-  },
-  "farmer": {
-    "ipa": "/ˈfɑːmə(r)/",
-    "pos": "n. 名词",
-    "mean": "农民；农场主",
-    "en": "A farmer is a person who grows food or keeps animals on a farm."
-  },
-  "juggler": {
-    "ipa": "/ˈdʒʌɡlə(r)/",
-    "pos": "n. 名词",
-    "mean": "玩杂耍的人；杂技演员",
-    "en": "A juggler is a person who throws and catches several objects in the air."
-  },
-  "king": {
-    "ipa": "/kɪŋ/",
-    "pos": "n. 名词",
-    "mean": "国王",
-    "en": "A king is a man who rules a country."
-  },
-  "lion": {
-    "ipa": "/ˈlaɪən/",
-    "pos": "n. 名词",
-    "mean": "狮子",
-    "en": "A lion is a big wild cat with golden fur."
-  },
-  "pirate": {
-    "ipa": "/ˈpaɪrət/",
-    "pos": "n. 名词",
-    "mean": "海盗",
-    "en": "A pirate is a person who sails the sea and steals from ships."
-  },
-  "queen": {
-    "ipa": "/kwiːn/",
-    "pos": "n. 名词",
-    "mean": "女王；王后",
-    "en": "A queen is a woman who rules a country."
-  },
-  "sailor": {
-    "ipa": "/ˈseɪlə(r)/",
-    "pos": "n. 名词",
-    "mean": "水手；海员",
-    "en": "A sailor is a person who works on a boat or ship."
-  }
-};
+const GLOSS={"dinosaur":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙","en":"A dinosaur is a huge animal that lived on Earth long, long ago."},"farmer":{"ipa":"/ˈfɑːmə(r)/","pos":"n. 名词","mean":"农民；农场主","en":"A farmer is a person who grows food or keeps animals on a farm."},"juggler":{"ipa":"/ˈdʒʌɡlə(r)/","pos":"n. 名词","mean":"玩杂耍的人；杂技演员","en":"A juggler is a person who throws and catches several objects in the air."},"king":{"ipa":"/kɪŋ/","pos":"n. 名词","mean":"国王","en":"A king is a man who rules a country."},"lion":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子","en":"A lion is a big wild cat with golden fur."},"pirate":{"ipa":"/ˈpaɪrət/","pos":"n. 名词","mean":"海盗","en":"A pirate is a person who sails the sea and steals from ships."},"queen":{"ipa":"/kwiːn/","pos":"n. 名词","mean":"女王；王后","en":"A queen is a woman who rules a country."},"sailor":{"ipa":"/ˈseɪlə(r)/","pos":"n. 名词","mean":"水手；海员","en":"A sailor is a person who works on a boat or ship."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "boat": {
-    "ipa": "/bəʊt/",
-    "pos": "n. 名词",
-    "mean": "小船",
-    "en": "A boat is a thing that moves on water."
-  },
-  "car": {
-    "ipa": "/kɑː/",
-    "pos": "n. 名词",
-    "mean": "小汽车",
-    "en": "A car is a thing that takes people on roads."
-  },
-  "digger": {
-    "ipa": "/ˈdɪɡə/",
-    "pos": "n. 名词",
-    "mean": "挖掘机；挖掘者",
-    "en": "A digger is a big machine used to move earth."
-  },
-  "helicopter": {
-    "ipa": "/ˈhelɪkɒptə/",
-    "pos": "n. 名词",
-    "mean": "直升机",
-    "en": "A helicopter is a flying machine with blades that spin on top."
-  },
-  "motorcycle": {
-    "ipa": "/ˈməʊtəsaɪkl/",
-    "pos": "n. 名词",
-    "mean": "摩托车",
-    "en": "A motorcycle is a vehicle with two wheels and an engine."
-  },
-  "plane": {
-    "ipa": "/pleɪn/",
-    "pos": "n. 名词",
-    "mean": "飞机",
-    "en": "A plane is a vehicle with wings that flies in the sky."
-  },
-  "train": {
-    "ipa": "/treɪn/",
-    "pos": "n. 名词",
-    "mean": "火车",
-    "en": "A train is a line of cars that moves on rails."
-  },
-  "van": {
-    "ipa": "/væn/",
-    "pos": "n. 名词",
-    "mean": "厢式货车；面包车",
-    "en": "A van is a vehicle like a box that carries things."
-  }
-};
+const GLOSS={"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船","en":"A boat is a thing that moves on water."},"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车","en":"A car is a thing that takes people on roads."},"digger":{"ipa":"/ˈdɪɡə/","pos":"n. 名词","mean":"挖掘机；挖掘者","en":"A digger is a big machine used to move earth."},"helicopter":{"ipa":"/ˈhelɪkɒptə/","pos":"n. 名词","mean":"直升机","en":"A helicopter is a flying machine with blades that spin on top."},"motorcycle":{"ipa":"/ˈməʊtəsaɪkl/","pos":"n. 名词","mean":"摩托车","en":"A motorcycle is a vehicle with two wheels and an engine."},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机","en":"A plane is a vehicle with wings that flies in the sky."},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车","en":"A train is a line of cars that moves on rails."},"van":{"ipa":"/væn/","pos":"n. 名词","mean":"厢式货车；面包车","en":"A van is a vehicle like a box that carries things."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

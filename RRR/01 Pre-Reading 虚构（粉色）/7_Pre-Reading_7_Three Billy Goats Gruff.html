@@ -900,62 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "big": {
-    "ipa": "/bɪɡ/",
-    "pos": "adj. 形容词",
-    "mean": "大的",
-    "en": "If something is big, it is large in size."
-  },
-  "bridge": {
-    "ipa": "/brɪdʒ/",
-    "pos": "n. 名词",
-    "mean": "桥",
-    "en": "A bridge is a structure that lets you cross over a river or road."
-  },
-  "horns": {
-    "ipa": "/hɔːn/",
-    "pos": "n. 名词",
-    "mean": "角；号角",
-    "en": "Horns are hard, pointed parts on the head of an animal like a cow."
-  },
-  "little": {
-    "ipa": "/ˈlɪtl/",
-    "pos": "adj. 形容词",
-    "mean": "小的；幼小的",
-    "en": "If something is little, it is small."
-  },
-  "middle": {
-    "ipa": "/ˈmɪdl/",
-    "pos": "n. 名词",
-    "mean": "中间，中央",
-    "en": "The middle is the centre point of something."
-  },
-  "push": {
-    "ipa": "/pʊʃ/",
-    "pos": "v. 动词",
-    "mean": "推；挤",
-    "en": "To push is to move something away from you."
-  },
-  "trap": {
-    "ipa": "/træp/",
-    "pos": "n. 名词",
-    "mean": "陷阱；捕捉器",
-    "en": "A trap is a device used to catch an animal."
-  },
-  "trip": {
-    "ipa": "/trɪp/",
-    "pos": "n. 名词",
-    "mean": "旅行；旅程",
-    "en": "A trip is a journey to a place and back."
-  },
-  "troll": {
-    "ipa": "/trəʊl/",
-    "pos": "n. 名词",
-    "mean": "巨魔（童话中的怪物）",
-    "en": "A troll is a scary giant from a story that lives under a bridge."
-  }
-};
+const GLOSS={"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的","en":"If something is big, it is large in size."},"bridge":{"ipa":"/brɪdʒ/","pos":"n. 名词","mean":"桥","en":"A bridge is a structure that lets you cross over a river or road."},"horns":{"ipa":"/hɔːn/","pos":"n. 名词","mean":"角；号角","en":"Horns are hard, pointed parts on the head of an animal like a cow."},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的","en":"If something is little, it is small."},"middle":{"ipa":"/ˈmɪdl/","pos":"n. 名词","mean":"中间，中央","en":"The middle is the centre point of something."},"push":{"ipa":"/pʊʃ/","pos":"v. 动词","mean":"推；挤","en":"To push is to move something away from you."},"trap":{"ipa":"/træp/","pos":"n. 名词","mean":"陷阱；捕捉器","en":"A trap is a device used to catch an animal."},"trip":{"ipa":"/trɪp/","pos":"n. 名词","mean":"旅行；旅程","en":"A trip is a journey to a place and back."},"troll":{"ipa":"/trəʊl/","pos":"n. 名词","mean":"巨魔（童话中的怪物）","en":"A troll is a scary giant from a story that lives under a bridge."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

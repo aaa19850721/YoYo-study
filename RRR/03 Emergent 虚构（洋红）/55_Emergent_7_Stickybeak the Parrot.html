@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "climb": {
-    "ipa": "/klaɪm/",
-    "pos": "v. 动词",
-    "mean": "爬；攀爬",
-    "en": "To climb is to go up something using your hands and feet."
-  },
-  "drink": {
-    "ipa": "/drɪŋk/",
-    "pos": "v. 动词",
-    "mean": "喝；饮",
-    "en": "To drink is to take liquid into your mouth."
-  },
-  "eat": {
-    "ipa": "/iːt/",
-    "pos": "v. 动词",
-    "mean": "吃",
-    "en": "To eat is to put food in your mouth."
-  },
-  "fly": {
-    "ipa": "/flaɪ/",
-    "pos": "v. 动词",
-    "mean": "飞；飞行",
-    "en": "To fly is to move through the air."
-  },
-  "likes": {
-    "ipa": "/laɪk/",
-    "pos": "v. 动词",
-    "mean": "喜欢",
-    "en": "Likes means thinks something is nice. We say likes with he, she and it."
-  },
-  "lot": {
-    "ipa": "/lɒt/",
-    "pos": "n. 名词",
-    "mean": "许多（a lot of）",
-    "en": "A lot means a great many or a great deal."
-  },
-  "scratch": {
-    "ipa": "/skrætʃ/",
-    "pos": "v. 动词",
-    "mean": "抓；挠",
-    "en": "To scratch is to rub your nails on something, like an itch."
-  },
-  "sing": {
-    "ipa": "/sɪŋ/",
-    "pos": "v. 动词",
-    "mean": "唱歌；演唱",
-    "en": "To sing is to make music with your voice."
-  },
-  "swing": {
-    "ipa": "/swɪŋ/",
-    "pos": "n. 名词",
-    "mean": "秋千",
-    "en": "A swing is a seat on ropes that you can sit on and move back and forth."
-  },
-  "talk": {
-    "ipa": "/tɔːk/",
-    "pos": "v. 动词",
-    "mean": "说话；交谈",
-    "en": "To talk is to speak to someone."
-  }
-};
+const GLOSS={"climb":{"ipa":"/klaɪm/","pos":"v. 动词","mean":"爬；攀爬","en":"To climb is to go up something using your hands and feet."},"drink":{"ipa":"/drɪŋk/","pos":"v. 动词","mean":"喝；饮","en":"To drink is to take liquid into your mouth."},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃","en":"To eat is to put food in your mouth."},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行","en":"To fly is to move through the air."},"likes":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢","en":"Likes means thinks something is nice. We say likes with he, she and it."},"lot":{"ipa":"/lɒt/","pos":"n. 名词","mean":"许多（a lot of）","en":"A lot means a great many or a great deal."},"scratch":{"ipa":"/skrætʃ/","pos":"v. 动词","mean":"抓；挠","en":"To scratch is to rub your nails on something, like an itch."},"sing":{"ipa":"/sɪŋ/","pos":"v. 动词","mean":"唱歌；演唱","en":"To sing is to make music with your voice."},"swing":{"ipa":"/swɪŋ/","pos":"n. 名词","mean":"秋千","en":"A swing is a seat on ropes that you can sit on and move back and forth."},"talk":{"ipa":"/tɔːk/","pos":"v. 动词","mean":"说话；交谈","en":"To talk is to speak to someone."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -900,62 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bee": {
-    "ipa": "/biː/",
-    "pos": "n. 名词",
-    "mean": "蜜蜂",
-    "en": "A bee is a small flying insect that makes honey."
-  },
-  "bird": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "A bird is an animal with wings and feathers that can fly."
-  },
-  "birthday": {
-    "ipa": "/ˈbɜːθdeɪ/",
-    "pos": "n. 名词",
-    "mean": "生日",
-    "en": "Your birthday is the day you were born."
-  },
-  "cake": {
-    "ipa": "/keɪk/",
-    "pos": "n. 名词",
-    "mean": "蛋糕",
-    "en": "Cake is a sweet food we eat at a party."
-  },
-  "clown": {
-    "ipa": "/klaʊn/",
-    "pos": "n. 名词",
-    "mean": "小丑",
-    "en": "A clown is a funny person with a red nose who makes people laugh."
-  },
-  "cow": {
-    "ipa": "/kaʊ/",
-    "pos": "n. 名词",
-    "mean": "奶牛；母牛",
-    "en": "A cow is a big animal that gives milk."
-  },
-  "ladybug": {
-    "ipa": "/ˈleɪdɪbʌɡ/",
-    "pos": "n. 名词",
-    "mean": "瓢虫",
-    "en": "A ladybug is a small red insect with black spots."
-  },
-  "snowman": {
-    "ipa": "/ˈsnəʊmæn/",
-    "pos": "n. 名词",
-    "mean": "雪人",
-    "en": "A snowman is a figure made of snow that looks like a person."
-  },
-  "turtle": {
-    "ipa": "/ˈtɜːtl/",
-    "pos": "n. 名词",
-    "mean": "海龟；龟",
-    "en": "A turtle is an animal with a hard shell that lives in or near water."
-  }
-};
+const GLOSS={"bee":{"ipa":"/biː/","pos":"n. 名词","mean":"蜜蜂","en":"A bee is a small flying insect that makes honey."},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"A bird is an animal with wings and feathers that can fly."},"birthday":{"ipa":"/ˈbɜːθdeɪ/","pos":"n. 名词","mean":"生日","en":"Your birthday is the day you were born."},"cake":{"ipa":"/keɪk/","pos":"n. 名词","mean":"蛋糕","en":"Cake is a sweet food we eat at a party."},"clown":{"ipa":"/klaʊn/","pos":"n. 名词","mean":"小丑","en":"A clown is a funny person with a red nose who makes people laugh."},"cow":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛","en":"A cow is a big animal that gives milk."},"ladybug":{"ipa":"/ˈleɪdɪbʌɡ/","pos":"n. 名词","mean":"瓢虫","en":"A ladybug is a small red insect with black spots."},"snowman":{"ipa":"/ˈsnəʊmæn/","pos":"n. 名词","mean":"雪人","en":"A snowman is a figure made of snow that looks like a person."},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟","en":"A turtle is an animal with a hard shell that lives in or near water."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

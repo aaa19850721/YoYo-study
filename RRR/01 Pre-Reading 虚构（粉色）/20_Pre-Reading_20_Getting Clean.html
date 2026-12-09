@@ -900,56 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "alligators": {
-    "ipa": "/ˈælɪɡeɪtə/",
-    "pos": "n. 名词",
-    "mean": "短吻鳄",
-    "en": "Alligators are animals like crocodiles with wide snouts that live in water."
-  },
-  "birds": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "Birds means more than one bird."
-  },
-  "cats": {
-    "ipa": "/kæt/",
-    "pos": "n. 名词",
-    "mean": "猫",
-    "en": "Cats means more than one cat."
-  },
-  "dogs": {
-    "ipa": "/dɒɡ/",
-    "pos": "n. 名词",
-    "mean": "狗",
-    "en": "Dogs are animals that can bark and are often kept as pets."
-  },
-  "elephants": {
-    "ipa": "/ˈelɪfənt/",
-    "pos": "n. 名词",
-    "mean": "大象",
-    "en": "Elephants are very large animals with long trunks and big ears."
-  },
-  "horses": {
-    "ipa": "/hɔːs/",
-    "pos": "n. 名词",
-    "mean": "马",
-    "en": "Horses are large animals that can run fast and carry people."
-  },
-  "monkeys": {
-    "ipa": "/ˈmʌŋki/",
-    "pos": "n. 名词",
-    "mean": "猴子",
-    "en": "Monkeys are animals with long tails that can climb trees."
-  },
-  "pigs": {
-    "ipa": "/pɪɡ/",
-    "pos": "n. 名词",
-    "mean": "猪",
-    "en": "Pigs are farm animals with a round nose."
-  }
-};
+const GLOSS={"alligators":{"ipa":"/ˈælɪɡeɪtə/","pos":"n. 名词","mean":"短吻鳄","en":"Alligators are animals like crocodiles with wide snouts that live in water."},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"Birds means more than one bird."},"cats":{"ipa":"/kæt/","pos":"n. 名词","mean":"猫","en":"Cats means more than one cat."},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗","en":"Dogs are animals that can bark and are often kept as pets."},"elephants":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象","en":"Elephants are very large animals with long trunks and big ears."},"horses":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"Horses are large animals that can run fast and carry people."},"monkeys":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子","en":"Monkeys are animals with long tails that can climb trees."},"pigs":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪","en":"Pigs are farm animals with a round nose."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

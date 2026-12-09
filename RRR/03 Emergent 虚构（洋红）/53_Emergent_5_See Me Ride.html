@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bike": {
-    "ipa": "/baɪk/",
-    "pos": "n. 名词",
-    "mean": "自行车",
-    "en": "A bike is a thing with two wheels that you ride."
-  },
-  "boat": {
-    "ipa": "/bəʊt/",
-    "pos": "n. 名词",
-    "mean": "小船",
-    "en": "A boat is a thing that moves on water."
-  },
-  "elephant": {
-    "ipa": "/ˈelɪfənt/",
-    "pos": "n. 名词",
-    "mean": "大象",
-    "en": "An elephant is a very big animal with a long nose."
-  },
-  "horse": {
-    "ipa": "/hɔːs/",
-    "pos": "n. 名词",
-    "mean": "马",
-    "en": "A horse is a big animal that people can ride."
-  },
-  "like": {
-    "ipa": "/laɪk/",
-    "pos": "v. 动词",
-    "mean": "喜欢",
-    "en": "To like is to think something is nice."
-  },
-  "plane": {
-    "ipa": "/pleɪn/",
-    "pos": "n. 名词",
-    "mean": "飞机",
-    "en": "A plane is a vehicle with wings that flies in the sky."
-  },
-  "ride": {
-    "ipa": "/raɪd/",
-    "pos": "v. 动词",
-    "mean": "骑；乘",
-    "en": "To ride is to sit on a horse or bike as it moves."
-  },
-  "rocket": {
-    "ipa": "/ˈrɒkɪt/",
-    "pos": "n. 名词",
-    "mean": "火箭",
-    "en": "A rocket is a machine that flies very fast up into space."
-  },
-  "shoulder": {
-    "ipa": "/ˈʃəʊldə/",
-    "pos": "n. 名词",
-    "mean": "肩膀",
-    "en": "Your shoulder is the part where your arm joins your body."
-  },
-  "train": {
-    "ipa": "/treɪn/",
-    "pos": "n. 名词",
-    "mean": "火车",
-    "en": "A train is a line of cars that moves on rails."
-  }
-};
+const GLOSS={"bike":{"ipa":"/baɪk/","pos":"n. 名词","mean":"自行车","en":"A bike is a thing with two wheels that you ride."},"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船","en":"A boat is a thing that moves on water."},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象","en":"An elephant is a very big animal with a long nose."},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"A horse is a big animal that people can ride."},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢","en":"To like is to think something is nice."},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机","en":"A plane is a vehicle with wings that flies in the sky."},"ride":{"ipa":"/raɪd/","pos":"v. 动词","mean":"骑；乘","en":"To ride is to sit on a horse or bike as it moves."},"rocket":{"ipa":"/ˈrɒkɪt/","pos":"n. 名词","mean":"火箭","en":"A rocket is a machine that flies very fast up into space."},"shoulder":{"ipa":"/ˈʃəʊldə/","pos":"n. 名词","mean":"肩膀","en":"Your shoulder is the part where your arm joins your body."},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车","en":"A train is a line of cars that moves on rails."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

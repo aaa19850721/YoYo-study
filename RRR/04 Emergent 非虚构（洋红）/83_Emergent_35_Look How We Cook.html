@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "barbecue": {
-    "ipa": "/ˈbɑːbɪkjuː/",
-    "pos": "n. 名词",
-    "mean": "烧烤架；烧烤",
-    "en": "A barbecue is a grill used to cook food outdoors over fire."
-  },
-  "cook": {
-    "ipa": "/kʊk/",
-    "pos": "v. 动词",
-    "mean": "烹调；做饭",
-    "en": "To cook is to make food hot so it is ready to eat."
-  },
-  "fire": {
-    "ipa": "/ˈfaɪə/",
-    "pos": "n. 名词",
-    "mean": "火；火灾",
-    "en": "Fire is hot, bright flames that burn."
-  },
-  "frying": {
-    "ipa": "/fraɪ/",
-    "pos": "v. 动词",
-    "mean": "油炸，油煎",
-    "en": "Frying is cooking food in hot oil or fat."
-  },
-  "microwave": {
-    "ipa": "/ˈmaɪkrəʊweɪv/",
-    "pos": "n. 名词",
-    "mean": "微波炉",
-    "en": "A microwave is a machine that heats food quickly."
-  },
-  "oven": {
-    "ipa": "/ˈʌvn/",
-    "pos": "n. 名词",
-    "mean": "烤箱，烤炉",
-    "en": "An oven is a machine used to bake or roast food."
-  },
-  "pan": {
-    "ipa": "/pæn/",
-    "pos": "n. 名词",
-    "mean": "平底锅",
-    "en": "A pan is a flat thing you cook food in."
-  },
-  "pot": {
-    "ipa": "/pɒt/",
-    "pos": "n. 名词",
-    "mean": "锅；壶",
-    "en": "A pot is a deep container for cooking."
-  },
-  "stove": {
-    "ipa": "/stəʊv/",
-    "pos": "n. 名词",
-    "mean": "炉子，火炉",
-    "en": "A stove is a machine used to cook food."
-  },
-  "toaster": {
-    "ipa": "/ˈtəʊstə/",
-    "pos": "n. 名词",
-    "mean": "烤面包机",
-    "en": "A toaster is a machine that browns bread to make toast."
-  }
-};
+const GLOSS={"barbecue":{"ipa":"/ˈbɑːbɪkjuː/","pos":"n. 名词","mean":"烧烤架；烧烤","en":"A barbecue is a grill used to cook food outdoors over fire."},"cook":{"ipa":"/kʊk/","pos":"v. 动词","mean":"烹调；做饭","en":"To cook is to make food hot so it is ready to eat."},"fire":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾","en":"Fire is hot, bright flames that burn."},"frying":{"ipa":"/fraɪ/","pos":"v. 动词","mean":"油炸，油煎","en":"Frying is cooking food in hot oil or fat."},"microwave":{"ipa":"/ˈmaɪkrəʊweɪv/","pos":"n. 名词","mean":"微波炉","en":"A microwave is a machine that heats food quickly."},"oven":{"ipa":"/ˈʌvn/","pos":"n. 名词","mean":"烤箱，烤炉","en":"An oven is a machine used to bake or roast food."},"pan":{"ipa":"/pæn/","pos":"n. 名词","mean":"平底锅","en":"A pan is a flat thing you cook food in."},"pot":{"ipa":"/pɒt/","pos":"n. 名词","mean":"锅；壶","en":"A pot is a deep container for cooking."},"stove":{"ipa":"/stəʊv/","pos":"n. 名词","mean":"炉子，火炉","en":"A stove is a machine used to cook food."},"toaster":{"ipa":"/ˈtəʊstə/","pos":"n. 名词","mean":"烤面包机","en":"A toaster is a machine that browns bread to make toast."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "butter": {
-    "ipa": "/ˈbʌtə/",
-    "pos": "n. 名词",
-    "mean": "黄油",
-    "en": "Butter is a soft yellow food made from milk."
-  },
-  "cheese": {
-    "ipa": "/tʃiːz/",
-    "pos": "n. 名词",
-    "mean": "奶酪；芝士",
-    "en": "Cheese is a yellow or white food made from milk."
-  },
-  "flour": {
-    "ipa": "/ˈflaʊə/",
-    "pos": "n. 名词",
-    "mean": "面粉",
-    "en": "Flour is a fine powder made from grain, used to make bread."
-  },
-  "milk": {
-    "ipa": "/mɪlk/",
-    "pos": "n. 名词",
-    "mean": "牛奶",
-    "en": "Milk is a white drink that comes from cows."
-  },
-  "out": {
-    "ipa": "/aʊt/",
-    "pos": "adv. 副词",
-    "mean": "出去；在外；熄灭",
-    "en": "Out means not inside something."
-  },
-  "salt": {
-    "ipa": "/sɔːlt/",
-    "pos": "n. 名词",
-    "mean": "盐；食盐",
-    "en": "Salt is a white food that makes things taste salty."
-  },
-  "scones": {
-    "ipa": "/skɒn/",
-    "pos": "n. 名词",
-    "mean": "司康饼（一种小圆烤饼）",
-    "en": "Scones are small round cakes often eaten with tea."
-  },
-  "spoon": {
-    "ipa": "/spuːn/",
-    "pos": "n. 名词",
-    "mean": "勺子；汤匙",
-    "en": "A spoon is a tool with a small bowl that you use to eat soft food."
-  },
-  "tray": {
-    "ipa": "/treɪ/",
-    "pos": "n. 名词",
-    "mean": "托盘",
-    "en": "A tray is a flat container used to carry things."
-  }
-};
+const GLOSS={"butter":{"ipa":"/ˈbʌtə/","pos":"n. 名词","mean":"黄油","en":"Butter is a soft yellow food made from milk."},"cheese":{"ipa":"/tʃiːz/","pos":"n. 名词","mean":"奶酪；芝士","en":"Cheese is a yellow or white food made from milk."},"flour":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"面粉","en":"Flour is a fine powder made from grain, used to make bread."},"milk":{"ipa":"/mɪlk/","pos":"n. 名词","mean":"牛奶","en":"Milk is a white drink that comes from cows."},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭","en":"Out means not inside something."},"salt":{"ipa":"/sɔːlt/","pos":"n. 名词","mean":"盐；食盐","en":"Salt is a white food that makes things taste salty."},"scones":{"ipa":"/skɒn/","pos":"n. 名词","mean":"司康饼（一种小圆烤饼）","en":"Scones are small round cakes often eaten with tea."},"spoon":{"ipa":"/spuːn/","pos":"n. 名词","mean":"勺子；汤匙","en":"A spoon is a tool with a small bowl that you use to eat soft food."},"tray":{"ipa":"/treɪ/","pos":"n. 名词","mean":"托盘","en":"A tray is a flat container used to carry things."},"came":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来","en":"the word used to tell a dog its owner wants it to come"},"went":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走","en":"to move from one place to another"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "crane": {
-    "ipa": "/kreɪn/",
-    "pos": "n. 名词",
-    "mean": "起重机；鹤",
-    "en": "A crane is a big bird with a long neck. It is also a big machine that lifts heavy things."
-  },
-  "giraffe": {
-    "ipa": "/dʒəˈrɑːf/",
-    "pos": "n. 名词",
-    "mean": "长颈鹿",
-    "en": "A giraffe is a tall animal with a very long neck."
-  },
-  "lighthouse": {
-    "ipa": "/ˈlaɪthaʊs/",
-    "pos": "n. 名词",
-    "mean": "灯塔",
-    "en": "A lighthouse is a tall building with a light to guide ships."
-  },
-  "man": {
-    "ipa": "/mæn/",
-    "pos": "n. 名词",
-    "mean": "男人；人",
-    "en": "A man is a grown-up male person."
-  },
-  "tall": {
-    "ipa": "/tɔːl/",
-    "pos": "adj. 形容词",
-    "mean": "高的",
-    "en": "If someone is tall, they are big from head to foot."
-  },
-  "too": {
-    "ipa": "/tuː/",
-    "pos": "adv. 副词",
-    "mean": "也；太",
-    "en": "Too means also, or more than is good."
-  },
-  "tower": {
-    "ipa": "/ˈtaʊə/",
-    "pos": "n. 名词",
-    "mean": "塔",
-    "en": "A tower is a tall narrow building or part of a building."
-  },
-  "tree": {
-    "ipa": "/triː/",
-    "pos": "n. 名词",
-    "mean": "树",
-    "en": "A tree is a plant with a trunk and leaves."
-  },
-  "windmill": {
-    "ipa": "/ˈwɪndmɪl/",
-    "pos": "n. 名词",
-    "mean": "风车",
-    "en": "A windmill is a building with blades that turn in the wind to make power."
-  }
-};
+const GLOSS={"crane":{"ipa":"/kreɪn/","pos":"n. 名词","mean":"起重机；鹤","en":"A crane is a big bird with a long neck. It is also a big machine that lifts heavy things."},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿","en":"A giraffe is a tall animal with a very long neck."},"lighthouse":{"ipa":"/ˈlaɪthaʊs/","pos":"n. 名词","mean":"灯塔","en":"A lighthouse is a tall building with a light to guide ships."},"man":{"ipa":"/mæn/","pos":"n. 名词","mean":"男人；人","en":"A man is a grown-up male person."},"tall":{"ipa":"/tɔːl/","pos":"adj. 形容词","mean":"高的","en":"If someone is tall, they are big from head to foot."},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太","en":"Too means also, or more than is good."},"tower":{"ipa":"/ˈtaʊə/","pos":"n. 名词","mean":"塔","en":"A tower is a tall narrow building or part of a building."},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树","en":"A tree is a plant with a trunk and leaves."},"windmill":{"ipa":"/ˈwɪndmɪl/","pos":"n. 名词","mean":"风车","en":"A windmill is a building with blades that turn in the wind to make power."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

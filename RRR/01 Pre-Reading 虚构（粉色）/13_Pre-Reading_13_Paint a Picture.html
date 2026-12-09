@@ -900,62 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "come in": {
-    "ipa": "/kʌm/ /ɪn/",
-    "pos": "phr. v. 动词短语",
-    "mean": "进来",
-    "en": "To come in is to enter a place."
-  },
-  "door": {
-    "ipa": "/dɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "门",
-    "en": "A door is a thing you open to go in or out."
-  },
-  "fence": {
-    "ipa": "/fens/",
-    "pos": "n. 名词",
-    "mean": "栅栏；篱笆",
-    "en": "A fence is a wall of wood or wire around a piece of land."
-  },
-  "gate": {
-    "ipa": "/ɡeɪt/",
-    "pos": "n. 名词",
-    "mean": "大门",
-    "en": "A gate is a thing you open to go through a fence."
-  },
-  "house": {
-    "ipa": "/haʊs/",
-    "pos": "n. 名词",
-    "mean": "房子",
-    "en": "A house is a building where people live."
-  },
-  "path": {
-    "ipa": "/pɑːθ/",
-    "pos": "n. 名词",
-    "mean": "小路；小径",
-    "en": "A path is a small road for people to walk on."
-  },
-  "roof": {
-    "ipa": "/ruːf/",
-    "pos": "n. 名词",
-    "mean": "屋顶",
-    "en": "The roof is the top cover of a house."
-  },
-  "tree": {
-    "ipa": "/triː/",
-    "pos": "n. 名词",
-    "mean": "树",
-    "en": "A tree is a plant with a trunk and leaves."
-  },
-  "window": {
-    "ipa": "/ˈwɪndəʊ/",
-    "pos": "n. 名词",
-    "mean": "窗户",
-    "en": "A window is a hole with glass in a wall."
-  }
-};
+const GLOSS={"come in":{"ipa":"/kʌm/ /ɪn/","pos":"phr. v. 动词短语","mean":"进来","en":"To come in is to enter a place."},"door":{"ipa":"/dɔː(r)/","pos":"n. 名词","mean":"门","en":"A door is a thing you open to go in or out."},"fence":{"ipa":"/fens/","pos":"n. 名词","mean":"栅栏；篱笆","en":"A fence is a wall of wood or wire around a piece of land."},"gate":{"ipa":"/ɡeɪt/","pos":"n. 名词","mean":"大门","en":"A gate is a thing you open to go through a fence."},"house":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子","en":"A house is a building where people live."},"path":{"ipa":"/pɑːθ/","pos":"n. 名词","mean":"小路；小径","en":"A path is a small road for people to walk on."},"roof":{"ipa":"/ruːf/","pos":"n. 名词","mean":"屋顶","en":"The roof is the top cover of a house."},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树","en":"A tree is a plant with a trunk and leaves."},"window":{"ipa":"/ˈwɪndəʊ/","pos":"n. 名词","mean":"窗户","en":"A window is a hole with glass in a wall."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

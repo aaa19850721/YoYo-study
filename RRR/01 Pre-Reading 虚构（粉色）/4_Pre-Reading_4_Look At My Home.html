@@ -900,56 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "cave": {
-    "ipa": "/keɪv/",
-    "pos": "n. 名词",
-    "mean": "山洞；洞穴",
-    "en": "A cave is a big hole in a hill or rock."
-  },
-  "garden": {
-    "ipa": "/ˈɡɑːdn/",
-    "pos": "n. 名词",
-    "mean": "花园；菜园",
-    "en": "A garden is a place where flowers and plants grow."
-  },
-  "hole": {
-    "ipa": "/həʊl/",
-    "pos": "n. 名词",
-    "mean": "洞；孔",
-    "en": "A hole is an opening in something."
-  },
-  "jungle": {
-    "ipa": "/ˈdʒʌŋɡl/",
-    "pos": "n. 名词",
-    "mean": "丛林；密林",
-    "en": "A jungle is a hot forest with many tall trees and plants."
-  },
-  "nest": {
-    "ipa": "/nest/",
-    "pos": "n. 名词",
-    "mean": "鸟窝；巢",
-    "en": "A nest is a home that a bird builds."
-  },
-  "pond": {
-    "ipa": "/pɒnd/",
-    "pos": "n. 名词",
-    "mean": "池塘",
-    "en": "A pond is a small pool of water."
-  },
-  "river": {
-    "ipa": "/ˈrɪvə(r)/",
-    "pos": "n. 名词",
-    "mean": "河；江",
-    "en": "A river is a long line of water that flows to the sea."
-  },
-  "sea": {
-    "ipa": "/siː/",
-    "pos": "n. 名词",
-    "mean": "海；海洋",
-    "en": "The sea is a very big body of salt water."
-  }
-};
+const GLOSS={"cave":{"ipa":"/keɪv/","pos":"n. 名词","mean":"山洞；洞穴","en":"A cave is a big hole in a hill or rock."},"garden":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园","en":"A garden is a place where flowers and plants grow."},"hole":{"ipa":"/həʊl/","pos":"n. 名词","mean":"洞；孔","en":"A hole is an opening in something."},"jungle":{"ipa":"/ˈdʒʌŋɡl/","pos":"n. 名词","mean":"丛林；密林","en":"A jungle is a hot forest with many tall trees and plants."},"nest":{"ipa":"/nest/","pos":"n. 名词","mean":"鸟窝；巢","en":"A nest is a home that a bird builds."},"pond":{"ipa":"/pɒnd/","pos":"n. 名词","mean":"池塘","en":"A pond is a small pool of water."},"river":{"ipa":"/ˈrɪvə(r)/","pos":"n. 名词","mean":"河；江","en":"A river is a long line of water that flows to the sea."},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋","en":"The sea is a very big body of salt water."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

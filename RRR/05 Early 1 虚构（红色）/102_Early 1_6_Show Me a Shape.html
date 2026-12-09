@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "shadow": {
-    "ipa": "/ˈʃædəʊ/",
-    "pos": "n. 名词",
-    "mean": "影子，阴影",
-    "en": "A shadow is the dark shape on the ground when light is blocked."
-  },
-  "shape": {
-    "ipa": "/ʃeɪp/",
-    "pos": "n. 名词",
-    "mean": "形状",
-    "en": "A shape is the outside form of an object."
-  },
-  "shark": {
-    "ipa": "/ʃɑːk/",
-    "pos": "n. 名词",
-    "mean": "鲨鱼",
-    "en": "A shark is a big sea fish with sharp teeth."
-  },
-  "sheep": {
-    "ipa": "/ʃiːp/",
-    "pos": "n. 名词",
-    "mean": "绵羊",
-    "en": "A sheep is a farm animal with thick white wool."
-  },
-  "shell": {
-    "ipa": "/ʃel/",
-    "pos": "n. 名词",
-    "mean": "贝壳；外壳",
-    "en": "A shell is the hard outer part of an animal like a snail or crab."
-  },
-  "ship": {
-    "ipa": "/ʃɪp/",
-    "pos": "n. 名词",
-    "mean": "轮船",
-    "en": "A ship is a big thing that carries people or goods on water."
-  },
-  "shirt": {
-    "ipa": "/ʃɜːt/",
-    "pos": "n. 名词",
-    "mean": "衬衫",
-    "en": "A shirt is a piece of clothing you wear on your upper body."
-  },
-  "shoe": {
-    "ipa": "/ʃuː/",
-    "pos": "n. 名词",
-    "mean": "鞋，鞋子",
-    "en": "A shoe is a covering for your foot."
-  },
-  "show": {
-    "ipa": "/ʃəʊ/",
-    "pos": "v. 动词",
-    "mean": "给……看；展示",
-    "en": "To show is to let someone see something."
-  }
-};
+const GLOSS={"shadow":{"ipa":"/ˈʃædəʊ/","pos":"n. 名词","mean":"影子，阴影","en":"A shadow is the dark shape on the ground when light is blocked."},"shape":{"ipa":"/ʃeɪp/","pos":"n. 名词","mean":"形状","en":"A shape is the outside form of an object."},"shark":{"ipa":"/ʃɑːk/","pos":"n. 名词","mean":"鲨鱼","en":"A shark is a big sea fish with sharp teeth."},"sheep":{"ipa":"/ʃiːp/","pos":"n. 名词","mean":"绵羊","en":"A sheep is a farm animal with thick white wool."},"shell":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳","en":"A shell is the hard outer part of an animal like a snail or crab."},"ship":{"ipa":"/ʃɪp/","pos":"n. 名词","mean":"轮船","en":"A ship is a big thing that carries people or goods on water."},"shirt":{"ipa":"/ʃɜːt/","pos":"n. 名词","mean":"衬衫","en":"A shirt is a piece of clothing you wear on your upper body."},"shoe":{"ipa":"/ʃuː/","pos":"n. 名词","mean":"鞋，鞋子","en":"A shoe is a covering for your foot."},"show":{"ipa":"/ʃəʊ/","pos":"v. 动词","mean":"给……看；展示","en":"To show is to let someone see something."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

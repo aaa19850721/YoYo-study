@@ -900,50 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "apples": {
-    "ipa": "/ˈæpl/",
-    "pos": "n. 名词",
-    "mean": "苹果",
-    "en": "Apples means more than one apple."
-  },
-  "bananas": {
-    "ipa": "/bəˈnɑːnə/",
-    "pos": "n. 名词",
-    "mean": "香蕉",
-    "en": "Bananas are long yellow fruit that you peel to eat."
-  },
-  "grapes": {
-    "ipa": "/ɡreɪp/",
-    "pos": "n. 名词",
-    "mean": "葡萄",
-    "en": "Grapes are small round fruit that grow in bunches."
-  },
-  "oranges": {
-    "ipa": "/ˈɒrɪndʒ/",
-    "pos": "n. 名词",
-    "mean": "橙子；橙色",
-    "en": "Oranges are round orange fruit that you can peel and eat."
-  },
-  "pineapples": {
-    "ipa": "/ˈpaɪnæpl/",
-    "pos": "n. 名词",
-    "mean": "菠萝",
-    "en": "Pineapples are large fruit with a rough yellow skin and sweet flesh."
-  },
-  "strawberries": {
-    "ipa": "/ˈstrɔːbəri/",
-    "pos": "n. 名词",
-    "mean": "草莓",
-    "en": "Strawberries are small red fruit with seeds on the outside."
-  },
-  "watermelons": {
-    "ipa": "/ˈwɔːtəmelən/",
-    "pos": "n. 名词",
-    "mean": "西瓜",
-    "en": "Watermelons are large green fruit with red juicy flesh and black seeds."
-  }
-};
+const GLOSS={"apples":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果","en":"Apples means more than one apple."},"bananas":{"ipa":"/bəˈnɑːnə/","pos":"n. 名词","mean":"香蕉","en":"Bananas are long yellow fruit that you peel to eat."},"grapes":{"ipa":"/ɡreɪp/","pos":"n. 名词","mean":"葡萄","en":"Grapes are small round fruit that grow in bunches."},"oranges":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色","en":"Oranges are round orange fruit that you can peel and eat."},"pineapples":{"ipa":"/ˈpaɪnæpl/","pos":"n. 名词","mean":"菠萝","en":"Pineapples are large fruit with a rough yellow skin and sweet flesh."},"strawberries":{"ipa":"/ˈstrɔːbəri/","pos":"n. 名词","mean":"草莓","en":"Strawberries are small red fruit with seeds on the outside."},"watermelons":{"ipa":"/ˈwɔːtəmelən/","pos":"n. 名词","mean":"西瓜","en":"Watermelons are large green fruit with red juicy flesh and black seeds."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

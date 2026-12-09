@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "birds": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "Birds means more than one bird."
-  },
-  "camels": {
-    "ipa": "/ˈkæml/",
-    "pos": "n. 名词",
-    "mean": "骆驼",
-    "en": "Camels are desert animals with humps on their backs."
-  },
-  "crabs": {
-    "ipa": "/kræb/",
-    "pos": "n. 名词",
-    "mean": "螃蟹",
-    "en": "Crabs are animals with a hard shell and claws that live near water."
-  },
-  "dogs": {
-    "ipa": "/dɒɡ/",
-    "pos": "n. 名词",
-    "mean": "狗",
-    "en": "Dogs are animals that can bark and are often kept as pets."
-  },
-  "donkeys": {
-    "ipa": "/ˈdɒŋki/",
-    "pos": "n. 名词",
-    "mean": "驴",
-    "en": "Donkeys are animals like small horses with long ears."
-  },
-  "fast": {
-    "ipa": "/fɑːst/",
-    "pos": "adj. 形容词",
-    "mean": "快的；迅速的",
-    "en": "If something is fast, it moves quickly."
-  },
-  "frogs": {
-    "ipa": "/frɒɡ/",
-    "pos": "n. 名词",
-    "mean": "青蛙",
-    "en": "Frogs are small animals that jump and can swim."
-  },
-  "go": {
-    "ipa": "/ɡəʊ/",
-    "pos": "v. 动词",
-    "mean": "去；走",
-    "en": "To go is to move from one place to another."
-  },
-  "horses": {
-    "ipa": "/hɔːs/",
-    "pos": "n. 名词",
-    "mean": "马",
-    "en": "Horses are large animals that can run fast and carry people."
-  },
-  "pigs": {
-    "ipa": "/pɪɡ/",
-    "pos": "n. 名词",
-    "mean": "猪",
-    "en": "Pigs are farm animals with a round nose."
-  }
-};
+const GLOSS={"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"Birds means more than one bird."},"camels":{"ipa":"/ˈkæml/","pos":"n. 名词","mean":"骆驼","en":"Camels are desert animals with humps on their backs."},"crabs":{"ipa":"/kræb/","pos":"n. 名词","mean":"螃蟹","en":"Crabs are animals with a hard shell and claws that live near water."},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗","en":"Dogs are animals that can bark and are often kept as pets."},"donkeys":{"ipa":"/ˈdɒŋki/","pos":"n. 名词","mean":"驴","en":"Donkeys are animals like small horses with long ears."},"fast":{"ipa":"/fɑːst/","pos":"adj. 形容词","mean":"快的；迅速的","en":"If something is fast, it moves quickly."},"frogs":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙","en":"Frogs are small animals that jump and can swim."},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走","en":"To go is to move from one place to another."},"horses":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"Horses are large animals that can run fast and carry people."},"pigs":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪","en":"Pigs are farm animals with a round nose."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -867,50 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "birds": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "Birds means more than one bird."
-  },
-  "frogs": {
-    "ipa": "/frɒɡ/",
-    "pos": "n. 名词",
-    "mean": "青蛙",
-    "en": "Frogs are small animals that jump and can swim."
-  },
-  "grasshoppers": {
-    "ipa": "/ˈɡrɑːsˌhɒpə/",
-    "pos": "n. 名词",
-    "mean": "蚱蜢；蚂蚱",
-    "en": "Grasshoppers are small green insects that jump."
-  },
-  "hop": {
-    "ipa": "/hɒp/",
-    "pos": "v. 动词",
-    "mean": "单脚跳；蹦跳",
-    "en": "To hop is to jump on one foot."
-  },
-  "kangaroos": {
-    "ipa": "/ˌkæŋɡəˈruː/",
-    "pos": "n. 名词",
-    "mean": "袋鼠",
-    "en": "Kangaroos are large Australian animals that jump and carry their young in a pouch."
-  },
-  "penguins": {
-    "ipa": "/ˈpeŋɡwɪn/",
-    "pos": "n. 名词",
-    "mean": "企鹅",
-    "en": "Penguins are black and white birds that can swim but cannot fly."
-  },
-  "rabbits": {
-    "ipa": "/ˈræbɪt/",
-    "pos": "n. 名词",
-    "mean": "兔子",
-    "en": "Rabbits are small furry animals with long ears that hop."
-  }
-};
+const GLOSS={"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"Birds means more than one bird."},"frogs":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙","en":"Frogs are small animals that jump and can swim."},"grasshoppers":{"ipa":"/ˈɡrɑːsˌhɒpə/","pos":"n. 名词","mean":"蚱蜢；蚂蚱","en":"Grasshoppers are small green insects that jump."},"hop":{"ipa":"/hɒp/","pos":"v. 动词","mean":"单脚跳；蹦跳","en":"To hop is to jump on one foot."},"kangaroos":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠","en":"Kangaroos are large Australian animals that jump and carry their young in a pouch."},"penguins":{"ipa":"/ˈpeŋɡwɪn/","pos":"n. 名词","mean":"企鹅","en":"Penguins are black and white birds that can swim but cannot fly."},"rabbits":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子","en":"Rabbits are small furry animals with long ears that hop."},"said":{"ipa":"/seɪ/","pos":"v. 动词","mean":"说","en":"to speak words"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

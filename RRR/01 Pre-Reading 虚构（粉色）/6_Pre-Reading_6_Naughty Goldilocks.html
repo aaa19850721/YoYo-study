@@ -900,62 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bear": {
-    "ipa": "/beə(r)/",
-    "pos": "n. 名词",
-    "mean": "熊",
-    "en": "A bear is a big wild animal with thick fur."
-  },
-  "bears": {
-    "ipa": "/beə(r)/",
-    "pos": "n. 名词",
-    "mean": "熊",
-    "en": "Bears are large, furry animals with sharp claws."
-  },
-  "door": {
-    "ipa": "/dɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "门",
-    "en": "A door is a thing you open to go in or out."
-  },
-  "father": {
-    "ipa": "/ˈfɑːðə(r)/",
-    "pos": "n. 名词",
-    "mean": "爸爸；父亲",
-    "en": "Father is another word for dad."
-  },
-  "growl": {
-    "ipa": "/ɡraʊl/",
-    "pos": "v. 动词",
-    "mean": "咆哮；低声吼叫",
-    "en": "To growl is to make a low, angry sound like a dog."
-  },
-  "porridge": {
-    "ipa": "/ˈpɒrɪdʒ/",
-    "pos": "n. 名词",
-    "mean": "粥；麦片粥",
-    "en": "Porridge is a soft hot food made from oats and milk or water."
-  },
-  "run": {
-    "ipa": "/rʌn/",
-    "pos": "v. 动词",
-    "mean": "跑；奔跑",
-    "en": "To run is to move fast on foot."
-  },
-  "sleep": {
-    "ipa": "/sliːp/",
-    "pos": "v. 动词",
-    "mean": "睡觉；入睡",
-    "en": "To sleep is to close your eyes and rest at night."
-  },
-  "walk": {
-    "ipa": "/wɔːk/",
-    "pos": "v. 动词",
-    "mean": "走路；散步",
-    "en": "To walk is to move on foot, not fast."
-  }
-};
+const GLOSS={"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊","en":"A bear is a big wild animal with thick fur."},"bears":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊","en":"Bears are large, furry animals with sharp claws."},"door":{"ipa":"/dɔː(r)/","pos":"n. 名词","mean":"门","en":"A door is a thing you open to go in or out."},"father":{"ipa":"/ˈfɑːðə(r)/","pos":"n. 名词","mean":"爸爸；父亲","en":"Father is another word for dad."},"growl":{"ipa":"/ɡraʊl/","pos":"v. 动词","mean":"咆哮；低声吼叫","en":"To growl is to make a low, angry sound like a dog."},"porridge":{"ipa":"/ˈpɒrɪdʒ/","pos":"n. 名词","mean":"粥；麦片粥","en":"Porridge is a soft hot food made from oats and milk or water."},"run":{"ipa":"/rʌn/","pos":"v. 动词","mean":"跑；奔跑","en":"To run is to move fast on foot."},"sleep":{"ipa":"/sliːp/","pos":"v. 动词","mean":"睡觉；入睡","en":"To sleep is to close your eyes and rest at night."},"walk":{"ipa":"/wɔːk/","pos":"v. 动词","mean":"走路；散步","en":"To walk is to move on foot, not fast."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

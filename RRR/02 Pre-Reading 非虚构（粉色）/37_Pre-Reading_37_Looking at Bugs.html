@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bird": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "A bird is an animal with wings and feathers that can fly."
-  },
-  "dog": {
-    "ipa": "/dɒɡ/",
-    "pos": "n. 名词",
-    "mean": "狗",
-    "en": "A dog is an animal that says woof and likes to run."
-  },
-  "fish": {
-    "ipa": "/fɪʃ/",
-    "pos": "n. 名词",
-    "mean": "鱼",
-    "en": "A fish is an animal that lives in water and swims with fins."
-  },
-  "ladybug": {
-    "ipa": "/ˈleɪdɪbʌɡ/",
-    "pos": "n. 名词",
-    "mean": "瓢虫",
-    "en": "A ladybug is a small red insect with black spots."
-  },
-  "lizard": {
-    "ipa": "/ˈlɪzəd/",
-    "pos": "n. 名词",
-    "mean": "蜥蜴",
-    "en": "A lizard is a small animal with a long tail and short legs."
-  },
-  "mouse": {
-    "ipa": "/maʊs/",
-    "pos": "n. 名词",
-    "mean": "老鼠",
-    "en": "A mouse is a small animal with a long thin tail."
-  },
-  "rabbit": {
-    "ipa": "/ˈræbɪt/",
-    "pos": "n. 名词",
-    "mean": "兔子",
-    "en": "A rabbit is a small animal with long ears that hops."
-  },
-  "turtle": {
-    "ipa": "/ˈtɜːtl/",
-    "pos": "n. 名词",
-    "mean": "海龟；龟",
-    "en": "A turtle is an animal with a hard shell that lives in or near water."
-  }
-};
+const GLOSS={"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"A bird is an animal with wings and feathers that can fly."},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗","en":"A dog is an animal that says woof and likes to run."},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼","en":"A fish is an animal that lives in water and swims with fins."},"ladybug":{"ipa":"/ˈleɪdɪbʌɡ/","pos":"n. 名词","mean":"瓢虫","en":"A ladybug is a small red insect with black spots."},"lizard":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴","en":"A lizard is a small animal with a long tail and short legs."},"mouse":{"ipa":"/maʊs/","pos":"n. 名词","mean":"老鼠","en":"A mouse is a small animal with a long thin tail."},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子","en":"A rabbit is a small animal with long ears that hops."},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟","en":"A turtle is an animal with a hard shell that lives in or near water."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

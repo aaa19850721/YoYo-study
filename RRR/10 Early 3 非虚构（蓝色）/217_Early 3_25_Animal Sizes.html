@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "as long as": {
-    "ipa": "/æz/ /lɒŋ/ /æz/",
-    "pos": "phr. 短语",
-    "mean": "只要；和……一样长",
-    "en": "As long as means provided that, or the same length as."
-  },
-  "as": {
-    "ipa": "/æz/",
-    "pos": "word 单词",
-    "mean": "像……一样；如同（比较结构用词）",
-    "en": "As means like something else."
-  },
-  "back": {
-    "ipa": "/bæk/",
-    "pos": "n. 名词",
-    "mean": "背；背部",
-    "en": "Back is the part of your body behind you."
-  },
-  "long": {
-    "ipa": "/lɒŋ/",
-    "pos": "adj. 形容词",
-    "mean": "长的",
-    "en": "If something is long, it is not short."
-  },
-  "very": {
-    "ipa": "/ˈveri/",
-    "pos": "adv. 副词",
-    "mean": "非常；很",
-    "en": "Very means a lot or really."
-  },
-  "small": {
-    "ipa": "/smɔːl/",
-    "pos": "adj. 形容词",
-    "mean": "小的",
-    "en": "If something is small, it is not big."
-  },
-  "little": {
-    "ipa": "/ˈlɪtl/",
-    "pos": "adj. 形容词",
-    "mean": "小的；幼小的",
-    "en": "If something is little, it is small."
-  },
-  "but": {
-    "ipa": "/bʌt/",
-    "pos": "word 单词",
-    "mean": "但是",
-    "en": "But joins two ideas that are different."
-  },
-  "has": {
-    "ipa": "/hæv/",
-    "pos": "v. 动词",
-    "mean": "has",
-    "en": "Has means owns or holds. We say has with he, she and it."
-  }
-};
+const GLOSS={"as long as":{"ipa":"/æz/ /lɒŋ/ /æz/","pos":"phr. 短语","mean":"只要；和……一样长","en":"As long as means provided that, or the same length as."},"as":{"ipa":"/æz/","pos":"word 单词","mean":"像……一样；如同（比较结构用词）","en":"As means like something else."},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部","en":"Back is the part of your body behind you."},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的","en":"If something is long, it is not short."},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很","en":"Very means a lot or really."},"small":{"ipa":"/smɔːl/","pos":"adj. 形容词","mean":"小的","en":"If something is small, it is not big."},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的","en":"If something is little, it is small."},"but":{"ipa":"/bʌt/","pos":"word 单词","mean":"但是","en":"But joins two ideas that are different."},"has":{"ipa":"/hæv/","pos":"v. 动词","mean":"has","en":"Has means owns or holds. We say has with he, she and it."},"animal":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物","en":"a living thing that can move, like a dog or cat"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的","en":"large in size"},"bigger":{"ipa":"/ˈbɪɡə/","pos":"adj. 形容词","mean":"更大的（big 的比较级）","en":"larger in size than something else"},"biggest":{"ipa":"/ˈbɪɡɪst/","pos":"adj. 形容词","mean":"最大的","en":"bigger than all others"},"ears":{"ipa":"/ɪə/","pos":"n. 名词","mean":"耳朵","en":"the part of your body that you hear with"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象","en":"a very large animal with a long"},"front":{"ipa":"/frʌnt/","pos":"adj. 形容词","mean":"前面的；前部的","en":"at the part of something that faces forward"},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿","en":"an animal with a spotted coat, small horns and very long legs and neck"},"head":{"ipa":"/hed/","pos":"n. 名词","mean":"头","en":"the part of the body above your neck"},"hippo":{"ipa":"/ˈhɪpəʊ/","pos":"n. 名词","mean":"河马","en":"a large animal that lives near"},"horns":{"ipa":"/hɔːn/","pos":"n. 名词","mean":"角；号角","en":"thing that makes a warning noise"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"a large strong animal that people can ride"},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠","en":"a jumping animal with a pouch, from Australia"},"large":{"ipa":"/lɑːdʒ/","pos":"adj. 形容词","mean":"大的；巨大的","en":"big in size"},"legs":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿","en":"the long part of your body that you stand on"},"makes":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做","en":"to build or create something"},"mouse":{"ipa":"/maʊs/","pos":"n. 名词","mean":"老鼠","en":"a small animal with a long tail"},"neck":{"ipa":"/nek/","pos":"n. 名词","mean":"脖子；颈","en":"the part of your body that joins your head and body"},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子","en":"a small animal with long ears"},"short":{"ipa":"/ʃɔːt/","pos":"adj. 形容词","mean":"短的；矮的","en":"not long; or not tall"},"smaller":{"ipa":"/ˈsmɔːlə(r)/","pos":"adj. 形容词","mean":"更小的；较小的","en":"not as big as another thing"},"tail":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴","en":"the long part at the back of an animal's body"},"tall":{"ipa":"/tɔːl/","pos":"adj. 形容词","mean":"高的","en":"having a great height"},"taller":{"ipa":"/ˈtɔːlə(r)/","pos":"adj. 形容词","mean":"更高的","en":"higher than another person or thing"},"tallest":{"ipa":"/ˈtɔːlɪst/","pos":"adj. 形容词","mean":"最高的","en":"the highest of all"},"thick":{"ipa":"/θɪk/","pos":"adj. 形容词","mean":"厚的；粗的","en":"not thin; having a lot of space between two sides"},"thin":{"ipa":"/θɪn/","pos":"adj. 形容词","mean":"瘦的；细的；薄的","en":"not thick or fat"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太","en":"also; more than is needed"},"trunk":{"ipa":"/trʌŋk/","pos":"n. 名词","mean":"象鼻；树干","en":"an elephant's long nose"},"tusks":{"ipa":"/tʌsk/","pos":"n. 名词","mean":"（大象等的）长牙；獠牙","en":"a very long tooth of an elephant"},"whale":{"ipa":"/weɪl/","pos":"n. 名词","mean":"鲸","en":"a very large animal that lives in the sea"},"whiskers":{"ipa":"/ˈwɪskə/","pos":"n. 名词","mean":"（猫等的）胡须","en":"a long hair on a cat's face"},"wide":{"ipa":"/waɪd/","pos":"adj. 形容词","mean":"宽的；宽阔的","en":"measuring a lot from side to side"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

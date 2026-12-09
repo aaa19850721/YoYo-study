@@ -900,56 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "beach": {
-    "ipa": "/biːtʃ/",
-    "pos": "n. 名词",
-    "mean": "海滩",
-    "en": "A beach is the sandy land beside the sea."
-  },
-  "books": {
-    "ipa": "/bʊk/",
-    "pos": "n. 名词",
-    "mean": "书；书本",
-    "en": "Books means more than one book."
-  },
-  "cake": {
-    "ipa": "/keɪk/",
-    "pos": "n. 名词",
-    "mean": "蛋糕",
-    "en": "Cake is a sweet food we eat at a party."
-  },
-  "garden": {
-    "ipa": "/ˈɡɑːdn/",
-    "pos": "n. 名词",
-    "mean": "花园；菜园",
-    "en": "A garden is a place where flowers and plants grow."
-  },
-  "kites": {
-    "ipa": "/kaɪt/",
-    "pos": "n. 名词",
-    "mean": "风筝",
-    "en": "Kites are toys with long tails that you fly in the wind."
-  },
-  "library": {
-    "ipa": "/ˈlaɪbrəri/",
-    "pos": "n. 名词",
-    "mean": "图书馆",
-    "en": "A library is a place with many books you can read."
-  },
-  "playground": {
-    "ipa": "/ˈpleɪɡraʊnd/",
-    "pos": "n. 名词",
-    "mean": "操场；游乐场",
-    "en": "A playground is a place where children play."
-  },
-  "walk": {
-    "ipa": "/wɔːk/",
-    "pos": "v. 动词",
-    "mean": "走路；散步",
-    "en": "To walk is to move on foot, not fast."
-  }
-};
+const GLOSS={"beach":{"ipa":"/biːtʃ/","pos":"n. 名词","mean":"海滩","en":"A beach is the sandy land beside the sea."},"books":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本","en":"Books means more than one book."},"cake":{"ipa":"/keɪk/","pos":"n. 名词","mean":"蛋糕","en":"Cake is a sweet food we eat at a party."},"garden":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园","en":"A garden is a place where flowers and plants grow."},"kites":{"ipa":"/kaɪt/","pos":"n. 名词","mean":"风筝","en":"Kites are toys with long tails that you fly in the wind."},"library":{"ipa":"/ˈlaɪbrəri/","pos":"n. 名词","mean":"图书馆","en":"A library is a place with many books you can read."},"playground":{"ipa":"/ˈpleɪɡraʊnd/","pos":"n. 名词","mean":"操场；游乐场","en":"A playground is a place where children play."},"walk":{"ipa":"/wɔːk/","pos":"v. 动词","mean":"走路；散步","en":"To walk is to move on foot, not fast."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "as big as": {
-    "ipa": "/æz/ /bɪɡ/ /æz/",
-    "pos": "phr. 短语",
-    "mean": "和……一样大",
-    "en": "If something is as big as another, it is the same size."
-  },
-  "had": {
-    "ipa": "/hæv/",
-    "pos": "v. 动词",
-    "mean": "had",
-    "en": "Had is the past of have. It means owned or held."
-  },
-  "its": {
-    "ipa": "/ɪts/",
-    "pos": "word 单词",
-    "mean": "它的",
-    "en": "Its means it belongs to a thing or animal."
-  },
-  "other": {
-    "ipa": "/ˈʌðə/",
-    "pos": "adj. 形容词",
-    "mean": "其他的；另外的",
-    "en": "Other means a different person or thing."
-  },
-  "three": {
-    "ipa": "/θriː/",
-    "pos": "num. 数词",
-    "mean": "三；三个",
-    "en": "Three is the number 3."
-  },
-  "two": {
-    "ipa": "/tuː/",
-    "pos": "num. 数词",
-    "mean": "二；两个",
-    "en": "Two is the number 2."
-  },
-  "walk": {
-    "ipa": "/wɔːk/",
-    "pos": "v. 动词",
-    "mean": "走路；散步",
-    "en": "To walk is to move on foot, not fast."
-  },
-  "was": {
-    "ipa": "/biː/",
-    "pos": "v. 动词",
-    "mean": "was",
-    "en": "Was is the past of is and am."
-  },
-  "were": {
-    "ipa": "/biː/",
-    "pos": "v. 动词",
-    "mean": "were",
-    "en": "Were is the past form of are. It is used with you, we and they."
-  }
-};
+const GLOSS={"as big as":{"ipa":"/æz/ /bɪɡ/ /æz/","pos":"phr. 短语","mean":"和……一样大","en":"If something is as big as another, it is the same size."},"had":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有","en":"Had is the past of have. It means owned or held."},"its":{"ipa":"/ɪts/","pos":"word 单词","mean":"它的","en":"Its means it belongs to a thing or animal."},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的","en":"Other means a different person or thing."},"three":{"ipa":"/θriː/","pos":"num. 数词","mean":"三；三个","en":"Three is the number 3."},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个","en":"Two is the number 2."},"walk":{"ipa":"/wɔːk/","pos":"v. 动词","mean":"走路；散步","en":"To walk is to move on foot, not fast."},"was":{"ipa":"/biː/","pos":"v. 动词","mean":"was","en":"Was is the past of is and am."},"were":{"ipa":"/biː/","pos":"v. 动词","mean":"were","en":"Were is the past form of are. It is used with you, we and they."},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的","en":"every one of something"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物","en":"a living thing that can move, like a dog or cat"},"arms":{"ipa":"/ɑːm/","pos":"n. 名词","mean":"手臂；胳膊","en":"the long part of your body between your hand and shoulder"},"babies":{"ipa":"/ˈbeɪbi/","pos":"n. 名词","mean":"婴儿；宝宝","en":"a very young child who cannot yet talk or walk"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的","en":"large in size"},"bigger":{"ipa":"/ˈbɪɡə/","pos":"adj. 形容词","mean":"更大的（big 的比较级）","en":"larger in size than something else"},"bones":{"ipa":"/bəʊn/","pos":"n. 名词","mean":"骨头","en":"the hard white part inside your body"},"call":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"把…叫做；称呼","en":"to give someone or something a name"},"claws":{"ipa":"/klɔː/","pos":"n. 名词","mean":"爪子","en":"the sharp curved nail of an animal"},"dinosaur":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙","en":"a big reptile that lived long ago"},"dinosaurs":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙","en":"a big reptile that lived long ago"},"eggs":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋","en":"a round thing with a shell that a bird lays"},"elephants":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象","en":"a very large animal with a long"},"enormous":{"ipa":"/ɪˈnɔːməs/","pos":"adj. 形容词","mean":"巨大的；极大的","en":"very very big"},"feet":{"ipa":"/fʊt/","pos":"n. 名词","mean":"脚；足","en":"the part of your body at the end of your leg"},"fierce":{"ipa":"/fɪəs/","pos":"adj. 形容词","mean":"凶猛的；激烈的","en":"wild and ready to attack"},"fiercer":{"ipa":"/ˈfɪəsə(r)/","pos":"adj. 形容词","mean":"更凶猛的","en":"more wild and ready to attack"},"fingers":{"ipa":"/ˈfɪŋɡə/","pos":"n. 名词","mean":"手指","en":"one of the five long parts at the end of a hand"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物","en":"things that people or animals eat"},"giant":{"ipa":"/ˈdʒaɪənt/","pos":"adj. 形容词","mean":"巨大的","en":"extremely big"},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿","en":"an animal with a spotted coat, small horns and very long legs and neck"},"hatch":{"ipa":"/hætʃ/","pos":"v. 动词","mean":"孵出；孵化","en":"to come out of an egg"},"heavy":{"ipa":"/ˈhevi/","pos":"adj. 形容词","mean":"重的","en":"not easy to lift because it weighs a lot"},"here":{"ipa":"/hɪə/","pos":"adv. 副词","mean":"这里，在这里","en":"in this place"},"hunted":{"ipa":"/hʌnt/","pos":"v. 动词","mean":"打猎；猎食","en":"to look for and catch animals for food"},"king":{"ipa":"/kɪŋ/","pos":"n. 名词","mean":"国王","en":"the most important man who rules a country"},"legs":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿","en":"the long part of your body that you stand on"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢","en":"to enjoy someone or something"},"lizard":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴","en":"a long,thin reptile"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的","en":"curving teeth outside the mouth"},"looked":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看","en":"to turn your eyes to see something"},"meat":{"ipa":"/miːt/","pos":"n. 名词","mean":"肉","en":"the flesh of animals that people eat"},"most":{"ipa":"/məʊst/","pos":"det. 限定词","mean":"最多的；大多数","en":"the biggest number or amount"},"name":{"ipa":"/neɪm/","pos":"n. 名词","mean":"名字；名称","en":"the word that a person or thing is called"},"pointed":{"ipa":"/ˈpɔɪntɪd/","pos":"adj. 形容词","mean":"尖的；有尖头的","en":"ending in a sharp tip"},"rough":{"ipa":"/rʌf/","pos":"adj. 形容词","mean":"粗糙的","en":"not smooth"},"sharp":{"ipa":"/ʃɑːp/","pos":"adj. 形容词","mean":"锋利的；尖的","en":"able to cut things easily"},"short":{"ipa":"/ʃɔːt/","pos":"adj. 形容词","mean":"短的；矮的","en":"not long; or not tall"},"six":{"ipa":"/sɪks/","pos":"num. 数词","mean":"六；六个","en":"the number 6"},"skin":{"ipa":"/skɪn/","pos":"n. 名词","mean":"皮肤","en":"the outer part of your body"},"strong":{"ipa":"/strɒŋ/","pos":"adj. 形容词","mean":"强壮的；坚固的","en":"physically powerful; not easy to break"},"tail":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴","en":"the long part at the back of an animal's body"},"tall":{"ipa":"/tɔːl/","pos":"adj. 形容词","mean":"高的","en":"having a great height"},"taller":{"ipa":"/ˈtɔːlə(r)/","pos":"adj. 形容词","mean":"更高的","en":"higher than another person or thing"},"teeth":{"ipa":"/tuːθ/","pos":"n. 名词","mean":"牙齿","en":"one of the hard white things in your mouth"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太","en":"also; more than is needed"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很","en":"to a high degree; a lot"},"walked":{"ipa":"/wɔːk/","pos":"v. 动词","mean":"走路；散步","en":"to move on your feet step by step"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "beach": {
-    "ipa": "/biːtʃ/",
-    "pos": "n. 名词",
-    "mean": "海滩",
-    "en": "A beach is the sandy land beside the sea."
-  },
-  "birds": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "Birds means more than one bird."
-  },
-  "boats": {
-    "ipa": "/bəʊt/",
-    "pos": "n. 名词",
-    "mean": "小船",
-    "en": "Boats are vehicles that travel on water."
-  },
-  "crabs": {
-    "ipa": "/kræb/",
-    "pos": "n. 名词",
-    "mean": "螃蟹",
-    "en": "Crabs are animals with a hard shell and claws that live near water."
-  },
-  "fish": {
-    "ipa": "/fɪʃ/",
-    "pos": "n. 名词",
-    "mean": "鱼",
-    "en": "A fish is an animal that lives in water and swims with fins."
-  },
-  "rocks": {
-    "ipa": "/rɒk/",
-    "pos": "n. 名词",
-    "mean": "岩石；石头",
-    "en": "Rocks means more than one rock."
-  },
-  "sand": {
-    "ipa": "/sænd/",
-    "pos": "n. 名词",
-    "mean": "沙；沙子",
-    "en": "Sand is the tiny grains of rock found on beaches."
-  },
-  "see": {
-    "ipa": "/siː/",
-    "pos": "v. 动词",
-    "mean": "看见",
-    "en": "To see is to use your eyes."
-  },
-  "shells": {
-    "ipa": "/ʃel/",
-    "pos": "n. 名词",
-    "mean": "贝壳；外壳",
-    "en": "Shells are the hard outer parts of sea animals."
-  },
-  "waves": {
-    "ipa": "/weɪv/",
-    "pos": "n. 名词",
-    "mean": "波浪；海浪",
-    "en": "Waves means more than one wave."
-  }
-};
+const GLOSS={"beach":{"ipa":"/biːtʃ/","pos":"n. 名词","mean":"海滩","en":"A beach is the sandy land beside the sea."},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"Birds means more than one bird."},"boats":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船","en":"Boats are vehicles that travel on water."},"crabs":{"ipa":"/kræb/","pos":"n. 名词","mean":"螃蟹","en":"Crabs are animals with a hard shell and claws that live near water."},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼","en":"A fish is an animal that lives in water and swims with fins."},"rocks":{"ipa":"/rɒk/","pos":"n. 名词","mean":"岩石；石头","en":"Rocks means more than one rock."},"sand":{"ipa":"/sænd/","pos":"n. 名词","mean":"沙；沙子","en":"Sand is the tiny grains of rock found on beaches."},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见","en":"To see is to use your eyes."},"shells":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳","en":"Shells are the hard outer parts of sea animals."},"waves":{"ipa":"/weɪv/","pos":"n. 名词","mean":"波浪；海浪","en":"Waves means more than one wave."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

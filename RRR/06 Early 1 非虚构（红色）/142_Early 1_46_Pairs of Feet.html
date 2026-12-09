@@ -867,74 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "a pair of": {
-    "ipa": "/ə/ /peə/ /ɒv/",
-    "pos": "phr. 名词短语",
-    "mean": "一双",
-    "en": "A pair of means two matching things together."
-  },
-  "bare": {
-    "ipa": "/beə(r)/",
-    "pos": "adj. 形容词",
-    "mean": "赤裸的；光秃的",
-    "en": "If something is bare, it has no covering on it."
-  },
-  "boots": {
-    "ipa": "/buːt/",
-    "pos": "n. 名词",
-    "mean": "靴子",
-    "en": "Boots are shoes that cover your feet and legs."
-  },
-  "dancing": {
-    "ipa": "/dɑːns/",
-    "pos": "v. 动词",
-    "mean": "跳舞",
-    "en": "Dancing is the -ing form of dance. It means moving to music."
-  },
-  "pair": {
-    "ipa": "/peə/",
-    "pos": "n. 名词",
-    "mean": "一双，一对",
-    "en": "A pair is two things that go together."
-  },
-  "sandals": {
-    "ipa": "/ˈsændl/",
-    "pos": "n. 名词",
-    "mean": "凉鞋",
-    "en": "Sandals are open shoes with straps worn in warm weather."
-  },
-  "see": {
-    "ipa": "/siː/",
-    "pos": "v. 动词",
-    "mean": "看见",
-    "en": "To see is to use your eyes."
-  },
-  "shoes": {
-    "ipa": "/ʃuː/",
-    "pos": "n. 名词",
-    "mean": "鞋，鞋子",
-    "en": "Shoes are things you wear on your feet."
-  },
-  "slippers": {
-    "ipa": "/ˈslɪpə(r)/",
-    "pos": "n. 名词",
-    "mean": "拖鞋",
-    "en": "Slippers are soft shoes you wear indoors."
-  },
-  "socks": {
-    "ipa": "/sɒk/",
-    "pos": "n. 名词",
-    "mean": "短袜",
-    "en": "Socks are soft things you wear on your feet inside your shoes."
-  },
-  "some": {
-    "ipa": "/sʌm/",
-    "pos": "det. 限定词",
-    "mean": "一些",
-    "en": "Some means a few or a little of something."
-  }
-};
+const GLOSS={"a pair of":{"ipa":"/ə/ /peə/ /ɒv/","pos":"phr. 名词短语","mean":"一双","en":"A pair of means two matching things together."},"bare":{"ipa":"/beə(r)/","pos":"adj. 形容词","mean":"赤裸的；光秃的","en":"If something is bare, it has no covering on it."},"boots":{"ipa":"/buːt/","pos":"n. 名词","mean":"靴子","en":"Boots are shoes that cover your feet and legs."},"dancing":{"ipa":"/dɑːns/","pos":"v. 动词","mean":"跳舞","en":"Dancing is the -ing form of dance. It means moving to music."},"pair":{"ipa":"/peə/","pos":"n. 名词","mean":"一双，一对","en":"A pair is two things that go together."},"sandals":{"ipa":"/ˈsændl/","pos":"n. 名词","mean":"凉鞋","en":"Sandals are open shoes with straps worn in warm weather."},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见","en":"To see is to use your eyes."},"shoes":{"ipa":"/ʃuː/","pos":"n. 名词","mean":"鞋，鞋子","en":"Shoes are things you wear on your feet."},"slippers":{"ipa":"/ˈslɪpə(r)/","pos":"n. 名词","mean":"拖鞋","en":"Slippers are soft shoes you wear indoors."},"socks":{"ipa":"/sɒk/","pos":"n. 名词","mean":"短袜","en":"Socks are soft things you wear on your feet inside your shoes."},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些","en":"Some means a few or a little of something."},"feet":{"ipa":"/fʊt/","pos":"n. 名词","mean":"脚；足","en":"the part of your body at the end of your leg"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

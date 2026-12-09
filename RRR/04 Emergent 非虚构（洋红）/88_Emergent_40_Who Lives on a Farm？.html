@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "cows": {
-    "ipa": "/kaʊ/",
-    "pos": "n. 名词",
-    "mean": "奶牛；母牛",
-    "en": "Cows means more than one cow."
-  },
-  "dogs": {
-    "ipa": "/dɒɡ/",
-    "pos": "n. 名词",
-    "mean": "狗",
-    "en": "Dogs are animals that can bark and are often kept as pets."
-  },
-  "farm": {
-    "ipa": "/fɑːm/",
-    "pos": "n. 名词",
-    "mean": "农场；饲养场",
-    "en": "A farm is land where people grow food and keep animals."
-  },
-  "farmers": {
-    "ipa": "/ˈfɑːmə(r)/",
-    "pos": "n. 名词",
-    "mean": "农民；农场主",
-    "en": "Farmers are people who grow food or keep animals on a farm."
-  },
-  "goats": {
-    "ipa": "/ɡəʊt/",
-    "pos": "n. 名词",
-    "mean": "山羊",
-    "en": "Goats means more than one goat."
-  },
-  "hens": {
-    "ipa": "/hen/",
-    "pos": "n. 名词",
-    "mean": "母鸡",
-    "en": "Hens means more than one hen."
-  },
-  "horses": {
-    "ipa": "/hɔːs/",
-    "pos": "n. 名词",
-    "mean": "马",
-    "en": "Horses are large animals that can run fast and carry people."
-  },
-  "pigs": {
-    "ipa": "/pɪɡ/",
-    "pos": "n. 名词",
-    "mean": "猪",
-    "en": "Pigs are farm animals with a round nose."
-  },
-  "see": {
-    "ipa": "/siː/",
-    "pos": "v. 动词",
-    "mean": "看见",
-    "en": "To see is to use your eyes."
-  },
-  "sheep": {
-    "ipa": "/ʃiːp/",
-    "pos": "n. 名词",
-    "mean": "绵羊",
-    "en": "A sheep is a farm animal with thick white wool."
-  }
-};
+const GLOSS={"cows":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛","en":"Cows means more than one cow."},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗","en":"Dogs are animals that can bark and are often kept as pets."},"farm":{"ipa":"/fɑːm/","pos":"n. 名词","mean":"农场；饲养场","en":"A farm is land where people grow food and keep animals."},"farmers":{"ipa":"/ˈfɑːmə(r)/","pos":"n. 名词","mean":"农民；农场主","en":"Farmers are people who grow food or keep animals on a farm."},"goats":{"ipa":"/ɡəʊt/","pos":"n. 名词","mean":"山羊","en":"Goats means more than one goat."},"hens":{"ipa":"/hen/","pos":"n. 名词","mean":"母鸡","en":"Hens means more than one hen."},"horses":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"Horses are large animals that can run fast and carry people."},"pigs":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪","en":"Pigs are farm animals with a round nose."},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见","en":"To see is to use your eyes."},"sheep":{"ipa":"/ʃiːp/","pos":"n. 名词","mean":"绵羊","en":"A sheep is a farm animal with thick white wool."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

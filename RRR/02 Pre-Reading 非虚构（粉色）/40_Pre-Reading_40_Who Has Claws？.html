@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bird": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "A bird is an animal with wings and feathers that can fly."
-  },
-  "dinosaur": {
-    "ipa": "/ˈdaɪnəsɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "恐龙",
-    "en": "A dinosaur is a huge animal that lived on Earth long, long ago."
-  },
-  "fox": {
-    "ipa": "/fɒks/",
-    "pos": "n. 名词",
-    "mean": "狐狸",
-    "en": "A fox is a wild animal with red fur and a big tail."
-  },
-  "kitten": {
-    "ipa": "/ˈkɪtn/",
-    "pos": "n. 名词",
-    "mean": "小猫",
-    "en": "A kitten is a young cat."
-  },
-  "lion": {
-    "ipa": "/ˈlaɪən/",
-    "pos": "n. 名词",
-    "mean": "狮子",
-    "en": "A lion is a big wild cat with golden fur."
-  },
-  "mouse": {
-    "ipa": "/maʊs/",
-    "pos": "n. 名词",
-    "mean": "老鼠",
-    "en": "A mouse is a small animal with a long thin tail."
-  },
-  "rat": {
-    "ipa": "/ræt/",
-    "pos": "n. 名词",
-    "mean": "老鼠；大鼠",
-    "en": "A rat is an animal like a big mouse."
-  },
-  "tiger": {
-    "ipa": "/ˈtaɪɡə/",
-    "pos": "n. 名词",
-    "mean": "老虎",
-    "en": "A tiger is a big wild cat with stripes."
-  }
-};
+const GLOSS={"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"A bird is an animal with wings and feathers that can fly."},"dinosaur":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙","en":"A dinosaur is a huge animal that lived on Earth long, long ago."},"fox":{"ipa":"/fɒks/","pos":"n. 名词","mean":"狐狸","en":"A fox is a wild animal with red fur and a big tail."},"kitten":{"ipa":"/ˈkɪtn/","pos":"n. 名词","mean":"小猫","en":"A kitten is a young cat."},"lion":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子","en":"A lion is a big wild cat with golden fur."},"mouse":{"ipa":"/maʊs/","pos":"n. 名词","mean":"老鼠","en":"A mouse is a small animal with a long thin tail."},"rat":{"ipa":"/ræt/","pos":"n. 名词","mean":"老鼠；大鼠","en":"A rat is an animal like a big mouse."},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎","en":"A tiger is a big wild cat with stripes."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

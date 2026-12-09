@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "come down": {
-    "ipa": "/kʌm/ /daʊn/",
-    "pos": "phr. 短语",
-    "mean": "下来",
-    "en": "To come down is to move from a higher to a lower place."
-  },
-  "again": {
-    "ipa": "/əˈɡen/",
-    "pos": "adv. 副词",
-    "mean": "再一次；又一次",
-    "en": "Again means one more time."
-  },
-  "make": {
-    "ipa": "/meɪk/",
-    "pos": "v. 动词",
-    "mean": "制作；做",
-    "en": "To make is to create something."
-  },
-  "them": {
-    "ipa": "/ðem/",
-    "pos": "word 单词",
-    "mean": "他（她、它）们（宾格）",
-    "en": "Them is the word for people or things when someone does something to them."
-  },
-  "thing": {
-    "ipa": "/θɪŋ/",
-    "pos": "n. 名词",
-    "mean": "东西；事情",
-    "en": "A thing is any object or idea you can talk about."
-  },
-  "with": {
-    "ipa": "/wɪð/",
-    "pos": "word 单词",
-    "mean": "和……一起；用（工具）",
-    "en": "With means together with someone or something."
-  },
-  "their": {
-    "ipa": "/ðeə/",
-    "pos": "word 单词",
-    "mean": "他（她、它）们的（形容词性物主代词）",
-    "en": "Their means it belongs to them."
-  },
-  "move": {
-    "ipa": "/muːv/",
-    "pos": "v. 动词",
-    "mean": "移动；搬动",
-    "en": "To move is to change place."
-  },
-  "or": {
-    "ipa": "/ɔː(r)/",
-    "pos": "word 单词",
-    "mean": "或者；还是",
-    "en": "Or is a word you use to choose between things."
-  }
-};
+const GLOSS={"come down":{"ipa":"/kʌm/ /daʊn/","pos":"phr. 短语","mean":"下来","en":"To come down is to move from a higher to a lower place."},"again":{"ipa":"/əˈɡen/","pos":"adv. 副词","mean":"再一次；又一次","en":"Again means one more time."},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做","en":"To make is to create something."},"them":{"ipa":"/ðem/","pos":"word 单词","mean":"他（她、它）们（宾格）","en":"Them is the word for people or things when someone does something to them."},"thing":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情","en":"A thing is any object or idea you can talk about."},"with":{"ipa":"/wɪð/","pos":"word 单词","mean":"和……一起；用（工具）","en":"With means together with someone or something."},"their":{"ipa":"/ðeə/","pos":"word 单词","mean":"他（她、它）们的（形容词性物主代词）","en":"Their means it belongs to them."},"move":{"ipa":"/muːv/","pos":"v. 动词","mean":"移动；搬动","en":"To move is to change place."},"or":{"ipa":"/ɔː(r)/","pos":"word 单词","mean":"或者；还是","en":"Or is a word you use to choose between things."},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物","en":"a living thing that can move, like a dog or cat"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的","en":"large in size"},"bikes":{"ipa":"/baɪk/","pos":"n. 名词","mean":"自行车","en":"a vehicle with two wheels that you pedal"},"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船","en":"a craft used to travel on water"},"brakes":{"ipa":"/breɪk/","pos":"n. 名词","mean":"刹车；制动器","en":"the part of a car that makes it stop"},"called":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"把…叫做；称呼","en":"to give someone or something a name"},"cart":{"ipa":"/kɑːt/","pos":"n. 名词","mean":"手推车；二轮运货马车","en":"a small open vehicle with wheels for carrying things"},"children":{"ipa":"/tʃaɪld/","pos":"n. 名词","mean":"孩子；儿童","en":"a young person who is not yet grown up"},"come":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来","en":"the word used to tell a dog its owner wants it to come"},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗","en":"an animal that people keep as a pet"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面","en":"toward a lower place"},"engine":{"ipa":"/ˈendʒɪn/","pos":"n. 名词","mean":"发动机；引擎","en":"a strong vehicle that pulls trains"},"game":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛","en":"something played for fun"},"games":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛","en":"something played for fun"},"heavy":{"ipa":"/ˈhevi/","pos":"adj. 形容词","mean":"重的","en":"not easy to lift because it weighs a lot"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"a large strong animal that people can ride"},"kite":{"ipa":"/kaɪt/","pos":"n. 名词","mean":"风筝","en":"a toy that flies in the wind on a string"},"load":{"ipa":"/ləʊd/","pos":"n. 名词","mean":"负载；装载的货物","en":"the things carried by a truck, ship or plane"},"loads":{"ipa":"/ləʊd/","pos":"n. 名词","mean":"负载；装载的货物","en":"the things carried by a truck, ship or plane"},"machines":{"ipa":"/məˈʃiːn/","pos":"n. 名词","mean":"机器","en":"a tool with moving parts that is used to do a job that is hard"},"need":{"ipa":"/niːd/","pos":"v. 动词","mean":"需要","en":"to want or have to have something"},"paddles":{"ipa":"/ˈpædl/","pos":"n. 名词","mean":"桨；船桨","en":"a short oar used to make a boat move"},"pedals":{"ipa":"/ˈpedl/","pos":"n. 名词","mean":"踏板","en":"a part that is worked by the foot"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）","en":"who come to see someone"},"pull":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖","en":"to move something toward you with your hands"},"pulling":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖","en":"to move something toward you with your hands"},"pulls":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖","en":"to move something toward you with your hands"},"push":{"ipa":"/pʊʃ/","pos":"v. 动词","mean":"推；挤","en":"to move something away from you with your hands"},"pushing":{"ipa":"/pʊʃ/","pos":"v. 动词","mean":"推；挤","en":"to move something away from you with your hands"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋","en":"the salty water that covers much of the earth"},"sky":{"ipa":"/skaɪ/","pos":"n. 名词","mean":"天空","en":"the space above the earth where you see clouds"},"sled":{"ipa":"/sled/","pos":"n. 名词","mean":"雪橇","en":"a vehicle on runners for sliding"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪","en":"frozen rain falling in soft pieces"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些","en":"a number or amount of something, not all"},"stop":{"ipa":"/stɒp/","pos":"v. 动词","mean":"停止；停下","en":"to no longer move or do something"},"string":{"ipa":"/strɪŋ/","pos":"n. 名词","mean":"线；细绳","en":"thin cord made of twisted threads"},"surfboard":{"ipa":"/ˈsɜːfbɔːd/","pos":"n. 名词","mean":"冲浪板","en":"a long board used for riding on waves"},"things":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情","en":"an object that you can see or touch"},"together":{"ipa":"/təˈɡeðə(r)/","pos":"adv. 副词","mean":"一起；共同","en":"with each other"},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车","en":"a line of railcars pulled by an engine"},"tug-of-war":{"ipa":"/ˌtʊɡ əv ˈwɔː(r)/","pos":"n. 名词","mean":"拔河（比赛）","en":"a game where two teams pull on a rope"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面","en":"toward a higher place"},"waves":{"ipa":"/weɪv/","pos":"n. 名词","mean":"波浪；海浪","en":"line of water moving on the sea"},"wind":{"ipa":"/wɪnd/","pos":"n. 名词","mean":"风","en":"air that moves outside"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

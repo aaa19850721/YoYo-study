@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "astronaut": {
-    "ipa": "/ˈæstrənɔːt/",
-    "pos": "n. 名词",
-    "mean": "宇航员",
-    "en": "An astronaut is a person who travels into space."
-  },
-  "earth": {
-    "ipa": "/ɜːθ/",
-    "pos": "n. 名词",
-    "mean": "地球",
-    "en": "The Earth is the planet we live on."
-  },
-  "moon": {
-    "ipa": "/muːn/",
-    "pos": "n. 名词",
-    "mean": "月亮",
-    "en": "The moon is the round thing you see in the sky at night."
-  },
-  "planets": {
-    "ipa": "/ˈplænɪt/",
-    "pos": "n. 名词",
-    "mean": "行星",
-    "en": "Planets are large round objects that go around a star, like Earth."
-  },
-  "rocket": {
-    "ipa": "/ˈrɒkɪt/",
-    "pos": "n. 名词",
-    "mean": "火箭",
-    "en": "A rocket is a machine that flies very fast up into space."
-  },
-  "stars": {
-    "ipa": "/stɑː/",
-    "pos": "n. 名词",
-    "mean": "星星；明星",
-    "en": "Stars means more than one star."
-  },
-  "telescope": {
-    "ipa": "/ˈtelɪskəʊp/",
-    "pos": "n. 名词",
-    "mean": "望远镜",
-    "en": "A telescope is a device you look through to see distant things like stars."
-  },
-  "walk": {
-    "ipa": "/wɔːk/",
-    "pos": "v. 动词",
-    "mean": "走路；散步",
-    "en": "To walk is to move on foot, not fast."
-  }
-};
+const GLOSS={"astronaut":{"ipa":"/ˈæstrənɔːt/","pos":"n. 名词","mean":"宇航员","en":"An astronaut is a person who travels into space."},"earth":{"ipa":"/ɜːθ/","pos":"n. 名词","mean":"地球","en":"The Earth is the planet we live on."},"moon":{"ipa":"/muːn/","pos":"n. 名词","mean":"月亮","en":"The moon is the round thing you see in the sky at night."},"planets":{"ipa":"/ˈplænɪt/","pos":"n. 名词","mean":"行星","en":"Planets are large round objects that go around a star, like Earth."},"rocket":{"ipa":"/ˈrɒkɪt/","pos":"n. 名词","mean":"火箭","en":"A rocket is a machine that flies very fast up into space."},"stars":{"ipa":"/stɑː/","pos":"n. 名词","mean":"星星；明星","en":"Stars means more than one star."},"telescope":{"ipa":"/ˈtelɪskəʊp/","pos":"n. 名词","mean":"望远镜","en":"A telescope is a device you look through to see distant things like stars."},"walk":{"ipa":"/wɔːk/","pos":"v. 动词","mean":"走路；散步","en":"To walk is to move on foot, not fast."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

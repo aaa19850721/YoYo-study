@@ -900,56 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "drum": {
-    "ipa": "/drʌm/",
-    "pos": "n. 名词",
-    "mean": "鼓",
-    "en": "A drum is a musical instrument you beat to make a sound."
-  },
-  "guitar": {
-    "ipa": "/ɡɪˈtɑː(r)/",
-    "pos": "n. 名词",
-    "mean": "吉他",
-    "en": "A guitar is a musical instrument with strings that you play with your fingers."
-  },
-  "music": {
-    "ipa": "/ˈmjuːzɪk/",
-    "pos": "n. 名词",
-    "mean": "音乐",
-    "en": "Music is sounds that people sing or play."
-  },
-  "piano": {
-    "ipa": "/piˈænəʊ/",
-    "pos": "n. 名词",
-    "mean": "钢琴",
-    "en": "A piano is a musical instrument with black and white keys."
-  },
-  "singing": {
-    "ipa": "/sɪŋ/",
-    "pos": "v. 动词",
-    "mean": "唱歌；演唱",
-    "en": "Singing is making music with your voice."
-  },
-  "trumpet": {
-    "ipa": "/ˈtrʌmpɪt/",
-    "pos": "n. 名词",
-    "mean": "小号；喇叭",
-    "en": "A trumpet is a brass musical instrument you blow into."
-  },
-  "violin": {
-    "ipa": "/ˌvaɪəˈlɪn/",
-    "pos": "n. 名词",
-    "mean": "小提琴",
-    "en": "A violin is a musical instrument with strings that you play with a bow."
-  },
-  "whistle": {
-    "ipa": "/ˈwɪsl/",
-    "pos": "n. 名词",
-    "mean": "哨子；汽笛",
-    "en": "A whistle is a small device you blow to make a high sound."
-  }
-};
+const GLOSS={"drum":{"ipa":"/drʌm/","pos":"n. 名词","mean":"鼓","en":"A drum is a musical instrument you beat to make a sound."},"guitar":{"ipa":"/ɡɪˈtɑː(r)/","pos":"n. 名词","mean":"吉他","en":"A guitar is a musical instrument with strings that you play with your fingers."},"music":{"ipa":"/ˈmjuːzɪk/","pos":"n. 名词","mean":"音乐","en":"Music is sounds that people sing or play."},"piano":{"ipa":"/piˈænəʊ/","pos":"n. 名词","mean":"钢琴","en":"A piano is a musical instrument with black and white keys."},"singing":{"ipa":"/sɪŋ/","pos":"v. 动词","mean":"唱歌；演唱","en":"Singing is making music with your voice."},"trumpet":{"ipa":"/ˈtrʌmpɪt/","pos":"n. 名词","mean":"小号；喇叭","en":"A trumpet is a brass musical instrument you blow into."},"violin":{"ipa":"/ˌvaɪəˈlɪn/","pos":"n. 名词","mean":"小提琴","en":"A violin is a musical instrument with strings that you play with a bow."},"whistle":{"ipa":"/ˈwɪsl/","pos":"n. 名词","mean":"哨子；汽笛","en":"A whistle is a small device you blow to make a high sound."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

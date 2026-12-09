@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "buffalo": {
-    "ipa": "/ˈbʌfələʊ/",
-    "pos": "n. 名词",
-    "mean": "水牛；野牛",
-    "en": "A buffalo is a large, strong animal with horns."
-  },
-  "dinosaur": {
-    "ipa": "/ˈdaɪnəsɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "恐龙",
-    "en": "A dinosaur is a huge animal that lived on Earth long, long ago."
-  },
-  "giraffe": {
-    "ipa": "/dʒəˈrɑːf/",
-    "pos": "n. 名词",
-    "mean": "长颈鹿",
-    "en": "A giraffe is a tall animal with a very long neck."
-  },
-  "goat": {
-    "ipa": "/ɡəʊt/",
-    "pos": "n. 名词",
-    "mean": "山羊",
-    "en": "A goat is a farm animal with horns."
-  },
-  "horns": {
-    "ipa": "/hɔːn/",
-    "pos": "n. 名词",
-    "mean": "角；号角",
-    "en": "Horns are hard, pointed parts on the head of an animal like a cow."
-  },
-  "lizard": {
-    "ipa": "/ˈlɪzəd/",
-    "pos": "n. 名词",
-    "mean": "蜥蜴",
-    "en": "A lizard is a small animal with a long tail and short legs."
-  },
-  "rhino": {
-    "ipa": "/ˈraɪnəʊ/",
-    "pos": "n. 名词",
-    "mean": "犀牛",
-    "en": "A rhino is a large grey animal with a horn on its nose."
-  },
-  "see": {
-    "ipa": "/siː/",
-    "pos": "v. 动词",
-    "mean": "看见",
-    "en": "To see is to use your eyes."
-  },
-  "sheep": {
-    "ipa": "/ʃiːp/",
-    "pos": "n. 名词",
-    "mean": "绵羊",
-    "en": "A sheep is a farm animal with thick white wool."
-  },
-  "yak": {
-    "ipa": "/jæk/",
-    "pos": "n. 名词",
-    "mean": "牦牛",
-    "en": "A yak is a big animal with long hair that lives in the mountains."
-  }
-};
+const GLOSS={"buffalo":{"ipa":"/ˈbʌfələʊ/","pos":"n. 名词","mean":"水牛；野牛","en":"A buffalo is a large, strong animal with horns."},"dinosaur":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙","en":"A dinosaur is a huge animal that lived on Earth long, long ago."},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿","en":"A giraffe is a tall animal with a very long neck."},"goat":{"ipa":"/ɡəʊt/","pos":"n. 名词","mean":"山羊","en":"A goat is a farm animal with horns."},"horns":{"ipa":"/hɔːn/","pos":"n. 名词","mean":"角；号角","en":"Horns are hard, pointed parts on the head of an animal like a cow."},"lizard":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴","en":"A lizard is a small animal with a long tail and short legs."},"rhino":{"ipa":"/ˈraɪnəʊ/","pos":"n. 名词","mean":"犀牛","en":"A rhino is a large grey animal with a horn on its nose."},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见","en":"To see is to use your eyes."},"sheep":{"ipa":"/ʃiːp/","pos":"n. 名词","mean":"绵羊","en":"A sheep is a farm animal with thick white wool."},"yak":{"ipa":"/jæk/","pos":"n. 名词","mean":"牦牛","en":"A yak is a big animal with long hair that lives in the mountains."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

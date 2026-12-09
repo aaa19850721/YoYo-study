@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "cold": {
-    "ipa": "/kəʊld/",
-    "pos": "adj. 形容词",
-    "mean": "冷的；寒冷的",
-    "en": "If something is cold, it is not warm or hot."
-  },
-  "feels": {
-    "ipa": "/fiːl/",
-    "pos": "v. 动词",
-    "mean": "感觉；摸起来",
-    "en": "Feels is the third form of feel. If something feels soft, you notice it by touch."
-  },
-  "ice": {
-    "ipa": "/aɪs/",
-    "pos": "n. 名词",
-    "mean": "冰",
-    "en": "Ice is frozen water. It is cold and hard."
-  },
-  "iceberg": {
-    "ipa": "/ˈaɪsbɜːɡ/",
-    "pos": "n. 名词",
-    "mean": "冰山",
-    "en": "An iceberg is a huge piece of ice floating in the sea."
-  },
-  "refrigerator": {
-    "ipa": "/rɪˈfrɪdʒəreɪtə/",
-    "pos": "n. 名词",
-    "mean": "冰箱",
-    "en": "A refrigerator is a machine that keeps food cold."
-  },
-  "snow": {
-    "ipa": "/snəʊ/",
-    "pos": "n. 名词",
-    "mean": "雪",
-    "en": "Snow is white cold flakes that fall from the sky."
-  },
-  "snowball": {
-    "ipa": "/ˈsnəʊbɔːl/",
-    "pos": "n. 名词",
-    "mean": "雪球",
-    "en": "A snowball is a ball made of packed snow."
-  },
-  "snowman": {
-    "ipa": "/ˈsnəʊmæn/",
-    "pos": "n. 名词",
-    "mean": "雪人",
-    "en": "A snowman is a figure made of snow that looks like a person."
-  },
-  "very": {
-    "ipa": "/ˈveri/",
-    "pos": "adv. 副词",
-    "mean": "非常；很",
-    "en": "Very means a lot or really."
-  },
-  "wind": {
-    "ipa": "/wɪnd/",
-    "pos": "n. 名词",
-    "mean": "风",
-    "en": "Wind is moving air that you can feel."
-  }
-};
+const GLOSS={"cold":{"ipa":"/kəʊld/","pos":"adj. 形容词","mean":"冷的；寒冷的","en":"If something is cold, it is not warm or hot."},"feels":{"ipa":"/fiːl/","pos":"v. 动词","mean":"感觉；摸起来","en":"Feels is the third form of feel. If something feels soft, you notice it by touch."},"ice":{"ipa":"/aɪs/","pos":"n. 名词","mean":"冰","en":"Ice is frozen water. It is cold and hard."},"iceberg":{"ipa":"/ˈaɪsbɜːɡ/","pos":"n. 名词","mean":"冰山","en":"An iceberg is a huge piece of ice floating in the sea."},"refrigerator":{"ipa":"/rɪˈfrɪdʒəreɪtə/","pos":"n. 名词","mean":"冰箱","en":"A refrigerator is a machine that keeps food cold."},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪","en":"Snow is white cold flakes that fall from the sky."},"snowball":{"ipa":"/ˈsnəʊbɔːl/","pos":"n. 名词","mean":"雪球","en":"A snowball is a ball made of packed snow."},"snowman":{"ipa":"/ˈsnəʊmæn/","pos":"n. 名词","mean":"雪人","en":"A snowman is a figure made of snow that looks like a person."},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很","en":"Very means a lot or really."},"wind":{"ipa":"/wɪnd/","pos":"n. 名词","mean":"风","en":"Wind is moving air that you can feel."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

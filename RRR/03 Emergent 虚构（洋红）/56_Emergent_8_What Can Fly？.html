@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bat": {
-    "ipa": "/bæt/",
-    "pos": "n. 名词",
-    "mean": "蝙蝠；球棒",
-    "en": "A bat is an animal that flies at night. It is also a thing used to hit a ball."
-  },
-  "bee": {
-    "ipa": "/biː/",
-    "pos": "n. 名词",
-    "mean": "蜜蜂",
-    "en": "A bee is a small flying insect that makes honey."
-  },
-  "bird": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "A bird is an animal with wings and feathers that can fly."
-  },
-  "butterfly": {
-    "ipa": "/ˈbʌtəflaɪ/",
-    "pos": "n. 名词",
-    "mean": "蝴蝶",
-    "en": "A butterfly is an insect with colourful wings that can fly."
-  },
-  "duck": {
-    "ipa": "/dʌk/",
-    "pos": "n. 名词",
-    "mean": "鸭子",
-    "en": "A duck is a bird that swims on water and says quack."
-  },
-  "fly": {
-    "ipa": "/flaɪ/",
-    "pos": "v. 动词",
-    "mean": "飞；飞行",
-    "en": "To fly is to move through the air."
-  },
-  "plane": {
-    "ipa": "/pleɪn/",
-    "pos": "n. 名词",
-    "mean": "飞机",
-    "en": "A plane is a vehicle with wings that flies in the sky."
-  },
-  "sting": {
-    "ipa": "/stɪŋ/",
-    "pos": "v. 动词",
-    "mean": "蜇；刺",
-    "en": "To sting is to hurt with a sharp point, like a bee or a nettle."
-  }
-};
+const GLOSS={"bat":{"ipa":"/bæt/","pos":"n. 名词","mean":"蝙蝠；球棒","en":"A bat is an animal that flies at night. It is also a thing used to hit a ball."},"bee":{"ipa":"/biː/","pos":"n. 名词","mean":"蜜蜂","en":"A bee is a small flying insect that makes honey."},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"A bird is an animal with wings and feathers that can fly."},"butterfly":{"ipa":"/ˈbʌtəflaɪ/","pos":"n. 名词","mean":"蝴蝶","en":"A butterfly is an insect with colourful wings that can fly."},"duck":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子","en":"A duck is a bird that swims on water and says quack."},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行","en":"To fly is to move through the air."},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机","en":"A plane is a vehicle with wings that flies in the sky."},"sting":{"ipa":"/stɪŋ/","pos":"v. 动词","mean":"蜇；刺","en":"To sting is to hurt with a sharp point, like a bee or a nettle."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

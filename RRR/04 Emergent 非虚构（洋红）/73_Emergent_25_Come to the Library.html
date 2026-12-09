@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "animals": {
-    "ipa": "/ˈænɪml/",
-    "pos": "n. 名词",
-    "mean": "动物",
-    "en": "Animals means more than one animal."
-  },
-  "desert": {
-    "ipa": "/ˈdezət/",
-    "pos": "n. 名词",
-    "mean": "沙漠",
-    "en": "A desert is a very dry, sandy place with little rain."
-  },
-  "dinosaurs": {
-    "ipa": "/ˈdaɪnəsɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "恐龙",
-    "en": "Dinosaurs are huge animals that lived on Earth long ago."
-  },
-  "jungle": {
-    "ipa": "/ˈdʒʌŋɡl/",
-    "pos": "n. 名词",
-    "mean": "丛林；密林",
-    "en": "A jungle is a hot forest with many tall trees and plants."
-  },
-  "read": {
-    "ipa": "/riːd/",
-    "pos": "v. 动词",
-    "mean": "阅读；读书",
-    "en": "To read is to look at words and understand them."
-  },
-  "roar": {
-    "ipa": "/rɔː/",
-    "pos": "v. 动词",
-    "mean": "吼叫；咆哮",
-    "en": "To roar is to make a loud, deep sound like a lion."
-  },
-  "sea": {
-    "ipa": "/siː/",
-    "pos": "n. 名词",
-    "mean": "海；海洋",
-    "en": "The sea is a very big body of salt water."
-  },
-  "space": {
-    "ipa": "/speɪs/",
-    "pos": "n. 名词",
-    "mean": "太空；空间",
-    "en": "Space is the huge empty area beyond the Earth where the stars are."
-  },
-  "weather": {
-    "ipa": "/ˈweðə/",
-    "pos": "n. 名词",
-    "mean": "天气",
-    "en": "Weather is how the air is outside, like sunny or rainy."
-  },
-  "world": {
-    "ipa": "/wɜːld/",
-    "pos": "n. 名词",
-    "mean": "世界",
-    "en": "The world is the earth and all the people and things on it."
-  }
-};
+const GLOSS={"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物","en":"Animals means more than one animal."},"desert":{"ipa":"/ˈdezət/","pos":"n. 名词","mean":"沙漠","en":"A desert is a very dry, sandy place with little rain."},"dinosaurs":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙","en":"Dinosaurs are huge animals that lived on Earth long ago."},"jungle":{"ipa":"/ˈdʒʌŋɡl/","pos":"n. 名词","mean":"丛林；密林","en":"A jungle is a hot forest with many tall trees and plants."},"read":{"ipa":"/riːd/","pos":"v. 动词","mean":"阅读；读书","en":"To read is to look at words and understand them."},"roar":{"ipa":"/rɔː/","pos":"v. 动词","mean":"吼叫；咆哮","en":"To roar is to make a loud, deep sound like a lion."},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋","en":"The sea is a very big body of salt water."},"space":{"ipa":"/speɪs/","pos":"n. 名词","mean":"太空；空间","en":"Space is the huge empty area beyond the Earth where the stars are."},"weather":{"ipa":"/ˈweðə/","pos":"n. 名词","mean":"天气","en":"Weather is how the air is outside, like sunny or rainy."},"world":{"ipa":"/wɜːld/","pos":"n. 名词","mean":"世界","en":"The world is the earth and all the people and things on it."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

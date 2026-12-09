@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "help": {
-    "ipa": "/help/",
-    "pos": "word 单词",
-    "mean": "救命（呼救，感叹词）；帮助",
-    "en": "To help is to do something for someone."
-  },
-  "make": {
-    "ipa": "/meɪk/",
-    "pos": "v. 动词",
-    "mean": "制作；做",
-    "en": "To make is to create something."
-  },
-  "new": {
-    "ipa": "/njuː/",
-    "pos": "adj. 形容词",
-    "mean": "新的",
-    "en": "If something is new, it was made not long ago."
-  },
-  "people": {
-    "ipa": "/ˈpiːpl/",
-    "pos": "n. 名词",
-    "mean": "人们（person 的复数）",
-    "en": "People is more than one person."
-  },
-  "take": {
-    "ipa": "/teɪk/",
-    "pos": "v. 动词",
-    "mean": "拿；带去",
-    "en": "To take is to hold something and move it away."
-  },
-  "thing": {
-    "ipa": "/θɪŋ/",
-    "pos": "n. 名词",
-    "mean": "东西；事情",
-    "en": "A thing is any object or idea you can talk about."
-  },
-  "us": {
-    "ipa": "/ʌs/",
-    "pos": "word 单词",
-    "mean": "我们（宾格）",
-    "en": "Us is the word for me and the others when someone does something to us."
-  },
-  "work": {
-    "ipa": "/wɜːk/",
-    "pos": "n. 名词",
-    "mean": "工作；劳动",
-    "en": "To work is to do a job."
-  }
-};
+const GLOSS={"help":{"ipa":"/help/","pos":"word 单词","mean":"救命（呼救，感叹词）；帮助","en":"To help is to do something for someone."},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做","en":"To make is to create something."},"new":{"ipa":"/njuː/","pos":"adj. 形容词","mean":"新的","en":"If something is new, it was made not long ago."},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）","en":"People is more than one person."},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去","en":"To take is to hold something and move it away."},"thing":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情","en":"A thing is any object or idea you can talk about."},"us":{"ipa":"/ʌs/","pos":"word 单词","mean":"我们（宾格）","en":"Us is the word for me and the others when someone does something to us."},"work":{"ipa":"/wɜːk/","pos":"n. 名词","mean":"工作；劳动","en":"To work is to do a job."},"artists":{"ipa":"/ˈɑːtɪst/","pos":"n. 名词","mean":"画家；艺术家","en":"someone who draws or paints"},"beautiful":{"ipa":"/ˈbjuːtɪfl/","pos":"adj. 形容词","mean":"美丽的；漂亮的","en":"very pretty to look at"},"builders":{"ipa":"/ˈbɪldə/","pos":"n. 名词","mean":"建筑工人","en":"a person who makes a building"},"children":{"ipa":"/tʃaɪld/","pos":"n. 名词","mean":"孩子；儿童","en":"a young person who is not yet grown up"},"crops":{"ipa":"/krɒp/","pos":"n. 名词","mean":"庄稼；农作物","en":"a plant that farmers grow for food"},"dentists":{"ipa":"/ˈdentɪst/","pos":"n. 名词","mean":"牙医","en":"a person who fixes people's teeth"},"doctors":{"ipa":"/ˈdɒktə(r)/","pos":"n. 名词","mean":"医生","en":"a person who helps sick people"},"farmers":{"ipa":"/ˈfɑːmə(r)/","pos":"n. 名词","mean":"农民；农场主","en":"someone who grows crops and keeps farm animals"},"feed":{"ipa":"/fiːd/","pos":"v. 动词","mean":"喂养；喂食","en":"to give food to a person or animal"},"fight":{"ipa":"/faɪt/","pos":"v. 动词","mean":"打架；与……战斗","en":"to try to hurt someone in a battle"},"firefighters":{"ipa":"/ˈfaɪəfaɪtə/","pos":"n. 名词","mean":"消防员","en":"a person who puts out fires and rescuespeople"},"fires":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾","en":"the hot flames that burn things"},"fix":{"ipa":"/fɪks/","pos":"v. 动词","mean":"修理；固定","en":"to make something broken work again"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行","en":"to move through the air with wings"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物","en":"things that people or animals eat"},"fruit":{"ipa":"/fruːt/","pos":"n. 名词","mean":"水果","en":"sweet food that grows on trees"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到","en":"to receive or take something"},"grow":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植","en":"get big and fat"},"houses":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子","en":"a building where people live"},"learn":{"ipa":"/lɜːn/","pos":"v. 动词","mean":"学习；学会","en":"to get knowledge or skill by studying"},"need":{"ipa":"/niːd/","pos":"v. 动词","mean":"需要","en":"to want or have to have something"},"nurses":{"ipa":"/nɜːs/","pos":"n. 名词","mean":"护士","en":"someone who looks after sick people"},"paint":{"ipa":"/peɪnt/","pos":"v. 动词","mean":"绘画；用颜料画","en":"to make a picture using colors"},"pictures":{"ipa":"/ˈpɪktʃə/","pos":"n. 名词","mean":"图画；照片","en":"a drawing or a photo"},"pilots":{"ipa":"/ˈpaɪlət/","pos":"n. 名词","mean":"飞行员","en":"a person who flies a plane"},"places":{"ipa":"/pleɪs/","pos":"n. 名词","mean":"地方；地点","en":"an area or space where something is"},"planes":{"ipa":"/plæn/","pos":"v. 动词","mean":"计划；打算","en":"to think about what you will do before you do it"},"rescue":{"ipa":"/ˈreskjuː/","pos":"v. 动词","mean":"营救；搭救","en":"to save somebody from danger"},"schools":{"ipa":"/skuːl/","pos":"n. 名词","mean":"学校","en":"a place where children learn and study"},"sick":{"ipa":"/sɪk/","pos":"adj. 形容词","mean":"生病的","en":"not feeling healthy; ill"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些","en":"a number or amount of something, not all"},"teach":{"ipa":"/tiːtʃ/","pos":"v. 动词","mean":"教；教导","en":"to give lessons to help someone learn"},"teachers":{"ipa":"/ˈtiːtʃə/","pos":"n. 名词","mean":"老师","en":"a person who helps people to learn"},"teeth":{"ipa":"/tuːθ/","pos":"n. 名词","mean":"牙齿","en":"one of the hard white things in your mouth"},"things":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情","en":"an object that you can see or touch"},"trouble":{"ipa":"/ˈtrʌbl/","pos":"n. 名词","mean":"麻烦；困难","en":"problems, things that need to be fixed"},"well":{"ipa":"/wel/","pos":"adj. 形容词","mean":"健康的；身体好的","en":"healthy and not sick"},"world":{"ipa":"/wɜːld/","pos":"n. 名词","mean":"世界","en":"the earth and all the people on it"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

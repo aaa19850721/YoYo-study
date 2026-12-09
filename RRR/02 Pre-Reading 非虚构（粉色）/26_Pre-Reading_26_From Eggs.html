@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bird": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "A bird is an animal with wings and feathers that can fly."
-  },
-  "crocodile": {
-    "ipa": "/ˈkrɒkədaɪl/",
-    "pos": "n. 名词",
-    "mean": "鳄鱼",
-    "en": "A crocodile is a big animal with sharp teeth that lives in water."
-  },
-  "dinosaurs": {
-    "ipa": "/ˈdaɪnəsɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "恐龙",
-    "en": "Dinosaurs are huge animals that lived on Earth long ago."
-  },
-  "eggs": {
-    "ipa": "/eɡ/",
-    "pos": "n. 名词",
-    "mean": "蛋；鸡蛋",
-    "en": "Eggs are what hens lay. We can eat them."
-  },
-  "frog": {
-    "ipa": "/frɒɡ/",
-    "pos": "n. 名词",
-    "mean": "青蛙",
-    "en": "A frog is a small green animal that jumps and says ribbit."
-  },
-  "insect": {
-    "ipa": "/ˈɪnsekt/",
-    "pos": "n. 名词",
-    "mean": "昆虫",
-    "en": "An insect is a small animal with six legs, like an ant or bee."
-  },
-  "spider": {
-    "ipa": "/ˈspaɪdə/",
-    "pos": "n. 名词",
-    "mean": "蜘蛛",
-    "en": "A spider is a small animal with eight legs that spins webs."
-  },
-  "turtle": {
-    "ipa": "/ˈtɜːtl/",
-    "pos": "n. 名词",
-    "mean": "海龟；龟",
-    "en": "A turtle is an animal with a hard shell that lives in or near water."
-  }
-};
+const GLOSS={"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"A bird is an animal with wings and feathers that can fly."},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼","en":"A crocodile is a big animal with sharp teeth that lives in water."},"dinosaurs":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙","en":"Dinosaurs are huge animals that lived on Earth long ago."},"eggs":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋","en":"Eggs are what hens lay. We can eat them."},"frog":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙","en":"A frog is a small green animal that jumps and says ribbit."},"insect":{"ipa":"/ˈɪnsekt/","pos":"n. 名词","mean":"昆虫","en":"An insect is a small animal with six legs, like an ant or bee."},"spider":{"ipa":"/ˈspaɪdə/","pos":"n. 名词","mean":"蜘蛛","en":"A spider is a small animal with eight legs that spins webs."},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟","en":"A turtle is an animal with a hard shell that lives in or near water."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

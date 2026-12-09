@@ -900,44 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "blow": {
-    "ipa": "/bləʊ/",
-    "pos": "v. 动词",
-    "mean": "吹；刮",
-    "en": "To blow is to send air out of your mouth."
-  },
-  "door": {
-    "ipa": "/dɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "门",
-    "en": "A door is a thing you open to go in or out."
-  },
-  "fire": {
-    "ipa": "/ˈfaɪə/",
-    "pos": "n. 名词",
-    "mean": "火；火灾",
-    "en": "Fire is hot, bright flames that burn."
-  },
-  "house": {
-    "ipa": "/haʊs/",
-    "pos": "n. 名词",
-    "mean": "房子",
-    "en": "A house is a building where people live."
-  },
-  "roof": {
-    "ipa": "/ruːf/",
-    "pos": "n. 名词",
-    "mean": "屋顶",
-    "en": "The roof is the top cover of a house."
-  },
-  "wolf": {
-    "ipa": "/wʊlf/",
-    "pos": "n. 名词",
-    "mean": "狼",
-    "en": "A wolf is a wild animal that looks like a big dog."
-  }
-};
+const GLOSS={"blow":{"ipa":"/bləʊ/","pos":"v. 动词","mean":"吹；刮","en":"To blow is to send air out of your mouth."},"door":{"ipa":"/dɔː(r)/","pos":"n. 名词","mean":"门","en":"A door is a thing you open to go in or out."},"fire":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾","en":"Fire is hot, bright flames that burn."},"house":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子","en":"A house is a building where people live."},"roof":{"ipa":"/ruːf/","pos":"n. 名词","mean":"屋顶","en":"The roof is the top cover of a house."},"wolf":{"ipa":"/wʊlf/","pos":"n. 名词","mean":"狼","en":"A wolf is a wild animal that looks like a big dog."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

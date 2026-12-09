@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "talk to": {
-    "ipa": "/tɔːk/ /tuː/",
-    "pos": "phr. v. 动词短语",
-    "mean": "和……交谈",
-    "en": "To talk to someone is to speak with them."
-  },
-  "friends": {
-    "ipa": "/frend/",
-    "pos": "n. 名词",
-    "mean": "朋友",
-    "en": "Friends means more than one friend."
-  },
-  "games": {
-    "ipa": "/ɡeɪm/",
-    "pos": "n. 名词",
-    "mean": "游戏；比赛",
-    "en": "Games means more than one game."
-  },
-  "laugh": {
-    "ipa": "/lɑːf/",
-    "pos": "v. 动词",
-    "mean": "笑，大笑",
-    "en": "To laugh is to make a happy sound when something is funny."
-  },
-  "like": {
-    "ipa": "/laɪk/",
-    "pos": "v. 动词",
-    "mean": "喜欢",
-    "en": "To like is to think something is nice."
-  },
-  "play": {
-    "ipa": "/pleɪ/",
-    "pos": "v. 动词",
-    "mean": "玩；玩耍",
-    "en": "To play is to have fun with something."
-  },
-  "smile": {
-    "ipa": "/smaɪl/",
-    "pos": "v. 动词",
-    "mean": "微笑",
-    "en": "A smile is a happy look on your face."
-  },
-  "talk": {
-    "ipa": "/tɔːk/",
-    "pos": "v. 动词",
-    "mean": "说话；交谈",
-    "en": "To talk is to speak to someone."
-  },
-  "visit": {
-    "ipa": "/ˈvɪzɪt/",
-    "pos": "v. 动词",
-    "mean": "参观；拜访",
-    "en": "To visit is to go to see someone or a place."
-  }
-};
+const GLOSS={"talk to":{"ipa":"/tɔːk/ /tuː/","pos":"phr. v. 动词短语","mean":"和……交谈","en":"To talk to someone is to speak with them."},"friends":{"ipa":"/frend/","pos":"n. 名词","mean":"朋友","en":"Friends means more than one friend."},"games":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛","en":"Games means more than one game."},"laugh":{"ipa":"/lɑːf/","pos":"v. 动词","mean":"笑，大笑","en":"To laugh is to make a happy sound when something is funny."},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢","en":"To like is to think something is nice."},"play":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍","en":"To play is to have fun with something."},"smile":{"ipa":"/smaɪl/","pos":"v. 动词","mean":"微笑","en":"A smile is a happy look on your face."},"talk":{"ipa":"/tɔːk/","pos":"v. 动词","mean":"说话；交谈","en":"To talk is to speak to someone."},"visit":{"ipa":"/ˈvɪzɪt/","pos":"v. 动词","mean":"参观；拜访","en":"To visit is to go to see someone or a place."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

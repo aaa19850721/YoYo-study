@@ -900,50 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "crocodile": {
-    "ipa": "/ˈkrɒkədaɪl/",
-    "pos": "n. 名词",
-    "mean": "鳄鱼",
-    "en": "A crocodile is a big animal with sharp teeth that lives in water."
-  },
-  "duck": {
-    "ipa": "/dʌk/",
-    "pos": "n. 名词",
-    "mean": "鸭子",
-    "en": "A duck is a bird that swims on water and says quack."
-  },
-  "horse": {
-    "ipa": "/hɔːs/",
-    "pos": "n. 名词",
-    "mean": "马",
-    "en": "A horse is a big animal that people can ride."
-  },
-  "kangaroo": {
-    "ipa": "/ˌkæŋɡəˈruː/",
-    "pos": "n. 名词",
-    "mean": "袋鼠",
-    "en": "A kangaroo is a large Australian animal that jumps and carries its young in a pouch."
-  },
-  "monkey": {
-    "ipa": "/ˈmʌŋki/",
-    "pos": "n. 名词",
-    "mean": "猴子",
-    "en": "A monkey is an animal that climbs trees and likes bananas."
-  },
-  "tiger": {
-    "ipa": "/ˈtaɪɡə/",
-    "pos": "n. 名词",
-    "mean": "老虎",
-    "en": "A tiger is a big wild cat with stripes."
-  },
-  "turtle": {
-    "ipa": "/ˈtɜːtl/",
-    "pos": "n. 名词",
-    "mean": "海龟；龟",
-    "en": "A turtle is an animal with a hard shell that lives in or near water."
-  }
-};
+const GLOSS={"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼","en":"A crocodile is a big animal with sharp teeth that lives in water."},"duck":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子","en":"A duck is a bird that swims on water and says quack."},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"A horse is a big animal that people can ride."},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠","en":"A kangaroo is a large Australian animal that jumps and carries its young in a pouch."},"monkey":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子","en":"A monkey is an animal that climbs trees and likes bananas."},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎","en":"A tiger is a big wild cat with stripes."},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟","en":"A turtle is an animal with a hard shell that lives in or near water."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

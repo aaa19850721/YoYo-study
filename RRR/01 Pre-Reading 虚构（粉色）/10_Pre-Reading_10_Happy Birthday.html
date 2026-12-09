@@ -900,68 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "balloons": {
-    "ipa": "/bəˈluːn/",
-    "pos": "n. 名词",
-    "mean": "气球",
-    "en": "Balloons are light rubber bags that you can fill with air."
-  },
-  "birthday": {
-    "ipa": "/ˈbɜːθdeɪ/",
-    "pos": "n. 名词",
-    "mean": "生日",
-    "en": "Your birthday is the day you were born."
-  },
-  "blow": {
-    "ipa": "/bləʊ/",
-    "pos": "v. 动词",
-    "mean": "吹；刮",
-    "en": "To blow is to send air out of your mouth."
-  },
-  "cake": {
-    "ipa": "/keɪk/",
-    "pos": "n. 名词",
-    "mean": "蛋糕",
-    "en": "Cake is a sweet food we eat at a party."
-  },
-  "candles": {
-    "ipa": "/ˈkændl/",
-    "pos": "n. 名词",
-    "mean": "蜡烛",
-    "en": "Candles means more than one candle."
-  },
-  "games": {
-    "ipa": "/ɡeɪm/",
-    "pos": "n. 名词",
-    "mean": "游戏；比赛",
-    "en": "Games means more than one game."
-  },
-  "ice": {
-    "ipa": "/aɪs/",
-    "pos": "n. 名词",
-    "mean": "冰",
-    "en": "Ice is frozen water. It is cold and hard."
-  },
-  "jelly": {
-    "ipa": "/ˈdʒeli/",
-    "pos": "n. 名词",
-    "mean": "果冻",
-    "en": "Jelly is a soft sweet food that shakes."
-  },
-  "presents": {
-    "ipa": "/ˈpreznt/",
-    "pos": "n. 名词",
-    "mean": "礼物",
-    "en": "Presents are gifts given to someone."
-  },
-  "singing": {
-    "ipa": "/sɪŋ/",
-    "pos": "v. 动词",
-    "mean": "唱歌；演唱",
-    "en": "Singing is making music with your voice."
-  }
-};
+const GLOSS={"balloons":{"ipa":"/bəˈluːn/","pos":"n. 名词","mean":"气球","en":"Balloons are light rubber bags that you can fill with air."},"birthday":{"ipa":"/ˈbɜːθdeɪ/","pos":"n. 名词","mean":"生日","en":"Your birthday is the day you were born."},"blow":{"ipa":"/bləʊ/","pos":"v. 动词","mean":"吹；刮","en":"To blow is to send air out of your mouth."},"cake":{"ipa":"/keɪk/","pos":"n. 名词","mean":"蛋糕","en":"Cake is a sweet food we eat at a party."},"candles":{"ipa":"/ˈkændl/","pos":"n. 名词","mean":"蜡烛","en":"Candles means more than one candle."},"games":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛","en":"Games means more than one game."},"ice":{"ipa":"/aɪs/","pos":"n. 名词","mean":"冰","en":"Ice is frozen water. It is cold and hard."},"jelly":{"ipa":"/ˈdʒeli/","pos":"n. 名词","mean":"果冻","en":"Jelly is a soft sweet food that shakes."},"presents":{"ipa":"/ˈpreznt/","pos":"n. 名词","mean":"礼物","en":"Presents are gifts given to someone."},"singing":{"ipa":"/sɪŋ/","pos":"v. 动词","mean":"唱歌；演唱","en":"Singing is making music with your voice."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

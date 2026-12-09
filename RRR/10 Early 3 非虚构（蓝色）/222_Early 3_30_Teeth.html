@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "cut down": {
-    "ipa": "/kʌt/ /daʊn/",
-    "pos": "phr. 短语",
-    "mean": "砍倒",
-    "en": "To cut down is to chop something so it falls."
-  },
-  "all": {
-    "ipa": "/ɔːl/",
-    "pos": "det. 限定词",
-    "mean": "全部的，所有的",
-    "en": "All means every one of them."
-  },
-  "do": {
-    "ipa": "/duː/",
-    "pos": "word 单词",
-    "mean": "（助动词，构成疑问句和否定句）；做",
-    "en": "To do is to make or carry out something."
-  },
-  "eat": {
-    "ipa": "/iːt/",
-    "pos": "v. 动词",
-    "mean": "吃",
-    "en": "To eat is to put food in your mouth."
-  },
-  "they": {
-    "ipa": "/ðeɪ/",
-    "pos": "word 单词",
-    "mean": "他们；她们；它们",
-    "en": "They means more than one person or thing."
-  },
-  "have": {
-    "ipa": "/hæv/",
-    "pos": "v. 动词",
-    "mean": "有；拥有",
-    "en": "To have is to own something."
-  },
-  "that": {
-    "ipa": "/ðæt/",
-    "pos": "word 单词",
-    "mean": "那；那个",
-    "en": "That points to a thing far from you."
-  },
-  "their": {
-    "ipa": "/ðeə/",
-    "pos": "word 单词",
-    "mean": "他（她、它）们的（形容词性物主代词）",
-    "en": "Their means it belongs to them."
-  }
-};
+const GLOSS={"cut down":{"ipa":"/kʌt/ /daʊn/","pos":"phr. 短语","mean":"砍倒","en":"To cut down is to chop something so it falls."},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的","en":"All means every one of them."},"do":{"ipa":"/duː/","pos":"word 单词","mean":"（助动词，构成疑问句和否定句）；做","en":"To do is to make or carry out something."},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃","en":"To eat is to put food in your mouth."},"they":{"ipa":"/ðeɪ/","pos":"word 单词","mean":"他们；她们；它们","en":"They means more than one person or thing."},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有","en":"To have is to own something."},"that":{"ipa":"/ðæt/","pos":"word 单词","mean":"那；那个","en":"That points to a thing far from you."},"their":{"ipa":"/ðeə/","pos":"word 单词","mean":"他（她、它）们的（形容词性物主代词）","en":"Their means it belongs to them."},"beaks":{"ipa":"/biːk/","pos":"n. 名词","mean":"（鸟的）喙；鸟嘴","en":"the hard pointed mouth of a bird"},"beaver":{"ipa":"/ˈbiːvə/","pos":"n. 名词","mean":"海狸","en":"a furry animal with a wide flat tail"},"beavers":{"ipa":"/ˈbiːvə/","pos":"n. 名词","mean":"海狸","en":"a furry animal with a wide flat tail"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"an animal with feathers and wings and a beak"},"bite":{"ipa":"/baɪt/","pos":"v. 动词","mean":"咬","en":"to cut something with the teeth"},"called":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"把…叫做；称呼","en":"to give someone or something a name"},"catch":{"ipa":"/kætʃ/","pos":"v. 动词","mean":"接住；抓住","en":"get hold of something moving intheair"},"chew":{"ipa":"/tʃuː/","pos":"v. 动词","mean":"咀嚼；咬","en":"to break food with your teeth"},"cows":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛","en":"a big farm animal that gives milk"},"crocodiles":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼","en":"a large thick-skinned reptile with sharp teeth"},"cut":{"ipa":"/kʌt/","pos":"v. 动词","mean":"切；剪；割","en":"to divide something with a knife or scissors"},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗","en":"an animal that people keep as a pet"},"dolphins":{"ipa":"/ˈdɒlfɪn/","pos":"n. 名词","mean":"海豚","en":"a mammal that lives in the sea"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面","en":"toward a lower place"},"elephants":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象","en":"a very large animal with a long"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼","en":"an animal that lives in water and swims"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物","en":"things that people or animals eat"},"frogs":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙","en":"small animal that can live in water or on land"},"grass":{"ipa":"/ɡrɑːs/","pos":"n. 名词","mean":"草；草地","en":"a plant with lots of narrow leaves"},"growing":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植","en":"get big and fat"},"hold":{"ipa":"/həʊld/","pos":"v. 动词","mean":"拿着，握住","en":"to keep something in your hands"},"horses":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"a large strong animal that people can ride"},"kangaroos":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠","en":"a jumping animal with a pouch, from Australia"},"keep":{"ipa":"/kiːp/","pos":"v. 动词","mean":"保持；保存","en":"to have something and not give it away"},"later":{"ipa":"/ˈleɪtə(r)/","pos":"adv. 副词","mean":"后来；稍后","en":"at a time in the future"},"leaves":{"ipa":"/liːv/","pos":"v. 动词","mean":"离开；留下","en":"to go away from a place"},"lions":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子","en":"a big wild animal that looks like a large cat"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的","en":"curving teeth outside the mouth"},"meat":{"ipa":"/miːt/","pos":"n. 名词","mean":"肉","en":"the flesh of animals that people eat"},"nibble":{"ipa":"/ˈnɪbl/","pos":"v. 动词","mean":"小口咬；轻咬","en":"to take small bites of food"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）","en":"who come to see someone"},"plants":{"ipa":"/plɑːnt/","pos":"n. 名词","mean":"植物","en":"a living thing that grows in soil and has leaves"},"rabbits":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子","en":"a small animal with long ears"},"rats":{"ipa":"/ræt/","pos":"n. 名词","mean":"老鼠；大鼠","en":"an animal like a big mouse with a long tail"},"seals":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹","en":"a mammal that lives in cold seas"},"sharks":{"ipa":"/ʃɑːk/","pos":"n. 名词","mean":"鲨鱼","en":"a large dangerous sea fish with sharp teeth"},"sheep":{"ipa":"/ʃiːp/","pos":"n. 名词","mean":"绵羊","en":"a farm animal with thick wool"},"smile":{"ipa":"/smaɪl/","pos":"v. 动词","mean":"微笑","en":"to make a happy face with your mouth"},"snakes":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇","en":"a long animal with no legs that moves by bending its body"},"squirrels":{"ipa":"/ˈskwɪrəl/","pos":"n. 名词","mean":"松鼠","en":"a rodent with a large bushy tail"},"teeth":{"ipa":"/tuːθ/","pos":"n. 名词","mean":"牙齿","en":"one of the hard white things in your mouth"},"tigers":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎","en":"a big wild cat with orange and black stripes"},"tortoises":{"ipa":"/ˈtɔːtəs/","pos":"n. 名词","mean":"陆龟；乌龟","en":"a slow animal with a shell on its back"},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树","en":"a tall plant with a trunk and branches"},"turtles":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟","en":"an animal with a hard shell that lives in the sea"},"tusks":{"ipa":"/tʌsk/","pos":"n. 名词","mean":"（大象等的）长牙；獠牙","en":"a very long tooth of an elephant"},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个","en":"the number 2"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "ants": {
-    "ipa": "/ænt/",
-    "pos": "n. 名词",
-    "mean": "蚂蚁",
-    "en": "Ants are tiny insects that live in groups and walk in lines."
-  },
-  "bee": {
-    "ipa": "/biː/",
-    "pos": "n. 名词",
-    "mean": "蜜蜂",
-    "en": "A bee is a small flying insect that makes honey."
-  },
-  "beetle": {
-    "ipa": "/ˈbiːtl/",
-    "pos": "n. 名词",
-    "mean": "甲虫",
-    "en": "A beetle is a small insect with a hard shell."
-  },
-  "dragonfly": {
-    "ipa": "/ˈdræɡənflaɪ/",
-    "pos": "n. 名词",
-    "mean": "蜻蜓",
-    "en": "A dragonfly is a small insect with shiny wings that flies fast."
-  },
-  "fly": {
-    "ipa": "/flaɪ/",
-    "pos": "v. 动词",
-    "mean": "飞；飞行",
-    "en": "To fly is to move through the air."
-  },
-  "grasshopper": {
-    "ipa": "/ˈɡrɑːsˌhɒpə/",
-    "pos": "n. 名词",
-    "mean": "蚱蜢；蚂蚱",
-    "en": "A grasshopper is a small green insect that jumps."
-  },
-  "ladybug": {
-    "ipa": "/ˈleɪdɪbʌɡ/",
-    "pos": "n. 名词",
-    "mean": "瓢虫",
-    "en": "A ladybug is a small red insect with black spots."
-  },
-  "moth": {
-    "ipa": "/mɒθ/",
-    "pos": "n. 名词",
-    "mean": "蛾；飞蛾",
-    "en": "A moth is an insect like a butterfly that usually flies at night."
-  },
-  "wasp": {
-    "ipa": "/wɒsp/",
-    "pos": "n. 名词",
-    "mean": "黄蜂；马蜂",
-    "en": "A wasp is an insect that can sting and often has yellow and black stripes."
-  }
-};
+const GLOSS={"ants":{"ipa":"/ænt/","pos":"n. 名词","mean":"蚂蚁","en":"Ants are tiny insects that live in groups and walk in lines."},"bee":{"ipa":"/biː/","pos":"n. 名词","mean":"蜜蜂","en":"A bee is a small flying insect that makes honey."},"beetle":{"ipa":"/ˈbiːtl/","pos":"n. 名词","mean":"甲虫","en":"A beetle is a small insect with a hard shell."},"dragonfly":{"ipa":"/ˈdræɡənflaɪ/","pos":"n. 名词","mean":"蜻蜓","en":"A dragonfly is a small insect with shiny wings that flies fast."},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行","en":"To fly is to move through the air."},"grasshopper":{"ipa":"/ˈɡrɑːsˌhɒpə/","pos":"n. 名词","mean":"蚱蜢；蚂蚱","en":"A grasshopper is a small green insect that jumps."},"ladybug":{"ipa":"/ˈleɪdɪbʌɡ/","pos":"n. 名词","mean":"瓢虫","en":"A ladybug is a small red insect with black spots."},"moth":{"ipa":"/mɒθ/","pos":"n. 名词","mean":"蛾；飞蛾","en":"A moth is an insect like a butterfly that usually flies at night."},"wasp":{"ipa":"/wɒsp/","pos":"n. 名词","mean":"黄蜂；马蜂","en":"A wasp is an insect that can sting and often has yellow and black stripes."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

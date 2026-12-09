@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bear": {
-    "ipa": "/beə(r)/",
-    "pos": "n. 名词",
-    "mean": "熊",
-    "en": "A bear is a big wild animal with thick fur."
-  },
-  "big": {
-    "ipa": "/bɪɡ/",
-    "pos": "adj. 形容词",
-    "mean": "大的",
-    "en": "If something is big, it is large in size."
-  },
-  "crocodile": {
-    "ipa": "/ˈkrɒkədaɪl/",
-    "pos": "n. 名词",
-    "mean": "鳄鱼",
-    "en": "A crocodile is a big animal with sharp teeth that lives in water."
-  },
-  "dinosaur": {
-    "ipa": "/ˈdaɪnəsɔː(r)/",
-    "pos": "n. 名词",
-    "mean": "恐龙",
-    "en": "A dinosaur is a huge animal that lived on Earth long, long ago."
-  },
-  "elephant": {
-    "ipa": "/ˈelɪfənt/",
-    "pos": "n. 名词",
-    "mean": "大象",
-    "en": "An elephant is a very big animal with a long nose."
-  },
-  "gorilla": {
-    "ipa": "/ɡəˈrɪlə/",
-    "pos": "n. 名词",
-    "mean": "大猩猩",
-    "en": "A gorilla is a large, strong ape that lives in Africa."
-  },
-  "horse": {
-    "ipa": "/hɔːs/",
-    "pos": "n. 名词",
-    "mean": "马",
-    "en": "A horse is a big animal that people can ride."
-  },
-  "kangaroo": {
-    "ipa": "/ˌkæŋɡəˈruː/",
-    "pos": "n. 名词",
-    "mean": "袋鼠",
-    "en": "A kangaroo is a large Australian animal that jumps and carries its young in a pouch."
-  },
-  "very": {
-    "ipa": "/ˈveri/",
-    "pos": "adv. 副词",
-    "mean": "非常；很",
-    "en": "Very means a lot or really."
-  },
-  "whale": {
-    "ipa": "/weɪl/",
-    "pos": "n. 名词",
-    "mean": "鲸",
-    "en": "A whale is a very big animal that lives in the sea."
-  }
-};
+const GLOSS={"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊","en":"A bear is a big wild animal with thick fur."},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的","en":"If something is big, it is large in size."},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼","en":"A crocodile is a big animal with sharp teeth that lives in water."},"dinosaur":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙","en":"A dinosaur is a huge animal that lived on Earth long, long ago."},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象","en":"An elephant is a very big animal with a long nose."},"gorilla":{"ipa":"/ɡəˈrɪlə/","pos":"n. 名词","mean":"大猩猩","en":"A gorilla is a large, strong ape that lives in Africa."},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马","en":"A horse is a big animal that people can ride."},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠","en":"A kangaroo is a large Australian animal that jumps and carries its young in a pouch."},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很","en":"Very means a lot or really."},"whale":{"ipa":"/weɪl/","pos":"n. 名词","mean":"鲸","en":"A whale is a very big animal that lives in the sea."},"said":{"ipa":"/seɪ/","pos":"v. 动词","mean":"说","en":"to speak words"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

@@ -900,62 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "boat": {
-    "ipa": "/bəʊt/",
-    "pos": "n. 名词",
-    "mean": "小船",
-    "en": "A boat is a thing that moves on water."
-  },
-  "car": {
-    "ipa": "/kɑː/",
-    "pos": "n. 名词",
-    "mean": "小汽车",
-    "en": "A car is a thing that takes people on roads."
-  },
-  "doll": {
-    "ipa": "/dɒl/",
-    "pos": "n. 名词",
-    "mean": "玩具娃娃",
-    "en": "A doll is a toy that looks like a person, usually a baby or child."
-  },
-  "jack-in-the-box": {
-    "ipa": "/ˌdʒæk ɪn ðə ˈbɒks/",
-    "pos": "n. 名词",
-    "mean": "玩偶盒（开盖弹出小人的玩具）",
-    "en": "A jack-in-the-box is a toy box with a figure that jumps out when you open it."
-  },
-  "kite": {
-    "ipa": "/kaɪt/",
-    "pos": "n. 名词",
-    "mean": "风筝",
-    "en": "A kite is a toy with a long tail that you fly in the wind."
-  },
-  "puppet": {
-    "ipa": "/ˈpʌpɪt/",
-    "pos": "n. 名词",
-    "mean": "木偶",
-    "en": "A puppet is a toy figure that you can move with your hands or strings."
-  },
-  "racing": {
-    "ipa": "/ˈreɪsɪŋ/",
-    "pos": "adj. 形容词",
-    "mean": "赛车的（用于名词前，如 racing car 赛车）",
-    "en": "Racing means running or moving very fast in a race."
-  },
-  "truck": {
-    "ipa": "/trʌk/",
-    "pos": "n. 名词",
-    "mean": "卡车",
-    "en": "A truck is a big vehicle that carries heavy things."
-  },
-  "yo-yo": {
-    "ipa": "/ˈjəʊ jəʊ/",
-    "pos": "n. 名词",
-    "mean": "悠悠球",
-    "en": "A yo-yo is a toy on a string that you can make go up and down."
-  }
-};
+const GLOSS={"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船","en":"A boat is a thing that moves on water."},"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车","en":"A car is a thing that takes people on roads."},"doll":{"ipa":"/dɒl/","pos":"n. 名词","mean":"玩具娃娃","en":"A doll is a toy that looks like a person, usually a baby or child."},"jack-in-the-box":{"ipa":"/ˌdʒæk ɪn ðə ˈbɒks/","pos":"n. 名词","mean":"玩偶盒（开盖弹出小人的玩具）","en":"A jack-in-the-box is a toy box with a figure that jumps out when you open it."},"kite":{"ipa":"/kaɪt/","pos":"n. 名词","mean":"风筝","en":"A kite is a toy with a long tail that you fly in the wind."},"puppet":{"ipa":"/ˈpʌpɪt/","pos":"n. 名词","mean":"木偶","en":"A puppet is a toy figure that you can move with your hands or strings."},"racing":{"ipa":"/ˈreɪsɪŋ/","pos":"adj. 形容词","mean":"赛车的（用于名词前，如 racing car 赛车）","en":"Racing means running or moving very fast in a race."},"truck":{"ipa":"/trʌk/","pos":"n. 名词","mean":"卡车","en":"A truck is a big vehicle that carries heavy things."},"yo-yo":{"ipa":"/ˈjəʊ jəʊ/","pos":"n. 名词","mean":"悠悠球","en":"A yo-yo is a toy on a string that you can make go up and down."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

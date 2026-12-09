@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "elephants": {
-    "ipa": "/ˈelɪfənt/",
-    "pos": "n. 名词",
-    "mean": "大象",
-    "en": "Elephants are very large animals with long trunks and big ears."
-  },
-  "gorillas": {
-    "ipa": "/ɡəˈrɪlə/",
-    "pos": "n. 名词",
-    "mean": "大猩猩",
-    "en": "Gorillas are large, strong apes that live in Africa."
-  },
-  "lion": {
-    "ipa": "/ˈlaɪən/",
-    "pos": "n. 名词",
-    "mean": "狮子",
-    "en": "A lion is a big wild cat with golden fur."
-  },
-  "panda": {
-    "ipa": "/ˈpændə/",
-    "pos": "n. 名词",
-    "mean": "熊猫",
-    "en": "A panda is a black and white animal that eats bamboo."
-  },
-  "rhino": {
-    "ipa": "/ˈraɪnəʊ/",
-    "pos": "n. 名词",
-    "mean": "犀牛",
-    "en": "A rhino is a large grey animal with a horn on its nose."
-  },
-  "tiger": {
-    "ipa": "/ˈtaɪɡə/",
-    "pos": "n. 名词",
-    "mean": "老虎",
-    "en": "A tiger is a big wild cat with stripes."
-  },
-  "wolf": {
-    "ipa": "/wʊlf/",
-    "pos": "n. 名词",
-    "mean": "狼",
-    "en": "A wolf is a wild animal that looks like a big dog."
-  },
-  "zebra": {
-    "ipa": "/ˈzebrə/",
-    "pos": "n. 名词",
-    "mean": "斑马",
-    "en": "A zebra is an animal like a horse with black and white stripes."
-  }
-};
+const GLOSS={"elephants":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象","en":"Elephants are very large animals with long trunks and big ears."},"gorillas":{"ipa":"/ɡəˈrɪlə/","pos":"n. 名词","mean":"大猩猩","en":"Gorillas are large, strong apes that live in Africa."},"lion":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子","en":"A lion is a big wild cat with golden fur."},"panda":{"ipa":"/ˈpændə/","pos":"n. 名词","mean":"熊猫","en":"A panda is a black and white animal that eats bamboo."},"rhino":{"ipa":"/ˈraɪnəʊ/","pos":"n. 名词","mean":"犀牛","en":"A rhino is a large grey animal with a horn on its nose."},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎","en":"A tiger is a big wild cat with stripes."},"wolf":{"ipa":"/wʊlf/","pos":"n. 名词","mean":"狼","en":"A wolf is a wild animal that looks like a big dog."},"zebra":{"ipa":"/ˈzebrə/","pos":"n. 名词","mean":"斑马","en":"A zebra is an animal like a horse with black and white stripes."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

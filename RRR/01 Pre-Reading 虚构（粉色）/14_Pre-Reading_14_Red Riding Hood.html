@@ -900,50 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "look at": {
-    "ipa": "/lʊk/ /ət/",
-    "pos": "phr. v. 动词短语",
-    "mean": "看",
-    "en": "To look at something is to use your eyes on it."
-  },
-  "bed": {
-    "ipa": "/bed/",
-    "pos": "n. 名词",
-    "mean": "床",
-    "en": "A bed is a thing you sleep on at night."
-  },
-  "cupboard": {
-    "ipa": "/ˈkʌbəd/",
-    "pos": "n. 名词",
-    "mean": "橱柜；碗柜",
-    "en": "A cupboard is a place with doors where you keep things."
-  },
-  "ears": {
-    "ipa": "/ɪə/",
-    "pos": "n. 名词",
-    "mean": "耳朵",
-    "en": "Ears is more than one ear."
-  },
-  "forest": {
-    "ipa": "/ˈfɒrɪst/",
-    "pos": "n. 名词",
-    "mean": "森林",
-    "en": "A forest is a large place with many trees."
-  },
-  "grandmother": {
-    "ipa": "/ˈɡrænmʌðə/",
-    "pos": "n. 名词",
-    "mean": "（外）祖母；奶奶/外婆",
-    "en": "Your grandmother is the mother of your mother or father."
-  },
-  "wolf": {
-    "ipa": "/wʊlf/",
-    "pos": "n. 名词",
-    "mean": "狼",
-    "en": "A wolf is a wild animal that looks like a big dog."
-  }
-};
+const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看","en":"To look at something is to use your eyes on it."},"bed":{"ipa":"/bed/","pos":"n. 名词","mean":"床","en":"A bed is a thing you sleep on at night."},"cupboard":{"ipa":"/ˈkʌbəd/","pos":"n. 名词","mean":"橱柜；碗柜","en":"A cupboard is a place with doors where you keep things."},"ears":{"ipa":"/ɪə/","pos":"n. 名词","mean":"耳朵","en":"Ears is more than one ear."},"forest":{"ipa":"/ˈfɒrɪst/","pos":"n. 名词","mean":"森林","en":"A forest is a large place with many trees."},"grandmother":{"ipa":"/ˈɡrænmʌðə/","pos":"n. 名词","mean":"（外）祖母；奶奶/外婆","en":"Your grandmother is the mother of your mother or father."},"wolf":{"ipa":"/wʊlf/","pos":"n. 名词","mean":"狼","en":"A wolf is a wild animal that looks like a big dog."},"teeth":{"ipa":"/tuːθ/","pos":"n. 名词","mean":"牙齿","en":"one of the hard white things in your mouth"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

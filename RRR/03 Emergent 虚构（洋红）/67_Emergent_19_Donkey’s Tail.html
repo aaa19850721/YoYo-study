@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "look at": {
-    "ipa": "/lʊk/ /ət/",
-    "pos": "phr. v. 动词短语",
-    "mean": "看",
-    "en": "To look at something is to use your eyes on it."
-  },
-  "blindfold": {
-    "ipa": "/ˈblaɪndfəʊld/",
-    "pos": "n. 名词",
-    "mean": "眼罩；蒙眼布",
-    "en": "A blindfold is a cloth you put over your eyes so you cannot see."
-  },
-  "boy": {
-    "ipa": "/bɔɪ/",
-    "pos": "n. 名词",
-    "mean": "男孩",
-    "en": "A boy is a young male person."
-  },
-  "dad": {
-    "ipa": "/dæd/",
-    "pos": "n. 名词",
-    "mean": "爸爸",
-    "en": "Dad is another word for father."
-  },
-  "donkey": {
-    "ipa": "/ˈdɒŋki/",
-    "pos": "n. 名词",
-    "mean": "驴",
-    "en": "A donkey is an animal like a small horse with long ears."
-  },
-  "girl": {
-    "ipa": "/ɡɜːl/",
-    "pos": "n. 名词",
-    "mean": "女孩",
-    "en": "A girl is a young female person."
-  },
-  "look": {
-    "ipa": "/lʊk/",
-    "pos": "v. 动词",
-    "mean": "看",
-    "en": "To look is to use your eyes."
-  },
-  "phone": {
-    "ipa": "/fəʊn/",
-    "pos": "n. 名词",
-    "mean": "电话",
-    "en": "A phone is a thing you use to talk to someone far away."
-  },
-  "tail": {
-    "ipa": "/teɪl/",
-    "pos": "n. 名词",
-    "mean": "尾巴",
-    "en": "A tail is the part at the back of an animal."
-  }
-};
+const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看","en":"To look at something is to use your eyes on it."},"blindfold":{"ipa":"/ˈblaɪndfəʊld/","pos":"n. 名词","mean":"眼罩；蒙眼布","en":"A blindfold is a cloth you put over your eyes so you cannot see."},"boy":{"ipa":"/bɔɪ/","pos":"n. 名词","mean":"男孩","en":"A boy is a young male person."},"dad":{"ipa":"/dæd/","pos":"n. 名词","mean":"爸爸","en":"Dad is another word for father."},"donkey":{"ipa":"/ˈdɒŋki/","pos":"n. 名词","mean":"驴","en":"A donkey is an animal like a small horse with long ears."},"girl":{"ipa":"/ɡɜːl/","pos":"n. 名词","mean":"女孩","en":"A girl is a young female person."},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看","en":"To look is to use your eyes."},"phone":{"ipa":"/fəʊn/","pos":"n. 名词","mean":"电话","en":"A phone is a thing you use to talk to someone far away."},"tail":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴","en":"A tail is the part at the back of an animal."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

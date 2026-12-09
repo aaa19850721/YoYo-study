@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bee": {
-    "ipa": "/biː/",
-    "pos": "n. 名词",
-    "mean": "蜜蜂",
-    "en": "A bee is a small flying insect that makes honey."
-  },
-  "bird": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "A bird is an animal with wings and feathers that can fly."
-  },
-  "car": {
-    "ipa": "/kɑː/",
-    "pos": "n. 名词",
-    "mean": "小汽车",
-    "en": "A car is a thing that takes people on roads."
-  },
-  "dolphin": {
-    "ipa": "/ˈdɒlfɪn/",
-    "pos": "n. 名词",
-    "mean": "海豚",
-    "en": "A dolphin is a smart sea animal that jumps out of the water."
-  },
-  "goes": {
-    "ipa": "/ɡəʊ/",
-    "pos": "v. 动词",
-    "mean": "去；走",
-    "en": "Goes means moves away. We say goes with he, she and it."
-  },
-  "out": {
-    "ipa": "/aʊt/",
-    "pos": "adv. 副词",
-    "mean": "出去；在外；熄灭",
-    "en": "Out means not inside something."
-  },
-  "rabbit": {
-    "ipa": "/ˈræbɪt/",
-    "pos": "n. 名词",
-    "mean": "兔子",
-    "en": "A rabbit is a small animal with long ears that hops."
-  },
-  "spoon": {
-    "ipa": "/spuːn/",
-    "pos": "n. 名词",
-    "mean": "勺子；汤匙",
-    "en": "A spoon is a tool with a small bowl that you use to eat soft food."
-  },
-  "toothbrush": {
-    "ipa": "/ˈtuːθbrʌʃ/",
-    "pos": "n. 名词",
-    "mean": "牙刷",
-    "en": "A toothbrush is a small brush used to clean your teeth."
-  },
-  "train": {
-    "ipa": "/treɪn/",
-    "pos": "n. 名词",
-    "mean": "火车",
-    "en": "A train is a line of cars that moves on rails."
-  }
-};
+const GLOSS={"bee":{"ipa":"/biː/","pos":"n. 名词","mean":"蜜蜂","en":"A bee is a small flying insect that makes honey."},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"A bird is an animal with wings and feathers that can fly."},"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车","en":"A car is a thing that takes people on roads."},"dolphin":{"ipa":"/ˈdɒlfɪn/","pos":"n. 名词","mean":"海豚","en":"A dolphin is a smart sea animal that jumps out of the water."},"goes":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走","en":"Goes means moves away. We say goes with he, she and it."},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭","en":"Out means not inside something."},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子","en":"A rabbit is a small animal with long ears that hops."},"spoon":{"ipa":"/spuːn/","pos":"n. 名词","mean":"勺子；汤匙","en":"A spoon is a tool with a small bowl that you use to eat soft food."},"toothbrush":{"ipa":"/ˈtuːθbrʌʃ/","pos":"n. 名词","mean":"牙刷","en":"A toothbrush is a small brush used to clean your teeth."},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车","en":"A train is a line of cars that moves on rails."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

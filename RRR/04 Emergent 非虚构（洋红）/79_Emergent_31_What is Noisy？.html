@@ -867,74 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "band": {
-    "ipa": "/bænd/",
-    "pos": "n. 名词",
-    "mean": "乐队",
-    "en": "A band is a group of people who play music together."
-  },
-  "bulldozer": {
-    "ipa": "/ˈbʊldəʊzə/",
-    "pos": "n. 名词",
-    "mean": "推土机",
-    "en": "A bulldozer is a strong machine used to push earth and clear land."
-  },
-  "drum": {
-    "ipa": "/drʌm/",
-    "pos": "n. 名词",
-    "mean": "鼓",
-    "en": "A drum is a musical instrument you beat to make a sound."
-  },
-  "fire": {
-    "ipa": "/ˈfaɪə/",
-    "pos": "n. 名词",
-    "mean": "火；火灾",
-    "en": "Fire is hot, bright flames that burn."
-  },
-  "helicopter": {
-    "ipa": "/ˈhelɪkɒptə/",
-    "pos": "n. 名词",
-    "mean": "直升机",
-    "en": "A helicopter is a flying machine with blades that spin on top."
-  },
-  "noisy": {
-    "ipa": "/ˈnɔɪzi/",
-    "pos": "adj. 形容词",
-    "mean": "吵闹的；喧闹的",
-    "en": "If something is noisy, it makes a lot of loud sounds."
-  },
-  "storm": {
-    "ipa": "/stɔːm/",
-    "pos": "n. 名词",
-    "mean": "暴风雨；风暴",
-    "en": "A storm is bad weather with wind and rain."
-  },
-  "truck": {
-    "ipa": "/trʌk/",
-    "pos": "n. 名词",
-    "mean": "卡车",
-    "en": "A truck is a big vehicle that carries heavy things."
-  },
-  "trumpet": {
-    "ipa": "/ˈtrʌmpɪt/",
-    "pos": "n. 名词",
-    "mean": "小号；喇叭",
-    "en": "A trumpet is a brass musical instrument you blow into."
-  },
-  "very": {
-    "ipa": "/ˈveri/",
-    "pos": "adv. 副词",
-    "mean": "非常；很",
-    "en": "Very means a lot or really."
-  },
-  "waterfall": {
-    "ipa": "/ˈwɔːtəfɔːl/",
-    "pos": "n. 名词",
-    "mean": "瀑布",
-    "en": "A waterfall is a stream of water falling from a high place."
-  }
-};
+const GLOSS={"band":{"ipa":"/bænd/","pos":"n. 名词","mean":"乐队","en":"A band is a group of people who play music together."},"bulldozer":{"ipa":"/ˈbʊldəʊzə/","pos":"n. 名词","mean":"推土机","en":"A bulldozer is a strong machine used to push earth and clear land."},"drum":{"ipa":"/drʌm/","pos":"n. 名词","mean":"鼓","en":"A drum is a musical instrument you beat to make a sound."},"fire":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾","en":"Fire is hot, bright flames that burn."},"helicopter":{"ipa":"/ˈhelɪkɒptə/","pos":"n. 名词","mean":"直升机","en":"A helicopter is a flying machine with blades that spin on top."},"noisy":{"ipa":"/ˈnɔɪzi/","pos":"adj. 形容词","mean":"吵闹的；喧闹的","en":"If something is noisy, it makes a lot of loud sounds."},"storm":{"ipa":"/stɔːm/","pos":"n. 名词","mean":"暴风雨；风暴","en":"A storm is bad weather with wind and rain."},"truck":{"ipa":"/trʌk/","pos":"n. 名词","mean":"卡车","en":"A truck is a big vehicle that carries heavy things."},"trumpet":{"ipa":"/ˈtrʌmpɪt/","pos":"n. 名词","mean":"小号；喇叭","en":"A trumpet is a brass musical instrument you blow into."},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很","en":"Very means a lot or really."},"waterfall":{"ipa":"/ˈwɔːtəfɔːl/","pos":"n. 名词","mean":"瀑布","en":"A waterfall is a stream of water falling from a high place."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

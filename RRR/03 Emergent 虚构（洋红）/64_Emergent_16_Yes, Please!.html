@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "cheese": {
-    "ipa": "/tʃiːz/",
-    "pos": "n. 名词",
-    "mean": "奶酪；芝士",
-    "en": "Cheese is a yellow or white food made from milk."
-  },
-  "fish": {
-    "ipa": "/fɪʃ/",
-    "pos": "n. 名词",
-    "mean": "鱼",
-    "en": "A fish is an animal that lives in water and swims with fins."
-  },
-  "fruit": {
-    "ipa": "/fruːt/",
-    "pos": "n. 名词",
-    "mean": "水果",
-    "en": "Fruit is food that grows on plants, like apples and bananas."
-  },
-  "juice": {
-    "ipa": "/dʒuːs/",
-    "pos": "n. 名词",
-    "mean": "果汁",
-    "en": "Juice is a drink made from fruit."
-  },
-  "like": {
-    "ipa": "/laɪk/",
-    "pos": "v. 动词",
-    "mean": "喜欢",
-    "en": "To like is to think something is nice."
-  },
-  "meat": {
-    "ipa": "/miːt/",
-    "pos": "n. 名词",
-    "mean": "肉",
-    "en": "Meat is the flesh of an animal that people eat."
-  },
-  "rice": {
-    "ipa": "/raɪs/",
-    "pos": "n. 名词",
-    "mean": "米饭；大米",
-    "en": "Rice is a food made of small white or brown grains."
-  },
-  "salad": {
-    "ipa": "/ˈsæləd/",
-    "pos": "n. 名词",
-    "mean": "沙拉；凉拌菜",
-    "en": "Salad is a cold dish of vegetables."
-  },
-  "taste": {
-    "ipa": "/teɪst/",
-    "pos": "n. 名词",
-    "mean": "味道",
-    "en": "Taste is what food feels like in your mouth."
-  },
-  "vegetables": {
-    "ipa": "/ˈvedʒtəbl/",
-    "pos": "n. 名词",
-    "mean": "蔬菜",
-    "en": "Vegetables are plants like carrots and beans that we eat."
-  }
-};
+const GLOSS={"cheese":{"ipa":"/tʃiːz/","pos":"n. 名词","mean":"奶酪；芝士","en":"Cheese is a yellow or white food made from milk."},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼","en":"A fish is an animal that lives in water and swims with fins."},"fruit":{"ipa":"/fruːt/","pos":"n. 名词","mean":"水果","en":"Fruit is food that grows on plants, like apples and bananas."},"juice":{"ipa":"/dʒuːs/","pos":"n. 名词","mean":"果汁","en":"Juice is a drink made from fruit."},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢","en":"To like is to think something is nice."},"meat":{"ipa":"/miːt/","pos":"n. 名词","mean":"肉","en":"Meat is the flesh of an animal that people eat."},"rice":{"ipa":"/raɪs/","pos":"n. 名词","mean":"米饭；大米","en":"Rice is a food made of small white or brown grains."},"salad":{"ipa":"/ˈsæləd/","pos":"n. 名词","mean":"沙拉；凉拌菜","en":"Salad is a cold dish of vegetables."},"taste":{"ipa":"/teɪst/","pos":"n. 名词","mean":"味道","en":"Taste is what food feels like in your mouth."},"vegetables":{"ipa":"/ˈvedʒtəbl/","pos":"n. 名词","mean":"蔬菜","en":"Vegetables are plants like carrots and beans that we eat."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

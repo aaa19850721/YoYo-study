@@ -867,50 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "beans": {
-    "ipa": "/biːn/",
-    "pos": "n. 名词",
-    "mean": "豆；豆子",
-    "en": "Beans are small seeds that we can eat as vegetables."
-  },
-  "carrots": {
-    "ipa": "/ˈkærət/",
-    "pos": "n. 名词",
-    "mean": "胡萝卜",
-    "en": "Carrots are long orange vegetables that grow in the ground."
-  },
-  "egg": {
-    "ipa": "/eɡ/",
-    "pos": "n. 名词",
-    "mean": "蛋；鸡蛋",
-    "en": "An egg is what a hen lays. You can eat it."
-  },
-  "lettuce": {
-    "ipa": "/ˈletɪs/",
-    "pos": "n. 名词",
-    "mean": "生菜",
-    "en": "Lettuce is a green leafy vegetable used in salads."
-  },
-  "peas": {
-    "ipa": "/piː/",
-    "pos": "n. 名词",
-    "mean": "豌豆",
-    "en": "Peas are small green seeds that we eat as a vegetable."
-  },
-  "tomato": {
-    "ipa": "/təˈmɑːtəʊ/",
-    "pos": "n. 名词",
-    "mean": "西红柿",
-    "en": "A tomato is a red fruit that you eat in salad."
-  },
-  "vegetables": {
-    "ipa": "/ˈvedʒtəbl/",
-    "pos": "n. 名词",
-    "mean": "蔬菜",
-    "en": "Vegetables are plants like carrots and beans that we eat."
-  }
-};
+const GLOSS={"beans":{"ipa":"/biːn/","pos":"n. 名词","mean":"豆；豆子","en":"Beans are small seeds that we can eat as vegetables."},"carrots":{"ipa":"/ˈkærət/","pos":"n. 名词","mean":"胡萝卜","en":"Carrots are long orange vegetables that grow in the ground."},"egg":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋","en":"An egg is what a hen lays. You can eat it."},"lettuce":{"ipa":"/ˈletɪs/","pos":"n. 名词","mean":"生菜","en":"Lettuce is a green leafy vegetable used in salads."},"peas":{"ipa":"/piː/","pos":"n. 名词","mean":"豌豆","en":"Peas are small green seeds that we eat as a vegetable."},"tomato":{"ipa":"/təˈmɑːtəʊ/","pos":"n. 名词","mean":"西红柿","en":"A tomato is a red fruit that you eat in salad."},"vegetables":{"ipa":"/ˈvedʒtəbl/","pos":"n. 名词","mean":"蔬菜","en":"Vegetables are plants like carrots and beans that we eat."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

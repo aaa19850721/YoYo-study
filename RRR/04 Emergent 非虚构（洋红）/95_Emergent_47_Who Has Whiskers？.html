@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "cat": {
-    "ipa": "/kæt/",
-    "pos": "n. 名词",
-    "mean": "猫",
-    "en": "A cat is a small animal with soft fur. It says meow."
-  },
-  "dog": {
-    "ipa": "/dɒɡ/",
-    "pos": "n. 名词",
-    "mean": "狗",
-    "en": "A dog is an animal that says woof and likes to run."
-  },
-  "lion": {
-    "ipa": "/ˈlaɪən/",
-    "pos": "n. 名词",
-    "mean": "狮子",
-    "en": "A lion is a big wild cat with golden fur."
-  },
-  "mouse": {
-    "ipa": "/maʊs/",
-    "pos": "n. 名词",
-    "mean": "老鼠",
-    "en": "A mouse is a small animal with a long thin tail."
-  },
-  "rabbit": {
-    "ipa": "/ˈræbɪt/",
-    "pos": "n. 名词",
-    "mean": "兔子",
-    "en": "A rabbit is a small animal with long ears that hops."
-  },
-  "seal": {
-    "ipa": "/siːl/",
-    "pos": "n. 名词",
-    "mean": "海豹",
-    "en": "A seal is an animal that lives in the sea and has flippers."
-  },
-  "squirrel": {
-    "ipa": "/ˈskwɪrəl/",
-    "pos": "n. 名词",
-    "mean": "松鼠",
-    "en": "A squirrel is a small animal with a big bushy tail that climbs trees."
-  },
-  "tiger": {
-    "ipa": "/ˈtaɪɡə/",
-    "pos": "n. 名词",
-    "mean": "老虎",
-    "en": "A tiger is a big wild cat with stripes."
-  },
-  "whiskers": {
-    "ipa": "/ˈwɪskə/",
-    "pos": "n. 名词",
-    "mean": "（猫等的）胡须",
-    "en": "Whiskers are the long hairs on the face of a cat or other animal."
-  }
-};
+const GLOSS={"cat":{"ipa":"/kæt/","pos":"n. 名词","mean":"猫","en":"A cat is a small animal with soft fur. It says meow."},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗","en":"A dog is an animal that says woof and likes to run."},"lion":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子","en":"A lion is a big wild cat with golden fur."},"mouse":{"ipa":"/maʊs/","pos":"n. 名词","mean":"老鼠","en":"A mouse is a small animal with a long thin tail."},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子","en":"A rabbit is a small animal with long ears that hops."},"seal":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹","en":"A seal is an animal that lives in the sea and has flippers."},"squirrel":{"ipa":"/ˈskwɪrəl/","pos":"n. 名词","mean":"松鼠","en":"A squirrel is a small animal with a big bushy tail that climbs trees."},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎","en":"A tiger is a big wild cat with stripes."},"whiskers":{"ipa":"/ˈwɪskə/","pos":"n. 名词","mean":"（猫等的）胡须","en":"Whiskers are the long hairs on the face of a cat or other animal."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

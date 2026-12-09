@@ -900,56 +900,7 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "boat": {
-    "ipa": "/bəʊt/",
-    "pos": "n. 名词",
-    "mean": "小船",
-    "en": "A boat is a thing that moves on water."
-  },
-  "bus": {
-    "ipa": "/bʌs/",
-    "pos": "n. 名词",
-    "mean": "公共汽车",
-    "en": "A bus is a big vehicle that carries many people."
-  },
-  "car": {
-    "ipa": "/kɑː/",
-    "pos": "n. 名词",
-    "mean": "小汽车",
-    "en": "A car is a thing that takes people on roads."
-  },
-  "motorcycle": {
-    "ipa": "/ˈməʊtəsaɪkl/",
-    "pos": "n. 名词",
-    "mean": "摩托车",
-    "en": "A motorcycle is a vehicle with two wheels and an engine."
-  },
-  "noise": {
-    "ipa": "/nɔɪz/",
-    "pos": "n. 名词",
-    "mean": "噪音；响声",
-    "en": "Noise is a sound that is not quiet."
-  },
-  "plane": {
-    "ipa": "/pleɪn/",
-    "pos": "n. 名词",
-    "mean": "飞机",
-    "en": "A plane is a vehicle with wings that flies in the sky."
-  },
-  "train": {
-    "ipa": "/treɪn/",
-    "pos": "n. 名词",
-    "mean": "火车",
-    "en": "A train is a line of cars that moves on rails."
-  },
-  "truck": {
-    "ipa": "/trʌk/",
-    "pos": "n. 名词",
-    "mean": "卡车",
-    "en": "A truck is a big vehicle that carries heavy things."
-  }
-};
+const GLOSS={"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船","en":"A boat is a thing that moves on water."},"bus":{"ipa":"/bʌs/","pos":"n. 名词","mean":"公共汽车","en":"A bus is a big vehicle that carries many people."},"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车","en":"A car is a thing that takes people on roads."},"motorcycle":{"ipa":"/ˈməʊtəsaɪkl/","pos":"n. 名词","mean":"摩托车","en":"A motorcycle is a vehicle with two wheels and an engine."},"noise":{"ipa":"/nɔɪz/","pos":"n. 名词","mean":"噪音；响声","en":"Noise is a sound that is not quiet."},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机","en":"A plane is a vehicle with wings that flies in the sky."},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车","en":"A train is a line of cars that moves on rails."},"truck":{"ipa":"/trʌk/","pos":"n. 名词","mean":"卡车","en":"A truck is a big vehicle that carries heavy things."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

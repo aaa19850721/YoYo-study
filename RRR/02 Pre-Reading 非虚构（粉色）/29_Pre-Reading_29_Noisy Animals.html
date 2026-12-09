@@ -867,44 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bark": {
-    "ipa": "/bɑːk/",
-    "pos": "v. 动词",
-    "mean": "（狗）吠叫",
-    "en": "Bark is the loud, sharp sound a dog makes."
-  },
-  "grunt": {
-    "ipa": "/ɡrʌnt/",
-    "pos": "v. 动词",
-    "mean": "（猪等）发出呼噜声",
-    "en": "To grunt is to make a short, rough sound like a pig."
-  },
-  "hoot": {
-    "ipa": "/huːt/",
-    "pos": "v. 动词",
-    "mean": "（猫头鹰）鸣叫",
-    "en": "To hoot is to make the call of an owl."
-  },
-  "purr": {
-    "ipa": "/pɜː/",
-    "pos": "v. 动词",
-    "mean": "（猫）发出呼噜声",
-    "en": "To purr is to make a soft rumbling sound like a cat."
-  },
-  "roar": {
-    "ipa": "/rɔː/",
-    "pos": "v. 动词",
-    "mean": "吼叫；咆哮",
-    "en": "To roar is to make a loud, deep sound like a lion."
-  },
-  "squeak": {
-    "ipa": "/skwiːk/",
-    "pos": "v. 动词",
-    "mean": "吱吱叫",
-    "en": "To squeak is to make a short high sound like a mouse."
-  }
-};
+const GLOSS={"bark":{"ipa":"/bɑːk/","pos":"v. 动词","mean":"（狗）吠叫","en":"Bark is the loud, sharp sound a dog makes."},"grunt":{"ipa":"/ɡrʌnt/","pos":"v. 动词","mean":"（猪等）发出呼噜声","en":"To grunt is to make a short, rough sound like a pig."},"hoot":{"ipa":"/huːt/","pos":"v. 动词","mean":"（猫头鹰）鸣叫","en":"To hoot is to make the call of an owl."},"purr":{"ipa":"/pɜː/","pos":"v. 动词","mean":"（猫）发出呼噜声","en":"To purr is to make a soft rumbling sound like a cat."},"roar":{"ipa":"/rɔː/","pos":"v. 动词","mean":"吼叫；咆哮","en":"To roar is to make a loud, deep sound like a lion."},"squeak":{"ipa":"/skwiːk/","pos":"v. 动词","mean":"吱吱叫","en":"To squeak is to make a short high sound like a mouse."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

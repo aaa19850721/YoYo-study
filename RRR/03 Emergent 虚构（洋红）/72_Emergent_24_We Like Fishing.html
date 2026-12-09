@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "boat": {
-    "ipa": "/bəʊt/",
-    "pos": "n. 名词",
-    "mean": "小船",
-    "en": "A boat is a thing that moves on water."
-  },
-  "fishing": {
-    "ipa": "/ˈfɪʃɪŋ/",
-    "pos": "n. 名词",
-    "mean": "钓鱼；捕鱼",
-    "en": "Fishing is the activity of catching fish."
-  },
-  "lake": {
-    "ipa": "/leɪk/",
-    "pos": "n. 名词",
-    "mean": "湖；湖泊",
-    "en": "A lake is a big pool of water with land all around."
-  },
-  "like": {
-    "ipa": "/laɪk/",
-    "pos": "v. 动词",
-    "mean": "喜欢",
-    "en": "To like is to think something is nice."
-  },
-  "pools": {
-    "ipa": "/puːl/",
-    "pos": "n. 名词",
-    "mean": "水池；游泳池",
-    "en": "Pools are small areas of water for swimming or playing."
-  },
-  "river": {
-    "ipa": "/ˈrɪvə(r)/",
-    "pos": "n. 名词",
-    "mean": "河；江",
-    "en": "A river is a long line of water that flows to the sea."
-  },
-  "sea": {
-    "ipa": "/siː/",
-    "pos": "n. 名词",
-    "mean": "海；海洋",
-    "en": "The sea is a very big body of salt water."
-  },
-  "stream": {
-    "ipa": "/striːm/",
-    "pos": "n. 名词",
-    "mean": "小溪",
-    "en": "A stream is a small, narrow flow of water in the countryside."
-  },
-  "waves": {
-    "ipa": "/weɪv/",
-    "pos": "n. 名词",
-    "mean": "波浪；海浪",
-    "en": "Waves means more than one wave."
-  }
-};
+const GLOSS={"boat":{"ipa":"/bəʊt/","pos":"n. 名词","mean":"小船","en":"A boat is a thing that moves on water."},"fishing":{"ipa":"/ˈfɪʃɪŋ/","pos":"n. 名词","mean":"钓鱼；捕鱼","en":"Fishing is the activity of catching fish."},"lake":{"ipa":"/leɪk/","pos":"n. 名词","mean":"湖；湖泊","en":"A lake is a big pool of water with land all around."},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢","en":"To like is to think something is nice."},"pools":{"ipa":"/puːl/","pos":"n. 名词","mean":"水池；游泳池","en":"Pools are small areas of water for swimming or playing."},"river":{"ipa":"/ˈrɪvə(r)/","pos":"n. 名词","mean":"河；江","en":"A river is a long line of water that flows to the sea."},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋","en":"The sea is a very big body of salt water."},"stream":{"ipa":"/striːm/","pos":"n. 名词","mean":"小溪","en":"A stream is a small, narrow flow of water in the countryside."},"waves":{"ipa":"/weɪv/","pos":"n. 名词","mean":"波浪；海浪","en":"Waves means more than one wave."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

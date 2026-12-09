@@ -867,56 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bags": {
-    "ipa": "/bæɡ/",
-    "pos": "n. 名词",
-    "mean": "包；书包",
-    "en": "Bags means more than one bag."
-  },
-  "classroom": {
-    "ipa": "/ˈklɑːsruːm/",
-    "pos": "n. 名词",
-    "mean": "教室",
-    "en": "A classroom is a room where children have lessons."
-  },
-  "friends": {
-    "ipa": "/frend/",
-    "pos": "n. 名词",
-    "mean": "朋友",
-    "en": "Friends means more than one friend."
-  },
-  "game": {
-    "ipa": "/ɡeɪm/",
-    "pos": "n. 名词",
-    "mean": "游戏；比赛",
-    "en": "A game is something you play for fun."
-  },
-  "lunch": {
-    "ipa": "/lʌntʃ/",
-    "pos": "n. 名词",
-    "mean": "午餐",
-    "en": "Lunch is the meal you eat in the middle of the day."
-  },
-  "pencils": {
-    "ipa": "/ˈpensl/",
-    "pos": "n. 名词",
-    "mean": "铅笔",
-    "en": "Pencils are thin sticks you use to write or draw."
-  },
-  "teacher": {
-    "ipa": "/ˈtiːtʃə/",
-    "pos": "n. 名词",
-    "mean": "老师",
-    "en": "A teacher is a person whose job is to teach."
-  },
-  "work": {
-    "ipa": "/wɜːk/",
-    "pos": "n. 名词",
-    "mean": "工作；劳动",
-    "en": "To work is to do a job."
-  }
-};
+const GLOSS={"bags":{"ipa":"/bæɡ/","pos":"n. 名词","mean":"包；书包","en":"Bags means more than one bag."},"classroom":{"ipa":"/ˈklɑːsruːm/","pos":"n. 名词","mean":"教室","en":"A classroom is a room where children have lessons."},"friends":{"ipa":"/frend/","pos":"n. 名词","mean":"朋友","en":"Friends means more than one friend."},"game":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛","en":"A game is something you play for fun."},"lunch":{"ipa":"/lʌntʃ/","pos":"n. 名词","mean":"午餐","en":"Lunch is the meal you eat in the middle of the day."},"pencils":{"ipa":"/ˈpensl/","pos":"n. 名词","mean":"铅笔","en":"Pencils are thin sticks you use to write or draw."},"teacher":{"ipa":"/ˈtiːtʃə/","pos":"n. 名词","mean":"老师","en":"A teacher is a person whose job is to teach."},"work":{"ipa":"/wɜːk/","pos":"n. 名词","mean":"工作；劳动","en":"To work is to do a job."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

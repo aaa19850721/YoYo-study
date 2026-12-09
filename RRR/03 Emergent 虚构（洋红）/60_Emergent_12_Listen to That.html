@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "bees": {
-    "ipa": "/biː/",
-    "pos": "v. 动词",
-    "mean": "是（动词 be）",
-    "en": "Bees means more than one bee."
-  },
-  "birds": {
-    "ipa": "/bɜːd/",
-    "pos": "n. 名词",
-    "mean": "鸟",
-    "en": "Birds means more than one bird."
-  },
-  "dogs": {
-    "ipa": "/dɒɡ/",
-    "pos": "n. 名词",
-    "mean": "狗",
-    "en": "Dogs are animals that can bark and are often kept as pets."
-  },
-  "drums": {
-    "ipa": "/drʌm/",
-    "pos": "n. 名词",
-    "mean": "鼓",
-    "en": "Drums are instruments you beat to make a loud sound."
-  },
-  "hear": {
-    "ipa": "/hɪə/",
-    "pos": "v. 动词",
-    "mean": "听见",
-    "en": "To hear is to listen with your ears."
-  },
-  "pigs": {
-    "ipa": "/pɪɡ/",
-    "pos": "n. 名词",
-    "mean": "猪",
-    "en": "Pigs are farm animals with a round nose."
-  },
-  "sirens": {
-    "ipa": "/ˈsaɪərən/",
-    "pos": "n. 名词",
-    "mean": "警报器；汽笛",
-    "en": "Sirens are loud devices that make a warning sound."
-  },
-  "thunder": {
-    "ipa": "/ˈθʌndə/",
-    "pos": "n. 名词",
-    "mean": "雷；雷声",
-    "en": "Thunder is the loud rumbling sound heard after lightning."
-  },
-  "water": {
-    "ipa": "/ˈwɔːtə/",
-    "pos": "n. 名词",
-    "mean": "水",
-    "en": "Water is the clear drink we need every day."
-  }
-};
+const GLOSS={"bees":{"ipa":"/biː/","pos":"v. 动词","mean":"是（动词 be）","en":"Bees means more than one bee."},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟","en":"Birds means more than one bird."},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗","en":"Dogs are animals that can bark and are often kept as pets."},"drums":{"ipa":"/drʌm/","pos":"n. 名词","mean":"鼓","en":"Drums are instruments you beat to make a loud sound."},"hear":{"ipa":"/hɪə/","pos":"v. 动词","mean":"听见","en":"To hear is to listen with your ears."},"pigs":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪","en":"Pigs are farm animals with a round nose."},"sirens":{"ipa":"/ˈsaɪərən/","pos":"n. 名词","mean":"警报器；汽笛","en":"Sirens are loud devices that make a warning sound."},"thunder":{"ipa":"/ˈθʌndə/","pos":"n. 名词","mean":"雷；雷声","en":"Thunder is the loud rumbling sound heard after lightning."},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水","en":"Water is the clear drink we need every day."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

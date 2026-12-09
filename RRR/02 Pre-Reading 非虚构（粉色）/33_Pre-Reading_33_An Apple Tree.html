@@ -867,50 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "apples": {
-    "ipa": "/ˈæpl/",
-    "pos": "n. 名词",
-    "mean": "苹果",
-    "en": "Apples means more than one apple."
-  },
-  "flowers": {
-    "ipa": "/ˈflaʊə/",
-    "pos": "n. 名词",
-    "mean": "花",
-    "en": "Flowers means more than one flower."
-  },
-  "leaves": {
-    "ipa": "/liːv/",
-    "pos": "v. 动词",
-    "mean": "离开；留下",
-    "en": "Leaves means goes away. It is also more than one leaf."
-  },
-  "pick": {
-    "ipa": "/pɪk/",
-    "pos": "v. 动词",
-    "mean": "采摘；挑选",
-    "en": "To pick is to choose something or take it from a plant."
-  },
-  "rain": {
-    "ipa": "/reɪn/",
-    "pos": "n. 名词",
-    "mean": "雨；雨水",
-    "en": "Rain is water that falls from the clouds."
-  },
-  "sun": {
-    "ipa": "/sʌn/",
-    "pos": "n. 名词",
-    "mean": "太阳",
-    "en": "The sun is the bright thing that gives us light and warmth in the day."
-  },
-  "tree": {
-    "ipa": "/triː/",
-    "pos": "n. 名词",
-    "mean": "树",
-    "en": "A tree is a plant with a trunk and leaves."
-  }
-};
+const GLOSS={"apples":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果","en":"Apples means more than one apple."},"flowers":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花","en":"Flowers means more than one flower."},"leaves":{"ipa":"/liːv/","pos":"v. 动词","mean":"离开；留下","en":"Leaves means goes away. It is also more than one leaf."},"pick":{"ipa":"/pɪk/","pos":"v. 动词","mean":"采摘；挑选","en":"To pick is to choose something or take it from a plant."},"rain":{"ipa":"/reɪn/","pos":"n. 名词","mean":"雨；雨水","en":"Rain is water that falls from the clouds."},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳","en":"The sun is the bright thing that gives us light and warmth in the day."},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树","en":"A tree is a plant with a trunk and leaves."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

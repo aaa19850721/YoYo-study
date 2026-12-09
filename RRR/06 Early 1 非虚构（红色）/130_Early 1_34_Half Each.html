@@ -867,74 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "apple": {
-    "ipa": "/ˈæpl/",
-    "pos": "n. 名词",
-    "mean": "苹果",
-    "en": "An apple is a round fruit. It can be red, green or yellow."
-  },
-  "banana": {
-    "ipa": "/bəˈnɑːnə/",
-    "pos": "n. 名词",
-    "mean": "香蕉",
-    "en": "A banana is a long yellow fruit. You peel it before you eat it."
-  },
-  "big": {
-    "ipa": "/bɪɡ/",
-    "pos": "adj. 形容词",
-    "mean": "大的",
-    "en": "If something is big, it is large in size."
-  },
-  "carrot": {
-    "ipa": "/ˈkærət/",
-    "pos": "n. 名词",
-    "mean": "胡萝卜",
-    "en": "A carrot is a long orange vegetable."
-  },
-  "drink": {
-    "ipa": "/drɪŋk/",
-    "pos": "v. 动词",
-    "mean": "喝；饮",
-    "en": "To drink is to take liquid into your mouth."
-  },
-  "half": {
-    "ipa": "/hɑːf/",
-    "pos": "n. 名词",
-    "mean": "一半",
-    "en": "Half means one of two equal parts."
-  },
-  "have": {
-    "ipa": "/hæv/",
-    "pos": "v. 动词",
-    "mean": "有；拥有",
-    "en": "To have is to own something."
-  },
-  "muffin": {
-    "ipa": "/ˈmʌfɪn/",
-    "pos": "n. 名词",
-    "mean": "玛芬蛋糕；松饼",
-    "en": "A muffin is a small, soft cake."
-  },
-  "orange": {
-    "ipa": "/ˈɒrɪndʒ/",
-    "pos": "n. 名词",
-    "mean": "橙子；橙色",
-    "en": "An orange is a round fruit. It is also a colour."
-  },
-  "pie": {
-    "ipa": "/paɪ/",
-    "pos": "n. 名词",
-    "mean": "馅饼，派",
-    "en": "A pie is a food made with a crust and a filling."
-  },
-  "sandwich": {
-    "ipa": "/ˈsænwɪdʒ/",
-    "pos": "n. 名词",
-    "mean": "三明治",
-    "en": "A sandwich is two pieces of bread with food in between."
-  }
-};
+const GLOSS={"apple":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果","en":"An apple is a round fruit. It can be red, green or yellow."},"banana":{"ipa":"/bəˈnɑːnə/","pos":"n. 名词","mean":"香蕉","en":"A banana is a long yellow fruit. You peel it before you eat it."},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的","en":"If something is big, it is large in size."},"carrot":{"ipa":"/ˈkærət/","pos":"n. 名词","mean":"胡萝卜","en":"A carrot is a long orange vegetable."},"drink":{"ipa":"/drɪŋk/","pos":"v. 动词","mean":"喝；饮","en":"To drink is to take liquid into your mouth."},"half":{"ipa":"/hɑːf/","pos":"n. 名词","mean":"一半","en":"Half means one of two equal parts."},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有","en":"To have is to own something."},"muffin":{"ipa":"/ˈmʌfɪn/","pos":"n. 名词","mean":"玛芬蛋糕；松饼","en":"A muffin is a small, soft cake."},"orange":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色","en":"An orange is a round fruit. It is also a colour."},"pie":{"ipa":"/paɪ/","pos":"n. 名词","mean":"馅饼，派","en":"A pie is a food made with a crust and a filling."},"sandwich":{"ipa":"/ˈsænwɪdʒ/","pos":"n. 名词","mean":"三明治","en":"A sandwich is two pieces of bread with food in between."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

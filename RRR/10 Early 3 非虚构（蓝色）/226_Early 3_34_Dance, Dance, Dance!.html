@@ -867,62 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "all over the world": {
-    "ipa": "/ɔːl/ /ˈəʊvə/ /ðə/ /wɜːld/",
-    "pos": "phr. 短语",
-    "mean": "全世界",
-    "en": "All over the world means in every country."
-  },
-  "as": {
-    "ipa": "/æz/",
-    "pos": "word 单词",
-    "mean": "像……一样；如同（比较结构用词）",
-    "en": "As means like something else."
-  },
-  "called": {
-    "ipa": "/kɔːl/",
-    "pos": "v. 动词",
-    "mean": "called",
-    "en": "Called is the past form of call. If you are called a name, people use that name for you."
-  },
-  "love": {
-    "ipa": "/lʌv/",
-    "pos": "v. 动词",
-    "mean": "爱；喜爱",
-    "en": "To love is to care about someone very much."
-  },
-  "of": {
-    "ipa": "/ɒv/",
-    "pos": "word 单词",
-    "mean": "……的（表示所属、数量等）",
-    "en": "Of shows what something is made of or who it belongs to."
-  },
-  "or": {
-    "ipa": "/ɔː(r)/",
-    "pos": "word 单词",
-    "mean": "或者；还是",
-    "en": "Or is a word you use to choose between things."
-  },
-  "people": {
-    "ipa": "/ˈpiːpl/",
-    "pos": "n. 名词",
-    "mean": "人们（person 的复数）",
-    "en": "People is more than one person."
-  },
-  "their": {
-    "ipa": "/ðeə/",
-    "pos": "word 单词",
-    "mean": "他（她、它）们的（形容词性物主代词）",
-    "en": "Their means it belongs to them."
-  },
-  "want": {
-    "ipa": "/wɒnt/",
-    "pos": "v. 动词",
-    "mean": "想要",
-    "en": "To want is to wish for something."
-  }
-};
+const GLOSS={"all over the world":{"ipa":"/ɔːl/ /ˈəʊvə/ /ðə/ /wɜːld/","pos":"phr. 短语","mean":"全世界","en":"All over the world means in every country."},"as":{"ipa":"/æz/","pos":"word 单词","mean":"像……一样；如同（比较结构用词）","en":"As means like something else."},"called":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"把…叫做；称呼","en":"Called is the past form of call. If you are called a name, people use that name for you."},"love":{"ipa":"/lʌv/","pos":"v. 动词","mean":"爱；喜爱","en":"To love is to care about someone very much."},"of":{"ipa":"/ɒv/","pos":"word 单词","mean":"……的（表示所属、数量等）","en":"Of shows what something is made of or who it belongs to."},"or":{"ipa":"/ɔː(r)/","pos":"word 单词","mean":"或者；还是","en":"Or is a word you use to choose between things."},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）","en":"People is more than one person."},"their":{"ipa":"/ðeə/","pos":"word 单词","mean":"他（她、它）们的（形容词性物主代词）","en":"Their means it belongs to them."},"want":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要","en":"To want is to wish for something."},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的","en":"every one of something"},"bagpipes":{"ipa":"/ˈbæɡpaɪp/","pos":"n. 名词","mean":"风笛","en":"a musical instrument with pipes and a bag of air"},"ballet":{"ipa":"/ˈbæleɪ/","pos":"n. 名词","mean":"芭蕾；芭蕾舞","en":"a beautiful dance that tells a story"},"band":{"ipa":"/bænd/","pos":"n. 名词","mean":"乐队","en":"a group of people who play music together"},"beautiful":{"ipa":"/ˈbjuːtɪfl/","pos":"adj. 形容词","mean":"美丽的；漂亮的","en":"very pretty to look at"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的","en":"large in size"},"china":{"ipa":"/ˈtʃaɪnə/","pos":"n. 名词","mean":"中国（China，地名）","en":"a very large country in Asia"},"clap":{"ipa":"/klæp/","pos":"v. 动词","mean":"拍手，鼓掌","en":"to hit your hands together"},"clothes":{"ipa":"/kləʊðz/","pos":"n. 名词","mean":"衣服","en":"things you wear, like shirts and dresses"},"dance":{"ipa":"/dɑːns/","pos":"v. 动词","mean":"跳舞","en":"to move your body to music"},"dancing":{"ipa":"/dɑːns/","pos":"v. 动词","mean":"跳舞","en":"to move your body to music"},"dragons":{"ipa":"/ˈdræɡən/","pos":"n. 名词","mean":"龙","en":"a monster like a huge lizard"},"fans":{"ipa":"/fæn/","pos":"n. 名词","mean":"风扇；扇子","en":"a machine with turning blades that moves air"},"fun":{"ipa":"/fʌn/","pos":"n. 名词","mean":"乐趣；有趣的事","en":"something that makes you happy and laugh"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的","en":"very nice or of high quality"},"hands":{"ipa":"/hænd/","pos":"n. 名词","mean":"手","en":"the body part used for holding things"},"inside":{"ipa":"/ˌɪnˈsaɪd/","pos":"adv. 副词","mean":"在里面；向里","en":"in the inner part of something"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢","en":"to enjoy someone or something"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做","en":"to build or create something"},"makes":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做","en":"to build or create something"},"music":{"ipa":"/ˈmjuːzɪk/","pos":"n. 名词","mean":"音乐","en":"sounds made in a pleasing way by singing or playing instruments"},"outside":{"ipa":"/ˌaʊtˈsaɪd/","pos":"n. 名词","mean":"外面","en":"part that covers the rest"},"ribbons":{"ipa":"/ˈrɪbən/","pos":"n. 名词","mean":"丝带；绸带","en":"a long thin strip of cloth"},"round":{"ipa":"/raʊnd/","pos":"adv. 副词","mean":"环绕；在周围","en":"shaped like a circle"},"scotland":{"ipa":"/ˈskɒtlənd/","pos":"n. 名词","mean":"苏格兰（地名）","en":"a country in the top part of the United Kingdom"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见","en":"to notice things with your eyes"},"sing":{"ipa":"/sɪŋ/","pos":"v. 动词","mean":"唱歌；演唱","en":"to make music with your voice"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些","en":"a number or amount of something, not all"},"sometimes":{"ipa":"/ˈsʌmtaɪmz/","pos":"adv. 副词","mean":"有时；间或","en":"at some times but not all times"},"stage":{"ipa":"/steɪdʒ/","pos":"n. 名词","mean":"舞台","en":"the place where actors stand to perform"},"streets":{"ipa":"/striːt/","pos":"n. 名词","mean":"街道；大街","en":"a road in a town or city"},"wear":{"ipa":"/weə/","pos":"v. 动词","mean":"穿；戴","en":"to have clothes on your body"},"world":{"ipa":"/wɜːld/","pos":"n. 名词","mean":"世界","en":"the earth and all the people on it"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

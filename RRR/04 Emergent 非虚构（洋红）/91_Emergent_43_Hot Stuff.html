@@ -867,68 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "candle": {
-    "ipa": "/ˈkændl/",
-    "pos": "n. 名词",
-    "mean": "蜡烛",
-    "en": "A candle is a stick of wax you burn for light."
-  },
-  "fire": {
-    "ipa": "/ˈfaɪə/",
-    "pos": "n. 名词",
-    "mean": "火；火灾",
-    "en": "Fire is hot, bright flames that burn."
-  },
-  "hot": {
-    "ipa": "/hɒt/",
-    "pos": "adj. 形容词",
-    "mean": "热的；辣的",
-    "en": "If something is hot, it is very warm."
-  },
-  "match": {
-    "ipa": "/mætʃ/",
-    "pos": "n. 名词",
-    "mean": "火柴；比赛",
-    "en": "A match is a small stick that makes a flame, or a game between two teams."
-  },
-  "soup": {
-    "ipa": "/suːp/",
-    "pos": "n. 名词",
-    "mean": "汤",
-    "en": "Soup is a hot liquid food made from meat or vegetables."
-  },
-  "stove": {
-    "ipa": "/stəʊv/",
-    "pos": "n. 名词",
-    "mean": "炉子，火炉",
-    "en": "A stove is a machine used to cook food."
-  },
-  "sun": {
-    "ipa": "/sʌn/",
-    "pos": "n. 名词",
-    "mean": "太阳",
-    "en": "The sun is the bright thing that gives us light and warmth in the day."
-  },
-  "toast": {
-    "ipa": "/təʊst/",
-    "pos": "n. 名词",
-    "mean": "烤面包片，吐司",
-    "en": "Toast is bread that has been browned by heat."
-  },
-  "too": {
-    "ipa": "/tuː/",
-    "pos": "adv. 副词",
-    "mean": "也；太",
-    "en": "Too means also, or more than is good."
-  },
-  "volcano": {
-    "ipa": "/vɒlˈkeɪnəʊ/",
-    "pos": "n. 名词",
-    "mean": "火山",
-    "en": "A volcano is a mountain that can send out hot, melted rock."
-  }
-};
+const GLOSS={"candle":{"ipa":"/ˈkændl/","pos":"n. 名词","mean":"蜡烛","en":"A candle is a stick of wax you burn for light."},"fire":{"ipa":"/ˈfaɪə/","pos":"n. 名词","mean":"火；火灾","en":"Fire is hot, bright flames that burn."},"hot":{"ipa":"/hɒt/","pos":"adj. 形容词","mean":"热的；辣的","en":"If something is hot, it is very warm."},"match":{"ipa":"/mætʃ/","pos":"n. 名词","mean":"火柴；比赛","en":"A match is a small stick that makes a flame, or a game between two teams."},"soup":{"ipa":"/suːp/","pos":"n. 名词","mean":"汤","en":"Soup is a hot liquid food made from meat or vegetables."},"stove":{"ipa":"/stəʊv/","pos":"n. 名词","mean":"炉子，火炉","en":"A stove is a machine used to cook food."},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳","en":"The sun is the bright thing that gives us light and warmth in the day."},"toast":{"ipa":"/təʊst/","pos":"n. 名词","mean":"烤面包片，吐司","en":"Toast is bread that has been browned by heat."},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太","en":"Too means also, or more than is good."},"volcano":{"ipa":"/vɒlˈkeɪnəʊ/","pos":"n. 名词","mean":"火山","en":"A volcano is a mountain that can send out hot, melted rock."}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});

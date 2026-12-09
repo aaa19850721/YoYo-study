@@ -867,74 +867,7 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={
-  "be made from": {
-    "ipa": "/biː/ /frɒm/",
-    "pos": "phr. 短语",
-    "mean": "由……制成",
-    "en": "If something is made from a material, that material is used to build it."
-  },
-  "be made into": {
-    "ipa": "/biː/ /ˈɪntuː/",
-    "pos": "phr. 短语",
-    "mean": "被制成",
-    "en": "If something is made into another thing, it is changed into that thing."
-  },
-  "be made of": {
-    "ipa": "/biː/ /ɒv/",
-    "pos": "phr. 短语",
-    "mean": "由……制成",
-    "en": "If something is made of a material, that material is what it is built from."
-  },
-  "grow": {
-    "ipa": "/ɡrəʊ/",
-    "pos": "v. 动词",
-    "mean": "生长；种植",
-    "en": "To grow is to become bigger or taller over time."
-  },
-  "thing": {
-    "ipa": "/θɪŋ/",
-    "pos": "n. 名词",
-    "mean": "东西；事情",
-    "en": "A thing is any object or idea you can talk about."
-  },
-  "people": {
-    "ipa": "/ˈpiːpl/",
-    "pos": "n. 名词",
-    "mean": "人们（person 的复数）",
-    "en": "People is more than one person."
-  },
-  "put": {
-    "ipa": "/pʊt/",
-    "pos": "v. 动词",
-    "mean": "放",
-    "en": "To put is to place something somewhere."
-  },
-  "their": {
-    "ipa": "/ðeə/",
-    "pos": "word 单词",
-    "mean": "他（她、它）们的（形容词性物主代词）",
-    "en": "Their means it belongs to them."
-  },
-  "made": {
-    "ipa": "/meɪk/",
-    "pos": "v. 动词",
-    "mean": "made",
-    "en": "Made is the past of make. It means created."
-  },
-  "or": {
-    "ipa": "/ɔː(r)/",
-    "pos": "word 单词",
-    "mean": "或者；还是",
-    "en": "Or is a word you use to choose between things."
-  },
-  "use": {
-    "ipa": "/juːz/",
-    "pos": "v. 动词",
-    "mean": "使用；利用",
-    "en": "To use is to do something with a thing for a purpose."
-  }
-};
+const GLOSS={"be made from":{"ipa":"/biː/ /frɒm/","pos":"phr. 短语","mean":"由……制成","en":"If something is made from a material, that material is used to build it."},"be made into":{"ipa":"/biː/ /ˈɪntuː/","pos":"phr. 短语","mean":"被制成","en":"If something is made into another thing, it is changed into that thing."},"be made of":{"ipa":"/biː/ /ɒv/","pos":"phr. 短语","mean":"由……制成","en":"If something is made of a material, that material is what it is built from."},"grow":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植","en":"To grow is to become bigger or taller over time."},"thing":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情","en":"A thing is any object or idea you can talk about."},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）","en":"People is more than one person."},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放","en":"To put is to place something somewhere."},"their":{"ipa":"/ðeə/","pos":"word 单词","mean":"他（她、它）们的（形容词性物主代词）","en":"Their means it belongs to them."},"made":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做","en":"Made is the past of make. It means created."},"or":{"ipa":"/ɔː(r)/","pos":"word 单词","mean":"或者；还是","en":"Or is a word you use to choose between things."},"use":{"ipa":"/juːz/","pos":"v. 动词","mean":"使用；利用","en":"To use is to do something with a thing for a purpose."},"beans":{"ipa":"/biːn/","pos":"n. 名词","mean":"豆；豆子","en":"part of a plant with seeds inside it"},"bikes":{"ipa":"/baɪk/","pos":"n. 名词","mean":"自行车","en":"a vehicle with two wheels that you pedal"},"books":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本","en":"pages with words and pictures that you read"},"bricks":{"ipa":"/brɪk/","pos":"n. 名词","mean":"砖；砖块","en":"a hard block used for building, made from baked clay"},"build":{"ipa":"/bɪld/","pos":"v. 动词","mean":"建造；修建","en":"to make something by putting parts together"},"builders":{"ipa":"/ˈbɪldə/","pos":"n. 名词","mean":"建筑工人","en":"a person who makes a building"},"cars":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车","en":"a vehicle with four wheels that people drive"},"cheese":{"ipa":"/tʃiːz/","pos":"n. 名词","mean":"奶酪；芝士","en":"a yellow or white food made from milk"},"chocolate":{"ipa":"/ˈtʃɒklət/","pos":"n. 名词","mean":"巧克力","en":"a food made from cocoa, sugar and milk"},"clay":{"ipa":"/kleɪ/","pos":"n. 名词","mean":"黏土；陶土","en":"a kind of soil"},"cloth":{"ipa":"/klɒθ/","pos":"n. 名词","mean":"布；布料","en":"material used to make things like shirts"},"clothes":{"ipa":"/kləʊðz/","pos":"n. 名词","mean":"衣服","en":"things you wear, like shirts and dresses"},"cold":{"ipa":"/kəʊld/","pos":"adj. 形容词","mean":"冷的；寒冷的","en":"having a low temperature"},"cotton":{"ipa":"/ˈkɒtn/","pos":"n. 名词","mean":"棉花；棉布","en":"soft fluffy material from the cotton plant"},"cows":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛","en":"a big farm animal that gives milk"},"factory":{"ipa":"/ˈfæktəri/","pos":"n. 名词","mean":"工厂","en":"a building where machines are used to make things"},"farmers":{"ipa":"/ˈfɑːmə(r)/","pos":"n. 名词","mean":"农民；农场主","en":"someone who grows crops and keeps farm animals"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到","en":"to receive or take something"},"glass":{"ipa":"/ɡlɑːs/","pos":"n. 名词","mean":"玻璃；玻璃杯","en":"a hard see-through material"},"goats":{"ipa":"/ɡəʊt/","pos":"n. 名词","mean":"山羊","en":"an animal like a sheep with horns"},"ground":{"ipa":"/ɡraʊnd/","pos":"n. 名词","mean":"地面；土地","en":"the top part of the earth that we walk on"},"grows":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植","en":"get big and fat"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有","en":"to own or hold something"},"houses":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子","en":"a building where people live"},"ice":{"ipa":"/aɪs/","pos":"n. 名词","mean":"冰","en":"water made so cold that it is hard"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做","en":"to build or create something"},"milk":{"ipa":"/mɪlk/","pos":"n. 名词","mean":"牛奶","en":"a white drink that comes from cows"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭","en":"away from the inside of a place"},"paper":{"ipa":"/ˈpeɪpə/","pos":"n. 名词","mean":"纸","en":"thin material for writing and drawing on"},"plants":{"ipa":"/plɑːnt/","pos":"n. 名词","mean":"植物","en":"a living thing that grows in soil and has leaves"},"sand":{"ipa":"/sænd/","pos":"n. 名词","mean":"沙；沙子","en":"tiny grains of rock found at the beach"},"schools":{"ipa":"/skuːl/","pos":"n. 名词","mean":"学校","en":"a place where children learn and study"},"sheep":{"ipa":"/ʃiːp/","pos":"n. 名词","mean":"绵羊","en":"a farm animal with thick wool"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些","en":"a number or amount of something, not all"},"things":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情","en":"an object that you can see or touch"},"trees":{"ipa":"/triː/","pos":"n. 名词","mean":"树","en":"a tall plant with a trunk and branches"},"tyres":{"ipa":"/ˈtaɪə/","pos":"n. 名词","mean":"轮胎","en":"the rubber cushion on a wheel"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很","en":"to a high degree; a lot"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水","en":"the clear liquid that we drink"},"wheels":{"ipa":"/wiːl/","pos":"n. 名词","mean":"轮子","en":"a round thing that turns and makes cars move"},"windows":{"ipa":"/ˈwɪndəʊ/","pos":"n. 名词","mean":"窗户","en":"an opening in a wall with glass in it"},"wood":{"ipa":"/wʊd/","pos":"n. 名词","mean":"木头；木材；树林","en":"wood is used to make things like houses"}};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
