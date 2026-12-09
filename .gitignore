@@ -9,3 +9,7 @@ _grammar/gen_rrr/*.jpg
 _grammar/gen_rrr/_work/
 _grammar/gen_rrr/translate_run.log
 _grammar/gen_rrr/*.log
+
+# 开发脚本与工作目录不发布到站点（本地保留）
+_grammar/
+_work/
