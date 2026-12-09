@@ -75,6 +75,8 @@ header{text-align:center;padding:12px 8px 14px}
 .icon-btn.playing{animation:pulse .8s infinite;background:#0284c7}
 .icon-btn.score{background:#8b5cf6}
 .noaudio{display:inline-block;font-size:11pt;color:var(--muted);background:#f3f0f8;border-radius:999px;padding:9px 15px}
+.audio-tag{font-size:10pt;color:var(--muted);white-space:nowrap}
+.audio-tag.book{color:#0284c7;font-weight:600}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .gloss-tok{cursor:pointer;border-bottom:1px dashed var(--purple);padding-bottom:1px;border-radius:3px}
 .gloss-tok:hover{background:#faf7ff}
@@ -372,8 +374,8 @@ document.getElementById('lTrack').innerHTML=SEGS.map(function(en,i){
     '<div class="seg-pics"><img src="'+(SEG_IMGS_CLEAN[i]||'')+'" alt="第 '+(i+1)+' 段配图" loading="lazy"></div>'+
     '<div class="listen-text'+(blind?' blur':'')+'">'+escHtml(en)+'</div>'+
     '<div class="seg-ctrl">'+
-      '<button type="button" class="icon-btn" title="听这一段（在线发音）" data-ls="'+i+'">🔊</button>'+
-      (hasBook?'<button type="button" class="icon-btn bookaudio" title="播放本段原书音频" data-la="'+i+'">🎵</button>':'')+
+      '<button type="button" class="icon-btn" title="听这一段（在线发音）" data-ls="'+i+'">🔊</button><span class="audio-tag">在线发音</span>'+
+      (hasBook?'<button type="button" class="icon-btn bookaudio" title="播放本段原书音频" data-la="'+i+'">🎵</button><span class="audio-tag book">原书音频</span>':'')+
     '</div></div>';
 }).join('');
 function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -412,8 +414,8 @@ document.getElementById('segTrack').innerHTML=SEGS.map(function(en,i){
     '<div class="seg-pics"><img src="'+(SEG_IMGS[i]||'')+'" alt="第 '+(i+1)+' 句配图" loading="lazy"></div>'+
     '<div class="seg-en">'+markGloss(en)+'</div>'+
     '<div class="seg-ctrl">'+
-      '<button type="button" class="icon-btn bookaudio" title="听范读（原书音频）" data-fan="'+i+'">🔊</button>'+
-      (hasBook?'':'<span class="noaudio">在线发音</span>')+
+      '<button type="button" class="icon-btn bookaudio" title="听范读（原书音频）" data-fan="'+i+'">'+(hasBook?'🎵':'🔊')+'</button>'+
+      (hasBook?'<span class="audio-tag book">原书音频</span>':'<span class="audio-tag">在线发音</span>')+
     '</div>'+glossCardHtml+'</div>';
 }).join('');
 makeSlider('segView','segPrev','segPos','segNext',SEGS.length);
