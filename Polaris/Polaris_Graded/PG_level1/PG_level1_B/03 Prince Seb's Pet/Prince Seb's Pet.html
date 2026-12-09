@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -226,62 +227,74 @@ const GLOSS={
   "pet": {
     "ipa": "/pet/",
     "pos": "n. 名词",
-    "mean": "宠物"
+    "mean": "宠物",
+    "en": "A pet is an animal you keep at home."
   },
   "giraffe": {
     "ipa": "/dʒəˈrɑːf/",
     "pos": "n. 名词",
-    "mean": "长颈鹿"
+    "mean": "长颈鹿",
+    "en": "A giraffe is a tall animal with a very long neck."
   },
   "too": {
     "ipa": "/tuː/",
     "pos": "adv. 副词",
-    "mean": "也；太"
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
   },
   "tall": {
     "ipa": "/tɔːl/",
     "pos": "adj. 形容词",
-    "mean": "高的"
+    "mean": "高的",
+    "en": "If someone is tall, they are big from head to foot."
   },
   "elephant": {
     "ipa": "/ˈelɪfənt/",
     "pos": "n. 名词",
-    "mean": "大象"
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
   },
   "long": {
     "ipa": "/lɒŋ/",
     "pos": "adj. 形容词",
-    "mean": "长的"
+    "mean": "长的",
+    "en": "If something is long, it is not short."
   },
   "whale": {
     "ipa": "/weɪl/",
     "pos": "n. 名词",
-    "mean": "鲸"
+    "mean": "鲸",
+    "en": "A whale is a very big animal that lives in the sea."
   },
   "big": {
     "ipa": "/bɪɡ/",
     "pos": "adj. 形容词",
-    "mean": "大的"
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
   },
   "small": {
     "ipa": "/smɔːl/",
     "pos": "adj. 形容词",
-    "mean": "小的"
+    "mean": "小的",
+    "en": "If something is small, it is not big."
   },
   "hen": {
     "ipa": "/hen/",
     "pos": "n. 名词",
-    "mean": "母鸡"
+    "mean": "母鸡",
+    "en": "A hen is a female chicken. She lays eggs."
   },
   "chick": {
     "ipa": "/tʃɪk/",
     "pos": "n. 名词",
-    "mean": "小鸡"
+    "mean": "小鸡",
+    "en": "A chick is a young chicken."
   },
   "cut": {
     "ipa": "/kʌt/",
     "pos": "v. 动词",
-    "mean": "切；剪；割"
+    "mean": "切；剪；割",
+    "en": "To cut is to open or divide something with a knife."
   }
 };
 /* ===== 通用工具 ===== */
@@ -421,7 +434,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -490,6 +503,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

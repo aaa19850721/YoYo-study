@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,34 +202,174 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "look for":{ipa:"/lʊk fɔː(r)/",pos:"phr. v. 动词短语",mean:"寻找"},
-  "letter":{ipa:"/ˈletə/",pos:"n. 名词",mean:"信；字母"},
-  "kitten":{ipa:"/ˈkɪtn/",pos:"n. 名词",mean:"小猫"},
-  "ladies":{ipa:"/ˈleɪdi/",pos:"n. 名词",mean:"女士；小姐（ladies 为复数/变形）"},
-  "sends":{ipa:"/send/",pos:"v. 动词",mean:"寄；发送（sends 为变形）"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "lola":{ipa:"",pos:"n. 专有名词",mean:"人名：洛拉"},
-  "king":{ipa:"/kɪŋ/",pos:"n. 名词",mean:"国王"},
-  "dear":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "lost":{ipa:"/lɒst/",pos:"adj. 形容词",mean:"迷路的；丢失的"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "kind":{ipa:"/kaɪnd/",pos:"n. 名词",mean:"种类"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "look":{ipa:"/lʊk/",pos:"v. 动词",mean:"看"},
-  "mice":{ipa:"/maɪs/",pos:"n. 名词",mean:"老鼠（mouse 的复数）"},
-  "lady":{ipa:"/ˈleɪdi/",pos:"n. 名词",mean:"女士；小姐"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "kim":{ipa:"",pos:"n. 专有名词",mean:"人名：金"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "men":{ipa:"/men/",pos:"n. 名词",mean:"男人们（man 的复数）"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "look for": {
+    "ipa": "/lʊk fɔː(r)/",
+    "pos": "phr. v. 动词短语",
+    "mean": "寻找",
+    "en": "To look for something is to try to find it."
+  },
+  "letter": {
+    "ipa": "/ˈletə/",
+    "pos": "n. 名词",
+    "mean": "信；字母",
+    "en": "A letter is a message you write to someone. It is also a sign like A or B."
+  },
+  "kitten": {
+    "ipa": "/ˈkɪtn/",
+    "pos": "n. 名词",
+    "mean": "小猫",
+    "en": "A kitten is a young cat."
+  },
+  "ladies": {
+    "ipa": "/ˈleɪdi/",
+    "pos": "n. 名词",
+    "mean": "女士；小姐（ladies 为复数/变形）",
+    "en": "Ladies is more than one lady."
+  },
+  "sends": {
+    "ipa": "/send/",
+    "pos": "v. 动词",
+    "mean": "寄；发送（sends 为变形）",
+    "en": "Sends means makes something go to another place. We say sends with he, she and it."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "lola": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：洛拉",
+    "en": "Lola is a girl's name."
+  },
+  "king": {
+    "ipa": "/kɪŋ/",
+    "pos": "n. 名词",
+    "mean": "国王",
+    "en": "A king is a man who rules a country."
+  },
+  "dear": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Dear is a word you use at the start of a letter to someone you like."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "lost": {
+    "ipa": "/lɒst/",
+    "pos": "adj. 形容词",
+    "mean": "迷路的；丢失的",
+    "en": "If something is lost, you cannot find it."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "kind": {
+    "ipa": "/kaɪnd/",
+    "pos": "n. 名词",
+    "mean": "种类",
+    "en": "A kind is a group of the same sort of things."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "mice": {
+    "ipa": "/maɪs/",
+    "pos": "n. 名词",
+    "mean": "老鼠（mouse 的复数）",
+    "en": "Mice is more than one mouse."
+  },
+  "lady": {
+    "ipa": "/ˈleɪdi/",
+    "pos": "n. 名词",
+    "mean": "女士；小姐",
+    "en": "A lady is a woman."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "kim": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：金",
+    "en": "Kim is a name."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "men": {
+    "ipa": "/men/",
+    "pos": "n. 名词",
+    "mean": "男人们（man 的复数）",
+    "en": "Men is more than one man."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -369,7 +510,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -438,6 +579,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

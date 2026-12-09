@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,29 +202,144 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "let's":{ipa:"/lets/",pos:"phr. 缩写",mean:"让我们（let us 的缩写）"},
-  "ned's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "zeb's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "zebs":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "legs":{ipa:"/leɡ/",pos:"n. 名词",mean:"腿（legs 为复数/变形）"},
-  "eggs":{ipa:"/eɡ/",pos:"n. 名词",mean:"蛋；鸡蛋（eggs 为复数/变形）"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "webb":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "ned":{ipa:"",pos:"n. 专有名词",mean:"人名：内德"},
-  "bed":{ipa:"/bed/",pos:"n. 名词",mean:"床"},
-  "zeb":{ipa:"",pos:"n. 专有名词",mean:"人名：泽布"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "web":{ipa:"/web/",pos:"n. 名词",mean:"蜘蛛网；网"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "red":{ipa:"/red/",pos:"adj. 形容词",mean:"红色的"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "leg":{ipa:"/leɡ/",pos:"n. 名词",mean:"腿"},
-  "ten":{ipa:"/ten/",pos:"num. 数词",mean:"十；十个"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"}
+  "let's": {
+    "ipa": "/lets/",
+    "pos": "phr. 缩写",
+    "mean": "让我们（let us 的缩写）",
+    "en": "Let's is the short way to say let us. It asks someone to do something with you."
+  },
+  "ned's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Ned's means it belongs to Ned."
+  },
+  "zeb's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Zeb's means it belongs to Zeb."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "zebs": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Zebs is a misspelling of Zeb's."
+  },
+  "legs": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿（legs 为复数/变形）",
+    "en": "Legs is more than one leg."
+  },
+  "eggs": {
+    "ipa": "/eɡ/",
+    "pos": "n. 名词",
+    "mean": "蛋；鸡蛋（eggs 为复数/变形）",
+    "en": "Eggs are what hens lay. We can eat them."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "webb": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Webb is a name."
+  },
+  "ned": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：内德",
+    "en": "Ned is a boy's name."
+  },
+  "bed": {
+    "ipa": "/bed/",
+    "pos": "n. 名词",
+    "mean": "床",
+    "en": "A bed is a thing you sleep on at night."
+  },
+  "zeb": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：泽布",
+    "en": "Zeb is a boy's name."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "web": {
+    "ipa": "/web/",
+    "pos": "n. 名词",
+    "mean": "蜘蛛网；网",
+    "en": "A web is a net of threads made by a spider."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "red": {
+    "ipa": "/red/",
+    "pos": "adj. 形容词",
+    "mean": "红色的",
+    "en": "If something is red, it is the colour of blood."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "leg": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Your leg is the part of your body you walk with."
+  },
+  "ten": {
+    "ipa": "/ten/",
+    "pos": "num. 数词",
+    "mean": "十；十个",
+    "en": "Ten is the number 10."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -364,7 +480,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -433,6 +549,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

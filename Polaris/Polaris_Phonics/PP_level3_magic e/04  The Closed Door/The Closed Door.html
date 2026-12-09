@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,57 +224,312 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "thenshemakesa":{ipa:"",pos:"v. 动词",mean:"然后她做一个（连写）"},
-  "thetable":{ipa:"",pos:"n. 名词",mean:"这张桌子（the table 连写）"},
-  "birthday":{ipa:"/ˈbɜːθdeɪ/",pos:"n. 名词",mean:"生日"},
-  "thebook":{ipa:"",pos:"n. 名词",mean:"这本书（the book 连写）"},
-  "thereis":{ipa:"",pos:"v. 动词",mean:"有；存在（there is 连写）"},
-  "wizard":{ipa:"/ˈwɪzəd/",pos:"n. 名词",mean:"巫师；男巫"},
-  "closes":{ipa:"/kləʊz/",pos:"v. 动词",mean:"关闭（closes 为变形）"},
-  "under":{ipa:"/ˈʌndə/",pos:"prep. 介词",mean:"在……下面"},
-  "stone":{ipa:"/stəʊn/",pos:"n. 名词",mean:"石头；（桃等的）核"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "waits":{ipa:"/weɪt/",pos:"v. 动词",mean:"等待；等候（waits 为变形）"},
-  "opens":{ipa:"/ˈəʊpən/",pos:"v. 动词",mean:"打开（opens 为变形）"},
-  "reads":{ipa:"/riːd/",pos:"v. 动词",mean:"阅读；读书（reads 为变形）"},
-  "bones":{ipa:"/bəʊn/",pos:"n. 名词",mean:"骨头（bones 为复数/变形）"},
-  "spell":{ipa:"/spel/",pos:"n. 名词",mean:"咒语；拼写"},
-  "smoke":{ipa:"/sməʊk/",pos:"n. 名词",mean:"烟"},
-  "happy":{ipa:"/ˈhæpi/",pos:"adj. 形容词",mean:"高兴的；幸福的"},
-  "close":{ipa:"/kləʊz/",pos:"v. 动词",mean:"关闭"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "i've":{ipa:"/aɪv/",pos:"phr. 缩写",mean:"我已经（I have 的缩写）"},
-  "door":{ipa:"/dɔː(r)/",pos:"n. 名词",mean:"门"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "girl":{ipa:"/ɡɜːl/",pos:"n. 名词",mean:"女孩"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "code":{ipa:"/kəʊd/",pos:"n. 名词",mean:"密码；代码"},
-  "bugs":{ipa:"/bʌɡ/",pos:"n. 名词",mean:"小虫子；虫子（bugs 为复数/变形）"},
-  "bats":{ipa:"/bæt/",pos:"n. 名词",mean:"蝙蝠；球棒（bats 为复数/变形）"},
-  "lots":{ipa:"/lɒts/",pos:"det. 限定词",mean:"很多；大量"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "bang":{ipa:"/bæŋ/",pos:"interj. 感叹词",mean:"砰（碰撞或爆炸的拟声词）"},
-  "made":{ipa:"/meɪd/",pos:"v. 动词",mean:"做；制作（make 的过去式）"},
-  "cake":{ipa:"/keɪk/",pos:"n. 名词",mean:"蛋糕"},
-  "bone":{ipa:"/bəʊn/",pos:"n. 名词",mean:"骨头"},
-  "make":{ipa:"/meɪk/",pos:"v. 动词",mean:"制作；做"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "key":{ipa:"/kiː/",pos:"n. 名词",mean:"钥匙"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "pot":{ipa:"/pɒt/",pos:"n. 名词",mean:"锅；壶"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "thenshemakesa": {
+    "ipa": "",
+    "pos": "v. 动词",
+    "mean": "然后她做一个（连写）",
+    "en": "Thenshemakesa is a misspelling of then she makes a."
+  },
+  "thetable": {
+    "ipa": "",
+    "pos": "n. 名词",
+    "mean": "这张桌子（the table 连写）",
+    "en": "Thetable is a misspelling of the table."
+  },
+  "birthday": {
+    "ipa": "/ˈbɜːθdeɪ/",
+    "pos": "n. 名词",
+    "mean": "生日",
+    "en": "Your birthday is the day you were born."
+  },
+  "thebook": {
+    "ipa": "",
+    "pos": "n. 名词",
+    "mean": "这本书（the book 连写）",
+    "en": "Thebook is a misspelling of the book."
+  },
+  "thereis": {
+    "ipa": "",
+    "pos": "v. 动词",
+    "mean": "有；存在（there is 连写）",
+    "en": "Thereis is a misspelling of there is."
+  },
+  "wizard": {
+    "ipa": "/ˈwɪzəd/",
+    "pos": "n. 名词",
+    "mean": "巫师；男巫",
+    "en": "A wizard is a man who can do magic."
+  },
+  "closes": {
+    "ipa": "/kləʊz/",
+    "pos": "v. 动词",
+    "mean": "关闭（closes 为变形）",
+    "en": "Closes means shuts. We say closes with he, she and it."
+  },
+  "under": {
+    "ipa": "/ˈʌndə/",
+    "pos": "prep. 介词",
+    "mean": "在……下面",
+    "en": "Under means below something."
+  },
+  "stone": {
+    "ipa": "/stəʊn/",
+    "pos": "n. 名词",
+    "mean": "石头；（桃等的）核",
+    "en": "A stone is a small rock."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "waits": {
+    "ipa": "/weɪt/",
+    "pos": "v. 动词",
+    "mean": "等待；等候（waits 为变形）",
+    "en": "Waits means stays until something happens. We say waits with he, she and it."
+  },
+  "opens": {
+    "ipa": "/ˈəʊpən/",
+    "pos": "v. 动词",
+    "mean": "打开（opens 为变形）",
+    "en": "Opens means moves something so it is not shut. We say opens with he, she and it."
+  },
+  "reads": {
+    "ipa": "/riːd/",
+    "pos": "v. 动词",
+    "mean": "阅读；读书（reads 为变形）",
+    "en": "Reads means looks at words and understands them. We say reads with he, she and it."
+  },
+  "bones": {
+    "ipa": "/bəʊn/",
+    "pos": "n. 名词",
+    "mean": "骨头（bones 为复数/变形）",
+    "en": "Bones means more than one bone."
+  },
+  "spell": {
+    "ipa": "/spel/",
+    "pos": "n. 名词",
+    "mean": "咒语；拼写",
+    "en": "A spell is a magic word. To spell also means to write the letters of a word."
+  },
+  "smoke": {
+    "ipa": "/sməʊk/",
+    "pos": "n. 名词",
+    "mean": "烟",
+    "en": "Smoke is the grey gas that comes from a fire."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "close": {
+    "ipa": "/kləʊz/",
+    "pos": "v. 动词",
+    "mean": "关闭",
+    "en": "To close is to shut something."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "i've": {
+    "ipa": "/aɪv/",
+    "pos": "phr. 缩写",
+    "mean": "我已经（I have 的缩写）",
+    "en": "I've is the short way to say I have."
+  },
+  "door": {
+    "ipa": "/dɔː(r)/",
+    "pos": "n. 名词",
+    "mean": "门",
+    "en": "A door is a thing you open to go in or out."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "girl": {
+    "ipa": "/ɡɜːl/",
+    "pos": "n. 名词",
+    "mean": "女孩",
+    "en": "A girl is a young female person."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "code": {
+    "ipa": "/kəʊd/",
+    "pos": "n. 名词",
+    "mean": "密码；代码",
+    "en": "A code is a secret way to write a message."
+  },
+  "bugs": {
+    "ipa": "/bʌɡ/",
+    "pos": "n. 名词",
+    "mean": "小虫子；虫子（bugs 为复数/变形）",
+    "en": "Bugs are small insects."
+  },
+  "bats": {
+    "ipa": "/bæt/",
+    "pos": "n. 名词",
+    "mean": "蝙蝠；球棒（bats 为复数/变形）",
+    "en": "Bats are animals that fly at night. A bat is also a thing used to hit a ball."
+  },
+  "lots": {
+    "ipa": "/lɒts/",
+    "pos": "det. 限定词",
+    "mean": "很多；大量",
+    "en": "Lots means a great many."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "bang": {
+    "ipa": "/bæŋ/",
+    "pos": "interj. 感叹词",
+    "mean": "砰（碰撞或爆炸的拟声词）",
+    "en": "Bang is the loud sound of a hit or a crash."
+  },
+  "made": {
+    "ipa": "/meɪd/",
+    "pos": "v. 动词",
+    "mean": "做；制作（make 的过去式）",
+    "en": "Made is the past of make. It means created."
+  },
+  "cake": {
+    "ipa": "/keɪk/",
+    "pos": "n. 名词",
+    "mean": "蛋糕",
+    "en": "Cake is a sweet food we eat at a party."
+  },
+  "bone": {
+    "ipa": "/bəʊn/",
+    "pos": "n. 名词",
+    "mean": "骨头",
+    "en": "A bone is a hard part inside your body."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "key": {
+    "ipa": "/kiː/",
+    "pos": "n. 名词",
+    "mean": "钥匙",
+    "en": "A key is a small metal thing you use to open a lock."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "pot": {
+    "ipa": "/pɒt/",
+    "pos": "n. 名词",
+    "mean": "锅；壶",
+    "en": "A pot is a deep container for cooking."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -414,7 +670,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -483,6 +739,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,34 +202,174 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "crayons":{ipa:"/ˈkreɪən/",pos:"n. 名词",mean:"蜡笔（crayons 为复数/变形）"},
-  "colours":{ipa:"/ˈkʌlə/",pos:"n. 名词",mean:"颜色，色彩（colours 为复数/变形）"},
-  "clever":{ipa:"/ˈklevə(r)/",pos:"adj. 形容词",mean:"聪明的；机灵的"},
-  "crayon":{ipa:"/ˈkreɪən/",pos:"n. 名词",mean:"蜡笔"},
-  "ted's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "where":{ipa:"/weə/",pos:"adv. 副词",mean:"在哪里"},
-  "cards":{ipa:"/kɑːdz/",pos:"n. 名词",mean:"卡片（card 的复数）"},
-  "draws":{ipa:"/drɔː/",pos:"v. 动词",mean:"画画，绘制（draws 为变形）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "sits":{ipa:"/sɪt/",pos:"v. 动词",mean:"坐（sits 为变形）"},
-  "desk":{ipa:"/desk/",pos:"n. 名词",mean:"书桌"},
-  "cuts":{ipa:"/kʌt/",pos:"v. 动词",mean:"切；剪；割（cuts 为变形）"},
-  "home":{ipa:"/həʊm/",pos:"n. 名词",mean:"家"},
-  "cat":{ipa:"/kæt/",pos:"n. 名词",mean:"猫"},
-  "dot":{ipa:"",pos:"n. 专有名词",mean:"人名：多特"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "car":{ipa:"/kɑː/",pos:"n. 名词",mean:"小汽车"},
-  "mud":{ipa:"/mʌd/",pos:"n. 名词",mean:"泥；泥浆"},
-  "now":{ipa:"/naʊ/",pos:"adv. 副词",mean:"现在"},
-  "ted":{ipa:"",pos:"n. 专有名词",mean:"人名：泰德"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "cut":{ipa:"/kʌt/",pos:"v. 动词",mean:"切；剪；割"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"}
+  "crayons": {
+    "ipa": "/ˈkreɪən/",
+    "pos": "n. 名词",
+    "mean": "蜡笔（crayons 为复数/变形）",
+    "en": "Crayons means more than one crayon."
+  },
+  "colours": {
+    "ipa": "/ˈkʌlə/",
+    "pos": "n. 名词",
+    "mean": "颜色，色彩（colours 为复数/变形）",
+    "en": "Colours means more than one colour."
+  },
+  "clever": {
+    "ipa": "/ˈklevə(r)/",
+    "pos": "adj. 形容词",
+    "mean": "聪明的；机灵的",
+    "en": "If someone is clever, they can learn and think quickly."
+  },
+  "crayon": {
+    "ipa": "/ˈkreɪən/",
+    "pos": "n. 名词",
+    "mean": "蜡笔",
+    "en": "A crayon is a stick of colour for drawing."
+  },
+  "ted's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Ted's means it belongs to Ted."
+  },
+  "where": {
+    "ipa": "/weə/",
+    "pos": "adv. 副词",
+    "mean": "在哪里",
+    "en": "Where asks about a place."
+  },
+  "cards": {
+    "ipa": "/kɑːdz/",
+    "pos": "n. 名词",
+    "mean": "卡片（card 的复数）",
+    "en": "Cards means more than one card."
+  },
+  "draws": {
+    "ipa": "/drɔː/",
+    "pos": "v. 动词",
+    "mean": "画画，绘制（draws 为变形）",
+    "en": "Draws means makes a picture with a pen or pencil. We say draws with he, she and it."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "sits": {
+    "ipa": "/sɪt/",
+    "pos": "v. 动词",
+    "mean": "坐（sits 为变形）",
+    "en": "Sits means rests on your bottom. We say sits with he, she and it."
+  },
+  "desk": {
+    "ipa": "/desk/",
+    "pos": "n. 名词",
+    "mean": "书桌",
+    "en": "A desk is a table where you sit to work or write."
+  },
+  "cuts": {
+    "ipa": "/kʌt/",
+    "pos": "v. 动词",
+    "mean": "切；剪；割（cuts 为变形）",
+    "en": "Cuts means opens or divides with a knife. We say cuts with he, she and it."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "dot": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：多特",
+    "en": "A dot is a small round mark."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "car": {
+    "ipa": "/kɑː/",
+    "pos": "n. 名词",
+    "mean": "小汽车",
+    "en": "A car is a thing that takes people on roads."
+  },
+  "mud": {
+    "ipa": "/mʌd/",
+    "pos": "n. 名词",
+    "mean": "泥；泥浆",
+    "en": "Mud is wet soft earth."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "ted": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：泰德",
+    "en": "Ted is a boy's name."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "cut": {
+    "ipa": "/kʌt/",
+    "pos": "v. 动词",
+    "mean": "切；剪；割",
+    "en": "To cut is to open or divide something with a knife."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -369,7 +510,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -438,6 +579,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,36 +202,186 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "grandpa's":{ipa:"/ˈɡrænpɑː/",pos:"n. 名词",mean:"爷爷；外公（口语）（Grandpa's 为复数/变形）"},
-  "grandpa":{ipa:"/ˈɡrænpɑː/",pos:"n. 名词",mean:"爷爷；外公（口语）"},
-  "holly":{ipa:"",pos:"n. 专有名词",mean:"人名：霍莉"},
-  "helps":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "horse":{ipa:"/hɔːs/",pos:"n. 名词",mean:"马"},
-  "goats":{ipa:"/ɡəʊt/",pos:"n. 名词",mean:"山羊（goats 为复数/变形）"},
-  "good":{ipa:"/ɡʊd/",pos:"adj. 形容词",mean:"好的"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "hens":{ipa:"/hen/",pos:"n. 名词",mean:"母鸡（hens 为复数/变形）"},
-  "eggs":{ipa:"/eɡ/",pos:"n. 名词",mean:"蛋；鸡蛋（eggs 为复数/变形）"},
-  "goat":{ipa:"/ɡəʊt/",pos:"n. 名词",mean:"山羊"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "girl":{ipa:"/ɡɜːl/",pos:"n. 名词",mean:"女孩"},
-  "dog":{ipa:"/dɒɡ/",pos:"n. 名词",mean:"狗"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "hay":{ipa:"/heɪ/",pos:"n. 名词",mean:"干草"},
-  "hat":{ipa:"/hæt/",pos:"n. 名词",mean:"帽子"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "hen":{ipa:"/hen/",pos:"n. 名词",mean:"母鸡"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "grandpa's": {
+    "ipa": "/ˈɡrænpɑː/",
+    "pos": "n. 名词",
+    "mean": "爷爷；外公（口语）（Grandpa's 为复数/变形）",
+    "en": "Grandpa's means it belongs to Grandpa."
+  },
+  "grandpa": {
+    "ipa": "/ˈɡrænpɑː/",
+    "pos": "n. 名词",
+    "mean": "爷爷；外公（口语）",
+    "en": "Grandpa is another word for grandfather."
+  },
+  "holly": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：霍莉",
+    "en": "Holly is a girl's name. It is also a plant with red berries."
+  },
+  "helps": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "Helps means gives help. We say helps with he, she and it."
+  },
+  "horse": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "A horse is a big animal that people can ride."
+  },
+  "goats": {
+    "ipa": "/ɡəʊt/",
+    "pos": "n. 名词",
+    "mean": "山羊（goats 为复数/变形）",
+    "en": "Goats means more than one goat."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "hens": {
+    "ipa": "/hen/",
+    "pos": "n. 名词",
+    "mean": "母鸡（hens 为复数/变形）",
+    "en": "Hens means more than one hen."
+  },
+  "eggs": {
+    "ipa": "/eɡ/",
+    "pos": "n. 名词",
+    "mean": "蛋；鸡蛋（eggs 为复数/变形）",
+    "en": "Eggs are what hens lay. We can eat them."
+  },
+  "goat": {
+    "ipa": "/ɡəʊt/",
+    "pos": "n. 名词",
+    "mean": "山羊",
+    "en": "A goat is a farm animal with horns."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "girl": {
+    "ipa": "/ɡɜːl/",
+    "pos": "n. 名词",
+    "mean": "女孩",
+    "en": "A girl is a young female person."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "hay": {
+    "ipa": "/heɪ/",
+    "pos": "n. 名词",
+    "mean": "干草",
+    "en": "Hay is dry grass used as food for animals."
+  },
+  "hat": {
+    "ipa": "/hæt/",
+    "pos": "n. 名词",
+    "mean": "帽子",
+    "en": "A hat is a thing you wear on your head."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "hen": {
+    "ipa": "/hen/",
+    "pos": "n. 名词",
+    "mean": "母鸡",
+    "en": "A hen is a female chicken. She lays eggs."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -371,7 +522,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -440,6 +591,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,49 +224,264 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "look at":{ipa:"/lʊk æt/",pos:"phr. v. 动词短语",mean:"看"},
-  "lives":{ipa:"/lɪv/",pos:"v. 动词",mean:"居住（lives 为变形）"},
-  "hears":{ipa:"/hɪə/",pos:"v. 动词",mean:"听见（hears 为变形）"},
-  "feeds":{ipa:"/fiːd/",pos:"v. 动词",mean:"喂养；喂食（feeds 为变形）"},
-  "cat's":{ipa:"/kæt/",pos:"n. 名词",mean:"猫（cat's 为复数/变形）"},
-  "where":{ipa:"/weə/",pos:"adv. 副词",mean:"在哪里"},
-  "small":{ipa:"/smɔːl/",pos:"adj. 形容词",mean:"小的"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "cube":{ipa:"/kjuːb/",pos:"n. 名词",mean:"立方体，正方体"},
-  "moon":{ipa:"/muːn/",pos:"n. 名词",mean:"月亮"},
-  "tune":{ipa:"/tjuːn/",pos:"n. 名词",mean:"曲调；旋律"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "dune":{ipa:"/djuːn/",pos:"n. 名词",mean:"沙丘"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "tube":{ipa:"/tjuːb/",pos:"n. 名词",mean:"管子；地铁"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "walk":{ipa:"/wɔːk/",pos:"v. 动词",mean:"走路；散步"},
-  "time":{ipa:"/taɪm/",pos:"n. 名词",mean:"时间；次"},
-  "look":{ipa:"/lʊk/",pos:"v. 动词",mean:"看"},
-  "cute":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "huge":{ipa:"/hjuːdʒ/",pos:"adj. 形容词",mean:"巨大的"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "una":{ipa:"",pos:"n. 专有名词",mean:"人名：尤娜"},
-  "cat":{ipa:"/kæt/",pos:"n. 名词",mean:"猫"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "yes":{ipa:"/jes/",pos:"interj. 感叹词",mean:"是的；好的（表示同意的感叹词）"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "do":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "look at": {
+    "ipa": "/lʊk æt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "lives": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住（lives 为变形）",
+    "en": "Lives means has a home in a place. We say lives with he, she and it."
+  },
+  "hears": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见（hears 为变形）",
+    "en": "Hears means listens with ears. We say hears with he, she and it."
+  },
+  "feeds": {
+    "ipa": "/fiːd/",
+    "pos": "v. 动词",
+    "mean": "喂养；喂食（feeds 为变形）",
+    "en": "Feeds means gives food. We say feeds with he, she and it."
+  },
+  "cat's": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫（cat's 为复数/变形）",
+    "en": "Cat's means it belongs to the cat."
+  },
+  "where": {
+    "ipa": "/weə/",
+    "pos": "adv. 副词",
+    "mean": "在哪里",
+    "en": "Where asks about a place."
+  },
+  "small": {
+    "ipa": "/smɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "小的",
+    "en": "If something is small, it is not big."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "cube": {
+    "ipa": "/kjuːb/",
+    "pos": "n. 名词",
+    "mean": "立方体，正方体",
+    "en": "A cube is a shape with six equal square sides."
+  },
+  "moon": {
+    "ipa": "/muːn/",
+    "pos": "n. 名词",
+    "mean": "月亮",
+    "en": "The moon is the round thing you see in the sky at night."
+  },
+  "tune": {
+    "ipa": "/tjuːn/",
+    "pos": "n. 名词",
+    "mean": "曲调；旋律",
+    "en": "A tune is a set of musical notes that you can sing."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "dune": {
+    "ipa": "/djuːn/",
+    "pos": "n. 名词",
+    "mean": "沙丘",
+    "en": "A dune is a big hill of sand."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "tube": {
+    "ipa": "/tjuːb/",
+    "pos": "n. 名词",
+    "mean": "管子；地铁",
+    "en": "A tube is a long round thing that things can go through."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "walk": {
+    "ipa": "/wɔːk/",
+    "pos": "v. 动词",
+    "mean": "走路；散步",
+    "en": "To walk is to move on foot, not fast."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间；次",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "cute": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "If someone or something is cute, they are very lovely."
+  },
+  "huge": {
+    "ipa": "/hjuːdʒ/",
+    "pos": "adj. 形容词",
+    "mean": "巨大的",
+    "en": "If something is huge, it is very very big."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "una": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：尤娜",
+    "en": "Una is a girl's name."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "yes": {
+    "ipa": "/jes/",
+    "pos": "interj. 感叹词",
+    "mean": "是的；好的（表示同意的感叹词）",
+    "en": "Yes is the word you use when you agree."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做",
+    "en": "To do is to make or carry out something."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -406,7 +622,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -475,6 +691,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

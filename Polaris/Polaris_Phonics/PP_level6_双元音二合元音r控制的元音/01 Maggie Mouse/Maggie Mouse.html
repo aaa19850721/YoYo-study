@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,85 +224,480 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "maggie":{ipa:"",pos:"n. 专有名词",mean:"人名：玛姬"},
-  "coming":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（coming 为变形）"},
-  "around":{ipa:"/əˈraʊnd/",pos:"prep. 介词",mean:"围绕；在……周围"},
-  "snacks":{ipa:"/snæk/",pos:"n. 名词",mean:"小吃；零食（snacks 为复数/变形）"},
-  "asleep":{ipa:"/əˈsliːp/",pos:"adj. 形容词",mean:"睡着的"},
-  "please":{ipa:"/pliːz/",pos:"interj. 感叹词",mean:"请（礼貌用语）"},
-  "little":{ipa:"/ˈlɪtl/",pos:"adj. 形容词",mean:"小的；幼小的"},
-  "don't":{ipa:"/dəʊnt/",pos:"v. 动词",mean:"不（do not 的缩写）"},
-  "mouse":{ipa:"/maʊs/",pos:"n. 名词",mean:"老鼠"},
-  "house":{ipa:"/haʊs/",pos:"n. 名词",mean:"房子"},
-  "sound":{ipa:"/saʊnd/",pos:"n. 名词",mean:"声音，响声"},
-  "chair":{ipa:"/tʃeə/",pos:"n. 名词",mean:"椅子"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "small":{ipa:"/smɔːl/",pos:"adj. 形容词",mean:"小的"},
-  "sleep":{ipa:"/sliːp/",pos:"v. 动词",mean:"睡觉；入睡"},
-  "makes":{ipa:"/meɪk/",pos:"v. 动词",mean:"制作；做（makes 为变形）"},
-  "great":{ipa:"/ɡreɪt/",pos:"adj. 形容词",mean:"很棒的；伟大的"},
-  "found":{ipa:"/faʊnd/",pos:"v. 动词",mean:"找到（find 的过去式）"},
-  "ma'am":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "shout":{ipa:"/ʃaʊt/",pos:"v. 动词",mean:"喊；大声叫"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "he's":{ipa:"/hiːz/",pos:"phr. 缩写",mean:"他是（he is 的缩写）"},
-  "name":{ipa:"/neɪm/",pos:"n. 名词",mean:"名字；名称"},
-  "live":{ipa:"/lɪv/",pos:"v. 动词",mean:"居住"},
-  "your":{ipa:"/jɔː/",pos:"pron. 代词",mean:"你的；你们的"},
-  "hear":{ipa:"/hɪə/",pos:"v. 动词",mean:"听见"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "come":{ipa:"/kʌm/",pos:"v. 动词",mean:"来"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "more":{ipa:"/mɔː/",pos:"det. 限定词",mean:"更多的"},
-  "jump":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃"},
-  "find":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现"},
-  "hole":{ipa:"/həʊl/",pos:"n. 名词",mean:"洞；孔"},
-  "wall":{ipa:"/wɔːl/",pos:"n. 名词",mean:"墙；墙壁"},
-  "dark":{ipa:"/dɑːk/",pos:"adj. 形容词",mean:"黑暗的；深色的"},
-  "head":{ipa:"/hed/",pos:"n. 名词",mean:"头"},
-  "nest":{ipa:"/nest/",pos:"n. 名词",mean:"鸟窝；巢"},
-  "loud":{ipa:"/laʊd/",pos:"adj. 形容词",mean:"大声的，响亮的"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "want":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要"},
-  "nice":{ipa:"/naɪs/",pos:"adj. 形容词",mean:"好的；令人愉快的"},
-  "mice":{ipa:"/maɪs/",pos:"n. 名词",mean:"老鼠（mouse 的复数）"},
-  "i'm":{ipa:"/aɪm/",pos:"phr. 缩写",mean:"我是（I am 的缩写）"},
-  "did":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "sit":{ipa:"/sɪt/",pos:"v. 动词",mean:"坐"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "eat":{ipa:"/iːt/",pos:"v. 动词",mean:"吃"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "cat":{ipa:"/kæt/",pos:"n. 名词",mean:"猫"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "mat":{ipa:"/mæt/",pos:"n. 名词",mean:"垫子；席子"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "hop":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳"},
-  "bed":{ipa:"/bed/",pos:"n. 名词",mean:"床"},
-  "eek":{ipa:"/iːk/",pos:"interj. 感叹词",mean:"咿！（表示害怕或惊讶）"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "ten":{ipa:"/ten/",pos:"num. 数词",mean:"十；十个"},
-  "hi":{ipa:"/haɪ/",pos:"interj. 感叹词",mean:"嗨（打招呼用语）"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "oh":{ipa:"/əʊ/",pos:"interj. 感叹词",mean:"哦；哎呀（表示惊讶、感叹）"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "maggie": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：玛姬",
+    "en": "Maggie is a girl's name."
+  },
+  "coming": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（coming 为变形）",
+    "en": "Coming means moving toward here."
+  },
+  "around": {
+    "ipa": "/əˈraʊnd/",
+    "pos": "prep. 介词",
+    "mean": "围绕；在……周围",
+    "en": "Around means in a circle or near a place."
+  },
+  "snacks": {
+    "ipa": "/snæk/",
+    "pos": "n. 名词",
+    "mean": "小吃；零食（snacks 为复数/变形）",
+    "en": "Snacks means more than one snack."
+  },
+  "asleep": {
+    "ipa": "/əˈsliːp/",
+    "pos": "adj. 形容词",
+    "mean": "睡着的",
+    "en": "If someone is asleep, they are sleeping."
+  },
+  "please": {
+    "ipa": "/pliːz/",
+    "pos": "interj. 感叹词",
+    "mean": "请（礼貌用语）",
+    "en": "Please is a word you say when you ask for something nicely."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "don't": {
+    "ipa": "/dəʊnt/",
+    "pos": "v. 动词",
+    "mean": "不（do not 的缩写）",
+    "en": "Don't is the short way to say do not."
+  },
+  "mouse": {
+    "ipa": "/maʊs/",
+    "pos": "n. 名词",
+    "mean": "老鼠",
+    "en": "A mouse is a small animal with a long thin tail."
+  },
+  "house": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "A house is a building where people live."
+  },
+  "sound": {
+    "ipa": "/saʊnd/",
+    "pos": "n. 名词",
+    "mean": "声音，响声",
+    "en": "A sound is something you can hear."
+  },
+  "chair": {
+    "ipa": "/tʃeə/",
+    "pos": "n. 名词",
+    "mean": "椅子",
+    "en": "A chair is a thing you sit on."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "small": {
+    "ipa": "/smɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "小的",
+    "en": "If something is small, it is not big."
+  },
+  "sleep": {
+    "ipa": "/sliːp/",
+    "pos": "v. 动词",
+    "mean": "睡觉；入睡",
+    "en": "To sleep is to close your eyes and rest at night."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做（makes 为变形）",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "great": {
+    "ipa": "/ɡreɪt/",
+    "pos": "adj. 形容词",
+    "mean": "很棒的；伟大的",
+    "en": "If something is great, it is very good."
+  },
+  "found": {
+    "ipa": "/faʊnd/",
+    "pos": "v. 动词",
+    "mean": "找到（find 的过去式）",
+    "en": "Found is the past of find. It means discovered something."
+  },
+  "ma'am": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Ma'am is a polite word you say to a woman."
+  },
+  "shout": {
+    "ipa": "/ʃaʊt/",
+    "pos": "v. 动词",
+    "mean": "喊；大声叫",
+    "en": "To shout is to say something very loudly."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "he's": {
+    "ipa": "/hiːz/",
+    "pos": "phr. 缩写",
+    "mean": "他是（he is 的缩写）",
+    "en": "He's is the short way to say he is."
+  },
+  "name": {
+    "ipa": "/neɪm/",
+    "pos": "n. 名词",
+    "mean": "名字；名称",
+    "en": "A name is what you call a person or a thing."
+  },
+  "live": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "To live is to have your home in a place."
+  },
+  "your": {
+    "ipa": "/jɔː/",
+    "pos": "pron. 代词",
+    "mean": "你的；你们的",
+    "en": "Your means it belongs to you."
+  },
+  "hear": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见",
+    "en": "To hear is to listen with your ears."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "more": {
+    "ipa": "/mɔː/",
+    "pos": "det. 限定词",
+    "mean": "更多的",
+    "en": "More means a bigger amount."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "hole": {
+    "ipa": "/həʊl/",
+    "pos": "n. 名词",
+    "mean": "洞；孔",
+    "en": "A hole is an opening in something."
+  },
+  "wall": {
+    "ipa": "/wɔːl/",
+    "pos": "n. 名词",
+    "mean": "墙；墙壁",
+    "en": "A wall is the side of a room or a building."
+  },
+  "dark": {
+    "ipa": "/dɑːk/",
+    "pos": "adj. 形容词",
+    "mean": "黑暗的；深色的",
+    "en": "If it is dark, there is little or no light."
+  },
+  "head": {
+    "ipa": "/hed/",
+    "pos": "n. 名词",
+    "mean": "头",
+    "en": "Your head is the top part of your body."
+  },
+  "nest": {
+    "ipa": "/nest/",
+    "pos": "n. 名词",
+    "mean": "鸟窝；巢",
+    "en": "A nest is a home that a bird builds."
+  },
+  "loud": {
+    "ipa": "/laʊd/",
+    "pos": "adj. 形容词",
+    "mean": "大声的，响亮的",
+    "en": "If a sound is loud, it is not quiet."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  },
+  "nice": {
+    "ipa": "/naɪs/",
+    "pos": "adj. 形容词",
+    "mean": "好的；令人愉快的",
+    "en": "If something is nice, it is good and pleasant."
+  },
+  "mice": {
+    "ipa": "/maɪs/",
+    "pos": "n. 名词",
+    "mean": "老鼠（mouse 的复数）",
+    "en": "Mice is more than one mouse."
+  },
+  "i'm": {
+    "ipa": "/aɪm/",
+    "pos": "phr. 缩写",
+    "mean": "我是（I am 的缩写）",
+    "en": "I'm is the short way to say I am."
+  },
+  "did": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Did is the past of do. It is used in questions."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "sit": {
+    "ipa": "/sɪt/",
+    "pos": "v. 动词",
+    "mean": "坐",
+    "en": "To sit is to rest on your bottom."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "mat": {
+    "ipa": "/mæt/",
+    "pos": "n. 名词",
+    "mean": "垫子；席子",
+    "en": "A mat is a flat thing you put on the floor."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "hop": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳",
+    "en": "To hop is to jump on one foot."
+  },
+  "bed": {
+    "ipa": "/bed/",
+    "pos": "n. 名词",
+    "mean": "床",
+    "en": "A bed is a thing you sleep on at night."
+  },
+  "eek": {
+    "ipa": "/iːk/",
+    "pos": "interj. 感叹词",
+    "mean": "咿！（表示害怕或惊讶）",
+    "en": "Eek is a sound you make when you are surprised or scared."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "ten": {
+    "ipa": "/ten/",
+    "pos": "num. 数词",
+    "mean": "十；十个",
+    "en": "Ten is the number 10."
+  },
+  "hi": {
+    "ipa": "/haɪ/",
+    "pos": "interj. 感叹词",
+    "mean": "嗨（打招呼用语）",
+    "en": "Hi is a word you say when you meet someone."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "oh": {
+    "ipa": "/əʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哦；哎呀（表示惊讶、感叹）",
+    "en": "Oh is a sound you make when you are surprised."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -442,7 +838,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -511,6 +907,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,58 +224,318 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "animals":{ipa:"/ˈænɪml/",pos:"n. 名词",mean:"动物（Animals 为复数/变形）"},
-  "animal":{ipa:"/ˈænɪml/",pos:"n. 名词",mean:"动物"},
-  "slides":{ipa:"/slaɪd/",pos:"n. 名词",mean:"滑梯；滑道（slides 为复数/变形）"},
-  "smiles":{ipa:"/smaɪl/",pos:"v. 动词",mean:"微笑（smiles 为变形）"},
-  "ymike":{ipa:"",pos:"n. 专有名词",mean:"（人名：Mike）"},
-  "rides":{ipa:"/raɪd/",pos:"v. 动词",mean:"骑；乘（rides 为变形）"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "likes":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢（likes 为变形）"},
-  "slide":{ipa:"/slaɪd/",pos:"n. 名词",mean:"滑梯；滑道"},
-  "smile":{ipa:"/smaɪl/",pos:"v. 动词",mean:"微笑"},
-  "bike":{ipa:"/baɪk/",pos:"n. 名词",mean:"自行车"},
-  "sees":{ipa:"/siː/",pos:"v. 动词",mean:"看见（sees 为变形）"},
-  "side":{ipa:"/saɪd/",pos:"n. 名词",mean:"边；侧面"},
-  "road":{ipa:"/rəʊd/",pos:"n. 名词",mean:"路；道路"},
-  "mike":{ipa:"",pos:"n. 专有名词",mean:"人名：迈克"},
-  "nice":{ipa:"/naɪs/",pos:"adj. 形容词",mean:"好的；令人愉快的"},
-  "safe":{ipa:"/seɪf/",pos:"adj. 形容词",mean:"安全的"},
-  "hurt":{ipa:"/hɜːt/",pos:"v. 动词",mean:"使受伤；使疼痛"},
-  "time":{ipa:"/taɪm/",pos:"n. 名词",mean:"时间；次"},
-  "asks":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asks 为变形）"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "five":{ipa:"/faɪv/",pos:"num. 数词",mean:"五；五个"},
-  "come":{ipa:"/kʌm/",pos:"v. 动词",mean:"来"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "into":{ipa:"/ˈɪntuː/",pos:"prep. 介词",mean:"到……里面"},
-  "pipe":{ipa:"/paɪp/",pos:"n. 名词",mean:"管子；烟斗"},
-  "save":{ipa:"/seɪv/",pos:"v. 动词",mean:"拯救；节省"},
-  "life":{ipa:"/laɪf/",pos:"n. 名词",mean:"生命；生活"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "fine":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "ride":{ipa:"/raɪd/",pos:"v. 动词",mean:"骑；乘"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "vet":{ipa:"/vet/",pos:"n. 名词",mean:"兽医"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "men":{ipa:"/men/",pos:"n. 名词",mean:"男人们（man 的复数）"},
-  "dig":{ipa:"/dɪɡ/",pos:"v. 动词",mean:"挖，掘"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "its":{ipa:"/ɪts/",pos:"pron. 代词",mean:"它的"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "an":{ipa:"/ən/",pos:"det. 冠词",mean:"一个（用于元音音素开头的词前）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"}
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物（Animals 为复数/变形）",
+    "en": "Animals means more than one animal."
+  },
+  "animal": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "An animal is a living thing that can move, like a dog or a bird."
+  },
+  "slides": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道（slides 为复数/变形）",
+    "en": "Slides means more than one slide."
+  },
+  "smiles": {
+    "ipa": "/smaɪl/",
+    "pos": "v. 动词",
+    "mean": "微笑（smiles 为变形）",
+    "en": "Smiles means has a happy look on the face. We say smiles with he, she and it."
+  },
+  "ymike": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "（人名：Mike）",
+    "en": "Ymike is a misspelling of Mike, a boy's name."
+  },
+  "rides": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘（rides 为变形）",
+    "en": "Rides means sits on a horse or bike as it moves. We say rides with he, she and it."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "likes": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢（likes 为变形）",
+    "en": "Likes means thinks something is nice. We say likes with he, she and it."
+  },
+  "slide": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道",
+    "en": "A slide is a thing you go down fast in a playground."
+  },
+  "smile": {
+    "ipa": "/smaɪl/",
+    "pos": "v. 动词",
+    "mean": "微笑",
+    "en": "A smile is a happy look on your face."
+  },
+  "bike": {
+    "ipa": "/baɪk/",
+    "pos": "n. 名词",
+    "mean": "自行车",
+    "en": "A bike is a thing with two wheels that you ride."
+  },
+  "sees": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见（sees 为变形）",
+    "en": "Sees means uses your eyes. We say sees with he, she and it."
+  },
+  "side": {
+    "ipa": "/saɪd/",
+    "pos": "n. 名词",
+    "mean": "边；侧面",
+    "en": "A side is one part of a thing."
+  },
+  "road": {
+    "ipa": "/rəʊd/",
+    "pos": "n. 名词",
+    "mean": "路；道路",
+    "en": "A road is a wide place where cars and people travel."
+  },
+  "mike": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：迈克",
+    "en": "Mike is a boy's name."
+  },
+  "nice": {
+    "ipa": "/naɪs/",
+    "pos": "adj. 形容词",
+    "mean": "好的；令人愉快的",
+    "en": "If something is nice, it is good and pleasant."
+  },
+  "safe": {
+    "ipa": "/seɪf/",
+    "pos": "adj. 形容词",
+    "mean": "安全的",
+    "en": "If something is safe, it is not in danger."
+  },
+  "hurt": {
+    "ipa": "/hɜːt/",
+    "pos": "v. 动词",
+    "mean": "使受伤；使疼痛",
+    "en": "To hurt is to make someone feel pain."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间；次",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "asks": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asks 为变形）",
+    "en": "Asks means says a question. We say asks with he, she and it."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "five": {
+    "ipa": "/faɪv/",
+    "pos": "num. 数词",
+    "mean": "五；五个",
+    "en": "Five is the number 5."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "into": {
+    "ipa": "/ˈɪntuː/",
+    "pos": "prep. 介词",
+    "mean": "到……里面",
+    "en": "Into means going inside something."
+  },
+  "pipe": {
+    "ipa": "/paɪp/",
+    "pos": "n. 名词",
+    "mean": "管子；烟斗",
+    "en": "A pipe is a round tube that water or gas flows through."
+  },
+  "save": {
+    "ipa": "/seɪv/",
+    "pos": "v. 动词",
+    "mean": "拯救；节省",
+    "en": "To save is to keep someone safe, or to keep something for later."
+  },
+  "life": {
+    "ipa": "/laɪf/",
+    "pos": "n. 名词",
+    "mean": "生命；生活",
+    "en": "Life is the time when a person or animal is alive."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "fine": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "If you are fine, you are well and not sick."
+  },
+  "ride": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘",
+    "en": "To ride is to sit on a horse or bike as it moves."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "vet": {
+    "ipa": "/vet/",
+    "pos": "n. 名词",
+    "mean": "兽医",
+    "en": "A vet is a doctor who helps sick animals."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "men": {
+    "ipa": "/men/",
+    "pos": "n. 名词",
+    "mean": "男人们（man 的复数）",
+    "en": "Men is more than one man."
+  },
+  "dig": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘",
+    "en": "To dig is to make a hole in the ground."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "its": {
+    "ipa": "/ɪts/",
+    "pos": "pron. 代词",
+    "mean": "它的",
+    "en": "Its means it belongs to a thing or animal."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "an": {
+    "ipa": "/ən/",
+    "pos": "det. 冠词",
+    "mean": "一个（用于元音音素开头的词前）",
+    "en": "An means one thing, used before a word like apple."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -415,7 +676,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -484,6 +745,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

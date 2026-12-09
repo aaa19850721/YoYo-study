@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,58 +224,318 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "someone's":{ipa:"/ˈsʌmwʌn/",pos:"pron. 代词",mean:"某人，有人"},
-  "christmas":{ipa:"/ˈkrɪsməs/",pos:"n. 专有名词",mean:"圣诞节"},
-  "kitchen":{ipa:"/ˈkɪtʃɪn/",pos:"n. 名词",mean:"厨房"},
-  "someone":{ipa:"/ˈsʌmwʌn/",pos:"pron. 代词",mean:"某人，有人"},
-  "bedroom":{ipa:"/ˈbedruːm/",pos:"n. 名词",mean:"卧室"},
-  "burglar":{ipa:"/ˈbɜːɡlə(r)/",pos:"n. 名词",mean:"窃贼；夜盗"},
-  "listen":{ipa:"/ˈlɪsn/",pos:"v. 动词",mean:"听"},
-  "coming":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（coming 为变形）"},
-  "stairs":{ipa:"/steə/",pos:"n. 名词",mean:"楼梯（的一级）；（复数）楼梯（stairs 为复数/变形）"},
-  "steve":{ipa:"",pos:"n. 专有名词",mean:"人名：史蒂夫"},
-  "under":{ipa:"/ˈʌndə/",pos:"prep. 介词",mean:"在……下面"},
-  "thump":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "place":{ipa:"/pleɪs/",pos:"n. 名词",mean:"地方；地点"},
-  "tells":{ipa:"/tel/",pos:"v. 动词",mean:"告诉；讲述（tells 为变形）"},
-  "quiet":{ipa:"/ˈkwaɪət/",pos:"adj. 形容词",mean:"安静的"},
-  "opens":{ipa:"/ˈəʊpən/",pos:"v. 动词",mean:"打开（opens 为变形）"},
-  "black":{ipa:"/blæk/",pos:"adj. 形容词",mean:"黑色的"},
-  "boots":{ipa:"/buːt/",pos:"n. 名词",mean:"靴子（boots 为复数/变形）"},
-  "santa":{ipa:"",pos:"n. 专有名词",mean:"人名：圣诞老人"},
-  "merry":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "dark":{ipa:"/dɑːk/",pos:"adj. 形容词",mean:"黑暗的；深色的"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（Says 为变形）"},
-  "hide":{ipa:"/haɪd/",pos:"v. 动词",mean:"躲藏，隐藏"},
-  "need":{ipa:"/niːd/",pos:"v. 动词",mean:"需要"},
-  "door":{ipa:"/dɔː(r)/",pos:"n. 名词",mean:"门"},
-  "pair":{ipa:"/peə/",pos:"n. 名词",mean:"一双，一对"},
-  "sack":{ipa:"/sæk/",pos:"n. 名词",mean:"麻袋；布袋"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "bed":{ipa:"/bed/",pos:"n. 名词",mean:"床"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "say":{ipa:"/seɪ/",pos:"v. 动词",mean:"说"},
-  "eve":{ipa:"",pos:"n. 专有名词",mean:"人名：伊芙"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "be":{ipa:"/biː/",pos:"v. 动词",mean:"是（动词 be）"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "ho":{ipa:"/həʊ/",pos:"interj. 感叹词",mean:"吙（感叹声，常与 hi 连用）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "someone's": {
+    "ipa": "/ˈsʌmwʌn/",
+    "pos": "pron. 代词",
+    "mean": "某人，有人",
+    "en": "Someone's is the short way to say someone is or someone has."
+  },
+  "christmas": {
+    "ipa": "/ˈkrɪsməs/",
+    "pos": "n. 专有名词",
+    "mean": "圣诞节",
+    "en": "Christmas is a holiday in December when people give gifts."
+  },
+  "kitchen": {
+    "ipa": "/ˈkɪtʃɪn/",
+    "pos": "n. 名词",
+    "mean": "厨房",
+    "en": "A kitchen is the room where you cook food."
+  },
+  "someone": {
+    "ipa": "/ˈsʌmwʌn/",
+    "pos": "pron. 代词",
+    "mean": "某人，有人",
+    "en": "Someone means a person you do not name."
+  },
+  "bedroom": {
+    "ipa": "/ˈbedruːm/",
+    "pos": "n. 名词",
+    "mean": "卧室",
+    "en": "A bedroom is a room where you sleep."
+  },
+  "burglar": {
+    "ipa": "/ˈbɜːɡlə(r)/",
+    "pos": "n. 名词",
+    "mean": "窃贼；夜盗",
+    "en": "A burglar is a person who steals things from a house."
+  },
+  "listen": {
+    "ipa": "/ˈlɪsn/",
+    "pos": "v. 动词",
+    "mean": "听",
+    "en": "To listen is to pay attention with your ears."
+  },
+  "coming": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（coming 为变形）",
+    "en": "Coming means moving toward here."
+  },
+  "stairs": {
+    "ipa": "/steə/",
+    "pos": "n. 名词",
+    "mean": "楼梯（的一级）；（复数）楼梯（stairs 为复数/变形）",
+    "en": "Stairs are steps you go up and down inside a house."
+  },
+  "steve": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：史蒂夫",
+    "en": "Steve is a boy's name."
+  },
+  "under": {
+    "ipa": "/ˈʌndə/",
+    "pos": "prep. 介词",
+    "mean": "在……下面",
+    "en": "Under means below something."
+  },
+  "thump": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Thump is the sound of a heavy hit."
+  },
+  "place": {
+    "ipa": "/pleɪs/",
+    "pos": "n. 名词",
+    "mean": "地方；地点",
+    "en": "A place is a spot or area."
+  },
+  "tells": {
+    "ipa": "/tel/",
+    "pos": "v. 动词",
+    "mean": "告诉；讲述（tells 为变形）",
+    "en": "Tells means says words to someone. We say tells with he, she and it."
+  },
+  "quiet": {
+    "ipa": "/ˈkwaɪət/",
+    "pos": "adj. 形容词",
+    "mean": "安静的",
+    "en": "If a place is quiet, it is very still with little sound."
+  },
+  "opens": {
+    "ipa": "/ˈəʊpən/",
+    "pos": "v. 动词",
+    "mean": "打开（opens 为变形）",
+    "en": "Opens means moves something so it is not shut. We say opens with he, she and it."
+  },
+  "black": {
+    "ipa": "/blæk/",
+    "pos": "adj. 形容词",
+    "mean": "黑色的",
+    "en": "If something is black, it is the colour of night."
+  },
+  "boots": {
+    "ipa": "/buːt/",
+    "pos": "n. 名词",
+    "mean": "靴子（boots 为复数/变形）",
+    "en": "Boots are shoes that cover your feet and legs."
+  },
+  "santa": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：圣诞老人",
+    "en": "Santa is the name of the old man who brings gifts at Christmas."
+  },
+  "merry": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Merry means happy and cheerful."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "dark": {
+    "ipa": "/dɑːk/",
+    "pos": "adj. 形容词",
+    "mean": "黑暗的；深色的",
+    "en": "If it is dark, there is little or no light."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（Says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "hide": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏",
+    "en": "To hide is to put yourself where no one can see you."
+  },
+  "need": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要",
+    "en": "To need is to must have something."
+  },
+  "door": {
+    "ipa": "/dɔː(r)/",
+    "pos": "n. 名词",
+    "mean": "门",
+    "en": "A door is a thing you open to go in or out."
+  },
+  "pair": {
+    "ipa": "/peə/",
+    "pos": "n. 名词",
+    "mean": "一双，一对",
+    "en": "A pair is two things that go together."
+  },
+  "sack": {
+    "ipa": "/sæk/",
+    "pos": "n. 名词",
+    "mean": "麻袋；布袋",
+    "en": "A sack is a big bag made of strong cloth or paper."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "bed": {
+    "ipa": "/bed/",
+    "pos": "n. 名词",
+    "mean": "床",
+    "en": "A bed is a thing you sleep on at night."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说",
+    "en": "To say is to tell with words."
+  },
+  "eve": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：伊芙",
+    "en": "Eve is a girl's name."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "be": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "To be is to exist or to be something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "ho": {
+    "ipa": "/həʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "吙（感叹声，常与 hi 连用）",
+    "en": "Ho is a sound people make when laughing or calling."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -415,7 +676,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -484,6 +745,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

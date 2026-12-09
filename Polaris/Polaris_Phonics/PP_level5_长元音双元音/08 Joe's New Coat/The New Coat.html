@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,74 +224,414 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "trousers":{ipa:"/ˈtraʊzəz/",pos:"n. 名词",mean:"裤子"},
-  "morning":{ipa:"/ˈmɔːnɪŋ/",pos:"n. 名词",mean:"早晨；上午"},
-  "mondays":{ipa:"/ˈmʌndeɪ/",pos:"n. 名词",mean:"星期一（Mondays 为复数/变形）"},
-  "carries":{ipa:"/ˈkæri/",pos:"v. 动词",mean:"携带；搬运（carries 为变形）"},
-  "towards":{ipa:"/təˈwɔːdz/",pos:"prep. 介词",mean:"朝向；向着"},
-  "another":{ipa:"/əˈnʌðə/",pos:"det. 限定词",mean:"另一个；再一个"},
-  "instead":{ipa:"/ɪnˈsted/",pos:"adv. 副词",mean:"作为替代；反而"},
-  "little":{ipa:"/ˈlɪtl/",pos:"adj. 形容词",mean:"小的；幼小的"},
-  "thinks":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为（thinks 为变形）"},
-  "don't":{ipa:"/dəʊnt/",pos:"v. 动词",mean:"不（do not 的缩写）"},
-  "every":{ipa:"/ˈevri/",pos:"det. 限定词",mean:"每个；每一"},
-  "goats":{ipa:"/ɡəʊt/",pos:"n. 名词",mean:"山羊（goats 为复数/变形）"},
-  "coast":{ipa:"/kəʊst/",pos:"n. 名词",mean:"海岸"},
-  "loads":{ipa:"/ləʊd/",pos:"n. 名词",mean:"负载；装载的货物（loads 为复数/变形）"},
-  "needs":{ipa:"/niːd/",pos:"v. 动词",mean:"需要（needs 为变形）"},
-  "joe's":{ipa:"/dʒəʊ/",pos:"n. 名词",mean:"乔（人名）（Joe's 为复数/变形）"},
-  "fills":{ipa:"/fɪlz/",pos:"v. 动词",mean:"装满（fill 的第三人称单数）"},
-  "coats":{ipa:"/kəʊt/",pos:"n. 名词",mean:"外套；大衣（coats 为复数/变形）"},
-  "works":{ipa:"/wɜːk/",pos:"n. 名词",mean:"工作；劳动（works 为复数/变形）"},
-  "carry":{ipa:"/ˈkæri/",pos:"v. 动词",mean:"携带；搬运"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "hill":{ipa:"/hɪl/",pos:"n. 名词",mean:"小山；山丘"},
-  "feed":{ipa:"/fiːd/",pos:"v. 动词",mean:"喂养；喂食"},
-  "them":{ipa:"/ðem/",pos:"pron. 代词",mean:"他（她、它）们（宾格）"},
-  "down":{ipa:"/daʊn/",pos:"adv. 副词",mean:"向下；在下面"},
-  "road":{ipa:"/rəʊd/",pos:"n. 名词",mean:"路；道路"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "onto":{ipa:"/ˈɒntuː/",pos:"prep. 介词",mean:"到…上面"},
-  "boat":{ipa:"/bəʊt/",pos:"n. 名词",mean:"小船"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "week":{ipa:"/wiːk/",pos:"n. 名词",mean:"星期；周"},
-  "coat":{ipa:"/kəʊt/",pos:"n. 名词",mean:"外套；大衣"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "fact":{ipa:"/fækt/",pos:"n. 名词",mean:"事实"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "love":{ipa:"/lʌv/",pos:"v. 动词",mean:"爱；喜爱"},
-  "soon":{ipa:"/suːn/",pos:"adv. 副词",mean:"不久；很快"},
-  "plan":{ipa:"/plæn/",pos:"v. 动词",mean:"计划；打算"},
-  "goat":{ipa:"/ɡəʊt/",pos:"n. 名词",mean:"山羊"},
-  "food":{ipa:"/fuːd/",pos:"n. 名词",mean:"食物"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "bits":{ipa:"/bɪt/",pos:"n. 名词",mean:"一点儿，少量（a bit）（bits 为复数/变形）"},
-  "next":{ipa:"/nekst/",pos:"adv. 副词",mean:"接下来；下一个"},
-  "time":{ipa:"/taɪm/",pos:"n. 名词",mean:"时间；次"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "load":{ipa:"/ləʊd/",pos:"n. 名词",mean:"负载；装载的货物"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "joe":{ipa:"/dʒəʊ/",pos:"n. 名词",mean:"乔（人名）"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "box":{ipa:"/bɒks/",pos:"n. 名词",mean:"盒子；箱子"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "old":{ipa:"/əʊld/",pos:"adj. 形容词",mean:"老的；旧的"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "eat":{ipa:"/iːt/",pos:"v. 动词",mean:"吃"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "do":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "trousers": {
+    "ipa": "/ˈtraʊzəz/",
+    "pos": "n. 名词",
+    "mean": "裤子",
+    "en": "Trousers are a piece of clothing you wear on your legs."
+  },
+  "morning": {
+    "ipa": "/ˈmɔːnɪŋ/",
+    "pos": "n. 名词",
+    "mean": "早晨；上午",
+    "en": "Morning is the early part of the day."
+  },
+  "mondays": {
+    "ipa": "/ˈmʌndeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期一（Mondays 为复数/变形）",
+    "en": "Mondays means on every Monday."
+  },
+  "carries": {
+    "ipa": "/ˈkæri/",
+    "pos": "v. 动词",
+    "mean": "携带；搬运（carries 为变形）",
+    "en": "Carries means takes something from one place to another. We say carries with he, she and it."
+  },
+  "towards": {
+    "ipa": "/təˈwɔːdz/",
+    "pos": "prep. 介词",
+    "mean": "朝向；向着",
+    "en": "Towards means in the direction of something."
+  },
+  "another": {
+    "ipa": "/əˈnʌðə/",
+    "pos": "det. 限定词",
+    "mean": "另一个；再一个",
+    "en": "Another means one more thing of the same kind."
+  },
+  "instead": {
+    "ipa": "/ɪnˈsted/",
+    "pos": "adv. 副词",
+    "mean": "作为替代；反而",
+    "en": "Instead means in place of something else."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "thinks": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为（thinks 为变形）",
+    "en": "Thinks means uses the mind. We say thinks with he, she and it."
+  },
+  "don't": {
+    "ipa": "/dəʊnt/",
+    "pos": "v. 动词",
+    "mean": "不（do not 的缩写）",
+    "en": "Don't is the short way to say do not."
+  },
+  "every": {
+    "ipa": "/ˈevri/",
+    "pos": "det. 限定词",
+    "mean": "每个；每一",
+    "en": "Every means each one of them."
+  },
+  "goats": {
+    "ipa": "/ɡəʊt/",
+    "pos": "n. 名词",
+    "mean": "山羊（goats 为复数/变形）",
+    "en": "Goats means more than one goat."
+  },
+  "coast": {
+    "ipa": "/kəʊst/",
+    "pos": "n. 名词",
+    "mean": "海岸",
+    "en": "The coast is the land next to the sea."
+  },
+  "loads": {
+    "ipa": "/ləʊd/",
+    "pos": "n. 名词",
+    "mean": "负载；装载的货物（loads 为复数/变形）",
+    "en": "Loads means a lot of things."
+  },
+  "needs": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要（needs 为变形）",
+    "en": "Needs means must have. We say needs with he, she and it."
+  },
+  "joe's": {
+    "ipa": "/dʒəʊ/",
+    "pos": "n. 名词",
+    "mean": "乔（人名）（Joe's 为复数/变形）",
+    "en": "Joe's means it belongs to Joe."
+  },
+  "fills": {
+    "ipa": "/fɪlz/",
+    "pos": "v. 动词",
+    "mean": "装满（fill 的第三人称单数）",
+    "en": "Fills means makes something full. We say fills with he, she and it."
+  },
+  "coats": {
+    "ipa": "/kəʊt/",
+    "pos": "n. 名词",
+    "mean": "外套；大衣（coats 为复数/变形）",
+    "en": "Coats means more than one coat."
+  },
+  "works": {
+    "ipa": "/wɜːk/",
+    "pos": "n. 名词",
+    "mean": "工作；劳动（works 为复数/变形）",
+    "en": "Works means does a job. We say works with he, she and it."
+  },
+  "carry": {
+    "ipa": "/ˈkæri/",
+    "pos": "v. 动词",
+    "mean": "携带；搬运",
+    "en": "To carry is to take something with you as you move."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "hill": {
+    "ipa": "/hɪl/",
+    "pos": "n. 名词",
+    "mean": "小山；山丘",
+    "en": "A hill is a raised part of the ground, smaller than a mountain."
+  },
+  "feed": {
+    "ipa": "/fiːd/",
+    "pos": "v. 动词",
+    "mean": "喂养；喂食",
+    "en": "To feed is to give food to someone or an animal."
+  },
+  "them": {
+    "ipa": "/ðem/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们（宾格）",
+    "en": "Them is the word for people or things when someone does something to them."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "road": {
+    "ipa": "/rəʊd/",
+    "pos": "n. 名词",
+    "mean": "路；道路",
+    "en": "A road is a wide place where cars and people travel."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "onto": {
+    "ipa": "/ˈɒntuː/",
+    "pos": "prep. 介词",
+    "mean": "到…上面",
+    "en": "Onto means moving to the top of something."
+  },
+  "boat": {
+    "ipa": "/bəʊt/",
+    "pos": "n. 名词",
+    "mean": "小船",
+    "en": "A boat is a thing that moves on water."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "week": {
+    "ipa": "/wiːk/",
+    "pos": "n. 名词",
+    "mean": "星期；周",
+    "en": "A week is seven days."
+  },
+  "coat": {
+    "ipa": "/kəʊt/",
+    "pos": "n. 名词",
+    "mean": "外套；大衣",
+    "en": "A coat is a thing you wear over your clothes to keep warm."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "fact": {
+    "ipa": "/fækt/",
+    "pos": "n. 名词",
+    "mean": "事实",
+    "en": "A fact is something that is true."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "love": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱",
+    "en": "To love is to care about someone very much."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "plan": {
+    "ipa": "/plæn/",
+    "pos": "v. 动词",
+    "mean": "计划；打算",
+    "en": "A plan is what you want to do later."
+  },
+  "goat": {
+    "ipa": "/ɡəʊt/",
+    "pos": "n. 名词",
+    "mean": "山羊",
+    "en": "A goat is a farm animal with horns."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "bits": {
+    "ipa": "/bɪt/",
+    "pos": "n. 名词",
+    "mean": "一点儿，少量（a bit）（bits 为复数/变形）",
+    "en": "Bits means more than one bit."
+  },
+  "next": {
+    "ipa": "/nekst/",
+    "pos": "adv. 副词",
+    "mean": "接下来；下一个",
+    "en": "Next means after this one."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间；次",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "load": {
+    "ipa": "/ləʊd/",
+    "pos": "n. 名词",
+    "mean": "负载；装载的货物",
+    "en": "A load is something that is carried."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "joe": {
+    "ipa": "/dʒəʊ/",
+    "pos": "n. 名词",
+    "mean": "乔（人名）",
+    "en": "Joe is a boy's name."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "box": {
+    "ipa": "/bɒks/",
+    "pos": "n. 名词",
+    "mean": "盒子；箱子",
+    "en": "A box is a container with straight sides."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "old": {
+    "ipa": "/əʊld/",
+    "pos": "adj. 形容词",
+    "mean": "老的；旧的",
+    "en": "If something is old, it was made a long time ago."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做",
+    "en": "To do is to make or carry out something."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -431,7 +772,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -500,6 +841,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

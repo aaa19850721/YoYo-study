@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,73 +224,408 @@ const SEG_AUDIO=["", "", "", "", "", "", "", "", "", "", "", ""];
 const SEG_SILENT=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const AUDIO_SRC="";
 const GLOSS={
-  "sandwiches":{ipa:"/ˈsænwɪdʒɪz/",pos:"n. 名词",mean:"三明治（sandwich 复数）"},
-  "birthday":{ipa:"/ˈbɜːθdeɪ/",pos:"n. 名词",mean:"生日"},
-  "outside":{ipa:"/ˌaʊtˈsaɪd/",pos:"n. 名词",mean:"外面"},
-  "candles":{ipa:"/ˈkændl/",pos:"n. 名词",mean:"蜡烛（candles 为复数/变形）"},
-  "what's":{ipa:"/wɒts/",pos:"phr. 缩写",mean:"是什么（what is 的缩写）"},
-  "monica":{ipa:"",pos:"n. 专有名词",mean:"人名：莫妮卡"},
-  "taking":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（taking 为变形）"},
-  "photos":{ipa:"/ˈfəʊtəʊz/",pos:"n. 名词",mean:"照片（photo 的复数）"},
-  "camera":{ipa:"/ˈkæmərə/",pos:"n. 名词",mean:"照相机，摄影机"},
-  "hungry":{ipa:"/ˈhʌŋɡri/",pos:"adj. 形容词",mean:"饥饿的"},
-  "lovely":{ipa:"/ˈlʌvli/",pos:"adj. 形容词",mean:"可爱的"},
-  "family":{ipa:"/ˈfæməli/",pos:"n. 名词",mean:"家庭；家人"},
-  "gives":{ipa:"/ɡɪv/",pos:"v. 动词",mean:"给；送给（gives 为变形）"},
-  "photo":{ipa:"/ˈfəʊtəʊ/",pos:"n. 名词",mean:"照片"},
-  "lucky":{ipa:"/ˈlʌki/",pos:"adj. 形容词",mean:"幸运的"},
-  "tries":{ipa:"/traɪz/",pos:"v. 动词",mean:"尝试（try 的第三人称单数）"},
-  "wants":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要（wants 为变形）"},
-  "mummy":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "puppy":{ipa:"/ˈpʌpi/",pos:"n. 名词",mean:"小狗，幼犬"},
-  "makes":{ipa:"/meɪk/",pos:"v. 动词",mean:"制作；做（makes 为变形）"},
-  "dizzy":{ipa:"/ˈdɪzi/",pos:"adj. 形容词",mean:"头晕的"},
-  "later":{ipa:"/ˈleɪtə(r)/",pos:"adv. 副词",mean:"后来；稍后"},
-  "windy":{ipa:"/ˈwɪndi/",pos:"adj. 形容词",mean:"有风的；风大的"},
-  "sunny":{ipa:"/ˈsʌni/",pos:"adj. 形容词",mean:"晴朗的"},
-  "happy":{ipa:"/ˈhæpi/",pos:"adj. 形容词",mean:"高兴的；幸福的"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "fruit":{ipa:"/fruːt/",pos:"n. 名词",mean:"水果"},
-  "jelly":{ipa:"/ˈdʒeli/",pos:"n. 名词",mean:"果冻"},
-  "candy":{ipa:"/ˈkændi/",pos:"n. 名词",mean:"糖果"},
-  "grabs":{ipa:"/ɡræbz/",pos:"v. 动词",mean:"抓住；拿起（grab 的第三人称单数）"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "funny":{ipa:"/ˈfʌni/",pos:"adj. 形容词",mean:"滑稽的，好笑的"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "he's":{ipa:"/hiːz/",pos:"phr. 缩写",mean:"他是（he is 的缩写）"},
-  "book":{ipa:"/bʊk/",pos:"n. 名词",mean:"书；书本"},
-  "take":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去"},
-  "baby":{ipa:"/ˈbeɪbi/",pos:"n. 名词",mean:"婴儿；宝宝"},
-  "alex":{ipa:"",pos:"n. 专有名词",mean:"人名：亚历克斯"},
-  "busy":{ipa:"/ˈbɪzi/",pos:"adj. 形容词",mean:"忙碌的；繁忙的"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "very":{ipa:"/ˈveri/",pos:"adv. 副词",mean:"非常；很"},
-  "find":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "cake":{ipa:"/keɪk/",pos:"n. 名词",mean:"蛋糕"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "ooh":{ipa:"/uː/",pos:"interj. 感叹词",mean:"哦！噢！（表示惊喜）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "too":{ipa:"/tuː/",pos:"adv. 副词",mean:"也；太"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "bed":{ipa:"/bed/",pos:"n. 名词",mean:"床"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "sandwiches": {
+    "ipa": "/ˈsænwɪdʒɪz/",
+    "pos": "n. 名词",
+    "mean": "三明治（sandwich 复数）",
+    "en": "Sandwiches means more than one sandwich."
+  },
+  "birthday": {
+    "ipa": "/ˈbɜːθdeɪ/",
+    "pos": "n. 名词",
+    "mean": "生日",
+    "en": "Your birthday is the day you were born."
+  },
+  "outside": {
+    "ipa": "/ˌaʊtˈsaɪd/",
+    "pos": "n. 名词",
+    "mean": "外面",
+    "en": "Outside means not inside a building."
+  },
+  "candles": {
+    "ipa": "/ˈkændl/",
+    "pos": "n. 名词",
+    "mean": "蜡烛（candles 为复数/变形）",
+    "en": "Candles means more than one candle."
+  },
+  "what's": {
+    "ipa": "/wɒts/",
+    "pos": "phr. 缩写",
+    "mean": "是什么（what is 的缩写）",
+    "en": "What's is the short way to say what is."
+  },
+  "monica": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：莫妮卡",
+    "en": "Monica is a girl's name."
+  },
+  "taking": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（taking 为变形）",
+    "en": "Taking is the -ing form of take. It means holding and moving something away."
+  },
+  "photos": {
+    "ipa": "/ˈfəʊtəʊz/",
+    "pos": "n. 名词",
+    "mean": "照片（photo 的复数）",
+    "en": "Photos is more than one photo."
+  },
+  "camera": {
+    "ipa": "/ˈkæmərə/",
+    "pos": "n. 名词",
+    "mean": "照相机，摄影机",
+    "en": "A camera is a thing you use to take photos."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "lovely": {
+    "ipa": "/ˈlʌvli/",
+    "pos": "adj. 形容词",
+    "mean": "可爱的",
+    "en": "If someone or something is lovely, they are nice and beautiful."
+  },
+  "family": {
+    "ipa": "/ˈfæməli/",
+    "pos": "n. 名词",
+    "mean": "家庭；家人",
+    "en": "Your family is the people who live with you."
+  },
+  "gives": {
+    "ipa": "/ɡɪv/",
+    "pos": "v. 动词",
+    "mean": "给；送给（gives 为变形）",
+    "en": "Gives means hands something to someone. We say gives with he, she and it."
+  },
+  "photo": {
+    "ipa": "/ˈfəʊtəʊ/",
+    "pos": "n. 名词",
+    "mean": "照片",
+    "en": "A photo is a picture made with a camera."
+  },
+  "lucky": {
+    "ipa": "/ˈlʌki/",
+    "pos": "adj. 形容词",
+    "mean": "幸运的",
+    "en": "If someone is lucky, good things happen to them."
+  },
+  "tries": {
+    "ipa": "/traɪz/",
+    "pos": "v. 动词",
+    "mean": "尝试（try 的第三人称单数）",
+    "en": "Tries means attempts to do something. We say tries with he, she and it."
+  },
+  "wants": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要（wants 为变形）",
+    "en": "Wants means wishes for something. We say wants with he, she and it."
+  },
+  "mummy": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Mummy is another word for mum."
+  },
+  "puppy": {
+    "ipa": "/ˈpʌpi/",
+    "pos": "n. 名词",
+    "mean": "小狗，幼犬",
+    "en": "A puppy is a young dog."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做（makes 为变形）",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "dizzy": {
+    "ipa": "/ˈdɪzi/",
+    "pos": "adj. 形容词",
+    "mean": "头晕的",
+    "en": "If you are dizzy, you feel like the room is spinning."
+  },
+  "later": {
+    "ipa": "/ˈleɪtə(r)/",
+    "pos": "adv. 副词",
+    "mean": "后来；稍后",
+    "en": "Later means after this time."
+  },
+  "windy": {
+    "ipa": "/ˈwɪndi/",
+    "pos": "adj. 形容词",
+    "mean": "有风的；风大的",
+    "en": "If it is windy, there is a lot of wind."
+  },
+  "sunny": {
+    "ipa": "/ˈsʌni/",
+    "pos": "adj. 形容词",
+    "mean": "晴朗的",
+    "en": "If it is sunny, the sun is shining."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "fruit": {
+    "ipa": "/fruːt/",
+    "pos": "n. 名词",
+    "mean": "水果",
+    "en": "Fruit is food that grows on plants, like apples and bananas."
+  },
+  "jelly": {
+    "ipa": "/ˈdʒeli/",
+    "pos": "n. 名词",
+    "mean": "果冻",
+    "en": "Jelly is a soft sweet food that shakes."
+  },
+  "candy": {
+    "ipa": "/ˈkændi/",
+    "pos": "n. 名词",
+    "mean": "糖果",
+    "en": "Candy is a sweet food made of sugar."
+  },
+  "grabs": {
+    "ipa": "/ɡræbz/",
+    "pos": "v. 动词",
+    "mean": "抓住；拿起（grab 的第三人称单数）",
+    "en": "Grabs means takes something quickly. We say grabs with he, she and it."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "funny": {
+    "ipa": "/ˈfʌni/",
+    "pos": "adj. 形容词",
+    "mean": "滑稽的，好笑的",
+    "en": "If something is funny, it makes you laugh."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "he's": {
+    "ipa": "/hiːz/",
+    "pos": "phr. 缩写",
+    "mean": "他是（he is 的缩写）",
+    "en": "He's is the short way to say he is."
+  },
+  "book": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本",
+    "en": "A book is pages with words to read."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "baby": {
+    "ipa": "/ˈbeɪbi/",
+    "pos": "n. 名词",
+    "mean": "婴儿；宝宝",
+    "en": "A baby is a very young child."
+  },
+  "alex": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：亚历克斯",
+    "en": "Alex is a name."
+  },
+  "busy": {
+    "ipa": "/ˈbɪzi/",
+    "pos": "adj. 形容词",
+    "mean": "忙碌的；繁忙的",
+    "en": "If someone is busy, they are doing many things."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "cake": {
+    "ipa": "/keɪk/",
+    "pos": "n. 名词",
+    "mean": "蛋糕",
+    "en": "Cake is a sweet food we eat at a party."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "ooh": {
+    "ipa": "/uː/",
+    "pos": "interj. 感叹词",
+    "mean": "哦！噢！（表示惊喜）",
+    "en": "Ooh is a sound you make when you are surprised."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "bed": {
+    "ipa": "/bed/",
+    "pos": "n. 名词",
+    "mean": "床",
+    "en": "A bed is a thing you sleep on at night."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -430,7 +766,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -499,6 +835,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

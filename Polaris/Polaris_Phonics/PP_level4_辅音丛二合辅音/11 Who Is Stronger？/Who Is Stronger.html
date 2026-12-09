@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,63 +224,348 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "elephant":{ipa:"/ˈelɪfənt/",pos:"n. 名词",mean:"大象"},
-  "stronger":{ipa:"/ˈstrɒŋgə/",pos:"adj. 形容词",mean:"更强的（strong 的比较级）"},
-  "dolphins":{ipa:"/ˈdɒlfɪn/",pos:"n. 名词",mean:"海豚（dolphins 为复数/变形）"},
-  "everyone":{ipa:"/ˈevriwʌn/",pos:"pron. 代词",mean:"每个人；大家"},
-  "playing":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍（playing 为变形）"},
-  "dolphin":{ipa:"/ˈdɒlfɪn/",pos:"n. 名词",mean:"海豚"},
-  "laughs":{ipa:"/lɑːf/",pos:"v. 动词",mean:"笑，大笑（laughs 为变形）"},
-  "rabbit":{ipa:"/ˈræbɪt/",pos:"n. 名词",mean:"兔子"},
-  "strong":{ipa:"/strɒŋ/",pos:"adj. 形容词",mean:"强壮的；坚固的"},
-  "thinks":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为（thinks 为变形）"},
-  "let's":{ipa:"/lets/",pos:"phr. 缩写",mean:"让我们（let us 的缩写）"},
-  "who's":{ipa:"/huːz/",pos:"phr. 缩写",mean:"是谁（who is 的缩写）"},
-  "isn't":{ipa:"/ˈɪznt/",pos:"v. 动词",mean:"不是（is not 的缩写）"},
-  "small":{ipa:"/smɔːl/",pos:"adj. 形容词",mean:"小的"},
-  "whale":{ipa:"/weɪl/",pos:"n. 名词",mean:"鲸"},
-  "happy":{ipa:"/ˈhæpi/",pos:"adj. 形容词",mean:"高兴的；幸福的"},
-  "finds":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现（finds 为变形）"},
-  "holds":{ipa:"/həʊld/",pos:"v. 动词",mean:"拿着，握住（holds 为变形）"},
-  "other":{ipa:"/ˈʌðə/",pos:"adj. 形容词",mean:"其他的；另外的"},
-  "hides":{ipa:"/haɪd/",pos:"v. 动词",mean:"躲藏，隐藏（hides 为变形）"},
-  "pulls":{ipa:"/pʊl/",pos:"v. 动词",mean:"拉；拖（pulls 为变形）"},
-  "three":{ipa:"/θriː/",pos:"num. 数词",mean:"三；三个"},
-  "think":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "sees":{ipa:"/siː/",pos:"v. 动词",mean:"看见（sees 为变形）"},
-  "long":{ipa:"/lɒŋ/",pos:"adj. 形容词",mean:"长的"},
-  "rope":{ipa:"/rəʊp/",pos:"n. 名词",mean:"绳子"},
-  "asks":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asks 为变形）"},
-  "hold":{ipa:"/həʊld/",pos:"v. 动词",mean:"拿着，握住"},
-  "wins":{ipa:"/wɪn/",pos:"v. 动词",mean:"获胜；赢得（wins 为变形）"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "very":{ipa:"/ˈveri/",pos:"adv. 副词",mean:"非常；很"},
-  "thin":{ipa:"/θɪn/",pos:"adj. 形容词",mean:"瘦的；细的；薄的"},
-  "pull":{ipa:"/pʊl/",pos:"v. 动词",mean:"拉；拖"},
-  "i'm":{ipa:"/aɪm/",pos:"phr. 缩写",mean:"我是（I am 的缩写）"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "tug":{ipa:"/tʌɡ/",pos:"n. 名词",mean:"用力拉；拖船"},
-  "war":{ipa:"/wɔː(r)/",pos:"n. 名词",mean:"战争"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "him":{ipa:"/hɪm/",pos:"pron. 代词",mean:"他（he 的宾格）"},
-  "one":{ipa:"/wʌn/",pos:"num. 数词",mean:"一；一个"},
-  "end":{ipa:"/end/",pos:"n. 名词",mean:"末端，尽头；结束"},
-  "who":{ipa:"/huː/",pos:"pron. 代词",mean:"谁"},
-  "an":{ipa:"/ən/",pos:"det. 冠词",mean:"一个（用于元音音素开头的词前）"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "elephant": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
+  },
+  "stronger": {
+    "ipa": "/ˈstrɒŋgə/",
+    "pos": "adj. 形容词",
+    "mean": "更强的（strong 的比较级）",
+    "en": "Stronger means more strong."
+  },
+  "dolphins": {
+    "ipa": "/ˈdɒlfɪn/",
+    "pos": "n. 名词",
+    "mean": "海豚（dolphins 为复数/变形）",
+    "en": "Dolphins means more than one dolphin."
+  },
+  "everyone": {
+    "ipa": "/ˈevriwʌn/",
+    "pos": "pron. 代词",
+    "mean": "每个人；大家",
+    "en": "Everyone means all the people."
+  },
+  "playing": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍（playing 为变形）",
+    "en": "Playing is the -ing form of play. It means having fun."
+  },
+  "dolphin": {
+    "ipa": "/ˈdɒlfɪn/",
+    "pos": "n. 名词",
+    "mean": "海豚",
+    "en": "A dolphin is a smart sea animal that jumps out of the water."
+  },
+  "laughs": {
+    "ipa": "/lɑːf/",
+    "pos": "v. 动词",
+    "mean": "笑，大笑（laughs 为变形）",
+    "en": "Laughs means makes a happy sound. We say laughs with he, she and it."
+  },
+  "rabbit": {
+    "ipa": "/ˈræbɪt/",
+    "pos": "n. 名词",
+    "mean": "兔子",
+    "en": "A rabbit is a small animal with long ears that hops."
+  },
+  "strong": {
+    "ipa": "/strɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "强壮的；坚固的",
+    "en": "If something is strong, it is powerful and hard to break."
+  },
+  "thinks": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为（thinks 为变形）",
+    "en": "Thinks means uses the mind. We say thinks with he, she and it."
+  },
+  "let's": {
+    "ipa": "/lets/",
+    "pos": "phr. 缩写",
+    "mean": "让我们（let us 的缩写）",
+    "en": "Let's is the short way to say let us. It asks someone to do something with you."
+  },
+  "who's": {
+    "ipa": "/huːz/",
+    "pos": "phr. 缩写",
+    "mean": "是谁（who is 的缩写）",
+    "en": "Who's is the short way to say who is."
+  },
+  "isn't": {
+    "ipa": "/ˈɪznt/",
+    "pos": "v. 动词",
+    "mean": "不是（is not 的缩写）",
+    "en": "Isn't is the short way to say is not."
+  },
+  "small": {
+    "ipa": "/smɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "小的",
+    "en": "If something is small, it is not big."
+  },
+  "whale": {
+    "ipa": "/weɪl/",
+    "pos": "n. 名词",
+    "mean": "鲸",
+    "en": "A whale is a very big animal that lives in the sea."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "finds": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现（finds 为变形）",
+    "en": "Finds means discovers something. We say finds with he, she and it."
+  },
+  "holds": {
+    "ipa": "/həʊld/",
+    "pos": "v. 动词",
+    "mean": "拿着，握住（holds 为变形）",
+    "en": "Holds means keeps in the hands. We say holds with he, she and it."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "hides": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏（hides 为变形）",
+    "en": "Hides means keeps out of sight. We say hides with he, she and it."
+  },
+  "pulls": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖（pulls 为变形）",
+    "en": "Pulls means moves something toward you. We say pulls with he, she and it."
+  },
+  "three": {
+    "ipa": "/θriː/",
+    "pos": "num. 数词",
+    "mean": "三；三个",
+    "en": "Three is the number 3."
+  },
+  "think": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为",
+    "en": "To think is to use your mind."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "sees": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见（sees 为变形）",
+    "en": "Sees means uses your eyes. We say sees with he, she and it."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "rope": {
+    "ipa": "/rəʊp/",
+    "pos": "n. 名词",
+    "mean": "绳子",
+    "en": "A rope is a thick cord you can tie or pull."
+  },
+  "asks": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asks 为变形）",
+    "en": "Asks means says a question. We say asks with he, she and it."
+  },
+  "hold": {
+    "ipa": "/həʊld/",
+    "pos": "v. 动词",
+    "mean": "拿着，握住",
+    "en": "To hold is to keep something in your hands."
+  },
+  "wins": {
+    "ipa": "/wɪn/",
+    "pos": "v. 动词",
+    "mean": "获胜；赢得（wins 为变形）",
+    "en": "Wins means comes first in a game. We say wins with he, she and it."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "thin": {
+    "ipa": "/θɪn/",
+    "pos": "adj. 形容词",
+    "mean": "瘦的；细的；薄的",
+    "en": "If something is thin, it is not thick."
+  },
+  "pull": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖",
+    "en": "To pull is to move something toward you."
+  },
+  "i'm": {
+    "ipa": "/aɪm/",
+    "pos": "phr. 缩写",
+    "mean": "我是（I am 的缩写）",
+    "en": "I'm is the short way to say I am."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "tug": {
+    "ipa": "/tʌɡ/",
+    "pos": "n. 名词",
+    "mean": "用力拉；拖船",
+    "en": "To tug is to pull something hard."
+  },
+  "war": {
+    "ipa": "/wɔː(r)/",
+    "pos": "n. 名词",
+    "mean": "战争",
+    "en": "War is a time when countries fight."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "him": {
+    "ipa": "/hɪm/",
+    "pos": "pron. 代词",
+    "mean": "他（he 的宾格）",
+    "en": "Him is the word for a boy when someone does something to him."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "end": {
+    "ipa": "/end/",
+    "pos": "n. 名词",
+    "mean": "末端，尽头；结束",
+    "en": "The end is the last part of something."
+  },
+  "who": {
+    "ipa": "/huː/",
+    "pos": "pron. 代词",
+    "mean": "谁",
+    "en": "Who asks about a person."
+  },
+  "an": {
+    "ipa": "/ən/",
+    "pos": "det. 冠词",
+    "mean": "一个（用于元音音素开头的词前）",
+    "en": "An means one thing, used before a word like apple."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -420,7 +706,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -489,6 +775,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

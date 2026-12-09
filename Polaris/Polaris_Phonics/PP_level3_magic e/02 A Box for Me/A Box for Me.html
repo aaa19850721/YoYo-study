@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,55 +224,300 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "look at":{ipa:"/lʊk æt/",pos:"phr. v. 动词短语",mean:"看"},
-  "chinese":{ipa:"/ˌtʃaɪˈniːz/",pos:"adj. 形容词",mean:"中国的；中文的"},
-  "because":{ipa:"/bɪˈkɒz/",pos:"conj. 连词",mean:"因为"},
-  "year's":{ipa:"/jɪə/",pos:"n. 名词",mean:"年，年份（Year's 为复数/变形）"},
-  "family":{ipa:"/ˈfæməli/",pos:"n. 名词",mean:"家庭；家人"},
-  "asleep":{ipa:"/əˈsliːp/",pos:"adj. 形容词",mean:"睡着的"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "don't":{ipa:"/dəʊnt/",pos:"v. 动词",mean:"不（do not 的缩写）"},
-  "gives":{ipa:"/ɡɪv/",pos:"v. 动词",mean:"给；送给（gives 为变形）"},
-  "dress":{ipa:"/dres/",pos:"n. 名词",mean:"连衣裙"},
-  "uncle":{ipa:"/ˈʌŋkl/",pos:"n. 名词",mean:"叔叔；舅舅；伯伯"},
-  "puppy":{ipa:"/ˈpʌpi/",pos:"n. 名词",mean:"小狗，幼犬"},
-  "peeps":{ipa:"/piːps/",pos:"v. 动词",mean:"偷看；窥视（peep 的第三人称单数）"},
-  "year":{ipa:"/jɪə/",pos:"n. 名词",mean:"年，年份"},
-  "pete":{ipa:"",pos:"n. 专有名词",mean:"人名：皮特"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "open":{ipa:"/ˈəʊpən/",pos:"v. 动词",mean:"打开"},
-  "meet":{ipa:"/miːt/",pos:"v. 动词",mean:"见面；迎接"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "look":{ipa:"/lʊk/",pos:"v. 动词",mean:"看"},
-  "walk":{ipa:"/wɔːk/",pos:"v. 动词",mean:"走路；散步"},
-  "asks":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（Asks 为变形）"},
-  "give":{ipa:"/ɡɪv/",pos:"v. 动词",mean:"给；送给"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "eve":{ipa:"",pos:"n. 专有名词",mean:"人名：伊芙"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "box":{ipa:"/bɒks/",pos:"n. 名词",mean:"盒子；箱子"},
-  "eat":{ipa:"/iːt/",pos:"v. 动词",mean:"吃"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "why":{ipa:"/waɪ/",pos:"adv. 副词",mean:"为什么"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "was":{ipa:"/wɒz/",pos:"v. 动词",mean:"是（is/am 的过去式）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "be":{ipa:"/biː/",pos:"v. 动词",mean:"是（动词 be）"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "look at": {
+    "ipa": "/lʊk æt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "chinese": {
+    "ipa": "/ˌtʃaɪˈniːz/",
+    "pos": "adj. 形容词",
+    "mean": "中国的；中文的",
+    "en": "Chinese means from China, or the language of China."
+  },
+  "because": {
+    "ipa": "/bɪˈkɒz/",
+    "pos": "conj. 连词",
+    "mean": "因为",
+    "en": "Because tells the reason for something."
+  },
+  "year's": {
+    "ipa": "/jɪə/",
+    "pos": "n. 名词",
+    "mean": "年，年份（Year's 为复数/变形）",
+    "en": "Year's means it belongs to the year."
+  },
+  "family": {
+    "ipa": "/ˈfæməli/",
+    "pos": "n. 名词",
+    "mean": "家庭；家人",
+    "en": "Your family is the people who live with you."
+  },
+  "asleep": {
+    "ipa": "/əˈsliːp/",
+    "pos": "adj. 形容词",
+    "mean": "睡着的",
+    "en": "If someone is asleep, they are sleeping."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "don't": {
+    "ipa": "/dəʊnt/",
+    "pos": "v. 动词",
+    "mean": "不（do not 的缩写）",
+    "en": "Don't is the short way to say do not."
+  },
+  "gives": {
+    "ipa": "/ɡɪv/",
+    "pos": "v. 动词",
+    "mean": "给；送给（gives 为变形）",
+    "en": "Gives means hands something to someone. We say gives with he, she and it."
+  },
+  "dress": {
+    "ipa": "/dres/",
+    "pos": "n. 名词",
+    "mean": "连衣裙",
+    "en": "A dress is a piece of clothing a girl or woman wears."
+  },
+  "uncle": {
+    "ipa": "/ˈʌŋkl/",
+    "pos": "n. 名词",
+    "mean": "叔叔；舅舅；伯伯",
+    "en": "Your uncle is the brother of your mum or dad."
+  },
+  "puppy": {
+    "ipa": "/ˈpʌpi/",
+    "pos": "n. 名词",
+    "mean": "小狗，幼犬",
+    "en": "A puppy is a young dog."
+  },
+  "peeps": {
+    "ipa": "/piːps/",
+    "pos": "v. 动词",
+    "mean": "偷看；窥视（peep 的第三人称单数）",
+    "en": "Peeps means looks quickly or secretly. We say peeps with he, she and it."
+  },
+  "year": {
+    "ipa": "/jɪə/",
+    "pos": "n. 名词",
+    "mean": "年，年份",
+    "en": "A year is twelve months."
+  },
+  "pete": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：皮特",
+    "en": "Pete is a boy's name."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "open": {
+    "ipa": "/ˈəʊpən/",
+    "pos": "v. 动词",
+    "mean": "打开",
+    "en": "To open is to move something so it is not shut."
+  },
+  "meet": {
+    "ipa": "/miːt/",
+    "pos": "v. 动词",
+    "mean": "见面；迎接",
+    "en": "To meet is to see someone and be together."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "walk": {
+    "ipa": "/wɔːk/",
+    "pos": "v. 动词",
+    "mean": "走路；散步",
+    "en": "To walk is to move on foot, not fast."
+  },
+  "asks": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（Asks 为变形）",
+    "en": "Asks means says a question. We say asks with he, she and it."
+  },
+  "give": {
+    "ipa": "/ɡɪv/",
+    "pos": "v. 动词",
+    "mean": "给；送给",
+    "en": "To give is to hand something to someone."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "eve": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：伊芙",
+    "en": "Eve is a girl's name."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "box": {
+    "ipa": "/bɒks/",
+    "pos": "n. 名词",
+    "mean": "盒子；箱子",
+    "en": "A box is a container with straight sides."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "why": {
+    "ipa": "/waɪ/",
+    "pos": "adv. 副词",
+    "mean": "为什么",
+    "en": "Why asks about the reason for something."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "was": {
+    "ipa": "/wɒz/",
+    "pos": "v. 动词",
+    "mean": "是（is/am 的过去式）",
+    "en": "Was is the past of is and am."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "be": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "To be is to exist or to be something."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -412,7 +658,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -481,6 +727,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

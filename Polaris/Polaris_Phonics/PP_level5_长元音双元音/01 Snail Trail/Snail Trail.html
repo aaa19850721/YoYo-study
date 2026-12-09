@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,54 +224,294 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "railings":{ipa:"/ˈreɪlɪŋz/",pos:"n. 名词",mean:"栏杆；围栏"},
-  "outside":{ipa:"/ˌaʊtˈsaɪd/",pos:"n. 名词",mean:"外面"},
-  "railing":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "bailey":{ipa:"",pos:"n. 专有名词",mean:"人名：贝莉"},
-  "mother":{ipa:"/ˈmʌðə(r)/",pos:"n. 名词",mean:"妈妈；母亲"},
-  "little":{ipa:"/ˈlɪtl/",pos:"adj. 形容词",mean:"小的；幼小的"},
-  "snails":{ipa:"/sneɪl/",pos:"n. 名词",mean:"蜗牛（snails 为复数/变形）"},
-  "trails":{ipa:"/treɪlz/",pos:"n. 名词",mean:"小径；踪迹（trail 复数）"},
-  "about":{ipa:"/əˈbaʊt/",pos:"prep. 介词",mean:"关于"},
-  "wants":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要（wants 为变形）"},
-  "paint":{ipa:"/peɪnt/",pos:"v. 动词",mean:"绘画；用颜料画"},
-  "snail":{ipa:"/sneɪl/",pos:"n. 名词",mean:"蜗牛"},
-  "their":{ipa:"/ðeə/",pos:"pron. 代词",mean:"他（她、它）们的（形容词性物主代词）"},
-  "tails":{ipa:"/teɪl/",pos:"n. 名词",mean:"尾巴（tails 为复数/变形）"},
-  "pdint":{ipa:"",pos:"n. 名词",mean:"（文字残缺）"},
-  "black":{ipa:"/blæk/",pos:"adj. 形容词",mean:"黑色的"},
-  "stops":{ipa:"/stɒp/",pos:"v. 动词",mean:"停止；停下（stops 为变形）"},
-  "hands":{ipa:"/hænd/",pos:"n. 名词",mean:"手（hands 为复数/变形）"},
-  "waist":{ipa:"/weɪst/",pos:"n. 名词",mean:"腰；腰部"},
-  "liked":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢（liked 为变形）"},
-  "plain":{ipa:"/pleɪn/",pos:"n. 名词",mean:"平原"},
-  "trail":{ipa:"/treɪl/",pos:"n. 名词",mean:"小径；踪迹"},
-  "train":{ipa:"/treɪn/",pos:"n. 名词",mean:"火车"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "rain":{ipa:"/reɪn/",pos:"n. 名词",mean:"雨；雨水"},
-  "come":{ipa:"/kʌm/",pos:"v. 动词",mean:"来"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "make":{ipa:"/meɪk/",pos:"v. 动词",mean:"制作；做"},
-  "gold":{ipa:"/ɡəʊld/",pos:"n. 名词",mean:"金子；黄金"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "face":{ipa:"/feɪs/",pos:"n. 名词",mean:"脸"},
-  "tail":{ipa:"/teɪl/",pos:"n. 名词",mean:"尾巴"},
-  "stop":{ipa:"/stɒp/",pos:"v. 动词",mean:"停止；停下"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "mrs":{ipa:"/ˈmɪstə/",pos:"n. 名词",mean:"先生（Mr.，用于男子姓名前）（Mrs 为复数/变形）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "let":{ipa:"/let/",pos:"v. 动词",mean:"让；允许"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "mr":{ipa:"/ˈmɪstə/",pos:"n. 名词",mean:"先生（Mr.，用于男子姓名前）"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "railings": {
+    "ipa": "/ˈreɪlɪŋz/",
+    "pos": "n. 名词",
+    "mean": "栏杆；围栏",
+    "en": "Railings are posts and bars that form a fence."
+  },
+  "outside": {
+    "ipa": "/ˌaʊtˈsaɪd/",
+    "pos": "n. 名词",
+    "mean": "外面",
+    "en": "Outside means not inside a building."
+  },
+  "railing": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Railing is a name."
+  },
+  "bailey": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：贝莉",
+    "en": "Bailey is a name."
+  },
+  "mother": {
+    "ipa": "/ˈmʌðə(r)/",
+    "pos": "n. 名词",
+    "mean": "妈妈；母亲",
+    "en": "Mother is another word for mum."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "snails": {
+    "ipa": "/sneɪl/",
+    "pos": "n. 名词",
+    "mean": "蜗牛（snails 为复数/变形）",
+    "en": "Snails means more than one snail."
+  },
+  "trails": {
+    "ipa": "/treɪlz/",
+    "pos": "n. 名词",
+    "mean": "小径；踪迹（trail 复数）",
+    "en": "Trails means more than one trail."
+  },
+  "about": {
+    "ipa": "/əˈbaʊt/",
+    "pos": "prep. 介词",
+    "mean": "关于",
+    "en": "About means on the subject of something."
+  },
+  "wants": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要（wants 为变形）",
+    "en": "Wants means wishes for something. We say wants with he, she and it."
+  },
+  "paint": {
+    "ipa": "/peɪnt/",
+    "pos": "v. 动词",
+    "mean": "绘画；用颜料画",
+    "en": "To paint is to put colour on something with a brush."
+  },
+  "snail": {
+    "ipa": "/sneɪl/",
+    "pos": "n. 名词",
+    "mean": "蜗牛",
+    "en": "A snail is a small slow animal with a shell on its back."
+  },
+  "their": {
+    "ipa": "/ðeə/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们的（形容词性物主代词）",
+    "en": "Their means it belongs to them."
+  },
+  "tails": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴（tails 为复数/变形）",
+    "en": "Tails means more than one tail."
+  },
+  "pdint": {
+    "ipa": "",
+    "pos": "n. 名词",
+    "mean": "（文字残缺）",
+    "en": "Pdint is a misspelling of print, which means to put words on paper."
+  },
+  "black": {
+    "ipa": "/blæk/",
+    "pos": "adj. 形容词",
+    "mean": "黑色的",
+    "en": "If something is black, it is the colour of night."
+  },
+  "stops": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下（stops 为变形）",
+    "en": "Stops means ends or does not go on. We say stops with he, she and it."
+  },
+  "hands": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手（hands 为复数/变形）",
+    "en": "Hands is more than one hand."
+  },
+  "waist": {
+    "ipa": "/weɪst/",
+    "pos": "n. 名词",
+    "mean": "腰；腰部",
+    "en": "Your waist is the middle part of your body."
+  },
+  "liked": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢（liked 为变形）",
+    "en": "Liked is the past of like. It means thought something was nice."
+  },
+  "plain": {
+    "ipa": "/pleɪn/",
+    "pos": "n. 名词",
+    "mean": "平原",
+    "en": "A plain is a large flat area of land."
+  },
+  "trail": {
+    "ipa": "/treɪl/",
+    "pos": "n. 名词",
+    "mean": "小径；踪迹",
+    "en": "A trail is a small path through the countryside."
+  },
+  "train": {
+    "ipa": "/treɪn/",
+    "pos": "n. 名词",
+    "mean": "火车",
+    "en": "A train is a line of cars that moves on rails."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "rain": {
+    "ipa": "/reɪn/",
+    "pos": "n. 名词",
+    "mean": "雨；雨水",
+    "en": "Rain is water that falls from the clouds."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "gold": {
+    "ipa": "/ɡəʊld/",
+    "pos": "n. 名词",
+    "mean": "金子；黄金",
+    "en": "Gold is a shiny yellow metal."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "face": {
+    "ipa": "/feɪs/",
+    "pos": "n. 名词",
+    "mean": "脸",
+    "en": "Your face is the front part of your head."
+  },
+  "tail": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴",
+    "en": "A tail is the part at the back of an animal."
+  },
+  "stop": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下",
+    "en": "To stop is to not do something any more."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "mrs": {
+    "ipa": "/ˈmɪstə/",
+    "pos": "n. 名词",
+    "mean": "先生（Mr.，用于男子姓名前）（Mrs 为复数/变形）",
+    "en": "Mrs is a word you use before a married woman's name."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "let": {
+    "ipa": "/let/",
+    "pos": "v. 动词",
+    "mean": "让；允许",
+    "en": "To let is to allow someone to do something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "mr": {
+    "ipa": "/ˈmɪstə/",
+    "pos": "n. 名词",
+    "mean": "先生（Mr.，用于男子姓名前）",
+    "en": "Mr is a word you use before a man's name."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -411,7 +652,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -480,6 +721,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

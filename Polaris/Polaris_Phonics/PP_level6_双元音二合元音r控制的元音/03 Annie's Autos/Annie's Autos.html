@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,85 +224,480 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "niceplaces":{ipa:"",pos:"n. 名词",mean:"好地方（nice places 连写）"},
-  "everything":{ipa:"/ˈevriθɪŋ/",pos:"pron. 代词",mean:"每件事；一切"},
-  "everywhere":{ipa:"/ˈevriweə(r)/",pos:"adv. 副词",mean:"到处；处处"},
-  "hersaucer":{ipa:"",pos:"n. 名词",mean:"她的茶碟（her saucer 连写）"},
-  "together":{ipa:"/təˈɡeðə(r)/",pos:"adv. 副词",mean:"一起；共同"},
-  "annie's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "because":{ipa:"/bɪˈkɒz/",pos:"conj. 连词",mean:"因为"},
-  "tosleep":{ipa:"",pos:"v. 动词",mean:"去睡觉（to sleep 连写）"},
-  "toolbox":{ipa:"/ˈtuːlbɒks/",pos:"n. 名词",mean:"工具箱"},
-  "cookies":{ipa:"/ˈkʊkiz/",pos:"n. 名词",mean:"曲奇饼干（cookie 复数）"},
-  "garage":{ipa:"/ˈɡærɑːʒ/",pos:"n. 名词",mean:"车库"},
-  "lotsof":{ipa:"",pos:"det. 限定词",mean:"许多；大量（lots of 连写）"},
-  "autumn":{ipa:"/ˈɔːtəm/",pos:"n. 名词",mean:"秋天"},
-  "hiding":{ipa:"/haɪd/",pos:"v. 动词",mean:"躲藏，隐藏（hiding 为变形）"},
-  "engine":{ipa:"/ˈendʒɪn/",pos:"n. 名词",mean:"发动机；引擎"},
-  "saucer":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "annie":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "loves":{ipa:"/lʌv/",pos:"v. 动词",mean:"爱；喜爱（loves 为变形）"},
-  "sells":{ipa:"/sel/",pos:"v. 动词",mean:"卖；出售（sells 为变形）"},
-  "paula":{ipa:"",pos:"n. 专有名词",mean:"人名：宝拉"},
-  "finds":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现（finds 为变形）"},
-  "feeds":{ipa:"/fiːd/",pos:"v. 动词",mean:"喂养；喂食（feeds 为变形）"},
-  "keeps":{ipa:"/kiːp/",pos:"v. 动词",mean:"保持；保存（keeps 为变形）"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "often":{ipa:"/ˈɒfn/",pos:"adv. 副词",mean:"经常；常常"},
-  "walks":{ipa:"/wɔːk/",pos:"v. 动词",mean:"走路；散步（walks 为变形）"},
-  "tries":{ipa:"/traɪz/",pos:"v. 动词",mean:"尝试（try 的第三人称单数）"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "upset":{ipa:"/ʌpˈset/",pos:"adj. 形容词",mean:"难过的；心烦的"},
-  "makes":{ipa:"/meɪk/",pos:"v. 动词",mean:"制作；做（makes 为变形）"},
-  "gives":{ipa:"/ɡɪv/",pos:"v. 动词",mean:"给；送给（gives 为变形）"},
-  "pours":{ipa:"/pɔː(r)/",pos:"v. 动词",mean:"倒；灌；倾倒（pours 为变形）"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "drink":{ipa:"/drɪŋk/",pos:"v. 动词",mean:"喝；饮"},
-  "cars":{ipa:"/kɑː/",pos:"n. 名词",mean:"小汽车（cars 为复数/变形）"},
-  "buys":{ipa:"/baɪz/",pos:"v. 动词",mean:"买（buy 的第三人称单数）"},
-  "them":{ipa:"/ðem/",pos:"pron. 代词",mean:"他（她、它）们（宾格）"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "cats":{ipa:"/kæt/",pos:"n. 名词",mean:"猫（cats 为复数/变形）"},
-  "love":{ipa:"/lʌv/",pos:"v. 动词",mean:"爱；喜爱"},
-  "next":{ipa:"/nekst/",pos:"adv. 副词",mean:"接下来；下一个"},
-  "uses":{ipa:"/ʌs/",pos:"pron. 代词",mean:"我们（宾格）"},
-  "find":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "both":{ipa:"/bəʊθ/",pos:"det. 限定词",mean:"两个都；（两者）都"},
-  "very":{ipa:"/ˈveri/",pos:"adv. 副词",mean:"非常；很"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "milk":{ipa:"/mɪlk/",pos:"n. 名词",mean:"牛奶"},
-  "idea":{ipa:"/aɪˈdɪə/",pos:"n. 名词",mean:"主意；想法"},
-  "into":{ipa:"/ˈɪntuː/",pos:"prep. 介词",mean:"到……里面"},
-  "auto":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "one":{ipa:"/wʌn/",pos:"num. 数词",mean:"一；一个"},
-  "day":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子"},
-  "old":{ipa:"/əʊld/",pos:"adj. 形容词",mean:"老的；旧的"},
-  "car":{ipa:"/kɑː/",pos:"n. 名词",mean:"小汽车"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "cat":{ipa:"/kæt/",pos:"n. 名词",mean:"猫"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "cup":{ipa:"/kʌp/",pos:"n. 名词",mean:"杯子；一杯的量"},
-  "tea":{ipa:"/tiː/",pos:"n. 名词",mean:"茶；茶水"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "was":{ipa:"/wɒz/",pos:"v. 动词",mean:"是（is/am 的过去式）"},
-  "why":{ipa:"/waɪ/",pos:"adv. 副词",mean:"为什么"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "an":{ipa:"/ən/",pos:"det. 冠词",mean:"一个（用于元音音素开头的词前）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "niceplaces": {
+    "ipa": "",
+    "pos": "n. 名词",
+    "mean": "好地方（nice places 连写）",
+    "en": "Niceplaces is a misspelling of nice places, pleasant spots."
+  },
+  "everything": {
+    "ipa": "/ˈevriθɪŋ/",
+    "pos": "pron. 代词",
+    "mean": "每件事；一切",
+    "en": "Everything means all the things."
+  },
+  "everywhere": {
+    "ipa": "/ˈevriweə(r)/",
+    "pos": "adv. 副词",
+    "mean": "到处；处处",
+    "en": "Everywhere means in all places."
+  },
+  "hersaucer": {
+    "ipa": "",
+    "pos": "n. 名词",
+    "mean": "她的茶碟（her saucer 连写）",
+    "en": "Hersaucer is a misspelling of her saucer, the small dish she uses."
+  },
+  "together": {
+    "ipa": "/təˈɡeðə(r)/",
+    "pos": "adv. 副词",
+    "mean": "一起；共同",
+    "en": "Together means with each other."
+  },
+  "annie's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Annie's means it belongs to Annie."
+  },
+  "because": {
+    "ipa": "/bɪˈkɒz/",
+    "pos": "conj. 连词",
+    "mean": "因为",
+    "en": "Because tells the reason for something."
+  },
+  "tosleep": {
+    "ipa": "",
+    "pos": "v. 动词",
+    "mean": "去睡觉（to sleep 连写）",
+    "en": "Tosleep is a misspelling of to sleep."
+  },
+  "toolbox": {
+    "ipa": "/ˈtuːlbɒks/",
+    "pos": "n. 名词",
+    "mean": "工具箱",
+    "en": "A toolbox is a box where you keep tools."
+  },
+  "cookies": {
+    "ipa": "/ˈkʊkiz/",
+    "pos": "n. 名词",
+    "mean": "曲奇饼干（cookie 复数）",
+    "en": "Cookies are small sweet cakes."
+  },
+  "garage": {
+    "ipa": "/ˈɡærɑːʒ/",
+    "pos": "n. 名词",
+    "mean": "车库",
+    "en": "A garage is a place where you keep a car."
+  },
+  "lotsof": {
+    "ipa": "",
+    "pos": "det. 限定词",
+    "mean": "许多；大量（lots of 连写）",
+    "en": "Lotsof is a misspelling of lots of, which means a great many."
+  },
+  "autumn": {
+    "ipa": "/ˈɔːtəm/",
+    "pos": "n. 名词",
+    "mean": "秋天",
+    "en": "Autumn is the season when leaves fall."
+  },
+  "hiding": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏（hiding 为变形）",
+    "en": "Hiding is the -ing form of hide. It means keeping out of sight."
+  },
+  "engine": {
+    "ipa": "/ˈendʒɪn/",
+    "pos": "n. 名词",
+    "mean": "发动机；引擎",
+    "en": "An engine is a machine that gives power to a car or plane."
+  },
+  "saucer": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Saucer is a name. It is also a small shallow dish for a cup."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "annie": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Annie is a girl's name."
+  },
+  "loves": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱（loves 为变形）",
+    "en": "Loves means cares about very much. We say loves with he, she and it."
+  },
+  "sells": {
+    "ipa": "/sel/",
+    "pos": "v. 动词",
+    "mean": "卖；出售（sells 为变形）",
+    "en": "Sells means gives something in return for money. We say sells with he, she and it."
+  },
+  "paula": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：宝拉",
+    "en": "Paula is a girl's name."
+  },
+  "finds": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现（finds 为变形）",
+    "en": "Finds means discovers something. We say finds with he, she and it."
+  },
+  "feeds": {
+    "ipa": "/fiːd/",
+    "pos": "v. 动词",
+    "mean": "喂养；喂食（feeds 为变形）",
+    "en": "Feeds means gives food. We say feeds with he, she and it."
+  },
+  "keeps": {
+    "ipa": "/kiːp/",
+    "pos": "v. 动词",
+    "mean": "保持；保存（keeps 为变形）",
+    "en": "Keeps means holds on to something. We say keeps with he, she and it."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "often": {
+    "ipa": "/ˈɒfn/",
+    "pos": "adv. 副词",
+    "mean": "经常；常常",
+    "en": "Often means many times."
+  },
+  "walks": {
+    "ipa": "/wɔːk/",
+    "pos": "v. 动词",
+    "mean": "走路；散步（walks 为变形）",
+    "en": "Walks means moves on foot. We say walks with he, she and it."
+  },
+  "tries": {
+    "ipa": "/traɪz/",
+    "pos": "v. 动词",
+    "mean": "尝试（try 的第三人称单数）",
+    "en": "Tries means attempts to do something. We say tries with he, she and it."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "upset": {
+    "ipa": "/ʌpˈset/",
+    "pos": "adj. 形容词",
+    "mean": "难过的；心烦的",
+    "en": "If you are upset, you feel sad or angry."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做（makes 为变形）",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "gives": {
+    "ipa": "/ɡɪv/",
+    "pos": "v. 动词",
+    "mean": "给；送给（gives 为变形）",
+    "en": "Gives means hands something to someone. We say gives with he, she and it."
+  },
+  "pours": {
+    "ipa": "/pɔː(r)/",
+    "pos": "v. 动词",
+    "mean": "倒；灌；倾倒（pours 为变形）",
+    "en": "Pours means makes liquid flow. We say pours with he, she and it."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "drink": {
+    "ipa": "/drɪŋk/",
+    "pos": "v. 动词",
+    "mean": "喝；饮",
+    "en": "To drink is to take liquid into your mouth."
+  },
+  "cars": {
+    "ipa": "/kɑː/",
+    "pos": "n. 名词",
+    "mean": "小汽车（cars 为复数/变形）",
+    "en": "Cars means more than one car."
+  },
+  "buys": {
+    "ipa": "/baɪz/",
+    "pos": "v. 动词",
+    "mean": "买（buy 的第三人称单数）",
+    "en": "Buys means gets something by paying money. We say buys with he, she and it."
+  },
+  "them": {
+    "ipa": "/ðem/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们（宾格）",
+    "en": "Them is the word for people or things when someone does something to them."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "cats": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫（cats 为复数/变形）",
+    "en": "Cats means more than one cat."
+  },
+  "love": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱",
+    "en": "To love is to care about someone very much."
+  },
+  "next": {
+    "ipa": "/nekst/",
+    "pos": "adv. 副词",
+    "mean": "接下来；下一个",
+    "en": "Next means after this one."
+  },
+  "uses": {
+    "ipa": "/ʌs/",
+    "pos": "pron. 代词",
+    "mean": "我们（宾格）",
+    "en": "Uses means does something with a thing. We say uses with he, she and it."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "both": {
+    "ipa": "/bəʊθ/",
+    "pos": "det. 限定词",
+    "mean": "两个都；（两者）都",
+    "en": "Both means two people or two things."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "milk": {
+    "ipa": "/mɪlk/",
+    "pos": "n. 名词",
+    "mean": "牛奶",
+    "en": "Milk is a white drink that comes from cows."
+  },
+  "idea": {
+    "ipa": "/aɪˈdɪə/",
+    "pos": "n. 名词",
+    "mean": "主意；想法",
+    "en": "An idea is a thought in your mind."
+  },
+  "into": {
+    "ipa": "/ˈɪntuː/",
+    "pos": "prep. 介词",
+    "mean": "到……里面",
+    "en": "Into means going inside something."
+  },
+  "auto": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Auto is another word for a car."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "old": {
+    "ipa": "/əʊld/",
+    "pos": "adj. 形容词",
+    "mean": "老的；旧的",
+    "en": "If something is old, it was made a long time ago."
+  },
+  "car": {
+    "ipa": "/kɑː/",
+    "pos": "n. 名词",
+    "mean": "小汽车",
+    "en": "A car is a thing that takes people on roads."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "cup": {
+    "ipa": "/kʌp/",
+    "pos": "n. 名词",
+    "mean": "杯子；一杯的量",
+    "en": "A cup is a small thing you drink from."
+  },
+  "tea": {
+    "ipa": "/tiː/",
+    "pos": "n. 名词",
+    "mean": "茶；茶水",
+    "en": "Tea is a drink made from hot water and tea leaves."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "was": {
+    "ipa": "/wɒz/",
+    "pos": "v. 动词",
+    "mean": "是（is/am 的过去式）",
+    "en": "Was is the past of is and am."
+  },
+  "why": {
+    "ipa": "/waɪ/",
+    "pos": "adv. 副词",
+    "mean": "为什么",
+    "en": "Why asks about the reason for something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "an": {
+    "ipa": "/ən/",
+    "pos": "det. 冠词",
+    "mean": "一个（用于元音音素开头的词前）",
+    "en": "An means one thing, used before a word like apple."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -442,7 +838,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -511,6 +907,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

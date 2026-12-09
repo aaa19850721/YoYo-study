@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,52 +224,282 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "chases":{ipa:"/tʃeɪsɪz/",pos:"v. 动词",mean:"追赶（chase 的第三人称单数）"},
-  "kate's":{ipa:"/keɪt/",pos:"n. 名词",mean:"凯特（人名）（Kate's 为复数/变形）"},
-  "snakes":{ipa:"/sneɪk/",pos:"n. 名词",mean:"蛇（snakes 为复数/变形）"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "games":{ipa:"/ɡeɪm/",pos:"n. 名词",mean:"游戏；比赛（games 为复数/变形）"},
-  "quack":{ipa:"/kwæk/",pos:"interj. 感叹词",mean:"嘎嘎（鸭叫声，感叹词）"},
-  "stops":{ipa:"/stɒp/",pos:"v. 动词",mean:"停止；停下（stops 为变形）"},
-  "races":{ipa:"/reɪs/",pos:"n. 名词",mean:"赛跑；比赛（races 为复数/变形）"},
-  "jumps":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃（jumps 为变形）"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "snake":{ipa:"/sneɪk/",pos:"n. 名词",mean:"蛇"},
-  "hates":{ipa:"/hæt/",pos:"n. 名词",mean:"帽子（hates 为复数/变形）"},
-  "brave":{ipa:"/breɪv/",pos:"adj. 形容词",mean:"勇敢的"},
-  "chase":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "kate":{ipa:"/keɪt/",pos:"n. 名词",mean:"凯特（人名）"},
-  "walk":{ipa:"/wɔːk/",pos:"v. 动词",mean:"走路；散步"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "play":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍"},
-  "lake":{ipa:"/leɪk/",pos:"n. 名词",mean:"湖；湖泊"},
-  "duck":{ipa:"/dʌk/",pos:"n. 名词",mean:"鸭子"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "game":{ipa:"/ɡeɪm/",pos:"n. 名词",mean:"游戏；比赛"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "tugs":{ipa:"/tʌɡz/",pos:"v. 动词",mean:"用力拉；拖（tug 的第三人称单数）"},
-  "stop":{ipa:"/stɒp/",pos:"v. 动词",mean:"停止；停下"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "woof":{ipa:"/wʊf/",pos:"interj. 感叹词",mean:"汪汪（狗叫声）"},
-  "will":{ipa:"/wɪl/",pos:"v. 助动词",mean:"将要（助动词，表将来）"},
-  "face":{ipa:"/feɪs/",pos:"n. 名词",mean:"脸"},
-  "good":{ipa:"/ɡʊd/",pos:"adj. 形容词",mean:"好的"},
-  "safe":{ipa:"/seɪf/",pos:"adj. 形容词",mean:"安全的"},
-  "race":{ipa:"/reɪs/",pos:"n. 名词",mean:"赛跑；比赛"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "dog":{ipa:"/dɒɡ/",pos:"n. 名词",mean:"狗"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "chases": {
+    "ipa": "/tʃeɪsɪz/",
+    "pos": "v. 动词",
+    "mean": "追赶（chase 的第三人称单数）",
+    "en": "Chases means runs after something. We say chases with he, she and it."
+  },
+  "kate's": {
+    "ipa": "/keɪt/",
+    "pos": "n. 名词",
+    "mean": "凯特（人名）（Kate's 为复数/变形）",
+    "en": "Kate's means it belongs to Kate."
+  },
+  "snakes": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇（snakes 为复数/变形）",
+    "en": "Snakes means more than one snake."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "games": {
+    "ipa": "/ɡeɪm/",
+    "pos": "n. 名词",
+    "mean": "游戏；比赛（games 为复数/变形）",
+    "en": "Games means more than one game."
+  },
+  "quack": {
+    "ipa": "/kwæk/",
+    "pos": "interj. 感叹词",
+    "mean": "嘎嘎（鸭叫声，感叹词）",
+    "en": "Quack is the sound a duck makes."
+  },
+  "stops": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下（stops 为变形）",
+    "en": "Stops means ends or does not go on. We say stops with he, she and it."
+  },
+  "races": {
+    "ipa": "/reɪs/",
+    "pos": "n. 名词",
+    "mean": "赛跑；比赛（races 为复数/变形）",
+    "en": "Races means more than one race."
+  },
+  "jumps": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃（jumps 为变形）",
+    "en": "Jumps means pushes off the ground with your feet. We say jumps with he, she and it."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "snake": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "A snake is a long animal that slides on the ground."
+  },
+  "hates": {
+    "ipa": "/hæt/",
+    "pos": "n. 名词",
+    "mean": "帽子（hates 为复数/变形）",
+    "en": "Hates means dislikes very much. We say hates with he, she and it."
+  },
+  "brave": {
+    "ipa": "/breɪv/",
+    "pos": "adj. 形容词",
+    "mean": "勇敢的",
+    "en": "If someone is brave, they are not afraid."
+  },
+  "chase": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "To chase is to run after something."
+  },
+  "kate": {
+    "ipa": "/keɪt/",
+    "pos": "n. 名词",
+    "mean": "凯特（人名）",
+    "en": "Kate is a girl's name."
+  },
+  "walk": {
+    "ipa": "/wɔːk/",
+    "pos": "v. 动词",
+    "mean": "走路；散步",
+    "en": "To walk is to move on foot, not fast."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "lake": {
+    "ipa": "/leɪk/",
+    "pos": "n. 名词",
+    "mean": "湖；湖泊",
+    "en": "A lake is a big pool of water with land all around."
+  },
+  "duck": {
+    "ipa": "/dʌk/",
+    "pos": "n. 名词",
+    "mean": "鸭子",
+    "en": "A duck is a bird that swims on water and says quack."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "game": {
+    "ipa": "/ɡeɪm/",
+    "pos": "n. 名词",
+    "mean": "游戏；比赛",
+    "en": "A game is something you play for fun."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "tugs": {
+    "ipa": "/tʌɡz/",
+    "pos": "v. 动词",
+    "mean": "用力拉；拖（tug 的第三人称单数）",
+    "en": "Tugs means pulls hard. We say tugs with he, she and it."
+  },
+  "stop": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下",
+    "en": "To stop is to not do something any more."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "woof": {
+    "ipa": "/wʊf/",
+    "pos": "interj. 感叹词",
+    "mean": "汪汪（狗叫声）",
+    "en": "Woof is the sound a dog makes."
+  },
+  "will": {
+    "ipa": "/wɪl/",
+    "pos": "v. 助动词",
+    "mean": "将要（助动词，表将来）",
+    "en": "Will tells about something that will happen later."
+  },
+  "face": {
+    "ipa": "/feɪs/",
+    "pos": "n. 名词",
+    "mean": "脸",
+    "en": "Your face is the front part of your head."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "safe": {
+    "ipa": "/seɪf/",
+    "pos": "adj. 形容词",
+    "mean": "安全的",
+    "en": "If something is safe, it is not in danger."
+  },
+  "race": {
+    "ipa": "/reɪs/",
+    "pos": "n. 名词",
+    "mean": "赛跑；比赛",
+    "en": "A race is a running competition."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -409,7 +640,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -478,6 +709,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,46 +224,246 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "kitchen":{ipa:"/ˈkɪtʃɪn/",pos:"n. 名词",mean:"厨房"},
-  "garden":{ipa:"/ˈɡɑːdn/",pos:"n. 名词",mean:"花园；菜园"},
-  "likes":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢（likes 为变形）"},
-  "jokes":{ipa:"/dʒəʊk/",pos:"n. 名词",mean:"玩笑；笑话（jokes 为复数/变形）"},
-  "plays":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍（plays 为变形）"},
-  "finds":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现（finds 为变形）"},
-  "jobe":{ipa:"",pos:"n. 专有名词",mean:"人名：乔布"},
-  "play":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍"},
-  "joke":{ipa:"/dʒəʊk/",pos:"n. 名词",mean:"玩笑；笑话"},
-  "book":{ipa:"/bʊk/",pos:"n. 名词",mean:"书；书本"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "into":{ipa:"/ˈɪntuː/",pos:"prep. 介词",mean:"到……里面"},
-  "home":{ipa:"/həʊm/",pos:"n. 名词",mean:"家"},
-  "note":{ipa:"/nəʊt/",pos:"n. 名词",mean:"便条；短信"},
-  "code":{ipa:"/kəʊd/",pos:"n. 名词",mean:"密码；代码"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "does":{ipa:"/dʌz/",pos:"v. 助动词",mean:"do 的第三人称单数形式（助动词，构成疑问句）"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "look":{ipa:"/lʊk/",pos:"v. 动词",mean:"看"},
-  "hose":{ipa:"/həʊz/",pos:"n. 名词",mean:"（浇花用的）软管；水管"},
-  "nose":{ipa:"/nəʊz/",pos:"n. 名词",mean:"鼻子"},
-  "rope":{ipa:"/rəʊp/",pos:"n. 名词",mean:"绳子"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "cat":{ipa:"/kæt/",pos:"n. 名词",mean:"猫"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "one":{ipa:"/wʌn/",pos:"num. 数词",mean:"一；一个"},
-  "say":{ipa:"/seɪ/",pos:"v. 动词",mean:"说"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "kitchen": {
+    "ipa": "/ˈkɪtʃɪn/",
+    "pos": "n. 名词",
+    "mean": "厨房",
+    "en": "A kitchen is the room where you cook food."
+  },
+  "garden": {
+    "ipa": "/ˈɡɑːdn/",
+    "pos": "n. 名词",
+    "mean": "花园；菜园",
+    "en": "A garden is a place where flowers and plants grow."
+  },
+  "likes": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢（likes 为变形）",
+    "en": "Likes means thinks something is nice. We say likes with he, she and it."
+  },
+  "jokes": {
+    "ipa": "/dʒəʊk/",
+    "pos": "n. 名词",
+    "mean": "玩笑；笑话（jokes 为复数/变形）",
+    "en": "Jokes are funny things you say to make people laugh."
+  },
+  "plays": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍（plays 为变形）",
+    "en": "Plays means has fun. We say plays with he, she and it."
+  },
+  "finds": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现（finds 为变形）",
+    "en": "Finds means discovers something. We say finds with he, she and it."
+  },
+  "jobe": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：乔布",
+    "en": "Jobe is a name."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "joke": {
+    "ipa": "/dʒəʊk/",
+    "pos": "n. 名词",
+    "mean": "玩笑；笑话",
+    "en": "A joke is something you say to make people laugh."
+  },
+  "book": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本",
+    "en": "A book is pages with words to read."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "into": {
+    "ipa": "/ˈɪntuː/",
+    "pos": "prep. 介词",
+    "mean": "到……里面",
+    "en": "Into means going inside something."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "note": {
+    "ipa": "/nəʊt/",
+    "pos": "n. 名词",
+    "mean": "便条；短信",
+    "en": "A note is a short message written down."
+  },
+  "code": {
+    "ipa": "/kəʊd/",
+    "pos": "n. 名词",
+    "mean": "密码；代码",
+    "en": "A code is a secret way to write a message."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "does": {
+    "ipa": "/dʌz/",
+    "pos": "v. 助动词",
+    "mean": "do 的第三人称单数形式（助动词，构成疑问句）",
+    "en": "Does is the word we use to ask questions with he, she and it."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "hose": {
+    "ipa": "/həʊz/",
+    "pos": "n. 名词",
+    "mean": "（浇花用的）软管；水管",
+    "en": "A hose is a long soft tube that water flows through."
+  },
+  "nose": {
+    "ipa": "/nəʊz/",
+    "pos": "n. 名词",
+    "mean": "鼻子",
+    "en": "Your nose is the part of your face you smell with."
+  },
+  "rope": {
+    "ipa": "/rəʊp/",
+    "pos": "n. 名词",
+    "mean": "绳子",
+    "en": "A rope is a thick cord you can tie or pull."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说",
+    "en": "To say is to tell with words."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -403,7 +604,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -472,6 +673,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

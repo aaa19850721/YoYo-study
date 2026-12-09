@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,47 +224,252 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "bikes":{ipa:"/baɪk/",pos:"n. 名词",mean:"自行车（bikes 为复数/变形）"},
-  "hills":{ipa:"/hɪl/",pos:"n. 名词",mean:"小山；山丘（hills 为复数/变形）"},
-  "stone":{ipa:"/stəʊn/",pos:"n. 名词",mean:"石头；（桃等的）核"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "shake":{ipa:"/ʃeɪk/",pos:"v. 动词",mean:"摇动，摇晃"},
-  "slide":{ipa:"/slaɪd/",pos:"n. 名词",mean:"滑梯；滑道"},
-  "gabe":{ipa:"",pos:"n. 专有名词",mean:"人名：盖比"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "pete":{ipa:"",pos:"n. 专有名词",mean:"人名：皮特"},
-  "side":{ipa:"/saɪd/",pos:"n. 名词",mean:"边；侧面"},
-  "race":{ipa:"/reɪs/",pos:"n. 名词",mean:"赛跑；比赛"},
-  "whiz":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "cave":{ipa:"/keɪv/",pos:"n. 名词",mean:"山洞；洞穴"},
-  "peak":{ipa:"/piːk/",pos:"n. 名词",mean:"山峰"},
-  "rope":{ipa:"/rəʊp/",pos:"n. 名词",mean:"绳子"},
-  "down":{ipa:"/daʊn/",pos:"adv. 副词",mean:"向下；在下面"},
-  "move":{ipa:"/muːv/",pos:"v. 动词",mean:"移动；搬动"},
-  "push":{ipa:"/pʊʃ/",pos:"v. 动词",mean:"推；挤"},
-  "huge":{ipa:"/hjuːdʒ/",pos:"adj. 形容词",mean:"巨大的"},
-  "bear":{ipa:"/beə(r)/",pos:"n. 名词",mean:"熊"},
-  "just":{ipa:"/dʒʌst/",pos:"adv. 副词",mean:"刚刚；正好；只是"},
-  "bats":{ipa:"/bæt/",pos:"n. 名词",mean:"蝙蝠；球棒（bats 为复数/变形）"},
-  "hair":{ipa:"/heə/",pos:"n. 名词",mean:"头发"},
-  "flap":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "jump":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "home":{ipa:"/həʊm/",pos:"n. 名词",mean:"家"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "our":{ipa:"/ˈaʊə/",pos:"pron. 代词",mean:"我们的（形容词性物主代词）"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "use":{ipa:"/juːz/",pos:"v. 动词",mean:"使用；利用"},
-  "am":{ipa:"/æm/",pos:"v. 动词",mean:"是（be 动词第一人称单数）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "bikes": {
+    "ipa": "/baɪk/",
+    "pos": "n. 名词",
+    "mean": "自行车（bikes 为复数/变形）",
+    "en": "Bikes means more than one bike."
+  },
+  "hills": {
+    "ipa": "/hɪl/",
+    "pos": "n. 名词",
+    "mean": "小山；山丘（hills 为复数/变形）",
+    "en": "Hills means more than one hill."
+  },
+  "stone": {
+    "ipa": "/stəʊn/",
+    "pos": "n. 名词",
+    "mean": "石头；（桃等的）核",
+    "en": "A stone is a small rock."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "shake": {
+    "ipa": "/ʃeɪk/",
+    "pos": "v. 动词",
+    "mean": "摇动，摇晃",
+    "en": "To shake is to move something up and down or side to side."
+  },
+  "slide": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道",
+    "en": "A slide is a thing you go down fast in a playground."
+  },
+  "gabe": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：盖比",
+    "en": "Gabe is a boy's name."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "pete": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：皮特",
+    "en": "Pete is a boy's name."
+  },
+  "side": {
+    "ipa": "/saɪd/",
+    "pos": "n. 名词",
+    "mean": "边；侧面",
+    "en": "A side is one part of a thing."
+  },
+  "race": {
+    "ipa": "/reɪs/",
+    "pos": "n. 名词",
+    "mean": "赛跑；比赛",
+    "en": "A race is a running competition."
+  },
+  "whiz": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Whiz is the sound of something moving fast through the air."
+  },
+  "cave": {
+    "ipa": "/keɪv/",
+    "pos": "n. 名词",
+    "mean": "山洞；洞穴",
+    "en": "A cave is a big hole in a hill or rock."
+  },
+  "peak": {
+    "ipa": "/piːk/",
+    "pos": "n. 名词",
+    "mean": "山峰",
+    "en": "The peak is the top of a mountain."
+  },
+  "rope": {
+    "ipa": "/rəʊp/",
+    "pos": "n. 名词",
+    "mean": "绳子",
+    "en": "A rope is a thick cord you can tie or pull."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "move": {
+    "ipa": "/muːv/",
+    "pos": "v. 动词",
+    "mean": "移动；搬动",
+    "en": "To move is to change place."
+  },
+  "push": {
+    "ipa": "/pʊʃ/",
+    "pos": "v. 动词",
+    "mean": "推；挤",
+    "en": "To push is to move something away from you."
+  },
+  "huge": {
+    "ipa": "/hjuːdʒ/",
+    "pos": "adj. 形容词",
+    "mean": "巨大的",
+    "en": "If something is huge, it is very very big."
+  },
+  "bear": {
+    "ipa": "/beə(r)/",
+    "pos": "n. 名词",
+    "mean": "熊",
+    "en": "A bear is a big wild animal with thick fur."
+  },
+  "just": {
+    "ipa": "/dʒʌst/",
+    "pos": "adv. 副词",
+    "mean": "刚刚；正好；只是",
+    "en": "Just means only, or a very short time ago."
+  },
+  "bats": {
+    "ipa": "/bæt/",
+    "pos": "n. 名词",
+    "mean": "蝙蝠；球棒（bats 为复数/变形）",
+    "en": "Bats are animals that fly at night. A bat is also a thing used to hit a ball."
+  },
+  "hair": {
+    "ipa": "/heə/",
+    "pos": "n. 名词",
+    "mean": "头发",
+    "en": "Hair is the thin strands that grow on your head."
+  },
+  "flap": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "To flap is to move wings up and down."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "our": {
+    "ipa": "/ˈaʊə/",
+    "pos": "pron. 代词",
+    "mean": "我们的（形容词性物主代词）",
+    "en": "Our means it belongs to us."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "use": {
+    "ipa": "/juːz/",
+    "pos": "v. 动词",
+    "mean": "使用；利用",
+    "en": "To use is to do something with a thing for a purpose."
+  },
+  "am": {
+    "ipa": "/æm/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第一人称单数）",
+    "en": "Am is the word we use with I."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -404,7 +610,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -473,6 +679,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

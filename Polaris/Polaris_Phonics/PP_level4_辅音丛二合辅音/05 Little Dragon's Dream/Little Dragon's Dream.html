@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,60 +224,330 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "together":{ipa:"/təˈɡeðə(r)/",pos:"adv. 副词",mean:"一起；共同"},
-  "morning":{ipa:"/ˈmɔːnɪŋ/",pos:"n. 名词",mean:"早晨；上午"},
-  "little":{ipa:"/ˈlɪtl/",pos:"adj. 形容词",mean:"小的；幼小的"},
-  "dragon":{ipa:"/ˈdræɡən/",pos:"n. 名词",mean:"龙"},
-  "kisses":{ipa:"/ˈkɪsɪz/",pos:"v. 动词",mean:"亲吻（kiss 的第三人称单数）"},
-  "driver":{ipa:"/ˈdraɪvə/",pos:"n. 名词",mean:"司机；驾驶员"},
-  "don't":{ipa:"/dəʊnt/",pos:"v. 动词",mean:"不（do not 的缩写）"},
-  "wants":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要（wants 为变形）"},
-  "world":{ipa:"/wɜːld/",pos:"n. 名词",mean:"世界"},
-  "early":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "packs":{ipa:"/pæks/",pos:"v. 动词",mean:"打包；装（pack 的第三人称单数）"},
-  "jumps":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃（jumps 为变形）"},
-  "truck":{ipa:"/trʌk/",pos:"n. 名词",mean:"卡车"},
-  "drink":{ipa:"/drɪŋk/",pos:"v. 动词",mean:"喝；饮"},
-  "tries":{ipa:"/traɪz/",pos:"v. 动词",mean:"尝试（try 的第三人称单数）"},
-  "again":{ipa:"/əˈɡen/",pos:"adv. 副词",mean:"再一次；又一次"},
-  "train":{ipa:"/treɪn/",pos:"n. 名词",mean:"火车"},
-  "plane":{ipa:"/pleɪn/",pos:"n. 名词",mean:"飞机"},
-  "plays":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍（plays 为变形）"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "aagh":{ipa:"/ɑːɡ/",pos:"interj. 感叹词",mean:"啊！"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "onto":{ipa:"/ˈɒntuː/",pos:"prep. 介词",mean:"到…上面"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "food":{ipa:"/fuːd/",pos:"n. 名词",mean:"食物"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "sees":{ipa:"/siː/",pos:"v. 动词",mean:"看见（sees 为变形）"},
-  "play":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "soon":{ipa:"/suːn/",pos:"adv. 副词",mean:"不久；很快"},
-  "dont":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "one":{ipa:"/wʌn/",pos:"num. 数词",mean:"一；一个"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "bag":{ipa:"/bæɡ/",pos:"n. 名词",mean:"包；书包"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "eat":{ipa:"/iːt/",pos:"v. 动词",mean:"吃"},
-  "boy":{ipa:"/bɔɪ/",pos:"n. 名词",mean:"男孩"},
-  "him":{ipa:"/hɪm/",pos:"pron. 代词",mean:"他（he 的宾格）"},
-  "toy":{ipa:"/tɔɪ/",pos:"n. 名词",mean:"玩具"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "together": {
+    "ipa": "/təˈɡeðə(r)/",
+    "pos": "adv. 副词",
+    "mean": "一起；共同",
+    "en": "Together means with each other."
+  },
+  "morning": {
+    "ipa": "/ˈmɔːnɪŋ/",
+    "pos": "n. 名词",
+    "mean": "早晨；上午",
+    "en": "Morning is the early part of the day."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "dragon": {
+    "ipa": "/ˈdræɡən/",
+    "pos": "n. 名词",
+    "mean": "龙",
+    "en": "A dragon is a big imaginary animal that can breathe fire."
+  },
+  "kisses": {
+    "ipa": "/ˈkɪsɪz/",
+    "pos": "v. 动词",
+    "mean": "亲吻（kiss 的第三人称单数）",
+    "en": "Kisses means touches with the lips. We say kisses with he, she and it."
+  },
+  "driver": {
+    "ipa": "/ˈdraɪvə/",
+    "pos": "n. 名词",
+    "mean": "司机；驾驶员",
+    "en": "A driver is a person who drives a car or a bus."
+  },
+  "don't": {
+    "ipa": "/dəʊnt/",
+    "pos": "v. 动词",
+    "mean": "不（do not 的缩写）",
+    "en": "Don't is the short way to say do not."
+  },
+  "wants": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要（wants 为变形）",
+    "en": "Wants means wishes for something. We say wants with he, she and it."
+  },
+  "world": {
+    "ipa": "/wɜːld/",
+    "pos": "n. 名词",
+    "mean": "世界",
+    "en": "The world is the earth and all the people and things on it."
+  },
+  "early": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "If you are early, you come before the right time."
+  },
+  "packs": {
+    "ipa": "/pæks/",
+    "pos": "v. 动词",
+    "mean": "打包；装（pack 的第三人称单数）",
+    "en": "Packs means puts things into a box or bag. We say packs with he, she and it."
+  },
+  "jumps": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃（jumps 为变形）",
+    "en": "Jumps means pushes off the ground with your feet. We say jumps with he, she and it."
+  },
+  "truck": {
+    "ipa": "/trʌk/",
+    "pos": "n. 名词",
+    "mean": "卡车",
+    "en": "A truck is a big vehicle that carries heavy things."
+  },
+  "drink": {
+    "ipa": "/drɪŋk/",
+    "pos": "v. 动词",
+    "mean": "喝；饮",
+    "en": "To drink is to take liquid into your mouth."
+  },
+  "tries": {
+    "ipa": "/traɪz/",
+    "pos": "v. 动词",
+    "mean": "尝试（try 的第三人称单数）",
+    "en": "Tries means attempts to do something. We say tries with he, she and it."
+  },
+  "again": {
+    "ipa": "/əˈɡen/",
+    "pos": "adv. 副词",
+    "mean": "再一次；又一次",
+    "en": "Again means one more time."
+  },
+  "train": {
+    "ipa": "/treɪn/",
+    "pos": "n. 名词",
+    "mean": "火车",
+    "en": "A train is a line of cars that moves on rails."
+  },
+  "plane": {
+    "ipa": "/pleɪn/",
+    "pos": "n. 名词",
+    "mean": "飞机",
+    "en": "A plane is a vehicle with wings that flies in the sky."
+  },
+  "plays": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍（plays 为变形）",
+    "en": "Plays means has fun. We say plays with he, she and it."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "aagh": {
+    "ipa": "/ɑːɡ/",
+    "pos": "interj. 感叹词",
+    "mean": "啊！",
+    "en": "Aagh is a sound you make when you are hurt or scared."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "onto": {
+    "ipa": "/ˈɒntuː/",
+    "pos": "prep. 介词",
+    "mean": "到…上面",
+    "en": "Onto means moving to the top of something."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "sees": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见（sees 为变形）",
+    "en": "Sees means uses your eyes. We say sees with he, she and it."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "dont": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Dont is a misspelling of don't, the short way to say do not."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "bag": {
+    "ipa": "/bæɡ/",
+    "pos": "n. 名词",
+    "mean": "包；书包",
+    "en": "A bag is a thing you use to carry things."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "boy": {
+    "ipa": "/bɔɪ/",
+    "pos": "n. 名词",
+    "mean": "男孩",
+    "en": "A boy is a young male person."
+  },
+  "him": {
+    "ipa": "/hɪm/",
+    "pos": "pron. 代词",
+    "mean": "他（he 的宾格）",
+    "en": "Him is the word for a boy when someone does something to him."
+  },
+  "toy": {
+    "ipa": "/tɔɪ/",
+    "pos": "n. 名词",
+    "mean": "玩具",
+    "en": "A toy is a thing a child plays with."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -417,7 +688,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -486,6 +757,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

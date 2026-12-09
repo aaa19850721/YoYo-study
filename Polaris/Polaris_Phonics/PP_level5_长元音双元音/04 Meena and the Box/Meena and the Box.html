@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,63 +224,348 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "animals":{ipa:"/ˈænɪml/",pos:"n. 名词",mean:"动物（animals 为复数/变形）"},
-  "don't":{ipa:"/dəʊnt/",pos:"v. 动词",mean:"不（do not 的缩写）"},
-  "meena":{ipa:"",pos:"n. 专有名词",mean:"人名：米娜"},
-  "three":{ipa:"/θriː/",pos:"num. 数词",mean:"三；三个"},
-  "sheep":{ipa:"/ʃiːp/",pos:"n. 名词",mean:"绵羊"},
-  "front":{ipa:"/frʌnt/",pos:"adj. 形容词",mean:"前面的；前部的"},
-  "stops":{ipa:"/stɒp/",pos:"v. 动词",mean:"停止；停下（stops 为变形）"},
-  "green":{ipa:"/ɡriːn/",pos:"adj. 形容词",mean:"绿色的"},
-  "falls":{ipa:"/fɔːl/",pos:"v. 动词",mean:"落下，掉落（falls 为变形）"},
-  "touch":{ipa:"/tʌtʃ/",pos:"v. 动词",mean:"触摸，碰"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "house":{ipa:"/haʊs/",pos:"n. 名词",mean:"房子"},
-  "meets":{ipa:"/miːt/",pos:"v. 动词",mean:"见面；迎接（meets 为变形）"},
-  "trees":{ipa:"/triː/",pos:"n. 名词",mean:"树（trees 为复数/变形）"},
-  "feed":{ipa:"/fiːd/",pos:"v. 动词",mean:"喂养；喂食"},
-  "jeep":{ipa:"/dʒiːp/",pos:"n. 名词",mean:"吉普车"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "zoom":{ipa:"/zuːm/",pos:"interj. 感叹词",mean:"嗖（表示快速移动的声音）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "over":{ipa:"/ˈəʊvə/",pos:"prep. 介词",mean:"在……上方；越过"},
-  "runs":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑（runs 为变形）"},
-  "barn":{ipa:"/bɑːn/",pos:"n. 名词",mean:"谷仓；牲口棚"},
-  "them":{ipa:"/ðem/",pos:"pron. 代词",mean:"他（她、它）们（宾格）"},
-  "pick":{ipa:"/pɪk/",pos:"v. 动词",mean:"采摘；挑选"},
-  "asks":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asks 为变形）"},
-  "nods":{ipa:"/nɒdz/",pos:"v. 动词",mean:"点头（nod 的第三人称单数）"},
-  "safe":{ipa:"/seɪf/",pos:"adj. 形容词",mean:"安全的"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "bees":{ipa:"/biː/",pos:"v. 动词",mean:"是（动词 be）（bees 为变形）"},
-  "tree":{ipa:"/triː/",pos:"n. 名词",mean:"树"},
-  "fall":{ipa:"/fɔːl/",pos:"v. 动词",mean:"落下，掉落"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "run":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑"},
-  "old":{ipa:"/əʊld/",pos:"adj. 形容词",mean:"老的；旧的"},
-  "box":{ipa:"/bɒks/",pos:"n. 名词",mean:"盒子；箱子"},
-  "off":{ipa:"/ɒf/",pos:"adv. 副词",mean:"离开；起飞（lift off 起飞）"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "put":{ipa:"/pʊt/",pos:"v. 动词",mean:"放"},
-  "our":{ipa:"/ˈaʊə/",pos:"pron. 代词",mean:"我们的（形容词性物主代词）"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "bee":{ipa:"/biː/",pos:"n. 名词",mean:"蜜蜂"},
-  "did":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "ok":{ipa:"/ˌəʊˈkeɪ/",pos:"interj. 感叹词",mean:"好的；没问题"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物（animals 为复数/变形）",
+    "en": "Animals means more than one animal."
+  },
+  "don't": {
+    "ipa": "/dəʊnt/",
+    "pos": "v. 动词",
+    "mean": "不（do not 的缩写）",
+    "en": "Don't is the short way to say do not."
+  },
+  "meena": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：米娜",
+    "en": "Meena is a girl's name."
+  },
+  "three": {
+    "ipa": "/θriː/",
+    "pos": "num. 数词",
+    "mean": "三；三个",
+    "en": "Three is the number 3."
+  },
+  "sheep": {
+    "ipa": "/ʃiːp/",
+    "pos": "n. 名词",
+    "mean": "绵羊",
+    "en": "A sheep is a farm animal with thick white wool."
+  },
+  "front": {
+    "ipa": "/frʌnt/",
+    "pos": "adj. 形容词",
+    "mean": "前面的；前部的",
+    "en": "The front is the part of something that faces forward."
+  },
+  "stops": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下（stops 为变形）",
+    "en": "Stops means ends or does not go on. We say stops with he, she and it."
+  },
+  "green": {
+    "ipa": "/ɡriːn/",
+    "pos": "adj. 形容词",
+    "mean": "绿色的",
+    "en": "If something is green, it is the colour of grass."
+  },
+  "falls": {
+    "ipa": "/fɔːl/",
+    "pos": "v. 动词",
+    "mean": "落下，掉落（falls 为变形）",
+    "en": "Falls means drops down. We say falls with he, she and it."
+  },
+  "touch": {
+    "ipa": "/tʌtʃ/",
+    "pos": "v. 动词",
+    "mean": "触摸，碰",
+    "en": "To touch is to put your hand or finger on something."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "house": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "A house is a building where people live."
+  },
+  "meets": {
+    "ipa": "/miːt/",
+    "pos": "v. 动词",
+    "mean": "见面；迎接（meets 为变形）",
+    "en": "Meets means sees someone and is together with them. We say meets with he, she and it."
+  },
+  "trees": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树（trees 为复数/变形）",
+    "en": "Trees means more than one tree."
+  },
+  "feed": {
+    "ipa": "/fiːd/",
+    "pos": "v. 动词",
+    "mean": "喂养；喂食",
+    "en": "To feed is to give food to someone or an animal."
+  },
+  "jeep": {
+    "ipa": "/dʒiːp/",
+    "pos": "n. 名词",
+    "mean": "吉普车",
+    "en": "A jeep is a strong vehicle that can drive on rough ground."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "zoom": {
+    "ipa": "/zuːm/",
+    "pos": "interj. 感叹词",
+    "mean": "嗖（表示快速移动的声音）",
+    "en": "Zoom is the sound of something moving very fast."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "over": {
+    "ipa": "/ˈəʊvə/",
+    "pos": "prep. 介词",
+    "mean": "在……上方；越过",
+    "en": "Over means above something or from one side to the other."
+  },
+  "runs": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑（runs 为变形）",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "barn": {
+    "ipa": "/bɑːn/",
+    "pos": "n. 名词",
+    "mean": "谷仓；牲口棚",
+    "en": "A barn is a big building on a farm for animals or hay."
+  },
+  "them": {
+    "ipa": "/ðem/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们（宾格）",
+    "en": "Them is the word for people or things when someone does something to them."
+  },
+  "pick": {
+    "ipa": "/pɪk/",
+    "pos": "v. 动词",
+    "mean": "采摘；挑选",
+    "en": "To pick is to choose something or take it from a plant."
+  },
+  "asks": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asks 为变形）",
+    "en": "Asks means says a question. We say asks with he, she and it."
+  },
+  "nods": {
+    "ipa": "/nɒdz/",
+    "pos": "v. 动词",
+    "mean": "点头（nod 的第三人称单数）",
+    "en": "Nods means moves the head up and down. We say nods with he, she and it."
+  },
+  "safe": {
+    "ipa": "/seɪf/",
+    "pos": "adj. 形容词",
+    "mean": "安全的",
+    "en": "If something is safe, it is not in danger."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "bees": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）（bees 为变形）",
+    "en": "Bees means more than one bee."
+  },
+  "tree": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "A tree is a plant with a trunk and leaves."
+  },
+  "fall": {
+    "ipa": "/fɔːl/",
+    "pos": "v. 动词",
+    "mean": "落下，掉落",
+    "en": "To fall is to drop down to the ground."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "To run is to move fast on foot."
+  },
+  "old": {
+    "ipa": "/əʊld/",
+    "pos": "adj. 形容词",
+    "mean": "老的；旧的",
+    "en": "If something is old, it was made a long time ago."
+  },
+  "box": {
+    "ipa": "/bɒks/",
+    "pos": "n. 名词",
+    "mean": "盒子；箱子",
+    "en": "A box is a container with straight sides."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "our": {
+    "ipa": "/ˈaʊə/",
+    "pos": "pron. 代词",
+    "mean": "我们的（形容词性物主代词）",
+    "en": "Our means it belongs to us."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "bee": {
+    "ipa": "/biː/",
+    "pos": "n. 名词",
+    "mean": "蜜蜂",
+    "en": "A bee is a small flying insect that makes honey."
+  },
+  "did": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Did is the past of do. It is used in questions."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "ok": {
+    "ipa": "/ˌəʊˈkeɪ/",
+    "pos": "interj. 感叹词",
+    "mean": "好的；没问题",
+    "en": "Ok means all right or fine."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -420,7 +706,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -489,6 +775,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

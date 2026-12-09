@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,86 +224,486 @@ const SEG_AUDIO=["", "", "", "", "", "", "", "", "", "", "", ""];
 const SEG_SILENT=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const AUDIO_SRC="";
 const GLOSS={
-  "follows":{ipa:"/ˈfɒləʊ/",pos:"v. 动词",mean:"跟随；跟着（follows 为变形）"},
-  "outside":{ipa:"/ˌaʊtˈsaɪd/",pos:"n. 名词",mean:"外面"},
-  "against":{ipa:"/əˈɡenst/",pos:"prep. 介词",mean:"靠着；反对"},
-  "because":{ipa:"/bɪˈkɒz/",pos:"conj. 连词",mean:"因为"},
-  "shadow":{ipa:"/ˈʃædəʊ/",pos:"n. 名词",mean:"影子，阴影"},
-  "always":{ipa:"/ˈɔːlweɪz/",pos:"adv. 副词",mean:"总是，一直"},
-  "school":{ipa:"/skuːl/",pos:"n. 名词",mean:"学校"},
-  "beside":{ipa:"/bɪˈsaɪd/",pos:"prep. 介词",mean:"在……旁边"},
-  "inside":{ipa:"/ˌɪnˈsaɪd/",pos:"adv. 副词",mean:"在里面；向里"},
-  "window":{ipa:"/ˈwɪndəʊ/",pos:"n. 名词",mean:"窗户"},
-  "little":{ipa:"/ˈlɪtl/",pos:"adj. 形容词",mean:"小的；幼小的"},
-  "clever":{ipa:"/ˈklevə(r)/",pos:"adj. 形容词",mean:"聪明的；机灵的"},
-  "garden":{ipa:"/ˈɡɑːdn/",pos:"n. 名词",mean:"花园；菜园"},
-  "follow":{ipa:"/ˈfɒləʊ/",pos:"v. 动词",mean:"跟随；跟着"},
-  "hides":{ipa:"/haɪd/",pos:"v. 动词",mean:"躲藏，隐藏（hides 为变形）"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "house":{ipa:"/haʊs/",pos:"n. 名词",mean:"房子"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "storm":{ipa:"/stɔːm/",pos:"n. 名词",mean:"暴风雨；风暴"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "he's":{ipa:"/hiːz/",pos:"phr. 缩写",mean:"他是（he is 的缩写）"},
-  "i've":{ipa:"/aɪv/",pos:"phr. 缩写",mean:"我已经（I have 的缩写）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "gate":{ipa:"/ɡeɪt/",pos:"n. 名词",mean:"大门"},
-  "when":{ipa:"/wen/",pos:"adv. 副词",mean:"什么时候"},
-  "play":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍"},
-  "slow":{ipa:"/sləʊ/",pos:"adj. 形容词",mean:"慢的"},
-  "cold":{ipa:"/kəʊld/",pos:"adj. 形容词",mean:"冷的；寒冷的"},
-  "snow":{ipa:"/snəʊ/",pos:"n. 名词",mean:"雪"},
-  "take":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "nose":{ipa:"/nəʊz/",pos:"n. 名词",mean:"鼻子"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "know":{ipa:"/nəʊ/",pos:"v. 动词",mean:"知道；懂得"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "keep":{ipa:"/kiːp/",pos:"v. 动词",mean:"保持；保存"},
-  "safe":{ipa:"/seɪf/",pos:"adj. 形容词",mean:"安全的"},
-  "hair":{ipa:"/heə/",pos:"n. 名词",mean:"头发"},
-  "grey":{ipa:"/ɡreɪ/",pos:"adj. 形容词",mean:"灰色的"},
-  "coat":{ipa:"/kəʊt/",pos:"n. 名词",mean:"外套；大衣"},
-  "thin":{ipa:"/θɪn/",pos:"adj. 形容词",mean:"瘦的；细的；薄的"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "plan":{ipa:"/plæn/",pos:"v. 动词",mean:"计划；打算"},
-  "work":{ipa:"/wɜːk/",pos:"n. 名词",mean:"工作；劳动"},
-  "many":{ipa:"/ˈmeni/",pos:"det. 限定词",mean:"许多"},
-  "days":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子（days 为复数/变形）"},
-  "shed":{ipa:"/ʃed/",pos:"n. 名词",mean:"棚屋；小屋"},
-  "make":{ipa:"/meɪk/",pos:"v. 动词",mean:"制作；做"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "soft":{ipa:"/sɒft/",pos:"adj. 形容词",mean:"柔软的"},
-  "cosy":{ipa:"/ˈkəʊzi/",pos:"adj. 形容词",mean:"舒适温暖的"},
-  "warm":{ipa:"/wɔːm/",pos:"adj. 形容词",mean:"温暖的；暖和的"},
-  "dog":{ipa:"/dɒɡ/",pos:"n. 名词",mean:"狗"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "day":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "old":{ipa:"/əʊld/",pos:"adj. 形容词",mean:"老的；旧的"},
-  "now":{ipa:"/naʊ/",pos:"adv. 副词",mean:"现在"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "him":{ipa:"/hɪm/",pos:"pron. 代词",mean:"他（he 的宾格）"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "job":{ipa:"/dʒɒb/",pos:"n. 名词",mean:"工作，职业；任务"},
-  "got":{ipa:"/ɡɒt/",pos:"v. 动词",mean:"得到；拿到（get 的过去式）"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "bed":{ipa:"/bed/",pos:"n. 名词",mean:"床"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "do":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "follows": {
+    "ipa": "/ˈfɒləʊ/",
+    "pos": "v. 动词",
+    "mean": "跟随；跟着（follows 为变形）",
+    "en": "Follows means goes after. We say follows with he, she and it."
+  },
+  "outside": {
+    "ipa": "/ˌaʊtˈsaɪd/",
+    "pos": "n. 名词",
+    "mean": "外面",
+    "en": "Outside means not inside a building."
+  },
+  "against": {
+    "ipa": "/əˈɡenst/",
+    "pos": "prep. 介词",
+    "mean": "靠着；反对",
+    "en": "Against means touching or not agreeing with something."
+  },
+  "because": {
+    "ipa": "/bɪˈkɒz/",
+    "pos": "conj. 连词",
+    "mean": "因为",
+    "en": "Because tells the reason for something."
+  },
+  "shadow": {
+    "ipa": "/ˈʃædəʊ/",
+    "pos": "n. 名词",
+    "mean": "影子，阴影",
+    "en": "A shadow is the dark shape on the ground when light is blocked."
+  },
+  "always": {
+    "ipa": "/ˈɔːlweɪz/",
+    "pos": "adv. 副词",
+    "mean": "总是，一直",
+    "en": "Always means every time."
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n. 名词",
+    "mean": "学校",
+    "en": "A school is a place where children go to learn."
+  },
+  "beside": {
+    "ipa": "/bɪˈsaɪd/",
+    "pos": "prep. 介词",
+    "mean": "在……旁边",
+    "en": "Beside means next to something."
+  },
+  "inside": {
+    "ipa": "/ˌɪnˈsaɪd/",
+    "pos": "adv. 副词",
+    "mean": "在里面；向里",
+    "en": "Inside means in a place or in something."
+  },
+  "window": {
+    "ipa": "/ˈwɪndəʊ/",
+    "pos": "n. 名词",
+    "mean": "窗户",
+    "en": "A window is a hole with glass in a wall."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "clever": {
+    "ipa": "/ˈklevə(r)/",
+    "pos": "adj. 形容词",
+    "mean": "聪明的；机灵的",
+    "en": "If someone is clever, they can learn and think quickly."
+  },
+  "garden": {
+    "ipa": "/ˈɡɑːdn/",
+    "pos": "n. 名词",
+    "mean": "花园；菜园",
+    "en": "A garden is a place where flowers and plants grow."
+  },
+  "follow": {
+    "ipa": "/ˈfɒləʊ/",
+    "pos": "v. 动词",
+    "mean": "跟随；跟着",
+    "en": "To follow is to go after someone."
+  },
+  "hides": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏（hides 为变形）",
+    "en": "Hides means keeps out of sight. We say hides with he, she and it."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "house": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "A house is a building where people live."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "storm": {
+    "ipa": "/stɔːm/",
+    "pos": "n. 名词",
+    "mean": "暴风雨；风暴",
+    "en": "A storm is bad weather with wind and rain."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "he's": {
+    "ipa": "/hiːz/",
+    "pos": "phr. 缩写",
+    "mean": "他是（he is 的缩写）",
+    "en": "He's is the short way to say he is."
+  },
+  "i've": {
+    "ipa": "/aɪv/",
+    "pos": "phr. 缩写",
+    "mean": "我已经（I have 的缩写）",
+    "en": "I've is the short way to say I have."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "gate": {
+    "ipa": "/ɡeɪt/",
+    "pos": "n. 名词",
+    "mean": "大门",
+    "en": "A gate is a thing you open to go through a fence."
+  },
+  "when": {
+    "ipa": "/wen/",
+    "pos": "adv. 副词",
+    "mean": "什么时候",
+    "en": "When asks about the time of something."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "slow": {
+    "ipa": "/sləʊ/",
+    "pos": "adj. 形容词",
+    "mean": "慢的",
+    "en": "If something is slow, it does not move fast."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "nose": {
+    "ipa": "/nəʊz/",
+    "pos": "n. 名词",
+    "mean": "鼻子",
+    "en": "Your nose is the part of your face you smell with."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "keep": {
+    "ipa": "/kiːp/",
+    "pos": "v. 动词",
+    "mean": "保持；保存",
+    "en": "To keep is to hold on to something."
+  },
+  "safe": {
+    "ipa": "/seɪf/",
+    "pos": "adj. 形容词",
+    "mean": "安全的",
+    "en": "If something is safe, it is not in danger."
+  },
+  "hair": {
+    "ipa": "/heə/",
+    "pos": "n. 名词",
+    "mean": "头发",
+    "en": "Hair is the thin strands that grow on your head."
+  },
+  "grey": {
+    "ipa": "/ɡreɪ/",
+    "pos": "adj. 形容词",
+    "mean": "灰色的",
+    "en": "If something is grey, it is the colour of clouds."
+  },
+  "coat": {
+    "ipa": "/kəʊt/",
+    "pos": "n. 名词",
+    "mean": "外套；大衣",
+    "en": "A coat is a thing you wear over your clothes to keep warm."
+  },
+  "thin": {
+    "ipa": "/θɪn/",
+    "pos": "adj. 形容词",
+    "mean": "瘦的；细的；薄的",
+    "en": "If something is thin, it is not thick."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "plan": {
+    "ipa": "/plæn/",
+    "pos": "v. 动词",
+    "mean": "计划；打算",
+    "en": "A plan is what you want to do later."
+  },
+  "work": {
+    "ipa": "/wɜːk/",
+    "pos": "n. 名词",
+    "mean": "工作；劳动",
+    "en": "To work is to do a job."
+  },
+  "many": {
+    "ipa": "/ˈmeni/",
+    "pos": "det. 限定词",
+    "mean": "许多",
+    "en": "Many means a large number of things."
+  },
+  "days": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子（days 为复数/变形）",
+    "en": "Days means more than one day."
+  },
+  "shed": {
+    "ipa": "/ʃed/",
+    "pos": "n. 名词",
+    "mean": "棚屋；小屋",
+    "en": "A shed is a small building for keeping things."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "soft": {
+    "ipa": "/sɒft/",
+    "pos": "adj. 形容词",
+    "mean": "柔软的",
+    "en": "If something is soft, it is not hard."
+  },
+  "cosy": {
+    "ipa": "/ˈkəʊzi/",
+    "pos": "adj. 形容词",
+    "mean": "舒适温暖的",
+    "en": "If a place is cosy, it is warm and comfortable."
+  },
+  "warm": {
+    "ipa": "/wɔːm/",
+    "pos": "adj. 形容词",
+    "mean": "温暖的；暖和的",
+    "en": "If something is warm, it is a little hot."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "old": {
+    "ipa": "/əʊld/",
+    "pos": "adj. 形容词",
+    "mean": "老的；旧的",
+    "en": "If something is old, it was made a long time ago."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "him": {
+    "ipa": "/hɪm/",
+    "pos": "pron. 代词",
+    "mean": "他（he 的宾格）",
+    "en": "Him is the word for a boy when someone does something to him."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "job": {
+    "ipa": "/dʒɒb/",
+    "pos": "n. 名词",
+    "mean": "工作，职业；任务",
+    "en": "A job is work that a person does."
+  },
+  "got": {
+    "ipa": "/ɡɒt/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（get 的过去式）",
+    "en": "Got is the past of get. It means received."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "bed": {
+    "ipa": "/bed/",
+    "pos": "n. 名词",
+    "mean": "床",
+    "en": "A bed is a thing you sleep on at night."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做",
+    "en": "To do is to make or carry out something."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -443,7 +844,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -512,6 +913,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

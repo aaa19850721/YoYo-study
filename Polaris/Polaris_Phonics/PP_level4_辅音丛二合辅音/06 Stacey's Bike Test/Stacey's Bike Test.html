@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,69 +224,384 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "stacey":{ipa:"",pos:"n. 专有名词",mean:"人名：斯泰西"},
-  "thinks":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为（thinks 为变形）"},
-  "starts":{ipa:"/stɑːts/",pos:"v. 动词",mean:"开始（start 的第三人称单数）"},
-  "little":{ipa:"/ˈlɪtl/",pos:"adj. 形容词",mean:"小的；幼小的"},
-  "prints":{ipa:"/prɪnts/",pos:"n. 名词",mean:"脚印；印记（print 复数）"},
-  "passed":{ipa:"/pɑːst/",pos:"v. 动词",mean:"通过；经过"},
-  "she's":{ipa:"/ʃiːz/",pos:"phr. 缩写",mean:"她是（she is 的缩写）"},
-  "isn't":{ipa:"/ˈɪznt/",pos:"v. 动词",mean:"不是（is not 的缩写）"},
-  "rides":{ipa:"/raɪd/",pos:"v. 动词",mean:"骑；乘（rides 为变形）"},
-  "today":{ipa:"/təˈdeɪ/",pos:"adv. 副词",mean:"今天"},
-  "snail":{ipa:"/sneɪl/",pos:"n. 名词",mean:"蜗牛"},
-  "tod's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "front":{ipa:"/frʌnt/",pos:"adj. 形容词",mean:"前面的；前部的"},
-  "ahead":{ipa:"/əˈhed/",pos:"adv. 副词",mean:"向前；在前面"},
-  "makes":{ipa:"/meɪk/",pos:"v. 动词",mean:"制作；做（makes 为变形）"},
-  "small":{ipa:"/smɔːl/",pos:"adj. 形容词",mean:"小的"},
-  "frost":{ipa:"/frɒst/",pos:"n. 名词",mean:"霜"},
-  "smart":{ipa:"/smɑːt/",pos:"adj. 形容词",mean:"聪明的；机敏的"},
-  "spots":{ipa:"/spɒt/",pos:"n. 名词",mean:"斑点；地点（spots 为复数/变形）"},
-  "gives":{ipa:"/ɡɪv/",pos:"v. 动词",mean:"给；送给（gives 为变形）"},
-  "smile":{ipa:"/smaɪl/",pos:"v. 动词",mean:"微笑"},
-  "first":{ipa:"/fɜːst/",pos:"num. 数词",mean:"第一"},
-  "he's":{ipa:"/hiːz/",pos:"phr. 缩写",mean:"他是（he is 的缩写）"},
-  "bike":{ipa:"/baɪk/",pos:"n. 名词",mean:"自行车"},
-  "very":{ipa:"/ˈveri/",pos:"adv. 副词",mean:"非常；很"},
-  "fast":{ipa:"/fɑːst/",pos:"adj. 形容词",mean:"快的；迅速的"},
-  "wins":{ipa:"/wɪn/",pos:"v. 动词",mean:"获胜；赢得（wins 为变形）"},
-  "each":{ipa:"/iːtʃ/",pos:"det. 限定词",mean:"每个；各自的"},
-  "race":{ipa:"/reɪs/",pos:"n. 名词",mean:"赛跑；比赛"},
-  "test":{ipa:"/test/",pos:"n. 名词",mean:"测试；测验"},
-  "will":{ipa:"/wɪl/",pos:"v. 助动词",mean:"将要（助动词，表将来）"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "wind":{ipa:"/wɪnd/",pos:"n. 名词",mean:"风"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "slow":{ipa:"/sləʊ/",pos:"adj. 形容词",mean:"慢的"},
-  "rest":{ipa:"/rest/",pos:"n. 名词",mean:"休息"},
-  "fall":{ipa:"/fɔːl/",pos:"v. 动词",mean:"落下，掉落"},
-  "lost":{ipa:"/lɒst/",pos:"adj. 形容词",mean:"迷路的；丢失的"},
-  "poor":{ipa:"/pɔː(r)/",pos:"adj. 形容词",mean:"贫穷的；可怜的"},
-  "cold":{ipa:"/kəʊld/",pos:"adj. 形容词",mean:"冷的；寒冷的"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "snow":{ipa:"/snəʊ/",pos:"n. 名词",mean:"雪"},
-  "best":{ipa:"/best/",pos:"adj. 形容词",mean:"最好的（good 的最高级）"},
-  "spot":{ipa:"/spɒt/",pos:"n. 名词",mean:"斑点；地点"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "tod":{ipa:"",pos:"n. 专有名词",mean:"人名：托德"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "him":{ipa:"/hɪm/",pos:"pron. 代词",mean:"他（he 的宾格）"},
-  "dog":{ipa:"/dɒɡ/",pos:"n. 名词",mean:"狗"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "paw":{ipa:"/pɔː/",pos:"n. 名词",mean:"爪子"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "as":{ipa:"/æz/",pos:"conj. 连词",mean:"像……一样；如同（比较结构用词）"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "stacey": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：斯泰西",
+    "en": "Stacey is a girl's name."
+  },
+  "thinks": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为（thinks 为变形）",
+    "en": "Thinks means uses the mind. We say thinks with he, she and it."
+  },
+  "starts": {
+    "ipa": "/stɑːts/",
+    "pos": "v. 动词",
+    "mean": "开始（start 的第三人称单数）",
+    "en": "Starts means begins. We say starts with he, she and it."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "prints": {
+    "ipa": "/prɪnts/",
+    "pos": "n. 名词",
+    "mean": "脚印；印记（print 复数）",
+    "en": "Prints means marks left by feet or hands."
+  },
+  "passed": {
+    "ipa": "/pɑːst/",
+    "pos": "v. 动词",
+    "mean": "通过；经过",
+    "en": "Passed means went by or succeeded."
+  },
+  "she's": {
+    "ipa": "/ʃiːz/",
+    "pos": "phr. 缩写",
+    "mean": "她是（she is 的缩写）",
+    "en": "She's is the short way to say she is."
+  },
+  "isn't": {
+    "ipa": "/ˈɪznt/",
+    "pos": "v. 动词",
+    "mean": "不是（is not 的缩写）",
+    "en": "Isn't is the short way to say is not."
+  },
+  "rides": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘（rides 为变形）",
+    "en": "Rides means sits on a horse or bike as it moves. We say rides with he, she and it."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "snail": {
+    "ipa": "/sneɪl/",
+    "pos": "n. 名词",
+    "mean": "蜗牛",
+    "en": "A snail is a small slow animal with a shell on its back."
+  },
+  "tod's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Tod's means it belongs to Tod."
+  },
+  "front": {
+    "ipa": "/frʌnt/",
+    "pos": "adj. 形容词",
+    "mean": "前面的；前部的",
+    "en": "The front is the part of something that faces forward."
+  },
+  "ahead": {
+    "ipa": "/əˈhed/",
+    "pos": "adv. 副词",
+    "mean": "向前；在前面",
+    "en": "Ahead means in front of you."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做（makes 为变形）",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "small": {
+    "ipa": "/smɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "小的",
+    "en": "If something is small, it is not big."
+  },
+  "frost": {
+    "ipa": "/frɒst/",
+    "pos": "n. 名词",
+    "mean": "霜",
+    "en": "Frost is a thin white layer of ice on the ground."
+  },
+  "smart": {
+    "ipa": "/smɑːt/",
+    "pos": "adj. 形容词",
+    "mean": "聪明的；机敏的",
+    "en": "If someone is smart, they learn and understand quickly."
+  },
+  "spots": {
+    "ipa": "/spɒt/",
+    "pos": "n. 名词",
+    "mean": "斑点；地点（spots 为复数/变形）",
+    "en": "Spots means small marks or places."
+  },
+  "gives": {
+    "ipa": "/ɡɪv/",
+    "pos": "v. 动词",
+    "mean": "给；送给（gives 为变形）",
+    "en": "Gives means hands something to someone. We say gives with he, she and it."
+  },
+  "smile": {
+    "ipa": "/smaɪl/",
+    "pos": "v. 动词",
+    "mean": "微笑",
+    "en": "A smile is a happy look on your face."
+  },
+  "first": {
+    "ipa": "/fɜːst/",
+    "pos": "num. 数词",
+    "mean": "第一",
+    "en": "First means before all the others."
+  },
+  "he's": {
+    "ipa": "/hiːz/",
+    "pos": "phr. 缩写",
+    "mean": "他是（he is 的缩写）",
+    "en": "He's is the short way to say he is."
+  },
+  "bike": {
+    "ipa": "/baɪk/",
+    "pos": "n. 名词",
+    "mean": "自行车",
+    "en": "A bike is a thing with two wheels that you ride."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "pos": "adj. 形容词",
+    "mean": "快的；迅速的",
+    "en": "If something is fast, it moves quickly."
+  },
+  "wins": {
+    "ipa": "/wɪn/",
+    "pos": "v. 动词",
+    "mean": "获胜；赢得（wins 为变形）",
+    "en": "Wins means comes first in a game. We say wins with he, she and it."
+  },
+  "each": {
+    "ipa": "/iːtʃ/",
+    "pos": "det. 限定词",
+    "mean": "每个；各自的",
+    "en": "Each means every one of a group."
+  },
+  "race": {
+    "ipa": "/reɪs/",
+    "pos": "n. 名词",
+    "mean": "赛跑；比赛",
+    "en": "A race is a running competition."
+  },
+  "test": {
+    "ipa": "/test/",
+    "pos": "n. 名词",
+    "mean": "测试；测验",
+    "en": "A test is a way to check what you know."
+  },
+  "will": {
+    "ipa": "/wɪl/",
+    "pos": "v. 助动词",
+    "mean": "将要（助动词，表将来）",
+    "en": "Will tells about something that will happen later."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "wind": {
+    "ipa": "/wɪnd/",
+    "pos": "n. 名词",
+    "mean": "风",
+    "en": "Wind is moving air that you can feel."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "slow": {
+    "ipa": "/sləʊ/",
+    "pos": "adj. 形容词",
+    "mean": "慢的",
+    "en": "If something is slow, it does not move fast."
+  },
+  "rest": {
+    "ipa": "/rest/",
+    "pos": "n. 名词",
+    "mean": "休息",
+    "en": "To rest is to stop and relax."
+  },
+  "fall": {
+    "ipa": "/fɔːl/",
+    "pos": "v. 动词",
+    "mean": "落下，掉落",
+    "en": "To fall is to drop down to the ground."
+  },
+  "lost": {
+    "ipa": "/lɒst/",
+    "pos": "adj. 形容词",
+    "mean": "迷路的；丢失的",
+    "en": "If something is lost, you cannot find it."
+  },
+  "poor": {
+    "ipa": "/pɔː(r)/",
+    "pos": "adj. 形容词",
+    "mean": "贫穷的；可怜的",
+    "en": "If someone is poor, they do not have much money."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "best": {
+    "ipa": "/best/",
+    "pos": "adj. 形容词",
+    "mean": "最好的（good 的最高级）",
+    "en": "Best means better than all the others."
+  },
+  "spot": {
+    "ipa": "/spɒt/",
+    "pos": "n. 名词",
+    "mean": "斑点；地点",
+    "en": "A spot is a small mark, or a place."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "tod": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：托德",
+    "en": "Tod is a boy's name."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "him": {
+    "ipa": "/hɪm/",
+    "pos": "pron. 代词",
+    "mean": "他（he 的宾格）",
+    "en": "Him is the word for a boy when someone does something to him."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "paw": {
+    "ipa": "/pɔː/",
+    "pos": "n. 名词",
+    "mean": "爪子",
+    "en": "A paw is the foot of an animal like a cat or dog."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "as": {
+    "ipa": "/æz/",
+    "pos": "conj. 连词",
+    "mean": "像……一样；如同（比较结构用词）",
+    "en": "As means like something else."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -426,7 +742,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -495,6 +811,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

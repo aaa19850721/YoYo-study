@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,75 +224,420 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "breakfast":{ipa:"/ˈbrekfəst/",pos:"n. 名词",mean:"早餐"},
-  "holiday":{ipa:"/ˈhɒlədeɪ/",pos:"n. 名词",mean:"假期；假日"},
-  "because":{ipa:"/bɪˈkɒz/",pos:"conj. 连词",mean:"因为"},
-  "magpies":{ipa:"/ˈmæɡpaɪz/",pos:"n. 名词",mean:"喜鹊（复数）"},
-  "family":{ipa:"/ˈfæməli/",pos:"n. 名词",mean:"家庭；家人"},
-  "adults":{ipa:"/ˈædʌlt/",pos:"n. 名词",mean:"成年人；大人（adults 为复数/变形）"},
-  "please":{ipa:"/pliːz/",pos:"interj. 感叹词",mean:"请（礼貌用语）"},
-  "window":{ipa:"/ˈwɪndəʊ/",pos:"n. 名词",mean:"窗户"},
-  "magpie":{ipa:"/ˈmæɡpaɪ/",pos:"n. 名词",mean:"喜鹊"},
-  "golden":{ipa:"/ˈɡəʊldən/",pos:"adj. 形容词",mean:"金色的；金黄的"},
-  "things":{ipa:"/θɪŋ/",pos:"n. 名词",mean:"东西；事情（things 为复数/变形）"},
-  "gulps":{ipa:"/ɡʌlps/",pos:"v. 动词",mean:"大口吞咽（gulp 的第三人称单数）"},
-  "laugh":{ipa:"/lɑːf/",pos:"v. 动词",mean:"笑，大笑"},
-  "talks":{ipa:"/tɔːk/",pos:"v. 动词",mean:"说话；交谈（talks 为变形）"},
-  "shiny":{ipa:"/ˈʃaɪni/",pos:"adj. 形容词",mean:"闪亮的"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "lands":{ipa:"/lænd/",pos:"n. 名词",mean:"陆地；土地（lands 为复数/变形）"},
-  "child":{ipa:"/tʃaɪld/",pos:"n. 名词",mean:"孩子；儿童"},
-  "adult":{ipa:"/ˈædʌlt/",pos:"n. 名词",mean:"成年人；大人"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "john":{ipa:"",pos:"n. 专有名词",mean:"人名：约翰"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "down":{ipa:"/daʊn/",pos:"adv. 副词",mean:"向下；在下面"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "ring":{ipa:"/rɪŋ/",pos:"v. 动词",mean:"（铃、钟）响；鸣响"},
-  "lady":{ipa:"/ˈleɪdi/",pos:"n. 名词",mean:"女士；小姐"},
-  "lost":{ipa:"/lɒst/",pos:"adj. 形容词",mean:"迷路的；丢失的"},
-  "made":{ipa:"/meɪd/",pos:"v. 动词",mean:"做；制作（make 的过去式）"},
-  "gold":{ipa:"/ɡəʊld/",pos:"n. 名词",mean:"金子；黄金"},
-  "find":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "asks":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asks 为变形）"},
-  "coin":{ipa:"/kɔɪn/",pos:"n. 名词",mean:"硬币"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "hide":{ipa:"/haɪd/",pos:"v. 动词",mean:"躲藏，隐藏"},
-  "wait":{ipa:"/weɪt/",pos:"v. 动词",mean:"等待；等候"},
-  "soon":{ipa:"/suːn/",pos:"adv. 副词",mean:"不久；很快"},
-  "away":{ipa:"/əˈweɪ/",pos:"adv. 副词",mean:"离开；远离"},
-  "tree":{ipa:"/triː/",pos:"n. 名词",mean:"树"},
-  "runs":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑（runs 为变形）"},
-  "nest":{ipa:"/nest/",pos:"n. 名词",mean:"鸟窝；巢"},
-  "know":{ipa:"/nəʊ/",pos:"v. 动词",mean:"知道；懂得"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "gulp":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "old":{ipa:"/əʊld/",pos:"adj. 形容词",mean:"老的；旧的"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "how":{ipa:"/haʊ/",pos:"adv. 副词",mean:"怎样；多么"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "was":{ipa:"/wɒz/",pos:"v. 动词",mean:"是（is/am 的过去式）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "breakfast": {
+    "ipa": "/ˈbrekfəst/",
+    "pos": "n. 名词",
+    "mean": "早餐",
+    "en": "Breakfast is the first meal of the day."
+  },
+  "holiday": {
+    "ipa": "/ˈhɒlədeɪ/",
+    "pos": "n. 名词",
+    "mean": "假期；假日",
+    "en": "A holiday is a time when you do not work or go to school."
+  },
+  "because": {
+    "ipa": "/bɪˈkɒz/",
+    "pos": "conj. 连词",
+    "mean": "因为",
+    "en": "Because tells the reason for something."
+  },
+  "magpies": {
+    "ipa": "/ˈmæɡpaɪz/",
+    "pos": "n. 名词",
+    "mean": "喜鹊（复数）",
+    "en": "Magpies means more than one magpie."
+  },
+  "family": {
+    "ipa": "/ˈfæməli/",
+    "pos": "n. 名词",
+    "mean": "家庭；家人",
+    "en": "Your family is the people who live with you."
+  },
+  "adults": {
+    "ipa": "/ˈædʌlt/",
+    "pos": "n. 名词",
+    "mean": "成年人；大人（adults 为复数/变形）",
+    "en": "Adults means more than one adult."
+  },
+  "please": {
+    "ipa": "/pliːz/",
+    "pos": "interj. 感叹词",
+    "mean": "请（礼貌用语）",
+    "en": "Please is a word you say when you ask for something nicely."
+  },
+  "window": {
+    "ipa": "/ˈwɪndəʊ/",
+    "pos": "n. 名词",
+    "mean": "窗户",
+    "en": "A window is a hole with glass in a wall."
+  },
+  "magpie": {
+    "ipa": "/ˈmæɡpaɪ/",
+    "pos": "n. 名词",
+    "mean": "喜鹊",
+    "en": "A magpie is a black and white bird that likes shiny things."
+  },
+  "golden": {
+    "ipa": "/ˈɡəʊldən/",
+    "pos": "adj. 形容词",
+    "mean": "金色的；金黄的",
+    "en": "If something is golden, it is the colour of gold."
+  },
+  "things": {
+    "ipa": "/θɪŋ/",
+    "pos": "n. 名词",
+    "mean": "东西；事情（things 为复数/变形）",
+    "en": "Things means more than one thing."
+  },
+  "gulps": {
+    "ipa": "/ɡʌlps/",
+    "pos": "v. 动词",
+    "mean": "大口吞咽（gulp 的第三人称单数）",
+    "en": "Gulps means swallows quickly. We say gulps with he, she and it."
+  },
+  "laugh": {
+    "ipa": "/lɑːf/",
+    "pos": "v. 动词",
+    "mean": "笑，大笑",
+    "en": "To laugh is to make a happy sound when something is funny."
+  },
+  "talks": {
+    "ipa": "/tɔːk/",
+    "pos": "v. 动词",
+    "mean": "说话；交谈（talks 为变形）",
+    "en": "Talks means says words to someone. We say talks with he, she and it."
+  },
+  "shiny": {
+    "ipa": "/ˈʃaɪni/",
+    "pos": "adj. 形容词",
+    "mean": "闪亮的",
+    "en": "If something is shiny, it reflects light."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "lands": {
+    "ipa": "/lænd/",
+    "pos": "n. 名词",
+    "mean": "陆地；土地（lands 为复数/变形）",
+    "en": "Lands means more than one land."
+  },
+  "child": {
+    "ipa": "/tʃaɪld/",
+    "pos": "n. 名词",
+    "mean": "孩子；儿童",
+    "en": "A child is a young person."
+  },
+  "adult": {
+    "ipa": "/ˈædʌlt/",
+    "pos": "n. 名词",
+    "mean": "成年人；大人",
+    "en": "An adult is a fully grown person."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "john": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：约翰",
+    "en": "John is a boy's name."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "ring": {
+    "ipa": "/rɪŋ/",
+    "pos": "v. 动词",
+    "mean": "（铃、钟）响；鸣响",
+    "en": "To ring is to make the sound of a bell."
+  },
+  "lady": {
+    "ipa": "/ˈleɪdi/",
+    "pos": "n. 名词",
+    "mean": "女士；小姐",
+    "en": "A lady is a woman."
+  },
+  "lost": {
+    "ipa": "/lɒst/",
+    "pos": "adj. 形容词",
+    "mean": "迷路的；丢失的",
+    "en": "If something is lost, you cannot find it."
+  },
+  "made": {
+    "ipa": "/meɪd/",
+    "pos": "v. 动词",
+    "mean": "做；制作（make 的过去式）",
+    "en": "Made is the past of make. It means created."
+  },
+  "gold": {
+    "ipa": "/ɡəʊld/",
+    "pos": "n. 名词",
+    "mean": "金子；黄金",
+    "en": "Gold is a shiny yellow metal."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "asks": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asks 为变形）",
+    "en": "Asks means says a question. We say asks with he, she and it."
+  },
+  "coin": {
+    "ipa": "/kɔɪn/",
+    "pos": "n. 名词",
+    "mean": "硬币",
+    "en": "A coin is a small round piece of money."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "hide": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏",
+    "en": "To hide is to put yourself where no one can see you."
+  },
+  "wait": {
+    "ipa": "/weɪt/",
+    "pos": "v. 动词",
+    "mean": "等待；等候",
+    "en": "To wait is to stay until something happens."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "tree": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "A tree is a plant with a trunk and leaves."
+  },
+  "runs": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑（runs 为变形）",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "nest": {
+    "ipa": "/nest/",
+    "pos": "n. 名词",
+    "mean": "鸟窝；巢",
+    "en": "A nest is a home that a bird builds."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "gulp": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "To gulp is to swallow something quickly."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "old": {
+    "ipa": "/əʊld/",
+    "pos": "adj. 形容词",
+    "mean": "老的；旧的",
+    "en": "If something is old, it was made a long time ago."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "how": {
+    "ipa": "/haʊ/",
+    "pos": "adv. 副词",
+    "mean": "怎样；多么",
+    "en": "How asks about the way something is done."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "was": {
+    "ipa": "/wɒz/",
+    "pos": "v. 动词",
+    "mean": "是（is/am 的过去式）",
+    "en": "Was is the past of is and am."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -432,7 +778,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -501,6 +847,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

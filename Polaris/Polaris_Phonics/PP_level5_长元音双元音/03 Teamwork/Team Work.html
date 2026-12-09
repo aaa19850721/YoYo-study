@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,77 +224,432 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "everywhere":{ipa:"/ˈevriweə(r)/",pos:"adv. 副词",mean:"到处；处处"},
-  "morning":{ipa:"/ˈmɔːnɪŋ/",pos:"n. 名词",mean:"早晨；上午"},
-  "teaches":{ipa:"/tiːtʃ/",pos:"v. 动词",mean:"教；教导（teaches 为变形）"},
-  "worried":{ipa:"/ˈwʌrid/",pos:"adj. 形容词",mean:"担心的；忧虑的"},
-  "speaks":{ipa:"/spiːks/",pos:"v. 动词",mean:"说话（speak 的第三人称单数）"},
-  "please":{ipa:"/pliːz/",pos:"interj. 感叹词",mean:"请（礼貌用语）"},
-  "people":{ipa:"/ˈpiːpl/",pos:"n. 名词",mean:"人们（person 的复数）"},
-  "izzy's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "sleep":{ipa:"/sliːp/",pos:"v. 动词",mean:"睡觉；入睡"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "storm":{ipa:"/stɔːm/",pos:"n. 名词",mean:"暴风雨；风暴"},
-  "rocks":{ipa:"/rɒk/",pos:"n. 名词",mean:"岩石；石头（rocks 为复数/变形）"},
-  "hears":{ipa:"/hɪə/",pos:"v. 动词",mean:"听见（hears 为变形）"},
-  "beach":{ipa:"/biːtʃ/",pos:"n. 名词",mean:"海滩"},
-  "clean":{ipa:"/kliːn/",pos:"v. 动词",mean:"打扫，清理"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "birds":{ipa:"/bɜːd/",pos:"n. 名词",mean:"鸟（birds 为复数/变形）"},
-  "teams":{ipa:"/tiːm/",pos:"n. 名词",mean:"队；团队（teams 为复数/变形）"},
-  "night":{ipa:"/naɪt/",pos:"n. 名词",mean:"夜晚"},
-  "about":{ipa:"/əˈbaʊt/",pos:"prep. 介词",mean:"关于"},
-  "reads":{ipa:"/riːd/",pos:"v. 动词",mean:"阅读；读书（reads 为变形）"},
-  "saves":{ipa:"/seɪv/",pos:"v. 动词",mean:"拯救；节省（saves 为变形）"},
-  "teach":{ipa:"/tiːtʃ/",pos:"v. 动词",mean:"教；教导"},
-  "izzy":{ipa:"",pos:"n. 专有名词",mean:"人名：伊齐"},
-  "ship":{ipa:"/ʃɪp/",pos:"n. 名词",mean:"轮船"},
-  "news":{ipa:"/njuːz/",pos:"n. 名词",mean:"新闻；消息"},
-  "crew":{ipa:"/kruː/",pos:"n. 名词",mean:"全体船员；机组人员"},
-  "safe":{ipa:"/seɪf/",pos:"adj. 形容词",mean:"安全的"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "runs":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑（runs 为变形）"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "them":{ipa:"/ðem/",pos:"pron. 代词",mean:"他（她、它）们（宾格）"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "lots":{ipa:"/lɒts/",pos:"det. 限定词",mean:"很多；大量"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "work":{ipa:"/wɜːk/",pos:"n. 名词",mean:"工作；劳动"},
-  "easy":{ipa:"/ˈiːzi/",pos:"adj. 形容词",mean:"容易的"},
-  "very":{ipa:"/ˈveri/",pos:"adv. 副词",mean:"非常；很"},
-  "sick":{ipa:"/sɪk/",pos:"adj. 形容词",mean:"生病的"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "good":{ipa:"/ɡʊd/",pos:"adj. 形容词",mean:"好的"},
-  "read":{ipa:"/riːd/",pos:"v. 动词",mean:"阅读；读书"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "bad":{ipa:"/bæd/",pos:"adj. 形容词",mean:"坏的，不好的"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "oil":{ipa:"/ɔɪl/",pos:"n. 名词",mean:"油，石油"},
-  "one":{ipa:"/wʌn/",pos:"num. 数词",mean:"一；一个"},
-  "sea":{ipa:"/siː/",pos:"n. 名词",mean:"海；海洋"},
-  "vet":{ipa:"/vet/",pos:"n. 名词",mean:"兽医"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "how":{ipa:"/haʊ/",pos:"adv. 副词",mean:"怎样；多么"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "day":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子"},
-  "run":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "an":{ipa:"/ən/",pos:"det. 冠词",mean:"一个（用于元音音素开头的词前）"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "oh":{ipa:"/əʊ/",pos:"interj. 感叹词",mean:"哦；哎呀（表示惊讶、感叹）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "us":{ipa:"/ʌs/",pos:"pron. 代词",mean:"我们（宾格）"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "everywhere": {
+    "ipa": "/ˈevriweə(r)/",
+    "pos": "adv. 副词",
+    "mean": "到处；处处",
+    "en": "Everywhere means in all places."
+  },
+  "morning": {
+    "ipa": "/ˈmɔːnɪŋ/",
+    "pos": "n. 名词",
+    "mean": "早晨；上午",
+    "en": "Morning is the early part of the day."
+  },
+  "teaches": {
+    "ipa": "/tiːtʃ/",
+    "pos": "v. 动词",
+    "mean": "教；教导（teaches 为变形）",
+    "en": "Teaches means shows someone how to do something. We say teaches with he, she and it."
+  },
+  "worried": {
+    "ipa": "/ˈwʌrid/",
+    "pos": "adj. 形容词",
+    "mean": "担心的；忧虑的",
+    "en": "If you are worried, you feel that something bad may happen."
+  },
+  "speaks": {
+    "ipa": "/spiːks/",
+    "pos": "v. 动词",
+    "mean": "说话（speak 的第三人称单数）",
+    "en": "Speaks means says words. We say speaks with he, she and it."
+  },
+  "please": {
+    "ipa": "/pliːz/",
+    "pos": "interj. 感叹词",
+    "mean": "请（礼貌用语）",
+    "en": "Please is a word you say when you ask for something nicely."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "izzy's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Izzy's means it belongs to Izzy."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "sleep": {
+    "ipa": "/sliːp/",
+    "pos": "v. 动词",
+    "mean": "睡觉；入睡",
+    "en": "To sleep is to close your eyes and rest at night."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "storm": {
+    "ipa": "/stɔːm/",
+    "pos": "n. 名词",
+    "mean": "暴风雨；风暴",
+    "en": "A storm is bad weather with wind and rain."
+  },
+  "rocks": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头（rocks 为复数/变形）",
+    "en": "Rocks means more than one rock."
+  },
+  "hears": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见（hears 为变形）",
+    "en": "Hears means listens with ears. We say hears with he, she and it."
+  },
+  "beach": {
+    "ipa": "/biːtʃ/",
+    "pos": "n. 名词",
+    "mean": "海滩",
+    "en": "A beach is the sandy land beside the sea."
+  },
+  "clean": {
+    "ipa": "/kliːn/",
+    "pos": "v. 动词",
+    "mean": "打扫，清理",
+    "en": "To clean is to make something not dirty."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟（birds 为复数/变形）",
+    "en": "Birds means more than one bird."
+  },
+  "teams": {
+    "ipa": "/tiːm/",
+    "pos": "n. 名词",
+    "mean": "队；团队（teams 为复数/变形）",
+    "en": "Teams means more than one team."
+  },
+  "night": {
+    "ipa": "/naɪt/",
+    "pos": "n. 名词",
+    "mean": "夜晚",
+    "en": "Night is the dark time when the sun is gone."
+  },
+  "about": {
+    "ipa": "/əˈbaʊt/",
+    "pos": "prep. 介词",
+    "mean": "关于",
+    "en": "About means on the subject of something."
+  },
+  "reads": {
+    "ipa": "/riːd/",
+    "pos": "v. 动词",
+    "mean": "阅读；读书（reads 为变形）",
+    "en": "Reads means looks at words and understands them. We say reads with he, she and it."
+  },
+  "saves": {
+    "ipa": "/seɪv/",
+    "pos": "v. 动词",
+    "mean": "拯救；节省（saves 为变形）",
+    "en": "Saves means keeps someone safe. We say saves with he, she and it."
+  },
+  "teach": {
+    "ipa": "/tiːtʃ/",
+    "pos": "v. 动词",
+    "mean": "教；教导",
+    "en": "To teach is to show someone how to do something."
+  },
+  "izzy": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：伊齐",
+    "en": "Izzy is a name."
+  },
+  "ship": {
+    "ipa": "/ʃɪp/",
+    "pos": "n. 名词",
+    "mean": "轮船",
+    "en": "A ship is a big thing that carries people or goods on water."
+  },
+  "news": {
+    "ipa": "/njuːz/",
+    "pos": "n. 名词",
+    "mean": "新闻；消息",
+    "en": "News is new information about what has happened."
+  },
+  "crew": {
+    "ipa": "/kruː/",
+    "pos": "n. 名词",
+    "mean": "全体船员；机组人员",
+    "en": "A crew is a group of people who work together on a ship or plane."
+  },
+  "safe": {
+    "ipa": "/seɪf/",
+    "pos": "adj. 形容词",
+    "mean": "安全的",
+    "en": "If something is safe, it is not in danger."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "runs": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑（runs 为变形）",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "them": {
+    "ipa": "/ðem/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们（宾格）",
+    "en": "Them is the word for people or things when someone does something to them."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "lots": {
+    "ipa": "/lɒts/",
+    "pos": "det. 限定词",
+    "mean": "很多；大量",
+    "en": "Lots means a great many."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "work": {
+    "ipa": "/wɜːk/",
+    "pos": "n. 名词",
+    "mean": "工作；劳动",
+    "en": "To work is to do a job."
+  },
+  "easy": {
+    "ipa": "/ˈiːzi/",
+    "pos": "adj. 形容词",
+    "mean": "容易的",
+    "en": "If something is easy, it is not hard to do."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "sick": {
+    "ipa": "/sɪk/",
+    "pos": "adj. 形容词",
+    "mean": "生病的",
+    "en": "If you are sick, you are not well."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "read": {
+    "ipa": "/riːd/",
+    "pos": "v. 动词",
+    "mean": "阅读；读书",
+    "en": "To read is to look at words and understand them."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "bad": {
+    "ipa": "/bæd/",
+    "pos": "adj. 形容词",
+    "mean": "坏的，不好的",
+    "en": "If something is bad, it is not good."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "oil": {
+    "ipa": "/ɔɪl/",
+    "pos": "n. 名词",
+    "mean": "油，石油",
+    "en": "Oil is a smooth liquid that comes from plants or under the ground."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海；海洋",
+    "en": "The sea is a very big body of salt water."
+  },
+  "vet": {
+    "ipa": "/vet/",
+    "pos": "n. 名词",
+    "mean": "兽医",
+    "en": "A vet is a doctor who helps sick animals."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "how": {
+    "ipa": "/haʊ/",
+    "pos": "adv. 副词",
+    "mean": "怎样；多么",
+    "en": "How asks about the way something is done."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "To run is to move fast on foot."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "an": {
+    "ipa": "/ən/",
+    "pos": "det. 冠词",
+    "mean": "一个（用于元音音素开头的词前）",
+    "en": "An means one thing, used before a word like apple."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "oh": {
+    "ipa": "/əʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哦；哎呀（表示惊讶、感叹）",
+    "en": "Oh is a sound you make when you are surprised."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "us": {
+    "ipa": "/ʌs/",
+    "pos": "pron. 代词",
+    "mean": "我们（宾格）",
+    "en": "Us is the word for me and the others when someone does something to us."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -434,7 +790,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -503,6 +859,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

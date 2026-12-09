@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,54 +224,294 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "elephant":{ipa:"/ˈelɪfənt/",pos:"n. 名词",mean:"大象"},
-  "touches":{ipa:"/tʌtʃ/",pos:"v. 动词",mean:"触摸，碰（touches 为变形）"},
-  "someone":{ipa:"/ˈsʌmwʌn/",pos:"pron. 代词",mean:"某人，有人"},
-  "stands":{ipa:"/stændz/",pos:"v. 动词",mean:"站立（stand 的第三人称单数）"},
-  "thinks":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为（thinks 为变形）"},
-  "river":{ipa:"/ˈrɪvə(r)/",pos:"n. 名词",mean:"河；江"},
-  "blind":{ipa:"/blaɪnd/",pos:"adj. 形容词",mean:"瞎的；失明的"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "their":{ipa:"/ðeə/",pos:"pron. 代词",mean:"他（她、它）们的（形容词性物主代词）"},
-  "hands":{ipa:"/hænd/",pos:"n. 名词",mean:"手（hands 为复数/变形）"},
-  "first":{ipa:"/fɜːst/",pos:"num. 数词",mean:"第一"},
-  "trunk":{ipa:"/trʌŋk/",pos:"n. 名词",mean:"象鼻；树干"},
-  "tells":{ipa:"/tel/",pos:"v. 动词",mean:"告诉；讲述（tells 为变形）"},
-  "happy":{ipa:"/ˈhæpi/",pos:"adj. 形容词",mean:"高兴的；幸福的"},
-  "knows":{ipa:"/nəʊ/",pos:"v. 动词",mean:"知道；懂得（knows 为变形）"},
-  "stand":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "think":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "bank":{ipa:"/bæŋk/",pos:"n. 名词",mean:"河岸；银行"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "hear":{ipa:"/hɪə/",pos:"v. 动词",mean:"听见"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "want":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要"},
-  "know":{ipa:"/nəʊ/",pos:"v. 动词",mean:"知道；懂得"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "feel":{ipa:"/fiːl/",pos:"v. 动词",mean:"感觉；摸起来"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "side":{ipa:"/saɪd/",pos:"n. 名词",mean:"边；侧面"},
-  "tail":{ipa:"/teɪl/",pos:"n. 名词",mean:"尾巴"},
-  "tusk":{ipa:"/tʌsk/",pos:"n. 名词",mean:"（大象等的）长牙；獠牙"},
-  "them":{ipa:"/ðem/",pos:"pron. 代词",mean:"他（她、它）们（宾格）"},
-  "each":{ipa:"/iːtʃ/",pos:"det. 限定词",mean:"每个；各自的"},
-  "hand":{ipa:"/hænd/",pos:"n. 名词",mean:"手"},
-  "men":{ipa:"/men/",pos:"n. 名词",mean:"男人们（man 的复数）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "man":{ipa:"/mæn/",pos:"n. 名词",mean:"男人；人"},
-  "its":{ipa:"/ɪts/",pos:"pron. 代词",mean:"它的"},
-  "ear":{ipa:"/ɪə/",pos:"n. 名词",mean:"耳朵"},
-  "leg":{ipa:"/leɡ/",pos:"n. 名词",mean:"腿"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "an":{ipa:"/ən/",pos:"det. 冠词",mean:"一个（用于元音音素开头的词前）"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "elephant": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
+  },
+  "touches": {
+    "ipa": "/tʌtʃ/",
+    "pos": "v. 动词",
+    "mean": "触摸，碰（touches 为变形）",
+    "en": "Touches means puts a hand or finger on something. We say touches with he, she and it."
+  },
+  "someone": {
+    "ipa": "/ˈsʌmwʌn/",
+    "pos": "pron. 代词",
+    "mean": "某人，有人",
+    "en": "Someone means a person you do not name."
+  },
+  "stands": {
+    "ipa": "/stændz/",
+    "pos": "v. 动词",
+    "mean": "站立（stand 的第三人称单数）",
+    "en": "Stands means is on your feet. We say stands with he, she and it."
+  },
+  "thinks": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为（thinks 为变形）",
+    "en": "Thinks means uses the mind. We say thinks with he, she and it."
+  },
+  "river": {
+    "ipa": "/ˈrɪvə(r)/",
+    "pos": "n. 名词",
+    "mean": "河；江",
+    "en": "A river is a long line of water that flows to the sea."
+  },
+  "blind": {
+    "ipa": "/blaɪnd/",
+    "pos": "adj. 形容词",
+    "mean": "瞎的；失明的",
+    "en": "If someone is blind, they cannot see."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "their": {
+    "ipa": "/ðeə/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们的（形容词性物主代词）",
+    "en": "Their means it belongs to them."
+  },
+  "hands": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手（hands 为复数/变形）",
+    "en": "Hands is more than one hand."
+  },
+  "first": {
+    "ipa": "/fɜːst/",
+    "pos": "num. 数词",
+    "mean": "第一",
+    "en": "First means before all the others."
+  },
+  "trunk": {
+    "ipa": "/trʌŋk/",
+    "pos": "n. 名词",
+    "mean": "象鼻；树干",
+    "en": "A trunk is the thick stem of a tree. It is also the long nose of an elephant."
+  },
+  "tells": {
+    "ipa": "/tel/",
+    "pos": "v. 动词",
+    "mean": "告诉；讲述（tells 为变形）",
+    "en": "Tells means says words to someone. We say tells with he, she and it."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "knows": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得（knows 为变形）",
+    "en": "Knows means has something in the mind. We say knows with he, she and it."
+  },
+  "stand": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Stand is a name."
+  },
+  "think": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为",
+    "en": "To think is to use your mind."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "bank": {
+    "ipa": "/bæŋk/",
+    "pos": "n. 名词",
+    "mean": "河岸；银行",
+    "en": "A bank is the land beside a river. It is also a place that keeps money."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "hear": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见",
+    "en": "To hear is to listen with your ears."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "feel": {
+    "ipa": "/fiːl/",
+    "pos": "v. 动词",
+    "mean": "感觉；摸起来",
+    "en": "To feel is to touch something or to have a feeling."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "side": {
+    "ipa": "/saɪd/",
+    "pos": "n. 名词",
+    "mean": "边；侧面",
+    "en": "A side is one part of a thing."
+  },
+  "tail": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴",
+    "en": "A tail is the part at the back of an animal."
+  },
+  "tusk": {
+    "ipa": "/tʌsk/",
+    "pos": "n. 名词",
+    "mean": "（大象等的）长牙；獠牙",
+    "en": "A tusk is a long pointed tooth that an elephant has."
+  },
+  "them": {
+    "ipa": "/ðem/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们（宾格）",
+    "en": "Them is the word for people or things when someone does something to them."
+  },
+  "each": {
+    "ipa": "/iːtʃ/",
+    "pos": "det. 限定词",
+    "mean": "每个；各自的",
+    "en": "Each means every one of a group."
+  },
+  "hand": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手",
+    "en": "Your hand is the part of your body at the end of your arm."
+  },
+  "men": {
+    "ipa": "/men/",
+    "pos": "n. 名词",
+    "mean": "男人们（man 的复数）",
+    "en": "Men is more than one man."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "man": {
+    "ipa": "/mæn/",
+    "pos": "n. 名词",
+    "mean": "男人；人",
+    "en": "A man is a grown-up male person."
+  },
+  "its": {
+    "ipa": "/ɪts/",
+    "pos": "pron. 代词",
+    "mean": "它的",
+    "en": "Its means it belongs to a thing or animal."
+  },
+  "ear": {
+    "ipa": "/ɪə/",
+    "pos": "n. 名词",
+    "mean": "耳朵",
+    "en": "Your ear is the part of your head you hear with."
+  },
+  "leg": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Your leg is the part of your body you walk with."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "an": {
+    "ipa": "/ən/",
+    "pos": "det. 冠词",
+    "mean": "一个（用于元音音素开头的词前）",
+    "en": "An means one thing, used before a word like apple."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -411,7 +652,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -480,6 +721,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

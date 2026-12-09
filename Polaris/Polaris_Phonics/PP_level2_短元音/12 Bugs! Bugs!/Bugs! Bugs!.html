@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,40 +202,210 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "jumps":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃（jumps 为变形）"},
-  "dad's":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸（dad's 为复数/变形）"},
-  "clock":{ipa:"/klɒk/",pos:"n. 名词",mean:"钟"},
-  "three":{ipa:"/θriː/",pos:"num. 数词",mean:"三；三个"},
-  "table":{ipa:"/ˈteɪbl/",pos:"n. 名词",mean:"桌子"},
-  "hops":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳（hops 为变形）"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "into":{ipa:"/ˈɪntuː/",pos:"prep. 介词",mean:"到……里面"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "bugs":{ipa:"/bʌɡ/",pos:"n. 名词",mean:"小虫子；虫子（bugs 为复数/变形）"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "come":{ipa:"/kʌm/",pos:"v. 动词",mean:"来"},
-  "bug":{ipa:"/bʌɡ/",pos:"n. 名词",mean:"小虫子；虫子"},
-  "jug":{ipa:"/dʒʌg/",pos:"n. 名词",mean:"壶，罐（带柄有嘴的容器）"},
-  "pan":{ipa:"/pæn/",pos:"n. 名词",mean:"平底锅"},
-  "bag":{ipa:"/bæɡ/",pos:"n. 名词",mean:"包；书包"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "box":{ipa:"/bɒks/",pos:"n. 名词",mean:"盒子；箱子"},
-  "tin":{ipa:"/tɪn/",pos:"n. 名词",mean:"锡罐；罐头盒"},
-  "pot":{ipa:"/pɒt/",pos:"n. 名词",mean:"锅；壶"},
-  "bin":{ipa:"/bɪn/",pos:"n. 名词",mean:"垃圾桶；箱子"},
-  "leg":{ipa:"/leɡ/",pos:"n. 名词",mean:"腿"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "hop":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "tea":{ipa:"/tiː/",pos:"n. 名词",mean:"茶；茶水"},
-  "tim":{ipa:"",pos:"n. 专有名词",mean:"人名：蒂姆"},
-  "lag":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "jumps": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃（jumps 为变形）",
+    "en": "Jumps means pushes off the ground with your feet. We say jumps with he, she and it."
+  },
+  "dad's": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸（dad's 为复数/变形）",
+    "en": "Dad's means it belongs to Dad."
+  },
+  "clock": {
+    "ipa": "/klɒk/",
+    "pos": "n. 名词",
+    "mean": "钟",
+    "en": "A clock is a thing that tells the time."
+  },
+  "three": {
+    "ipa": "/θriː/",
+    "pos": "num. 数词",
+    "mean": "三；三个",
+    "en": "Three is the number 3."
+  },
+  "table": {
+    "ipa": "/ˈteɪbl/",
+    "pos": "n. 名词",
+    "mean": "桌子",
+    "en": "A table is a thing with a flat top and legs."
+  },
+  "hops": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳（hops 为变形）",
+    "en": "Hops means jumps on one foot. We say hops with he, she and it."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "into": {
+    "ipa": "/ˈɪntuː/",
+    "pos": "prep. 介词",
+    "mean": "到……里面",
+    "en": "Into means going inside something."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "bugs": {
+    "ipa": "/bʌɡ/",
+    "pos": "n. 名词",
+    "mean": "小虫子；虫子（bugs 为复数/变形）",
+    "en": "Bugs are small insects."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "bug": {
+    "ipa": "/bʌɡ/",
+    "pos": "n. 名词",
+    "mean": "小虫子；虫子",
+    "en": "A bug is a small insect."
+  },
+  "jug": {
+    "ipa": "/dʒʌg/",
+    "pos": "n. 名词",
+    "mean": "壶，罐（带柄有嘴的容器）",
+    "en": "A jug is a container with a handle and a spout for pouring."
+  },
+  "pan": {
+    "ipa": "/pæn/",
+    "pos": "n. 名词",
+    "mean": "平底锅",
+    "en": "A pan is a flat thing you cook food in."
+  },
+  "bag": {
+    "ipa": "/bæɡ/",
+    "pos": "n. 名词",
+    "mean": "包；书包",
+    "en": "A bag is a thing you use to carry things."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "box": {
+    "ipa": "/bɒks/",
+    "pos": "n. 名词",
+    "mean": "盒子；箱子",
+    "en": "A box is a container with straight sides."
+  },
+  "tin": {
+    "ipa": "/tɪn/",
+    "pos": "n. 名词",
+    "mean": "锡罐；罐头盒",
+    "en": "A tin is a metal container for food."
+  },
+  "pot": {
+    "ipa": "/pɒt/",
+    "pos": "n. 名词",
+    "mean": "锅；壶",
+    "en": "A pot is a deep container for cooking."
+  },
+  "bin": {
+    "ipa": "/bɪn/",
+    "pos": "n. 名词",
+    "mean": "垃圾桶；箱子",
+    "en": "A bin is a container for rubbish."
+  },
+  "leg": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Your leg is the part of your body you walk with."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "hop": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳",
+    "en": "To hop is to jump on one foot."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "tea": {
+    "ipa": "/tiː/",
+    "pos": "n. 名词",
+    "mean": "茶；茶水",
+    "en": "Tea is a drink made from hot water and tea leaves."
+  },
+  "tim": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：蒂姆",
+    "en": "Tim is a boy's name."
+  },
+  "lag": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Lag is a name."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -375,7 +546,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -444,6 +615,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

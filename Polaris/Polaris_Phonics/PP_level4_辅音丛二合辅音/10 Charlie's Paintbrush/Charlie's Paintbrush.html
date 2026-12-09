@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,65 +224,360 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "paintbrush":{ipa:"/ˈpeɪtbrʌʃ/",pos:"n. 名词",mean:"画笔；漆刷"},
-  "something":{ipa:"/ˈsʌmθɪŋ/",pos:"pron. 代词",mean:"某事；某物"},
-  "crocodile":{ipa:"/ˈkrɒkədaɪl/",pos:"n. 名词",mean:"鳄鱼"},
-  "catching":{ipa:"/kætʃ/",pos:"v. 动词",mean:"接住；抓住（catching 为变形）"},
-  "together":{ipa:"/təˈɡeðə(r)/",pos:"adv. 副词",mean:"一起；共同"},
-  "question":{ipa:"/ˈkwestʃən/",pos:"n. 名词",mean:"问题"},
-  "teacher":{ipa:"/ˈtiːtʃə/",pos:"n. 名词",mean:"老师"},
-  "forests":{ipa:"/ˈfɒrɪst/",pos:"n. 名词",mean:"森林（forests 为复数/变形）"},
-  "charlie":{ipa:"/ˈtʃɑːli/",pos:"n. 名词",mean:"查理（人名）"},
-  "fishing":{ipa:"/ˈfɪʃɪŋ/",pos:"n. 名词",mean:"钓鱼；捕鱼"},
-  "biggest":{ipa:"/ˈbɪɡɪst/",pos:"adj. 形容词",mean:"最大的"},
-  "reptile":{ipa:"/ˈreptaɪl/",pos:"n. 名词",mean:"爬行动物"},
-  "forest":{ipa:"/ˈfɒrɪst/",pos:"n. 名词",mean:"森林"},
-  "monkey":{ipa:"/ˈmʌŋki/",pos:"n. 名词",mean:"猴子"},
-  "mother":{ipa:"/ˈmʌðə(r)/",pos:"n. 名词",mean:"妈妈；母亲"},
-  "throws":{ipa:"/θrəʊ/",pos:"v. 动词",mean:"扔；投掷（throws 为变形）"},
-  "answer":{ipa:"/ˈɑːnsə(r)/",pos:"n. 名词",mean:"回答；答案"},
-  "please":{ipa:"/pliːz/",pos:"interj. 感叹词",mean:"请（礼貌用语）"},
-  "talks":{ipa:"/tɔːk/",pos:"v. 动词",mean:"说话；交谈（talks 为变形）"},
-  "about":{ipa:"/əˈbaʊt/",pos:"prep. 介词",mean:"关于"},
-  "draws":{ipa:"/drɔː/",pos:"v. 动词",mean:"画画，绘制（draws 为变形）"},
-  "walks":{ipa:"/wɔːk/",pos:"v. 动词",mean:"走路；散步（walks 为变形）"},
-  "waves":{ipa:"/weɪv/",pos:"n. 名词",mean:"波浪；海浪（waves 为复数/变形）"},
-  "peach":{ipa:"/piːtʃ/",pos:"n. 名词",mean:"桃子"},
-  "rocks":{ipa:"/rɒk/",pos:"n. 名词",mean:"岩石；石头（rocks 为复数/变形）"},
-  "under":{ipa:"/ˈʌndə/",pos:"prep. 介词",mean:"在……下面"},
-  "quick":{ipa:"/kwɪk/",pos:"adj. 形容词",mean:"快的；迅速的"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "baby":{ipa:"/ˈbeɪbi/",pos:"n. 名词",mean:"婴儿；宝宝"},
-  "bear":{ipa:"/beə(r)/",pos:"n. 名词",mean:"熊"},
-  "fish":{ipa:"/fɪʃ/",pos:"n. 名词",mean:"鱼"},
-  "lake":{ipa:"/leɪk/",pos:"n. 名词",mean:"湖；湖泊"},
-  "boat":{ipa:"/bəʊt/",pos:"n. 名词",mean:"小船"},
-  "rods":{ipa:"/rɒd/",pos:"n. 名词",mean:"竿；杆（如钓竿）（rods 为复数/变形）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "must":{ipa:"/mʌst/",pos:"v. 情态动词",mean:"必须；一定（情态动词）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "asks":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asks 为变形）"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "its":{ipa:"/ɪts/",pos:"pron. 代词",mean:"它的"},
-  "him":{ipa:"/hɪm/",pos:"pron. 代词",mean:"他（he 的宾格）"},
-  "two":{ipa:"/tuː/",pos:"num. 数词",mean:"二；两个"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "oh":{ipa:"/əʊ/",pos:"interj. 感叹词",mean:"哦；哎呀（表示惊讶、感叹）"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "paintbrush": {
+    "ipa": "/ˈpeɪtbrʌʃ/",
+    "pos": "n. 名词",
+    "mean": "画笔；漆刷",
+    "en": "A paintbrush is a brush you use to paint with."
+  },
+  "something": {
+    "ipa": "/ˈsʌmθɪŋ/",
+    "pos": "pron. 代词",
+    "mean": "某事；某物",
+    "en": "Something means a thing you do not name."
+  },
+  "crocodile": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "A crocodile is a big animal with sharp teeth that lives in water."
+  },
+  "catching": {
+    "ipa": "/kætʃ/",
+    "pos": "v. 动词",
+    "mean": "接住；抓住（catching 为变形）",
+    "en": "Catching is the -ing form of catch. It means taking hold of something."
+  },
+  "together": {
+    "ipa": "/təˈɡeðə(r)/",
+    "pos": "adv. 副词",
+    "mean": "一起；共同",
+    "en": "Together means with each other."
+  },
+  "question": {
+    "ipa": "/ˈkwestʃən/",
+    "pos": "n. 名词",
+    "mean": "问题",
+    "en": "A question is something you ask to find out about something."
+  },
+  "teacher": {
+    "ipa": "/ˈtiːtʃə/",
+    "pos": "n. 名词",
+    "mean": "老师",
+    "en": "A teacher is a person whose job is to teach."
+  },
+  "forests": {
+    "ipa": "/ˈfɒrɪst/",
+    "pos": "n. 名词",
+    "mean": "森林（forests 为复数/变形）",
+    "en": "Forests means more than one forest."
+  },
+  "charlie": {
+    "ipa": "/ˈtʃɑːli/",
+    "pos": "n. 名词",
+    "mean": "查理（人名）",
+    "en": "Charlie is a boy's name."
+  },
+  "fishing": {
+    "ipa": "/ˈfɪʃɪŋ/",
+    "pos": "n. 名词",
+    "mean": "钓鱼；捕鱼",
+    "en": "Fishing is the activity of catching fish."
+  },
+  "biggest": {
+    "ipa": "/ˈbɪɡɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最大的",
+    "en": "Biggest means the most big."
+  },
+  "reptile": {
+    "ipa": "/ˈreptaɪl/",
+    "pos": "n. 名词",
+    "mean": "爬行动物",
+    "en": "A reptile is an animal like a snake or a lizard with dry skin."
+  },
+  "forest": {
+    "ipa": "/ˈfɒrɪst/",
+    "pos": "n. 名词",
+    "mean": "森林",
+    "en": "A forest is a large place with many trees."
+  },
+  "monkey": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "A monkey is an animal that climbs trees and likes bananas."
+  },
+  "mother": {
+    "ipa": "/ˈmʌðə(r)/",
+    "pos": "n. 名词",
+    "mean": "妈妈；母亲",
+    "en": "Mother is another word for mum."
+  },
+  "throws": {
+    "ipa": "/θrəʊ/",
+    "pos": "v. 动词",
+    "mean": "扔；投掷（throws 为变形）",
+    "en": "Throws means sends something through the air with your hand. We say throws with he, she and it."
+  },
+  "answer": {
+    "ipa": "/ˈɑːnsə(r)/",
+    "pos": "n. 名词",
+    "mean": "回答；答案",
+    "en": "An answer is what you say when someone asks you something."
+  },
+  "please": {
+    "ipa": "/pliːz/",
+    "pos": "interj. 感叹词",
+    "mean": "请（礼貌用语）",
+    "en": "Please is a word you say when you ask for something nicely."
+  },
+  "talks": {
+    "ipa": "/tɔːk/",
+    "pos": "v. 动词",
+    "mean": "说话；交谈（talks 为变形）",
+    "en": "Talks means says words to someone. We say talks with he, she and it."
+  },
+  "about": {
+    "ipa": "/əˈbaʊt/",
+    "pos": "prep. 介词",
+    "mean": "关于",
+    "en": "About means on the subject of something."
+  },
+  "draws": {
+    "ipa": "/drɔː/",
+    "pos": "v. 动词",
+    "mean": "画画，绘制（draws 为变形）",
+    "en": "Draws means makes a picture with a pen or pencil. We say draws with he, she and it."
+  },
+  "walks": {
+    "ipa": "/wɔːk/",
+    "pos": "v. 动词",
+    "mean": "走路；散步（walks 为变形）",
+    "en": "Walks means moves on foot. We say walks with he, she and it."
+  },
+  "waves": {
+    "ipa": "/weɪv/",
+    "pos": "n. 名词",
+    "mean": "波浪；海浪（waves 为复数/变形）",
+    "en": "Waves means more than one wave."
+  },
+  "peach": {
+    "ipa": "/piːtʃ/",
+    "pos": "n. 名词",
+    "mean": "桃子",
+    "en": "A peach is a soft fruit with a big stone inside."
+  },
+  "rocks": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头（rocks 为复数/变形）",
+    "en": "Rocks means more than one rock."
+  },
+  "under": {
+    "ipa": "/ˈʌndə/",
+    "pos": "prep. 介词",
+    "mean": "在……下面",
+    "en": "Under means below something."
+  },
+  "quick": {
+    "ipa": "/kwɪk/",
+    "pos": "adj. 形容词",
+    "mean": "快的；迅速的",
+    "en": "If something is quick, it is fast."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "baby": {
+    "ipa": "/ˈbeɪbi/",
+    "pos": "n. 名词",
+    "mean": "婴儿；宝宝",
+    "en": "A baby is a very young child."
+  },
+  "bear": {
+    "ipa": "/beə(r)/",
+    "pos": "n. 名词",
+    "mean": "熊",
+    "en": "A bear is a big wild animal with thick fur."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "lake": {
+    "ipa": "/leɪk/",
+    "pos": "n. 名词",
+    "mean": "湖；湖泊",
+    "en": "A lake is a big pool of water with land all around."
+  },
+  "boat": {
+    "ipa": "/bəʊt/",
+    "pos": "n. 名词",
+    "mean": "小船",
+    "en": "A boat is a thing that moves on water."
+  },
+  "rods": {
+    "ipa": "/rɒd/",
+    "pos": "n. 名词",
+    "mean": "竿；杆（如钓竿）（rods 为复数/变形）",
+    "en": "Rods means long thin sticks."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "must": {
+    "ipa": "/mʌst/",
+    "pos": "v. 情态动词",
+    "mean": "必须；一定（情态动词）",
+    "en": "Must means you have to do something."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "asks": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asks 为变形）",
+    "en": "Asks means says a question. We say asks with he, she and it."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "its": {
+    "ipa": "/ɪts/",
+    "pos": "pron. 代词",
+    "mean": "它的",
+    "en": "Its means it belongs to a thing or animal."
+  },
+  "him": {
+    "ipa": "/hɪm/",
+    "pos": "pron. 代词",
+    "mean": "他（he 的宾格）",
+    "en": "Him is the word for a boy when someone does something to him."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "oh": {
+    "ipa": "/əʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哦；哎呀（表示惊讶、感叹）",
+    "en": "Oh is a sound you make when you are surprised."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -422,7 +718,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -491,6 +787,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -226,52 +227,62 @@ const GLOSS={
   "playground": {
     "ipa": "/ˈpleɪɡraʊnd/",
     "pos": "n. 名词",
-    "mean": "操场；游乐场"
+    "mean": "操场；游乐场",
+    "en": "A playground is a place where children play."
   },
   "window": {
     "ipa": "/ˈwɪndəʊ/",
     "pos": "n. 名词",
-    "mean": "窗户"
+    "mean": "窗户",
+    "en": "A window is a hole with glass in a wall."
   },
   "teacher": {
     "ipa": "/ˈtiːtʃə/",
     "pos": "n. 名词",
-    "mean": "老师"
+    "mean": "老师",
+    "en": "A teacher is a person whose job is to teach."
   },
   "classroom": {
     "ipa": "/ˈklɑːsruːm/",
     "pos": "n. 名词",
-    "mean": "教室"
+    "mean": "教室",
+    "en": "A classroom is a room where children have lessons."
   },
   "door": {
     "ipa": "/dɔː(r)/",
     "pos": "n. 名词",
-    "mean": "门"
+    "mean": "门",
+    "en": "A door is a thing you open to go in or out."
   },
   "book": {
     "ipa": "/bʊk/",
     "pos": "n. 名词",
-    "mean": "书；书本"
+    "mean": "书；书本",
+    "en": "A book is pages with words to read."
   },
   "computer": {
     "ipa": "/kəmˈpjuːtə(r)/",
     "pos": "n. 名词",
-    "mean": "计算机；电脑"
+    "mean": "计算机；电脑",
+    "en": "A computer is a machine that can work with information."
   },
   "music": {
     "ipa": "/ˈmjuːzɪk/",
     "pos": "n. 名词",
-    "mean": "音乐"
+    "mean": "音乐",
+    "en": "Music is sounds that people sing or play."
   },
   "piano": {
     "ipa": "/piˈænəʊ/",
     "pos": "n. 名词",
-    "mean": "钢琴"
+    "mean": "钢琴",
+    "en": "A piano is a musical instrument with black and white keys."
   },
   "guitar": {
     "ipa": "/ɡɪˈtɑː(r)/",
     "pos": "n. 名词",
-    "mean": "吉他"
+    "mean": "吉他",
+    "en": "A guitar is a musical instrument with strings that you play with your fingers."
   }
 };
 /* ===== 通用工具 ===== */
@@ -411,7 +422,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -480,6 +491,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

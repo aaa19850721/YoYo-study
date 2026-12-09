@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,29 +202,144 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "pancakes":{ipa:"/ˈpænkeɪks/",pos:"n. 名词",mean:"薄饼；煎饼（pancake 复数）"},
-  "farm":{ipa:"/fɑːm/",pos:"n. 名词",mean:"农场；饲养场"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "eggs":{ipa:"/eɡ/",pos:"n. 名词",mean:"蛋；鸡蛋（eggs 为复数/变形）"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "nest":{ipa:"/nest/",pos:"n. 名词",mean:"鸟窝；巢"},
-  "milk":{ipa:"/mɪlk/",pos:"n. 名词",mean:"牛奶"},
-  "home":{ipa:"/həʊm/",pos:"n. 名词",mean:"家"},
-  "ned":{ipa:"",pos:"n. 专有名词",mean:"人名：内德"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "cow":{ipa:"/kaʊ/",pos:"n. 名词",mean:"奶牛；母牛"},
-  "nan":{ipa:"/næn/",pos:"n. 名词",mean:"奶奶；外婆"},
-  "bag":{ipa:"/bæɡ/",pos:"n. 名词",mean:"包；书包"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "man":{ipa:"/mæn/",pos:"n. 名词",mean:"男人；人"},
-  "now":{ipa:"/naʊ/",pos:"adv. 副词",mean:"现在"},
-  "mug":{ipa:"/mʌɡ/",pos:"n. 名词",mean:"马克杯；大杯子"},
-  "pan":{ipa:"/pæn/",pos:"n. 名词",mean:"平底锅"},
-  "nap":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "pancakes": {
+    "ipa": "/ˈpænkeɪks/",
+    "pos": "n. 名词",
+    "mean": "薄饼；煎饼（pancake 复数）",
+    "en": "Pancakes are flat round cakes cooked in a pan."
+  },
+  "farm": {
+    "ipa": "/fɑːm/",
+    "pos": "n. 名词",
+    "mean": "农场；饲养场",
+    "en": "A farm is land where people grow food and keep animals."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "eggs": {
+    "ipa": "/eɡ/",
+    "pos": "n. 名词",
+    "mean": "蛋；鸡蛋（eggs 为复数/变形）",
+    "en": "Eggs are what hens lay. We can eat them."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "nest": {
+    "ipa": "/nest/",
+    "pos": "n. 名词",
+    "mean": "鸟窝；巢",
+    "en": "A nest is a home that a bird builds."
+  },
+  "milk": {
+    "ipa": "/mɪlk/",
+    "pos": "n. 名词",
+    "mean": "牛奶",
+    "en": "Milk is a white drink that comes from cows."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "ned": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：内德",
+    "en": "Ned is a boy's name."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "cow": {
+    "ipa": "/kaʊ/",
+    "pos": "n. 名词",
+    "mean": "奶牛；母牛",
+    "en": "A cow is a big animal that gives milk."
+  },
+  "nan": {
+    "ipa": "/næn/",
+    "pos": "n. 名词",
+    "mean": "奶奶；外婆",
+    "en": "Nan is another word for grandmother."
+  },
+  "bag": {
+    "ipa": "/bæɡ/",
+    "pos": "n. 名词",
+    "mean": "包；书包",
+    "en": "A bag is a thing you use to carry things."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "man": {
+    "ipa": "/mæn/",
+    "pos": "n. 名词",
+    "mean": "男人；人",
+    "en": "A man is a grown-up male person."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "mug": {
+    "ipa": "/mʌɡ/",
+    "pos": "n. 名词",
+    "mean": "马克杯；大杯子",
+    "en": "A mug is a big cup with a handle."
+  },
+  "pan": {
+    "ipa": "/pæn/",
+    "pos": "n. 名词",
+    "mean": "平底锅",
+    "en": "A pan is a flat thing you cook food in."
+  },
+  "nap": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "A nap is a short sleep in the day."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -364,7 +480,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -433,6 +549,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

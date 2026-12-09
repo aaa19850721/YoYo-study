@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,79 +224,444 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "summerhouse":{ipa:"/ˈsʌməhaʊs/",pos:"n. 名词",mean:"凉亭；夏日小屋"},
-  "suddenly":{ipa:"/ˈsʌdənli/",pos:"adv. 副词",mean:"突然地"},
-  "watches":{ipa:"/wɒtʃ/",pos:"v. 动词",mean:"观看；注视（watches 为变形）"},
-  "another":{ipa:"/əˈnʌðə/",pos:"det. 限定词",mean:"另一个；再一个"},
-  "little":{ipa:"/ˈlɪtl/",pos:"adj. 形容词",mean:"小的；幼小的"},
-  "thinks":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为（thinks 为变形）"},
-  "babies":{ipa:"/ˈbeɪbi/",pos:"n. 名词",mean:"婴儿；宝宝（babies 为复数/变形）"},
-  "climbs":{ipa:"/klaɪm/",pos:"v. 动词",mean:"爬；攀爬（climbs 为变形）"},
-  "strong":{ipa:"/strɒŋ/",pos:"adj. 形容词",mean:"强壮的；坚固的"},
-  "simon":{ipa:"",pos:"n. 专有名词",mean:"人名：西蒙"},
-  "otter":{ipa:"/ˈɒtə(r)/",pos:"n. 名词",mean:"水獭"},
-  "sunny":{ipa:"/ˈsʌni/",pos:"adj. 形容词",mean:"晴朗的"},
-  "rocks":{ipa:"/rɒk/",pos:"n. 名词",mean:"岩石；石头（rocks 为复数/变形）"},
-  "today":{ipa:"/təˈdeɪ/",pos:"adv. 副词",mean:"今天"},
-  "keeps":{ipa:"/kiːp/",pos:"v. 动词",mean:"保持；保存（keeps 为变形）"},
-  "cries":{ipa:"/kraɪ/",pos:"v. 动词",mean:"哭；喊叫（cries 为变形）"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "skies":{ipa:"/skaɪ/",pos:"n. 名词",mean:"天空（skies 为复数/变形）"},
-  "rains":{ipa:"/reɪn/",pos:"n. 名词",mean:"雨；雨水（rains 为复数/变形）"},
-  "river":{ipa:"/ˈrɪvə(r)/",pos:"n. 名词",mean:"河；江"},
-  "water":{ipa:"/ˈwɔːtə/",pos:"n. 名词",mean:"水"},
-  "mouth":{ipa:"/maʊθ/",pos:"n. 名词",mean:"嘴"},
-  "tries":{ipa:"/traɪz/",pos:"v. 动词",mean:"尝试（try 的第三人称单数）"},
-  "rests":{ipa:"/rest/",pos:"n. 名词",mean:"休息（rests 为复数/变形）"},
-  "again":{ipa:"/əˈɡen/",pos:"adv. 副词",mean:"再一次；又一次"},
-  "brave":{ipa:"/breɪv/",pos:"adj. 形容词",mean:"勇敢的"},
-  "saves":{ipa:"/seɪv/",pos:"v. 动词",mean:"拯救；节省（saves 为变形）"},
-  "hopes":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳（hopes 为变形）"},
-  "finds":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现（finds 为变形）"},
-  "climb":{ipa:"/klaɪm/",pos:"v. 动词",mean:"爬；攀爬"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "days":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子（days 为复数/变形）"},
-  "lazy":{ipa:"/ˈleɪzi/",pos:"adj. 形容词",mean:"懒惰的"},
-  "hear":{ipa:"/hɪə/",pos:"v. 动词",mean:"听见"},
-  "dark":{ipa:"/dɑːk/",pos:"adj. 形容词",mean:"黑暗的；深色的"},
-  "runs":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑（runs 为变形）"},
-  "bank":{ipa:"/bæŋk/",pos:"n. 名词",mean:"河岸；银行"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "sees":{ipa:"/siː/",pos:"v. 动词",mean:"看见（sees 为变形）"},
-  "baby":{ipa:"/ˈbeɪbi/",pos:"n. 名词",mean:"婴儿；宝宝"},
-  "onto":{ipa:"/ˈɒntuː/",pos:"prep. 介词",mean:"到…上面"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "will":{ipa:"/wɪl/",pos:"v. 助动词",mean:"将要（助动词，表将来）"},
-  "find":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现"},
-  "soon":{ipa:"/suːn/",pos:"adv. 副词",mean:"不久；很快"},
-  "does":{ipa:"/dʌz/",pos:"v. 助动词",mean:"do 的第三人称单数形式（助动词，构成疑问句）"},
-  "wild":{ipa:"/waɪld/",pos:"adj. 形容词",mean:"野生的；野的"},
-  "keep":{ipa:"/kiːp/",pos:"v. 动词",mean:"保持；保存"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "den":{ipa:"/den/",pos:"n. 名词",mean:"兽穴；（动物的）窝"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "too":{ipa:"/tuː/",pos:"adv. 副词",mean:"也；太"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "lie":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "summerhouse": {
+    "ipa": "/ˈsʌməhaʊs/",
+    "pos": "n. 名词",
+    "mean": "凉亭；夏日小屋",
+    "en": "A summerhouse is a small building in a garden where you can sit in warm weather."
+  },
+  "suddenly": {
+    "ipa": "/ˈsʌdənli/",
+    "pos": "adv. 副词",
+    "mean": "突然地",
+    "en": "Suddenly means very fast and without warning."
+  },
+  "watches": {
+    "ipa": "/wɒtʃ/",
+    "pos": "v. 动词",
+    "mean": "观看；注视（watches 为变形）",
+    "en": "Watches means looks at something. We say watches with he, she and it."
+  },
+  "another": {
+    "ipa": "/əˈnʌðə/",
+    "pos": "det. 限定词",
+    "mean": "另一个；再一个",
+    "en": "Another means one more thing of the same kind."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "thinks": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为（thinks 为变形）",
+    "en": "Thinks means uses the mind. We say thinks with he, she and it."
+  },
+  "babies": {
+    "ipa": "/ˈbeɪbi/",
+    "pos": "n. 名词",
+    "mean": "婴儿；宝宝（babies 为复数/变形）",
+    "en": "Babies is more than one baby."
+  },
+  "climbs": {
+    "ipa": "/klaɪm/",
+    "pos": "v. 动词",
+    "mean": "爬；攀爬（climbs 为变形）",
+    "en": "Climbs means goes up something. We say climbs with he, she and it."
+  },
+  "strong": {
+    "ipa": "/strɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "强壮的；坚固的",
+    "en": "If something is strong, it is powerful and hard to break."
+  },
+  "simon": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：西蒙",
+    "en": "Simon is a boy's name."
+  },
+  "otter": {
+    "ipa": "/ˈɒtə(r)/",
+    "pos": "n. 名词",
+    "mean": "水獭",
+    "en": "An otter is a furry animal that swims and catches fish."
+  },
+  "sunny": {
+    "ipa": "/ˈsʌni/",
+    "pos": "adj. 形容词",
+    "mean": "晴朗的",
+    "en": "If it is sunny, the sun is shining."
+  },
+  "rocks": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头（rocks 为复数/变形）",
+    "en": "Rocks means more than one rock."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "keeps": {
+    "ipa": "/kiːp/",
+    "pos": "v. 动词",
+    "mean": "保持；保存（keeps 为变形）",
+    "en": "Keeps means holds on to something. We say keeps with he, she and it."
+  },
+  "cries": {
+    "ipa": "/kraɪ/",
+    "pos": "v. 动词",
+    "mean": "哭；喊叫（cries 为变形）",
+    "en": "Cries means shouts or lets tears fall. We say cries with he, she and it."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "skies": {
+    "ipa": "/skaɪ/",
+    "pos": "n. 名词",
+    "mean": "天空（skies 为复数/变形）",
+    "en": "Skies means more than one sky."
+  },
+  "rains": {
+    "ipa": "/reɪn/",
+    "pos": "n. 名词",
+    "mean": "雨；雨水（rains 为复数/变形）",
+    "en": "Rains means water falls from the clouds. We say rains with he, she and it."
+  },
+  "river": {
+    "ipa": "/ˈrɪvə(r)/",
+    "pos": "n. 名词",
+    "mean": "河；江",
+    "en": "A river is a long line of water that flows to the sea."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  },
+  "mouth": {
+    "ipa": "/maʊθ/",
+    "pos": "n. 名词",
+    "mean": "嘴",
+    "en": "Your mouth is the part of your face you eat and talk with."
+  },
+  "tries": {
+    "ipa": "/traɪz/",
+    "pos": "v. 动词",
+    "mean": "尝试（try 的第三人称单数）",
+    "en": "Tries means attempts to do something. We say tries with he, she and it."
+  },
+  "rests": {
+    "ipa": "/rest/",
+    "pos": "n. 名词",
+    "mean": "休息（rests 为复数/变形）",
+    "en": "Rests means relaxes. We say rests with he, she and it."
+  },
+  "again": {
+    "ipa": "/əˈɡen/",
+    "pos": "adv. 副词",
+    "mean": "再一次；又一次",
+    "en": "Again means one more time."
+  },
+  "brave": {
+    "ipa": "/breɪv/",
+    "pos": "adj. 形容词",
+    "mean": "勇敢的",
+    "en": "If someone is brave, they are not afraid."
+  },
+  "saves": {
+    "ipa": "/seɪv/",
+    "pos": "v. 动词",
+    "mean": "拯救；节省（saves 为变形）",
+    "en": "Saves means keeps someone safe. We say saves with he, she and it."
+  },
+  "hopes": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳（hopes 为变形）",
+    "en": "Hopes means wishes for something good."
+  },
+  "finds": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现（finds 为变形）",
+    "en": "Finds means discovers something. We say finds with he, she and it."
+  },
+  "climb": {
+    "ipa": "/klaɪm/",
+    "pos": "v. 动词",
+    "mean": "爬；攀爬",
+    "en": "To climb is to go up something using your hands and feet."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "days": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子（days 为复数/变形）",
+    "en": "Days means more than one day."
+  },
+  "lazy": {
+    "ipa": "/ˈleɪzi/",
+    "pos": "adj. 形容词",
+    "mean": "懒惰的",
+    "en": "If someone is lazy, they do not like to work."
+  },
+  "hear": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见",
+    "en": "To hear is to listen with your ears."
+  },
+  "dark": {
+    "ipa": "/dɑːk/",
+    "pos": "adj. 形容词",
+    "mean": "黑暗的；深色的",
+    "en": "If it is dark, there is little or no light."
+  },
+  "runs": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑（runs 为变形）",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "bank": {
+    "ipa": "/bæŋk/",
+    "pos": "n. 名词",
+    "mean": "河岸；银行",
+    "en": "A bank is the land beside a river. It is also a place that keeps money."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "sees": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见（sees 为变形）",
+    "en": "Sees means uses your eyes. We say sees with he, she and it."
+  },
+  "baby": {
+    "ipa": "/ˈbeɪbi/",
+    "pos": "n. 名词",
+    "mean": "婴儿；宝宝",
+    "en": "A baby is a very young child."
+  },
+  "onto": {
+    "ipa": "/ˈɒntuː/",
+    "pos": "prep. 介词",
+    "mean": "到…上面",
+    "en": "Onto means moving to the top of something."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "will": {
+    "ipa": "/wɪl/",
+    "pos": "v. 助动词",
+    "mean": "将要（助动词，表将来）",
+    "en": "Will tells about something that will happen later."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "does": {
+    "ipa": "/dʌz/",
+    "pos": "v. 助动词",
+    "mean": "do 的第三人称单数形式（助动词，构成疑问句）",
+    "en": "Does is the word we use to ask questions with he, she and it."
+  },
+  "wild": {
+    "ipa": "/waɪld/",
+    "pos": "adj. 形容词",
+    "mean": "野生的；野的",
+    "en": "If an animal is wild, it lives in nature and is not a pet."
+  },
+  "keep": {
+    "ipa": "/kiːp/",
+    "pos": "v. 动词",
+    "mean": "保持；保存",
+    "en": "To keep is to hold on to something."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "den": {
+    "ipa": "/den/",
+    "pos": "n. 名词",
+    "mean": "兽穴；（动物的）窝",
+    "en": "A den is the home of a wild animal."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "lie": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Lie is a name."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -436,7 +802,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -505,6 +871,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

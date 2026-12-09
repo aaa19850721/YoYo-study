@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,76 +224,426 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "homework":{ipa:"/ˈhəʊmwɜːk/",pos:"n. 名词",mean:"家庭作业"},
-  "painting":{ipa:"/ˈpeɪntɪŋ/",pos:"n. 名词",mean:"绘画作品；绘画"},
-  "surprise":{ipa:"/səˈpraɪz/",pos:"n. 名词",mean:"惊喜；使人惊讶的事"},
-  "watches":{ipa:"/wɒtʃ/",pos:"v. 动词",mean:"观看；注视（watches 为变形）"},
-  "bedroom":{ipa:"/ˈbedruːm/",pos:"n. 名词",mean:"卧室"},
-  "morning":{ipa:"/ˈmɔːnɪŋ/",pos:"n. 名词",mean:"早晨；上午"},
-  "circles":{ipa:"/ˈsɜːkl/",pos:"n. 名词",mean:"圆圈（circles 为复数/变形）"},
-  "ceiling":{ipa:"/ˈsiːlɪŋ/",pos:"n. 名词",mean:"天花板"},
-  "john's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "turtle":{ipa:"/ˈtɜːtl/",pos:"n. 名词",mean:"海龟；龟"},
-  "school":{ipa:"/skuːl/",pos:"n. 名词",mean:"学校"},
-  "paints":{ipa:"/peɪnt/",pos:"v. 动词",mean:"绘画；用颜料画（paints 为变形）"},
-  "splash":{ipa:"/splæʃ/",pos:"interj. 感叹词",mean:"扑通（落水声，感叹词）"},
-  "purple":{ipa:"/ˈpɜːpl/",pos:"adj. 形容词",mean:"紫色的"},
-  "circle":{ipa:"/ˈsɜːkl/",pos:"n. 名词",mean:"圆圈"},
-  "you'd":{ipa:"/juːd/",pos:"phr. 缩写",mean:"你会（you would 的缩写）"},
-  "lives":{ipa:"/lɪv/",pos:"v. 动词",mean:"居住（lives 为变形）"},
-  "wants":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要（wants 为变形）"},
-  "today":{ipa:"/təˈdeɪ/",pos:"adv. 副词",mean:"今天"},
-  "first":{ipa:"/fɜːst/",pos:"num. 数词",mean:"第一"},
-  "paint":{ipa:"/peɪnt/",pos:"v. 动词",mean:"绘画；用颜料画"},
-  "ready":{ipa:"/ˈredi/",pos:"adj. 形容词",mean:"准备好的"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "walls":{ipa:"/wɔːl/",pos:"n. 名词",mean:"墙；墙壁（walls 为复数/变形）"},
-  "brush":{ipa:"/brʌʃ/",pos:"n. 名词",mean:"刷子；画笔"},
-  "while":{ipa:"/waɪl/",pos:"conj. 连词",mean:"当……的时候；然而"},
-  "shows":{ipa:"/ʃəʊ/",pos:"v. 动词",mean:"给……看；展示（shows 为变形）"},
-  "tank":{ipa:"/tæŋk/",pos:"n. 名词",mean:"水箱；坦克"},
-  "desk":{ipa:"/desk/",pos:"n. 名词",mean:"书桌"},
-  "when":{ipa:"/wen/",pos:"adv. 副词",mean:"什么时候"},
-  "john":{ipa:"",pos:"n. 专有名词",mean:"人名：约翰"},
-  "does":{ipa:"/dʌz/",pos:"v. 助动词",mean:"do 的第三人称单数形式（助动词，构成疑问句）"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "stir":{ipa:"/stɜː(r)/",pos:"v. 动词",mean:"搅拌；搅动"},
-  "down":{ipa:"/daʊn/",pos:"adv. 副词",mean:"向下；在下面"},
-  "drip":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "into":{ipa:"/ˈɪntuː/",pos:"prep. 介词",mean:"到……里面"},
-  "blue":{ipa:"/bluː/",pos:"adj. 形容词",mean:"蓝色的"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "room":{ipa:"/ruːm/",pos:"n. 名词",mean:"房间"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "knew":{ipa:"/njuː/",pos:"v. 动词",mean:"知道（know 的过去式）"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "love":{ipa:"/lʌv/",pos:"v. 动词",mean:"爱；喜爱"},
-  "show":{ipa:"/ʃəʊ/",pos:"v. 动词",mean:"给……看；展示"},
-  "pet":{ipa:"/pet/",pos:"n. 名词",mean:"宠物"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "him":{ipa:"/hɪm/",pos:"pron. 代词",mean:"他（he 的宾格）"},
-  "too":{ipa:"/tuː/",pos:"adv. 副词",mean:"也；太"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "cup":{ipa:"/kʌp/",pos:"n. 名词",mean:"杯子；一杯的量"},
-  "tea":{ipa:"/tiː/",pos:"n. 名词",mean:"茶；茶水"},
-  "red":{ipa:"/red/",pos:"adj. 形容词",mean:"红色的"},
-  "wow":{ipa:"/waʊ/",pos:"interj. 感叹词",mean:"哇！（表示惊叹）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "homework": {
+    "ipa": "/ˈhəʊmwɜːk/",
+    "pos": "n. 名词",
+    "mean": "家庭作业",
+    "en": "Homework is work you do at home for school."
+  },
+  "painting": {
+    "ipa": "/ˈpeɪntɪŋ/",
+    "pos": "n. 名词",
+    "mean": "绘画作品；绘画",
+    "en": "Painting is the -ing form of paint. It means putting colour on something."
+  },
+  "surprise": {
+    "ipa": "/səˈpraɪz/",
+    "pos": "n. 名词",
+    "mean": "惊喜；使人惊讶的事",
+    "en": "A surprise is something you did not expect."
+  },
+  "watches": {
+    "ipa": "/wɒtʃ/",
+    "pos": "v. 动词",
+    "mean": "观看；注视（watches 为变形）",
+    "en": "Watches means looks at something. We say watches with he, she and it."
+  },
+  "bedroom": {
+    "ipa": "/ˈbedruːm/",
+    "pos": "n. 名词",
+    "mean": "卧室",
+    "en": "A bedroom is a room where you sleep."
+  },
+  "morning": {
+    "ipa": "/ˈmɔːnɪŋ/",
+    "pos": "n. 名词",
+    "mean": "早晨；上午",
+    "en": "Morning is the early part of the day."
+  },
+  "circles": {
+    "ipa": "/ˈsɜːkl/",
+    "pos": "n. 名词",
+    "mean": "圆圈（circles 为复数/变形）",
+    "en": "Circles means more than one circle."
+  },
+  "ceiling": {
+    "ipa": "/ˈsiːlɪŋ/",
+    "pos": "n. 名词",
+    "mean": "天花板",
+    "en": "The ceiling is the top inside part of a room."
+  },
+  "john's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "John's means it belongs to John."
+  },
+  "turtle": {
+    "ipa": "/ˈtɜːtl/",
+    "pos": "n. 名词",
+    "mean": "海龟；龟",
+    "en": "A turtle is an animal with a hard shell that lives in or near water."
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n. 名词",
+    "mean": "学校",
+    "en": "A school is a place where children go to learn."
+  },
+  "paints": {
+    "ipa": "/peɪnt/",
+    "pos": "v. 动词",
+    "mean": "绘画；用颜料画（paints 为变形）",
+    "en": "Paints means puts colour on something. We say paints with he, she and it."
+  },
+  "splash": {
+    "ipa": "/splæʃ/",
+    "pos": "interj. 感叹词",
+    "mean": "扑通（落水声，感叹词）",
+    "en": "Splash is the sound of water hitting something."
+  },
+  "purple": {
+    "ipa": "/ˈpɜːpl/",
+    "pos": "adj. 形容词",
+    "mean": "紫色的",
+    "en": "If something is purple, it is the colour of a grape."
+  },
+  "circle": {
+    "ipa": "/ˈsɜːkl/",
+    "pos": "n. 名词",
+    "mean": "圆圈",
+    "en": "A circle is a round shape."
+  },
+  "you'd": {
+    "ipa": "/juːd/",
+    "pos": "phr. 缩写",
+    "mean": "你会（you would 的缩写）",
+    "en": "You'd is the short way to say you would."
+  },
+  "lives": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住（lives 为变形）",
+    "en": "Lives means has a home in a place. We say lives with he, she and it."
+  },
+  "wants": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要（wants 为变形）",
+    "en": "Wants means wishes for something. We say wants with he, she and it."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "first": {
+    "ipa": "/fɜːst/",
+    "pos": "num. 数词",
+    "mean": "第一",
+    "en": "First means before all the others."
+  },
+  "paint": {
+    "ipa": "/peɪnt/",
+    "pos": "v. 动词",
+    "mean": "绘画；用颜料画",
+    "en": "To paint is to put colour on something with a brush."
+  },
+  "ready": {
+    "ipa": "/ˈredi/",
+    "pos": "adj. 形容词",
+    "mean": "准备好的",
+    "en": "If you are ready, you are prepared to do something."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "walls": {
+    "ipa": "/wɔːl/",
+    "pos": "n. 名词",
+    "mean": "墙；墙壁（walls 为复数/变形）",
+    "en": "Walls means more than one wall."
+  },
+  "brush": {
+    "ipa": "/brʌʃ/",
+    "pos": "n. 名词",
+    "mean": "刷子；画笔",
+    "en": "A brush is a thing with soft hair used to paint or clean."
+  },
+  "while": {
+    "ipa": "/waɪl/",
+    "pos": "conj. 连词",
+    "mean": "当……的时候；然而",
+    "en": "While means during the time that something else happens."
+  },
+  "shows": {
+    "ipa": "/ʃəʊ/",
+    "pos": "v. 动词",
+    "mean": "给……看；展示（shows 为变形）",
+    "en": "Shows means lets someone see something. We say shows with he, she and it."
+  },
+  "tank": {
+    "ipa": "/tæŋk/",
+    "pos": "n. 名词",
+    "mean": "水箱；坦克",
+    "en": "A tank is a big container for water or gas."
+  },
+  "desk": {
+    "ipa": "/desk/",
+    "pos": "n. 名词",
+    "mean": "书桌",
+    "en": "A desk is a table where you sit to work or write."
+  },
+  "when": {
+    "ipa": "/wen/",
+    "pos": "adv. 副词",
+    "mean": "什么时候",
+    "en": "When asks about the time of something."
+  },
+  "john": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：约翰",
+    "en": "John is a boy's name."
+  },
+  "does": {
+    "ipa": "/dʌz/",
+    "pos": "v. 助动词",
+    "mean": "do 的第三人称单数形式（助动词，构成疑问句）",
+    "en": "Does is the word we use to ask questions with he, she and it."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "stir": {
+    "ipa": "/stɜː(r)/",
+    "pos": "v. 动词",
+    "mean": "搅拌；搅动",
+    "en": "To stir is to move a spoon around in food or liquid."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "drip": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "To drip is to fall in small drops of water."
+  },
+  "into": {
+    "ipa": "/ˈɪntuː/",
+    "pos": "prep. 介词",
+    "mean": "到……里面",
+    "en": "Into means going inside something."
+  },
+  "blue": {
+    "ipa": "/bluː/",
+    "pos": "adj. 形容词",
+    "mean": "蓝色的",
+    "en": "If something is blue, it is the colour of the sky."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "room": {
+    "ipa": "/ruːm/",
+    "pos": "n. 名词",
+    "mean": "房间",
+    "en": "A room is a part of a house with walls."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "knew": {
+    "ipa": "/njuː/",
+    "pos": "v. 动词",
+    "mean": "知道（know 的过去式）",
+    "en": "Knew is the past of know. It means had something in the mind."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "love": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱",
+    "en": "To love is to care about someone very much."
+  },
+  "show": {
+    "ipa": "/ʃəʊ/",
+    "pos": "v. 动词",
+    "mean": "给……看；展示",
+    "en": "To show is to let someone see something."
+  },
+  "pet": {
+    "ipa": "/pet/",
+    "pos": "n. 名词",
+    "mean": "宠物",
+    "en": "A pet is an animal you keep at home."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "him": {
+    "ipa": "/hɪm/",
+    "pos": "pron. 代词",
+    "mean": "他（he 的宾格）",
+    "en": "Him is the word for a boy when someone does something to him."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "cup": {
+    "ipa": "/kʌp/",
+    "pos": "n. 名词",
+    "mean": "杯子；一杯的量",
+    "en": "A cup is a small thing you drink from."
+  },
+  "tea": {
+    "ipa": "/tiː/",
+    "pos": "n. 名词",
+    "mean": "茶；茶水",
+    "en": "Tea is a drink made from hot water and tea leaves."
+  },
+  "red": {
+    "ipa": "/red/",
+    "pos": "adj. 形容词",
+    "mean": "红色的",
+    "en": "If something is red, it is the colour of blood."
+  },
+  "wow": {
+    "ipa": "/waʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哇！（表示惊叹）",
+    "en": "Wow is a sound you make when you are surprised."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -433,7 +784,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -502,6 +853,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,32 +202,162 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "uncle":{ipa:"/ˈʌŋkl/",pos:"n. 名词",mean:"叔叔；舅舅；伯伯"},
-  "woods":{ipa:"/wʊd/",pos:"n. 名词",mean:"木头；木材；树林（woods 为复数/变形）"},
-  "finds":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现（finds 为变形）"},
-  "wagon":{ipa:"/ˈwæɡən/",pos:"n. 名词",mean:"四轮马车；货车"},
-  "works":{ipa:"/wɜːk/",pos:"n. 名词",mean:"工作；劳动（works 为复数/变形）"},
-  "wheel":{ipa:"/wiːl/",pos:"n. 名词",mean:"轮子"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "wood":{ipa:"/wʊd/",pos:"n. 名词",mean:"木头；木材；树林"},
-  "work":{ipa:"/wɜːk/",pos:"n. 名词",mean:"工作；劳动"},
-  "come":{ipa:"/kʌm/",pos:"v. 动词",mean:"来"},
-  "vic":{ipa:"",pos:"n. 专有名词",mean:"人名：维克"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "van":{ipa:"/væn/",pos:"n. 名词",mean:"厢式货车；面包车"},
-  "put":{ipa:"/pʊt/",pos:"v. 动词",mean:"放"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "uncle": {
+    "ipa": "/ˈʌŋkl/",
+    "pos": "n. 名词",
+    "mean": "叔叔；舅舅；伯伯",
+    "en": "Your uncle is the brother of your mum or dad."
+  },
+  "woods": {
+    "ipa": "/wʊd/",
+    "pos": "n. 名词",
+    "mean": "木头；木材；树林（woods 为复数/变形）",
+    "en": "Woods means a place with many trees."
+  },
+  "finds": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现（finds 为变形）",
+    "en": "Finds means discovers something. We say finds with he, she and it."
+  },
+  "wagon": {
+    "ipa": "/ˈwæɡən/",
+    "pos": "n. 名词",
+    "mean": "四轮马车；货车",
+    "en": "A wagon is a vehicle with four wheels that carries things."
+  },
+  "works": {
+    "ipa": "/wɜːk/",
+    "pos": "n. 名词",
+    "mean": "工作；劳动（works 为复数/变形）",
+    "en": "Works means does a job. We say works with he, she and it."
+  },
+  "wheel": {
+    "ipa": "/wiːl/",
+    "pos": "n. 名词",
+    "mean": "轮子",
+    "en": "A wheel is a round thing that turns and helps a vehicle move."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "wood": {
+    "ipa": "/wʊd/",
+    "pos": "n. 名词",
+    "mean": "木头；木材；树林",
+    "en": "Wood is the hard material that comes from trees."
+  },
+  "work": {
+    "ipa": "/wɜːk/",
+    "pos": "n. 名词",
+    "mean": "工作；劳动",
+    "en": "To work is to do a job."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "vic": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：维克",
+    "en": "Vic is a boy's name."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "van": {
+    "ipa": "/væn/",
+    "pos": "n. 名词",
+    "mean": "厢式货车；面包车",
+    "en": "A van is a vehicle like a box that carries things."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -367,7 +498,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -436,6 +567,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

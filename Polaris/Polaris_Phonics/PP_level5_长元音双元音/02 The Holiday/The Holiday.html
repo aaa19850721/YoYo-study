@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,57 +224,312 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "there's":{ipa:"/ðeəz/",pos:"phr. 缩写",mean:"有；那里有（there is 的缩写）"},
-  "holiday":{ipa:"/ˈhɒlədeɪ/",pos:"n. 名词",mean:"假期；假日"},
-  "railway":{ipa:"/ˈreɪlweɪ/",pos:"n. 名词",mean:"铁路"},
-  "that's":{ipa:"/ðæts/",pos:"phr. 缩写",mean:"那是（that is 的缩写）"},
-  "splash":{ipa:"/splæʃ/",pos:"interj. 感叹词",mean:"扑通（落水声，感叹词）"},
-  "hooray":{ipa:"/hʊˈreɪ/",pos:"interj. 感叹词",mean:"万岁！太好了！"},
-  "shadow":{ipa:"/ˈʃædəʊ/",pos:"n. 名词",mean:"影子，阴影"},
-  "monday":{ipa:"/ˈmʌndeɪ/",pos:"n. 名词",mean:"星期一"},
-  "we're":{ipa:"/wɪə(r)/",pos:"phr. 缩写",mean:"我们是（we are 的缩写）"},
-  "today":{ipa:"/təˈdeɪ/",pos:"adv. 副词",mean:"今天"},
-  "place":{ipa:"/pleɪs/",pos:"n. 名词",mean:"地方；地点"},
-  "beach":{ipa:"/biːtʃ/",pos:"n. 名词",mean:"海滩"},
-  "leaps":{ipa:"/liːps/",pos:"v. 动词",mean:"跳跃（leap 的第三人称单数）"},
-  "shark":{ipa:"/ʃɑːk/",pos:"n. 名词",mean:"鲨鱼"},
-  "wants":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要（wants 为变形）"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "bags":{ipa:"/bæɡ/",pos:"n. 名词",mean:"包；书包（bags 为复数/变形）"},
-  "here":{ipa:"/hɪə/",pos:"adv. 副词",mean:"这里，在这里"},
-  "find":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现"},
-  "stay":{ipa:"/steɪ/",pos:"v. 动词",mean:"停留；保持"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "play":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍"},
-  "swim":{ipa:"/swɪm/",pos:"v. 动词",mean:"游泳"},
-  "away":{ipa:"/əˈweɪ/",pos:"adv. 副词",mean:"离开；远离"},
-  "hear":{ipa:"/hɪə/",pos:"v. 动词",mean:"听见"},
-  "just":{ipa:"/dʒʌst/",pos:"adv. 副词",mean:"刚刚；正好；只是"},
-  "want":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要"},
-  "our":{ipa:"/ˈaʊə/",pos:"pron. 代词",mean:"我们的（形容词性物主代词）"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "day":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子"},
-  "fun":{ipa:"/fʌn/",pos:"n. 名词",mean:"乐趣；有趣的事"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "bay":{ipa:"/beɪ/",pos:"n. 名词",mean:"海湾"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "say":{ipa:"/seɪ/",pos:"v. 动词",mean:"说"},
-  "boy":{ipa:"/bɔɪ/",pos:"n. 名词",mean:"男孩"},
-  "who":{ipa:"/huː/",pos:"pron. 代词",mean:"谁"},
-  "may":{ipa:"/meɪ/",pos:"v. 动词",mean:"可以；可能（情态动词）"},
-  "ray":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "there's": {
+    "ipa": "/ðeəz/",
+    "pos": "phr. 缩写",
+    "mean": "有；那里有（there is 的缩写）",
+    "en": "There's is the short way to say there is."
+  },
+  "holiday": {
+    "ipa": "/ˈhɒlədeɪ/",
+    "pos": "n. 名词",
+    "mean": "假期；假日",
+    "en": "A holiday is a time when you do not work or go to school."
+  },
+  "railway": {
+    "ipa": "/ˈreɪlweɪ/",
+    "pos": "n. 名词",
+    "mean": "铁路",
+    "en": "A railway is a track that trains run on."
+  },
+  "that's": {
+    "ipa": "/ðæts/",
+    "pos": "phr. 缩写",
+    "mean": "那是（that is 的缩写）",
+    "en": "That's is the short way to say that is."
+  },
+  "splash": {
+    "ipa": "/splæʃ/",
+    "pos": "interj. 感叹词",
+    "mean": "扑通（落水声，感叹词）",
+    "en": "Splash is the sound of water hitting something."
+  },
+  "hooray": {
+    "ipa": "/hʊˈreɪ/",
+    "pos": "interj. 感叹词",
+    "mean": "万岁！太好了！",
+    "en": "Hooray is a sound you make when you are very happy."
+  },
+  "shadow": {
+    "ipa": "/ˈʃædəʊ/",
+    "pos": "n. 名词",
+    "mean": "影子，阴影",
+    "en": "A shadow is the dark shape on the ground when light is blocked."
+  },
+  "monday": {
+    "ipa": "/ˈmʌndeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期一",
+    "en": "Monday is the day after Sunday."
+  },
+  "we're": {
+    "ipa": "/wɪə(r)/",
+    "pos": "phr. 缩写",
+    "mean": "我们是（we are 的缩写）",
+    "en": "We're is the short way to say we are."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "place": {
+    "ipa": "/pleɪs/",
+    "pos": "n. 名词",
+    "mean": "地方；地点",
+    "en": "A place is a spot or area."
+  },
+  "beach": {
+    "ipa": "/biːtʃ/",
+    "pos": "n. 名词",
+    "mean": "海滩",
+    "en": "A beach is the sandy land beside the sea."
+  },
+  "leaps": {
+    "ipa": "/liːps/",
+    "pos": "v. 动词",
+    "mean": "跳跃（leap 的第三人称单数）",
+    "en": "Leaps means jumps high. We say leaps with he, she and it."
+  },
+  "shark": {
+    "ipa": "/ʃɑːk/",
+    "pos": "n. 名词",
+    "mean": "鲨鱼",
+    "en": "A shark is a big sea fish with sharp teeth."
+  },
+  "wants": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要（wants 为变形）",
+    "en": "Wants means wishes for something. We say wants with he, she and it."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "bags": {
+    "ipa": "/bæɡ/",
+    "pos": "n. 名词",
+    "mean": "包；书包（bags 为复数/变形）",
+    "en": "Bags means more than one bag."
+  },
+  "here": {
+    "ipa": "/hɪə/",
+    "pos": "adv. 副词",
+    "mean": "这里，在这里",
+    "en": "Here means in this place."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "stay": {
+    "ipa": "/steɪ/",
+    "pos": "v. 动词",
+    "mean": "停留；保持",
+    "en": "To stay is to remain in one place."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "hear": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见",
+    "en": "To hear is to listen with your ears."
+  },
+  "just": {
+    "ipa": "/dʒʌst/",
+    "pos": "adv. 副词",
+    "mean": "刚刚；正好；只是",
+    "en": "Just means only, or a very short time ago."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  },
+  "our": {
+    "ipa": "/ˈaʊə/",
+    "pos": "pron. 代词",
+    "mean": "我们的（形容词性物主代词）",
+    "en": "Our means it belongs to us."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "fun": {
+    "ipa": "/fʌn/",
+    "pos": "n. 名词",
+    "mean": "乐趣；有趣的事",
+    "en": "Fun is something that makes you laugh and enjoy yourself."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "bay": {
+    "ipa": "/beɪ/",
+    "pos": "n. 名词",
+    "mean": "海湾",
+    "en": "A bay is a part of the sea inside a curve of the land."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说",
+    "en": "To say is to tell with words."
+  },
+  "boy": {
+    "ipa": "/bɔɪ/",
+    "pos": "n. 名词",
+    "mean": "男孩",
+    "en": "A boy is a young male person."
+  },
+  "who": {
+    "ipa": "/huː/",
+    "pos": "pron. 代词",
+    "mean": "谁",
+    "en": "Who asks about a person."
+  },
+  "may": {
+    "ipa": "/meɪ/",
+    "pos": "v. 动词",
+    "mean": "可以；可能（情态动词）",
+    "en": "May is a word you use to ask if you can do something."
+  },
+  "ray": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Ray is a name."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -414,7 +670,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -483,6 +739,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

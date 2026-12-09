@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,62 +224,342 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "blackboard":{ipa:"/ˈblækbɔːd/",pos:"n. 名词",mean:"黑板"},
-  "grandpa":{ipa:"/ˈɡrænpɑː/",pos:"n. 名词",mean:"爷爷；外公（口语）"},
-  "glasses":{ipa:"/ɡlɑːs/",pos:"n. 名词",mean:"玻璃；玻璃杯（glasses 为复数/变形）"},
-  "grumpy":{ipa:"/ˈɡrʌmpi/",pos:"adj. 形容词",mean:"脾气坏的；爱生气的"},
-  "school":{ipa:"/skuːl/",pos:"n. 名词",mean:"学校"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "print":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "books":{ipa:"/bʊk/",pos:"n. 名词",mean:"书；书本（books 为复数/变形）"},
-  "think":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为"},
-  "after":{ipa:"/ˈɑːftə/",pos:"prep. 介词",mean:"在……之后"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "words":{ipa:"/wɜːd/",pos:"n. 名词",mean:"单词，词（words 为复数/变形）"},
-  "grabs":{ipa:"/ɡræbz/",pos:"v. 动词",mean:"抓住；拿起（grab 的第三人称单数）"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "needs":{ipa:"/niːd/",pos:"v. 动词",mean:"需要（needs 为变形）"},
-  "green":{ipa:"/ɡriːn/",pos:"adj. 形容词",mean:"绿色的"},
-  "which":{ipa:"/wɪtʃ/",pos:"pron. 代词",mean:"哪一个；哪些"},
-  "only":{ipa:"/ˈəʊnli/",pos:"adv. 副词",mean:"仅仅；只"},
-  "read":{ipa:"/riːd/",pos:"v. 动词",mean:"阅读；读书"},
-  "need":{ipa:"/niːd/",pos:"v. 动词",mean:"需要"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "next":{ipa:"/nekst/",pos:"adv. 副词",mean:"接下来；下一个"},
-  "hand":{ipa:"/hænd/",pos:"n. 名词",mean:"手"},
-  "test":{ipa:"/test/",pos:"n. 名词",mean:"测试；测验"},
-  "eyes":{ipa:"/aɪ/",pos:"n. 名词",mean:"眼睛（eyes 为复数/变形）"},
-  "grab":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "your":{ipa:"/jɔː/",pos:"pron. 代词",mean:"你的；你们的"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "say":{ipa:"/seɪ/",pos:"v. 动词",mean:"说"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "hmm":{ipa:"/həm/",pos:"interj. 感叹词",mean:"嗯……（表示思考）"},
-  "how":{ipa:"/haʊ/",pos:"adv. 副词",mean:"怎样；多么"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "day":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "eye":{ipa:"/aɪ/",pos:"n. 名词",mean:"眼睛"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "an":{ipa:"/ən/",pos:"det. 冠词",mean:"一个（用于元音音素开头的词前）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "blackboard": {
+    "ipa": "/ˈblækbɔːd/",
+    "pos": "n. 名词",
+    "mean": "黑板",
+    "en": "A blackboard is a dark board you write on at school."
+  },
+  "grandpa": {
+    "ipa": "/ˈɡrænpɑː/",
+    "pos": "n. 名词",
+    "mean": "爷爷；外公（口语）",
+    "en": "Grandpa is another word for grandfather."
+  },
+  "glasses": {
+    "ipa": "/ɡlɑːs/",
+    "pos": "n. 名词",
+    "mean": "玻璃；玻璃杯（glasses 为复数/变形）",
+    "en": "Glasses is more than one glass. It is also a thing you wear to see better."
+  },
+  "grumpy": {
+    "ipa": "/ˈɡrʌmpi/",
+    "pos": "adj. 形容词",
+    "mean": "脾气坏的；爱生气的",
+    "en": "If someone is grumpy, they are in a bad mood."
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n. 名词",
+    "mean": "学校",
+    "en": "A school is a place where children go to learn."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "print": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Print is a name."
+  },
+  "books": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本（books 为复数/变形）",
+    "en": "Books means more than one book."
+  },
+  "think": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为",
+    "en": "To think is to use your mind."
+  },
+  "after": {
+    "ipa": "/ˈɑːftə/",
+    "pos": "prep. 介词",
+    "mean": "在……之后",
+    "en": "After means later than something."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "words": {
+    "ipa": "/wɜːd/",
+    "pos": "n. 名词",
+    "mean": "单词，词（words 为复数/变形）",
+    "en": "Words means more than one word."
+  },
+  "grabs": {
+    "ipa": "/ɡræbz/",
+    "pos": "v. 动词",
+    "mean": "抓住；拿起（grab 的第三人称单数）",
+    "en": "Grabs means takes something quickly. We say grabs with he, she and it."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "needs": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要（needs 为变形）",
+    "en": "Needs means must have. We say needs with he, she and it."
+  },
+  "green": {
+    "ipa": "/ɡriːn/",
+    "pos": "adj. 形容词",
+    "mean": "绿色的",
+    "en": "If something is green, it is the colour of grass."
+  },
+  "which": {
+    "ipa": "/wɪtʃ/",
+    "pos": "pron. 代词",
+    "mean": "哪一个；哪些",
+    "en": "Which asks you to choose one from a group."
+  },
+  "only": {
+    "ipa": "/ˈəʊnli/",
+    "pos": "adv. 副词",
+    "mean": "仅仅；只",
+    "en": "Only means just one or no more than that."
+  },
+  "read": {
+    "ipa": "/riːd/",
+    "pos": "v. 动词",
+    "mean": "阅读；读书",
+    "en": "To read is to look at words and understand them."
+  },
+  "need": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要",
+    "en": "To need is to must have something."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "next": {
+    "ipa": "/nekst/",
+    "pos": "adv. 副词",
+    "mean": "接下来；下一个",
+    "en": "Next means after this one."
+  },
+  "hand": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手",
+    "en": "Your hand is the part of your body at the end of your arm."
+  },
+  "test": {
+    "ipa": "/test/",
+    "pos": "n. 名词",
+    "mean": "测试；测验",
+    "en": "A test is a way to check what you know."
+  },
+  "eyes": {
+    "ipa": "/aɪ/",
+    "pos": "n. 名词",
+    "mean": "眼睛（eyes 为复数/变形）",
+    "en": "Eyes is more than one eye."
+  },
+  "grab": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "To grab is to take something quickly."
+  },
+  "your": {
+    "ipa": "/jɔː/",
+    "pos": "pron. 代词",
+    "mean": "你的；你们的",
+    "en": "Your means it belongs to you."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说",
+    "en": "To say is to tell with words."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "hmm": {
+    "ipa": "/həm/",
+    "pos": "interj. 感叹词",
+    "mean": "嗯……（表示思考）",
+    "en": "Hmm is a sound you make when you are thinking."
+  },
+  "how": {
+    "ipa": "/haʊ/",
+    "pos": "adv. 副词",
+    "mean": "怎样；多么",
+    "en": "How asks about the way something is done."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "eye": {
+    "ipa": "/aɪ/",
+    "pos": "n. 名词",
+    "mean": "眼睛",
+    "en": "Your eye is the part of your face you see with."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "an": {
+    "ipa": "/ən/",
+    "pos": "det. 冠词",
+    "mean": "一个（用于元音音素开头的词前）",
+    "en": "An means one thing, used before a word like apple."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -419,7 +700,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -488,6 +769,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

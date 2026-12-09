@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,70 +224,390 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "doesn't":{ipa:"/ˈdʌznt/",pos:"v. 动词",mean:"不（does not 的缩写）"},
-  "helping":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "bottles":{ipa:"/ˈbɒtl/",pos:"n. 名词",mean:"瓶子（bottles 为复数/变形）"},
-  "closing":{ipa:"/kləʊz/",pos:"v. 动词",mean:"关闭（closing 为变形）"},
-  "starts":{ipa:"/stɑːts/",pos:"v. 动词",mean:"开始（start 的第三人称单数）"},
-  "keeper":{ipa:"/ˈkiːpə(r)/",pos:"n. 名词",mean:"看守人；管理员"},
-  "shouts":{ipa:"/ʃaʊt/",pos:"v. 动词",mean:"喊；大声叫（shouts 为变形）"},
-  "twists":{ipa:"/twɪst/",pos:"v. 动词",mean:"缠绕；扭动（twists 为变形）"},
-  "mark's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "today":{ipa:"/təˈdeɪ/",pos:"adv. 副词",mean:"今天"},
-  "clean":{ipa:"/kliːn/",pos:"v. 动词",mean:"打扫，清理"},
-  "finds":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现（finds 为变形）"},
-  "paper":{ipa:"/ˈpeɪpə/",pos:"n. 名词",mean:"纸"},
-  "scarf":{ipa:"/skɑːf/",pos:"n. 名词",mean:"围巾"},
-  "large":{ipa:"/lɑːdʒ/",pos:"adj. 形容词",mean:"大的；巨大的"},
-  "glove":{ipa:"/ɡlʌv/",pos:"n. 名词",mean:"手套"},
-  "wrong":{ipa:"/rɒŋ/",pos:"adj. 形容词",mean:"错误的；不对的"},
-  "tries":{ipa:"/traɪz/",pos:"v. 动词",mean:"尝试（try 的第三人称单数）"},
-  "shout":{ipa:"/ʃaʊt/",pos:"v. 动词",mean:"喊；大声叫"},
-  "hears":{ipa:"/hɪə/",pos:"v. 动词",mean:"听见（hears 为变形）"},
-  "noise":{ipa:"/nɔɪz/",pos:"n. 名词",mean:"噪音；响声"},
-  "clang":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "gates":{ipa:"/ɡeɪt/",pos:"n. 名词",mean:"大门（gates 为复数/变形）"},
-  "grabs":{ipa:"/ɡræbz/",pos:"v. 动词",mean:"抓住；拿起（grab 的第三人称单数）"},
-  "pulls":{ipa:"/pʊl/",pos:"v. 动词",mean:"拉；拖（pulls 为变形）"},
-  "mark":{ipa:"",pos:"n. 专有名词",mean:"人名：马克"},
-  "park":{ipa:"/pɑːk/",pos:"n. 名词",mean:"公园"},
-  "jars":{ipa:"/dʒɑː/",pos:"n. 名词",mean:"罐子；广口瓶（jars 为复数/变形）"},
-  "find":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "pull":{ipa:"/pʊl/",pos:"v. 动词",mean:"拉；拖"},
-  "stop":{ipa:"/stɒp/",pos:"v. 动词",mean:"停止；停下"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "dark":{ipa:"/dɑːk/",pos:"adj. 形容词",mean:"黑暗的；深色的"},
-  "will":{ipa:"/wɪl/",pos:"v. 助动词",mean:"将要（助动词，表将来）"},
-  "soon":{ipa:"/suːn/",pos:"adv. 副词",mean:"不久；很快"},
-  "hear":{ipa:"/hɪə/",pos:"v. 动词",mean:"听见"},
-  "bang":{ipa:"/bæŋ/",pos:"interj. 感叹词",mean:"砰（碰撞或爆炸的拟声词）"},
-  "tugs":{ipa:"/tʌɡz/",pos:"v. 动词",mean:"用力拉；拖（tug 的第三人称单数）"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "put":{ipa:"/pʊt/",pos:"v. 动词",mean:"放"},
-  "bin":{ipa:"/bɪn/",pos:"n. 名词",mean:"垃圾桶；箱子"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "tug":{ipa:"/tʌɡ/",pos:"n. 名词",mean:"用力拉；拖船"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "pop":{ipa:"/pɒp/",pos:"interj. 感叹词",mean:"砰（气球等爆裂声）"},
-  "arm":{ipa:"/ɑːm/",pos:"n. 名词",mean:"手臂；胳膊"},
-  "jar":{ipa:"/dʒɑː/",pos:"n. 名词",mean:"罐子；广口瓶"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "ow":{ipa:"/aʊ/",pos:"interj. 感叹词",mean:"哎哟（突然疼痛时的叫声）"},
-  "be":{ipa:"/biː/",pos:"v. 动词",mean:"是（动词 be）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "doesn't": {
+    "ipa": "/ˈdʌznt/",
+    "pos": "v. 动词",
+    "mean": "不（does not 的缩写）",
+    "en": "Doesn't is the short way to say does not."
+  },
+  "helping": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "Helping is the -ing form of help. It means giving help."
+  },
+  "bottles": {
+    "ipa": "/ˈbɒtl/",
+    "pos": "n. 名词",
+    "mean": "瓶子（bottles 为复数/变形）",
+    "en": "Bottles means more than one bottle."
+  },
+  "closing": {
+    "ipa": "/kləʊz/",
+    "pos": "v. 动词",
+    "mean": "关闭（closing 为变形）",
+    "en": "Closing is the -ing form of close. It means shutting something."
+  },
+  "starts": {
+    "ipa": "/stɑːts/",
+    "pos": "v. 动词",
+    "mean": "开始（start 的第三人称单数）",
+    "en": "Starts means begins. We say starts with he, she and it."
+  },
+  "keeper": {
+    "ipa": "/ˈkiːpə(r)/",
+    "pos": "n. 名词",
+    "mean": "看守人；管理员",
+    "en": "A keeper is a person who looks after something."
+  },
+  "shouts": {
+    "ipa": "/ʃaʊt/",
+    "pos": "v. 动词",
+    "mean": "喊；大声叫（shouts 为变形）",
+    "en": "Shouts means says something very loudly. We say shouts with he, she and it."
+  },
+  "twists": {
+    "ipa": "/twɪst/",
+    "pos": "v. 动词",
+    "mean": "缠绕；扭动（twists 为变形）",
+    "en": "Twists means turns or bends something. We say twists with he, she and it."
+  },
+  "mark's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Mark's means it belongs to Mark."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "clean": {
+    "ipa": "/kliːn/",
+    "pos": "v. 动词",
+    "mean": "打扫，清理",
+    "en": "To clean is to make something not dirty."
+  },
+  "finds": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现（finds 为变形）",
+    "en": "Finds means discovers something. We say finds with he, she and it."
+  },
+  "paper": {
+    "ipa": "/ˈpeɪpə/",
+    "pos": "n. 名词",
+    "mean": "纸",
+    "en": "Paper is a thin thing you write or draw on."
+  },
+  "scarf": {
+    "ipa": "/skɑːf/",
+    "pos": "n. 名词",
+    "mean": "围巾",
+    "en": "A scarf is a long soft thing you wear around your neck."
+  },
+  "large": {
+    "ipa": "/lɑːdʒ/",
+    "pos": "adj. 形容词",
+    "mean": "大的；巨大的",
+    "en": "If something is large, it is big."
+  },
+  "glove": {
+    "ipa": "/ɡlʌv/",
+    "pos": "n. 名词",
+    "mean": "手套",
+    "en": "A glove is a thing you wear on your hand to keep it warm."
+  },
+  "wrong": {
+    "ipa": "/rɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "错误的；不对的",
+    "en": "If something is wrong, it is not right or correct."
+  },
+  "tries": {
+    "ipa": "/traɪz/",
+    "pos": "v. 动词",
+    "mean": "尝试（try 的第三人称单数）",
+    "en": "Tries means attempts to do something. We say tries with he, she and it."
+  },
+  "shout": {
+    "ipa": "/ʃaʊt/",
+    "pos": "v. 动词",
+    "mean": "喊；大声叫",
+    "en": "To shout is to say something very loudly."
+  },
+  "hears": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见（hears 为变形）",
+    "en": "Hears means listens with ears. We say hears with he, she and it."
+  },
+  "noise": {
+    "ipa": "/nɔɪz/",
+    "pos": "n. 名词",
+    "mean": "噪音；响声",
+    "en": "Noise is a sound that is not quiet."
+  },
+  "clang": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Clang is the loud sound of metal hitting something."
+  },
+  "gates": {
+    "ipa": "/ɡeɪt/",
+    "pos": "n. 名词",
+    "mean": "大门（gates 为复数/变形）",
+    "en": "Gates means more than one gate."
+  },
+  "grabs": {
+    "ipa": "/ɡræbz/",
+    "pos": "v. 动词",
+    "mean": "抓住；拿起（grab 的第三人称单数）",
+    "en": "Grabs means takes something quickly. We say grabs with he, she and it."
+  },
+  "pulls": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖（pulls 为变形）",
+    "en": "Pulls means moves something toward you. We say pulls with he, she and it."
+  },
+  "mark": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：马克",
+    "en": "Mark is a boy's name."
+  },
+  "park": {
+    "ipa": "/pɑːk/",
+    "pos": "n. 名词",
+    "mean": "公园",
+    "en": "A park is a place with grass and trees where people play."
+  },
+  "jars": {
+    "ipa": "/dʒɑː/",
+    "pos": "n. 名词",
+    "mean": "罐子；广口瓶（jars 为复数/变形）",
+    "en": "Jars means more than one jar."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "pull": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖",
+    "en": "To pull is to move something toward you."
+  },
+  "stop": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下",
+    "en": "To stop is to not do something any more."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "dark": {
+    "ipa": "/dɑːk/",
+    "pos": "adj. 形容词",
+    "mean": "黑暗的；深色的",
+    "en": "If it is dark, there is little or no light."
+  },
+  "will": {
+    "ipa": "/wɪl/",
+    "pos": "v. 助动词",
+    "mean": "将要（助动词，表将来）",
+    "en": "Will tells about something that will happen later."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "hear": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见",
+    "en": "To hear is to listen with your ears."
+  },
+  "bang": {
+    "ipa": "/bæŋ/",
+    "pos": "interj. 感叹词",
+    "mean": "砰（碰撞或爆炸的拟声词）",
+    "en": "Bang is the loud sound of a hit or a crash."
+  },
+  "tugs": {
+    "ipa": "/tʌɡz/",
+    "pos": "v. 动词",
+    "mean": "用力拉；拖（tug 的第三人称单数）",
+    "en": "Tugs means pulls hard. We say tugs with he, she and it."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "bin": {
+    "ipa": "/bɪn/",
+    "pos": "n. 名词",
+    "mean": "垃圾桶；箱子",
+    "en": "A bin is a container for rubbish."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "tug": {
+    "ipa": "/tʌɡ/",
+    "pos": "n. 名词",
+    "mean": "用力拉；拖船",
+    "en": "To tug is to pull something hard."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "pop": {
+    "ipa": "/pɒp/",
+    "pos": "interj. 感叹词",
+    "mean": "砰（气球等爆裂声）",
+    "en": "Pop is the sound of a balloon breaking."
+  },
+  "arm": {
+    "ipa": "/ɑːm/",
+    "pos": "n. 名词",
+    "mean": "手臂；胳膊",
+    "en": "Your arm is the part of your body from your shoulder to your hand."
+  },
+  "jar": {
+    "ipa": "/dʒɑː/",
+    "pos": "n. 名词",
+    "mean": "罐子；广口瓶",
+    "en": "A jar is a glass container with a lid."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "ow": {
+    "ipa": "/aʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哎哟（突然疼痛时的叫声）",
+    "en": "Ow is a sound you make when something hurts."
+  },
+  "be": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "To be is to exist or to be something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -427,7 +748,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -496,6 +817,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

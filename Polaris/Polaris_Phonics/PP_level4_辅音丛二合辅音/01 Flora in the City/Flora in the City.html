@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,67 +224,372 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "pictures":{ipa:"/ˈpɪktʃə/",pos:"n. 名词",mean:"图画；照片（pictures 为复数/变形）"},
-  "doorbell":{ipa:"/ˈdɔːbel/",pos:"n. 名词",mean:"门铃"},
-  "doesn't":{ipa:"/ˈdʌznt/",pos:"v. 动词",mean:"不（does not 的缩写）"},
-  "flora's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "goodbye":{ipa:"/ˌɡʊdˈbaɪ/",pos:"n. 名词",mean:"再见；告别"},
-  "country":{ipa:"/ˈkʌntri/",pos:"n. 名词",mean:"国家；乡下"},
-  "flowers":{ipa:"/ˈflaʊə/",pos:"n. 名词",mean:"花（flowers 为复数/变形）"},
-  "ceiling":{ipa:"/ˈsiːlɪŋ/",pos:"n. 名词",mean:"天花板"},
-  "clouds":{ipa:"/klaʊd/",pos:"n. 名词",mean:"云（clouds 为复数/变形）"},
-  "flower":{ipa:"/ˈflaʊə/",pos:"n. 名词",mean:"花"},
-  "flora":{ipa:"",pos:"n. 专有名词",mean:"人名：弗洛拉"},
-  "skies":{ipa:"/skaɪ/",pos:"n. 名词",mean:"天空（skies 为复数/变形）"},
-  "trees":{ipa:"/triː/",pos:"n. 名词",mean:"树（trees 为复数/变形）"},
-  "clean":{ipa:"/kliːn/",pos:"v. 动词",mean:"打扫，清理"},
-  "empty":{ipa:"/ˈempti/",pos:"adj. 形容词",mean:"空的"},
-  "walls":{ipa:"/wɔːl/",pos:"n. 名词",mean:"墙；墙壁（walls 为复数/变形）"},
-  "hangs":{ipa:"/hæŋz/",pos:"v. 动词",mean:"悬挂（hang 的第三人称单数）"},
-  "paper":{ipa:"/ˈpeɪpə/",pos:"n. 名词",mean:"纸"},
-  "floor":{ipa:"/flɔː/",pos:"n. 名词",mean:"地板；楼层"},
-  "still":{ipa:"/stɪl/",pos:"adj. 形容词",mean:"静止的；不动的"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "leave":{ipa:"/liːv/",pos:"v. 动词",mean:"离开；留下"},
-  "about":{ipa:"/əˈbaʊt/",pos:"prep. 介词",mean:"关于"},
-  "rings":{ipa:"/rɪŋ/",pos:"v. 动词",mean:"（铃、钟）响；鸣响（rings 为变形）"},
-  "cloud":{ipa:"/klaʊd/",pos:"n. 名词",mean:"云"},
-  "city":{ipa:"/ˈsɪti/",pos:"n. 名词",mean:"城市"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "will":{ipa:"/wɪl/",pos:"v. 助动词",mean:"将要（助动词，表将来）"},
-  "miss":{ipa:"/mɪs/",pos:"v. 动词",mean:"错过；未赶上；想念"},
-  "blue":{ipa:"/bluː/",pos:"adj. 形容词",mean:"蓝色的"},
-  "flat":{ipa:"/flæt/",pos:"adj. 形容词",mean:"平的；扁平的"},
-  "cold":{ipa:"/kəʊld/",pos:"adj. 形容词",mean:"冷的；寒冷的"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "pots":{ipa:"/pɒt/",pos:"n. 名词",mean:"锅；壶（pots 为复数/变形）"},
-  "want":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "most":{ipa:"/məʊst/",pos:"det. 限定词",mean:"最多的；大多数"},
-  "asks":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asks 为变形）"},
-  "know":{ipa:"/nəʊ/",pos:"v. 动词",mean:"知道；懂得"},
-  "does":{ipa:"/dʌz/",pos:"v. 助动词",mean:"do 的第三人称单数形式（助动词，构成疑问句）"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "got":{ipa:"/ɡɒt/",pos:"v. 动词",mean:"得到；拿到（get 的过去式）"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "job":{ipa:"/dʒɒb/",pos:"n. 名词",mean:"工作，职业；任务"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "sad":{ipa:"/sæd/",pos:"adj. 形容词",mean:"悲伤的；难过的"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "put":{ipa:"/pʊt/",pos:"v. 动词",mean:"放"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "do":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "pictures": {
+    "ipa": "/ˈpɪktʃə/",
+    "pos": "n. 名词",
+    "mean": "图画；照片（pictures 为复数/变形）",
+    "en": "Pictures means more than one picture."
+  },
+  "doorbell": {
+    "ipa": "/ˈdɔːbel/",
+    "pos": "n. 名词",
+    "mean": "门铃",
+    "en": "A doorbell is a bell you ring at a door."
+  },
+  "doesn't": {
+    "ipa": "/ˈdʌznt/",
+    "pos": "v. 动词",
+    "mean": "不（does not 的缩写）",
+    "en": "Doesn't is the short way to say does not."
+  },
+  "flora's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Flora's means it belongs to Flora."
+  },
+  "goodbye": {
+    "ipa": "/ˌɡʊdˈbaɪ/",
+    "pos": "n. 名词",
+    "mean": "再见；告别",
+    "en": "Goodbye is what you say when you leave someone."
+  },
+  "country": {
+    "ipa": "/ˈkʌntri/",
+    "pos": "n. 名词",
+    "mean": "国家；乡下",
+    "en": "A country is a land with its own people and government."
+  },
+  "flowers": {
+    "ipa": "/ˈflaʊə/",
+    "pos": "n. 名词",
+    "mean": "花（flowers 为复数/变形）",
+    "en": "Flowers means more than one flower."
+  },
+  "ceiling": {
+    "ipa": "/ˈsiːlɪŋ/",
+    "pos": "n. 名词",
+    "mean": "天花板",
+    "en": "The ceiling is the top inside part of a room."
+  },
+  "clouds": {
+    "ipa": "/klaʊd/",
+    "pos": "n. 名词",
+    "mean": "云（clouds 为复数/变形）",
+    "en": "Clouds means more than one cloud."
+  },
+  "flower": {
+    "ipa": "/ˈflaʊə/",
+    "pos": "n. 名词",
+    "mean": "花",
+    "en": "A flower is a bright part of a plant."
+  },
+  "flora": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：弗洛拉",
+    "en": "Flora is a girl's name."
+  },
+  "skies": {
+    "ipa": "/skaɪ/",
+    "pos": "n. 名词",
+    "mean": "天空（skies 为复数/变形）",
+    "en": "Skies means more than one sky."
+  },
+  "trees": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树（trees 为复数/变形）",
+    "en": "Trees means more than one tree."
+  },
+  "clean": {
+    "ipa": "/kliːn/",
+    "pos": "v. 动词",
+    "mean": "打扫，清理",
+    "en": "To clean is to make something not dirty."
+  },
+  "empty": {
+    "ipa": "/ˈempti/",
+    "pos": "adj. 形容词",
+    "mean": "空的",
+    "en": "If something is empty, there is nothing inside it."
+  },
+  "walls": {
+    "ipa": "/wɔːl/",
+    "pos": "n. 名词",
+    "mean": "墙；墙壁（walls 为复数/变形）",
+    "en": "Walls means more than one wall."
+  },
+  "hangs": {
+    "ipa": "/hæŋz/",
+    "pos": "v. 动词",
+    "mean": "悬挂（hang 的第三人称单数）",
+    "en": "Hangs means is held from above. We say hangs with he, she and it."
+  },
+  "paper": {
+    "ipa": "/ˈpeɪpə/",
+    "pos": "n. 名词",
+    "mean": "纸",
+    "en": "Paper is a thin thing you write or draw on."
+  },
+  "floor": {
+    "ipa": "/flɔː/",
+    "pos": "n. 名词",
+    "mean": "地板；楼层",
+    "en": "The floor is the bottom part of a room you walk on."
+  },
+  "still": {
+    "ipa": "/stɪl/",
+    "pos": "adj. 形容词",
+    "mean": "静止的；不动的",
+    "en": "If something is still, it does not move."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "leave": {
+    "ipa": "/liːv/",
+    "pos": "v. 动词",
+    "mean": "离开；留下",
+    "en": "To leave is to go away from a place."
+  },
+  "about": {
+    "ipa": "/əˈbaʊt/",
+    "pos": "prep. 介词",
+    "mean": "关于",
+    "en": "About means on the subject of something."
+  },
+  "rings": {
+    "ipa": "/rɪŋ/",
+    "pos": "v. 动词",
+    "mean": "（铃、钟）响；鸣响（rings 为变形）",
+    "en": "Rings means makes the sound of a bell. We say rings with he, she and it."
+  },
+  "cloud": {
+    "ipa": "/klaʊd/",
+    "pos": "n. 名词",
+    "mean": "云",
+    "en": "A cloud is a white or grey shape in the sky made of water drops."
+  },
+  "city": {
+    "ipa": "/ˈsɪti/",
+    "pos": "n. 名词",
+    "mean": "城市",
+    "en": "A city is a big town with many people."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "will": {
+    "ipa": "/wɪl/",
+    "pos": "v. 助动词",
+    "mean": "将要（助动词，表将来）",
+    "en": "Will tells about something that will happen later."
+  },
+  "miss": {
+    "ipa": "/mɪs/",
+    "pos": "v. 动词",
+    "mean": "错过；未赶上；想念",
+    "en": "To miss is to be late for something, or to feel sad because someone is away."
+  },
+  "blue": {
+    "ipa": "/bluː/",
+    "pos": "adj. 形容词",
+    "mean": "蓝色的",
+    "en": "If something is blue, it is the colour of the sky."
+  },
+  "flat": {
+    "ipa": "/flæt/",
+    "pos": "adj. 形容词",
+    "mean": "平的；扁平的",
+    "en": "If something is flat, it is level and has no bumps."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "pots": {
+    "ipa": "/pɒt/",
+    "pos": "n. 名词",
+    "mean": "锅；壶（pots 为复数/变形）",
+    "en": "Pots means more than one pot."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "most": {
+    "ipa": "/məʊst/",
+    "pos": "det. 限定词",
+    "mean": "最多的；大多数",
+    "en": "Most means the greatest number or amount."
+  },
+  "asks": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asks 为变形）",
+    "en": "Asks means says a question. We say asks with he, she and it."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "does": {
+    "ipa": "/dʌz/",
+    "pos": "v. 助动词",
+    "mean": "do 的第三人称单数形式（助动词，构成疑问句）",
+    "en": "Does is the word we use to ask questions with he, she and it."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "got": {
+    "ipa": "/ɡɒt/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（get 的过去式）",
+    "en": "Got is the past of get. It means received."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "job": {
+    "ipa": "/dʒɒb/",
+    "pos": "n. 名词",
+    "mean": "工作，职业；任务",
+    "en": "A job is work that a person does."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "sad": {
+    "ipa": "/sæd/",
+    "pos": "adj. 形容词",
+    "mean": "悲伤的；难过的",
+    "en": "If you are sad, you feel unhappy."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做",
+    "en": "To do is to make or carry out something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -424,7 +730,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -493,6 +799,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,31 +202,156 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p08.mp3", "audio/p09.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "cat's":{ipa:"/kæt/",pos:"n. 名词",mean:"猫（Cat's 为复数/变形）"},
-  "grabs":{ipa:"/ɡræbz/",pos:"v. 动词",mean:"抓住；拿起（grab 的第三人称单数）"},
-  "snack":{ipa:"/snæk/",pos:"n. 名词",mean:"小吃；零食"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "naps":{ipa:"/næps/",pos:"v. 动词",mean:"小睡（nap 的第三人称单数）"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "grab":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "fat":{ipa:"/fæt/",pos:"adj. 形容词",mean:"肥的；胖的"},
-  "mat":{ipa:"/mæt/",pos:"n. 名词",mean:"垫子；席子"},
-  "cat":{ipa:"/kæt/",pos:"n. 名词",mean:"猫"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "mad":{ipa:"/mæd/",pos:"adj. 形容词",mean:"生气的"},
-  "man":{ipa:"/mæn/",pos:"n. 名词",mean:"男人；人"},
-  "sad":{ipa:"/sæd/",pos:"adj. 形容词",mean:"悲伤的；难过的"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "nap":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "eat":{ipa:"/iːt/",pos:"v. 动词",mean:"吃"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "cat's": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫（Cat's 为复数/变形）",
+    "en": "Cat's means it belongs to the cat."
+  },
+  "grabs": {
+    "ipa": "/ɡræbz/",
+    "pos": "v. 动词",
+    "mean": "抓住；拿起（grab 的第三人称单数）",
+    "en": "Grabs means takes something quickly. We say grabs with he, she and it."
+  },
+  "snack": {
+    "ipa": "/snæk/",
+    "pos": "n. 名词",
+    "mean": "小吃；零食",
+    "en": "A snack is a small food you eat between meals."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "naps": {
+    "ipa": "/næps/",
+    "pos": "v. 动词",
+    "mean": "小睡（nap 的第三人称单数）",
+    "en": "Naps means short sleeps. We say naps with he, she and it."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "grab": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "To grab is to take something quickly."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "fat": {
+    "ipa": "/fæt/",
+    "pos": "adj. 形容词",
+    "mean": "肥的；胖的",
+    "en": "If an animal is fat, it has a lot of body weight."
+  },
+  "mat": {
+    "ipa": "/mæt/",
+    "pos": "n. 名词",
+    "mean": "垫子；席子",
+    "en": "A mat is a flat thing you put on the floor."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "mad": {
+    "ipa": "/mæd/",
+    "pos": "adj. 形容词",
+    "mean": "生气的",
+    "en": "If someone is mad, they are angry."
+  },
+  "man": {
+    "ipa": "/mæn/",
+    "pos": "n. 名词",
+    "mean": "男人；人",
+    "en": "A man is a grown-up male person."
+  },
+  "sad": {
+    "ipa": "/sæd/",
+    "pos": "adj. 形容词",
+    "mean": "悲伤的；难过的",
+    "en": "If you are sad, you feel unhappy."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "nap": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "A nap is a short sleep in the day."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -366,7 +492,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -435,6 +561,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

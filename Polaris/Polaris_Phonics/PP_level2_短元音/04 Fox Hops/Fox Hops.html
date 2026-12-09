@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,33 +202,168 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "get in":{ipa:"/ɡet ɪn/",pos:"phr. v. 动词短语",mean:"上车；进入"},
-  "hops":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳（hops 为变形）"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "stop":{ipa:"/stɒp/",pos:"v. 动词",mean:"停止；停下"},
-  "drop":{ipa:"/drɒp/",pos:"n. 名词",mean:"滴；水滴"},
-  "fox":{ipa:"/fɒks/",pos:"n. 名词",mean:"狐狸"},
-  "log":{ipa:"/lɒɡ/",pos:"n. 名词",mean:"原木；木头"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "hot":{ipa:"/hɒt/",pos:"adj. 形容词",mean:"热的；辣的"},
-  "pot":{ipa:"/pɒt/",pos:"n. 名词",mean:"锅；壶"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "tea":{ipa:"/tiː/",pos:"n. 名词",mean:"茶；茶水"},
-  "bin":{ipa:"/bɪn/",pos:"n. 名词",mean:"垃圾桶；箱子"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "box":{ipa:"/bɒks/",pos:"n. 名词",mean:"盒子；箱子"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "dog":{ipa:"/dɒɡ/",pos:"n. 名词",mean:"狗"},
-  "hop":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "c":{ipa:"/siː/",pos:"n. 名词",mean:"字母 C/c"}
+  "get in": {
+    "ipa": "/ɡet ɪn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "上车；进入",
+    "en": "To get in is to go inside a car or a place."
+  },
+  "hops": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳（hops 为变形）",
+    "en": "Hops means jumps on one foot. We say hops with he, she and it."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "stop": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下",
+    "en": "To stop is to not do something any more."
+  },
+  "drop": {
+    "ipa": "/drɒp/",
+    "pos": "n. 名词",
+    "mean": "滴；水滴",
+    "en": "A drop is a small amount of liquid."
+  },
+  "fox": {
+    "ipa": "/fɒks/",
+    "pos": "n. 名词",
+    "mean": "狐狸",
+    "en": "A fox is a wild animal with red fur and a big tail."
+  },
+  "log": {
+    "ipa": "/lɒɡ/",
+    "pos": "n. 名词",
+    "mean": "原木；木头",
+    "en": "A log is a piece of a cut tree."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "hot": {
+    "ipa": "/hɒt/",
+    "pos": "adj. 形容词",
+    "mean": "热的；辣的",
+    "en": "If something is hot, it is very warm."
+  },
+  "pot": {
+    "ipa": "/pɒt/",
+    "pos": "n. 名词",
+    "mean": "锅；壶",
+    "en": "A pot is a deep container for cooking."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "tea": {
+    "ipa": "/tiː/",
+    "pos": "n. 名词",
+    "mean": "茶；茶水",
+    "en": "Tea is a drink made from hot water and tea leaves."
+  },
+  "bin": {
+    "ipa": "/bɪn/",
+    "pos": "n. 名词",
+    "mean": "垃圾桶；箱子",
+    "en": "A bin is a container for rubbish."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "box": {
+    "ipa": "/bɒks/",
+    "pos": "n. 名词",
+    "mean": "盒子；箱子",
+    "en": "A box is a container with straight sides."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "hop": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳",
+    "en": "To hop is to jump on one foot."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "c": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "字母 C/c",
+    "en": "C is a letter of the alphabet."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -368,7 +504,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -437,6 +573,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

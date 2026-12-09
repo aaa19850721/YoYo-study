@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,42 +224,222 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "doesn't":{ipa:"/ˈdʌznt/",pos:"v. 动词",mean:"不（does not 的缩写）"},
-  "planet":{ipa:"/ˈplænɪt/",pos:"n. 名词",mean:"行星"},
-  "slides":{ipa:"/slaɪd/",pos:"n. 名词",mean:"滑梯；滑道（slides 为复数/变形）"},
-  "letter":{ipa:"/ˈletə/",pos:"n. 名词",mean:"信；字母"},
-  "shines":{ipa:"/ʃaɪn/",pos:"v. 动词",mean:"照耀；发光（shines 为变形）"},
-  "sends":{ipa:"/send/",pos:"v. 动词",mean:"寄；发送（sends 为变形）"},
-  "likes":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢（likes 为变形）"},
-  "shine":{ipa:"/ʃaɪn/",pos:"v. 动词",mean:"照耀；发光"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "five":{ipa:"/faɪv/",pos:"num. 数词",mean:"五；五个"},
-  "nice":{ipa:"/naɪs/",pos:"adj. 形容词",mean:"好的；令人愉快的"},
-  "tike":{ipa:"",pos:"n. 专有名词",mean:"人名：泰克"},
-  "time":{ipa:"/taɪm/",pos:"n. 名词",mean:"时间；次"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "half":{ipa:"/hɑːf/",pos:"n. 名词",mean:"一半"},
-  "nine":{ipa:"/naɪn/",pos:"num. 数词",mean:"九；九个"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "lot":{ipa:"/lɒt/",pos:"n. 名词",mean:"许多（a lot of）"},
-  "ice":{ipa:"/aɪs/",pos:"n. 名词",mean:"冰"},
-  "ike":{ipa:"",pos:"n. 专有名词",mean:"人名：艾克"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "sun":{ipa:"/sʌn/",pos:"n. 名词",mean:"太阳"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "doesn't": {
+    "ipa": "/ˈdʌznt/",
+    "pos": "v. 动词",
+    "mean": "不（does not 的缩写）",
+    "en": "Doesn't is the short way to say does not."
+  },
+  "planet": {
+    "ipa": "/ˈplænɪt/",
+    "pos": "n. 名词",
+    "mean": "行星",
+    "en": "A planet is a big round thing that goes around the sun."
+  },
+  "slides": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道（slides 为复数/变形）",
+    "en": "Slides means more than one slide."
+  },
+  "letter": {
+    "ipa": "/ˈletə/",
+    "pos": "n. 名词",
+    "mean": "信；字母",
+    "en": "A letter is a message you write to someone. It is also a sign like A or B."
+  },
+  "shines": {
+    "ipa": "/ʃaɪn/",
+    "pos": "v. 动词",
+    "mean": "照耀；发光（shines 为变形）",
+    "en": "Shines means gives out light. We say shines with he, she and it."
+  },
+  "sends": {
+    "ipa": "/send/",
+    "pos": "v. 动词",
+    "mean": "寄；发送（sends 为变形）",
+    "en": "Sends means makes something go to another place. We say sends with he, she and it."
+  },
+  "likes": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢（likes 为变形）",
+    "en": "Likes means thinks something is nice. We say likes with he, she and it."
+  },
+  "shine": {
+    "ipa": "/ʃaɪn/",
+    "pos": "v. 动词",
+    "mean": "照耀；发光",
+    "en": "To shine is to give out bright light."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "five": {
+    "ipa": "/faɪv/",
+    "pos": "num. 数词",
+    "mean": "五；五个",
+    "en": "Five is the number 5."
+  },
+  "nice": {
+    "ipa": "/naɪs/",
+    "pos": "adj. 形容词",
+    "mean": "好的；令人愉快的",
+    "en": "If something is nice, it is good and pleasant."
+  },
+  "tike": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：泰克",
+    "en": "Tike is a name."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间；次",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "half": {
+    "ipa": "/hɑːf/",
+    "pos": "n. 名词",
+    "mean": "一半",
+    "en": "Half means one of two equal parts."
+  },
+  "nine": {
+    "ipa": "/naɪn/",
+    "pos": "num. 数词",
+    "mean": "九；九个",
+    "en": "Nine is the number 9."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "lot": {
+    "ipa": "/lɒt/",
+    "pos": "n. 名词",
+    "mean": "许多（a lot of）",
+    "en": "A lot means a great many or a great deal."
+  },
+  "ice": {
+    "ipa": "/aɪs/",
+    "pos": "n. 名词",
+    "mean": "冰",
+    "en": "Ice is frozen water. It is cold and hard."
+  },
+  "ike": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：艾克",
+    "en": "Ike is a boy's name."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n. 名词",
+    "mean": "太阳",
+    "en": "The sun is the bright thing that gives us light and warmth in the day."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -399,7 +580,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -468,6 +649,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

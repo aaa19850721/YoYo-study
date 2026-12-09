@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,58 +224,318 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "birthday":{ipa:"/ˈbɜːθdeɪ/",pos:"n. 名词",mean:"生日"},
-  "look at":{ipa:"/lʊk æt/",pos:"phr. v. 动词短语",mean:"看"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "sorry":{ipa:"/ˈsɒri/",pos:"adj. 形容词",mean:"抱歉的；难过的"},
-  "happy":{ipa:"/ˈhæpi/",pos:"adj. 形容词",mean:"高兴的；幸福的"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "hands":{ipa:"/hænd/",pos:"n. 名词",mean:"手（hands 为复数/变形）"},
-  "plate":{ipa:"/pleɪt/",pos:"n. 名词",mean:"盘子，碟子"},
-  "dates":{ipa:"/deɪt/",pos:"n. 名词",mean:"枣；椰枣（Dates 为复数/变形）"},
-  "jake":{ipa:"",pos:"n. 专有名词",mean:"人名：杰克"},
-  "date":{ipa:"/deɪt/",pos:"n. 名词",mean:"枣；椰枣"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "make":{ipa:"/meɪk/",pos:"v. 动词",mean:"制作；做"},
-  "cake":{ipa:"/keɪk/",pos:"n. 名词",mean:"蛋糕"},
-  "bake":{ipa:"/beɪk/",pos:"v. 动词",mean:"烘焙；烤"},
-  "asks":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asks 为变形）"},
-  "late":{ipa:"/leɪt/",pos:"adj. 形容词",mean:"迟的；晚的"},
-  "work":{ipa:"/wɜːk/",pos:"n. 名词",mean:"工作；劳动"},
-  "will":{ipa:"/wɪl/",pos:"v. 助动词",mean:"将要（助动词，表将来）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "book":{ipa:"/bʊk/",pos:"n. 名词",mean:"书；书本"},
-  "look":{ipa:"/lʊk/",pos:"v. 动词",mean:"看"},
-  "mess":{ipa:"/mes/",pos:"n. 名词",mean:"凌乱；脏乱"},
-  "very":{ipa:"/ˈveri/",pos:"adv. 副词",mean:"非常；很"},
-  "face":{ipa:"/feɪs/",pos:"n. 名词",mean:"脸"},
-  "sees":{ipa:"/siː/",pos:"v. 动词",mean:"看见（sees 为变形）"},
-  "take":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "nan":{ipa:"/næn/",pos:"n. 名词",mean:"奶奶；外婆"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "sad":{ipa:"/sæd/",pos:"adj. 形容词",mean:"悲伤的；难过的"},
-  "hmm":{ipa:"/həm/",pos:"interj. 感叹词",mean:"嗯……（表示思考）"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "mix":{ipa:"/mɪks/",pos:"v. 动词",mean:"混合；搅拌"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "wow":{ipa:"/waʊ/",pos:"interj. 感叹词",mean:"哇！（表示惊叹）"},
-  "ask":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "oh":{ipa:"/əʊ/",pos:"interj. 感叹词",mean:"哦；哎呀（表示惊讶、感叹）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "birthday": {
+    "ipa": "/ˈbɜːθdeɪ/",
+    "pos": "n. 名词",
+    "mean": "生日",
+    "en": "Your birthday is the day you were born."
+  },
+  "look at": {
+    "ipa": "/lʊk æt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "sorry": {
+    "ipa": "/ˈsɒri/",
+    "pos": "adj. 形容词",
+    "mean": "抱歉的；难过的",
+    "en": "If you are sorry, you feel sad about something you did."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "hands": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手（hands 为复数/变形）",
+    "en": "Hands is more than one hand."
+  },
+  "plate": {
+    "ipa": "/pleɪt/",
+    "pos": "n. 名词",
+    "mean": "盘子，碟子",
+    "en": "A plate is a flat dish you put food on."
+  },
+  "dates": {
+    "ipa": "/deɪt/",
+    "pos": "n. 名词",
+    "mean": "枣；椰枣（Dates 为复数/变形）",
+    "en": "Dates means more than one date."
+  },
+  "jake": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：杰克",
+    "en": "Jake is a boy's name."
+  },
+  "date": {
+    "ipa": "/deɪt/",
+    "pos": "n. 名词",
+    "mean": "枣；椰枣",
+    "en": "A date is a sweet brown fruit. It is also the day of the month."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "cake": {
+    "ipa": "/keɪk/",
+    "pos": "n. 名词",
+    "mean": "蛋糕",
+    "en": "Cake is a sweet food we eat at a party."
+  },
+  "bake": {
+    "ipa": "/beɪk/",
+    "pos": "v. 动词",
+    "mean": "烘焙；烤",
+    "en": "To bake is to cook food in an oven."
+  },
+  "asks": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asks 为变形）",
+    "en": "Asks means says a question. We say asks with he, she and it."
+  },
+  "late": {
+    "ipa": "/leɪt/",
+    "pos": "adj. 形容词",
+    "mean": "迟的；晚的",
+    "en": "If you are late, you come after the right time."
+  },
+  "work": {
+    "ipa": "/wɜːk/",
+    "pos": "n. 名词",
+    "mean": "工作；劳动",
+    "en": "To work is to do a job."
+  },
+  "will": {
+    "ipa": "/wɪl/",
+    "pos": "v. 助动词",
+    "mean": "将要（助动词，表将来）",
+    "en": "Will tells about something that will happen later."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "book": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本",
+    "en": "A book is pages with words to read."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "mess": {
+    "ipa": "/mes/",
+    "pos": "n. 名词",
+    "mean": "凌乱；脏乱",
+    "en": "A mess is a place that is untidy or dirty."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "face": {
+    "ipa": "/feɪs/",
+    "pos": "n. 名词",
+    "mean": "脸",
+    "en": "Your face is the front part of your head."
+  },
+  "sees": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见（sees 为变形）",
+    "en": "Sees means uses your eyes. We say sees with he, she and it."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "nan": {
+    "ipa": "/næn/",
+    "pos": "n. 名词",
+    "mean": "奶奶；外婆",
+    "en": "Nan is another word for grandmother."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "sad": {
+    "ipa": "/sæd/",
+    "pos": "adj. 形容词",
+    "mean": "悲伤的；难过的",
+    "en": "If you are sad, you feel unhappy."
+  },
+  "hmm": {
+    "ipa": "/həm/",
+    "pos": "interj. 感叹词",
+    "mean": "嗯……（表示思考）",
+    "en": "Hmm is a sound you make when you are thinking."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "mix": {
+    "ipa": "/mɪks/",
+    "pos": "v. 动词",
+    "mean": "混合；搅拌",
+    "en": "To mix is to put things together."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "wow": {
+    "ipa": "/waʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哇！（表示惊叹）",
+    "en": "Wow is a sound you make when you are surprised."
+  },
+  "ask": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问",
+    "en": "To ask is to say a question."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "oh": {
+    "ipa": "/əʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哦；哎呀（表示惊讶、感叹）",
+    "en": "Oh is a sound you make when you are surprised."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -415,7 +676,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -484,6 +745,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

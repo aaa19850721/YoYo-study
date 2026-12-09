@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,28 +202,138 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "come on":{ipa:"/kʌm ɒn/",pos:"phr. v. 动词短语",mean:"来吧；快点"},
-  "buddy":{ipa:"/ˈbʌdi/",pos:"n. 名词",mean:"巴迪（狗名）；好朋友，伙伴"},
-  "jumps":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃（jumps 为变形）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "come":{ipa:"/kʌm/",pos:"v. 动词",mean:"来"},
-  "runs":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑（runs 为变形）"},
-  "jump":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃"},
-  "pup":{ipa:"/pʌp/",pos:"n. 名词",mean:"小狗；幼崽"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "bus":{ipa:"/bʌs/",pos:"n. 名词",mean:"公共汽车"},
-  "fun":{ipa:"/fʌn/",pos:"n. 名词",mean:"乐趣；有趣的事"},
-  "run":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑"},
-  "now":{ipa:"/naʊ/",pos:"adv. 副词",mean:"现在"},
-  "got":{ipa:"/ɡɒt/",pos:"v. 动词",mean:"得到；拿到（get 的过去式）"},
-  "cup":{ipa:"/kʌp/",pos:"n. 名词",mean:"杯子；一杯的量"},
-  "am":{ipa:"/æm/",pos:"v. 动词",mean:"是（be 动词第一人称单数）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "come on": {
+    "ipa": "/kʌm ɒn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "来吧；快点",
+    "en": "Come on is a phrase you say to tell someone to hurry or try."
+  },
+  "buddy": {
+    "ipa": "/ˈbʌdi/",
+    "pos": "n. 名词",
+    "mean": "巴迪（狗名）；好朋友，伙伴",
+    "en": "Buddy is a name for a friend."
+  },
+  "jumps": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃（jumps 为变形）",
+    "en": "Jumps means pushes off the ground with your feet. We say jumps with he, she and it."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "runs": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑（runs 为变形）",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "pup": {
+    "ipa": "/pʌp/",
+    "pos": "n. 名词",
+    "mean": "小狗；幼崽",
+    "en": "A pup is a young dog."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "bus": {
+    "ipa": "/bʌs/",
+    "pos": "n. 名词",
+    "mean": "公共汽车",
+    "en": "A bus is a big vehicle that carries many people."
+  },
+  "fun": {
+    "ipa": "/fʌn/",
+    "pos": "n. 名词",
+    "mean": "乐趣；有趣的事",
+    "en": "Fun is something that makes you laugh and enjoy yourself."
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "To run is to move fast on foot."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "got": {
+    "ipa": "/ɡɒt/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（get 的过去式）",
+    "en": "Got is the past of get. It means received."
+  },
+  "cup": {
+    "ipa": "/kʌp/",
+    "pos": "n. 名词",
+    "mean": "杯子；一杯的量",
+    "en": "A cup is a small thing you drink from."
+  },
+  "am": {
+    "ipa": "/æm/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第一人称单数）",
+    "en": "Am is the word we use with I."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -363,7 +474,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -432,6 +543,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

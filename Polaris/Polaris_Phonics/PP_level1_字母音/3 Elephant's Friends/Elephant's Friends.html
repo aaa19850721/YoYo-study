@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,36 +202,186 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "elephant":{ipa:"/ˈelɪfənt/",pos:"n. 名词",mean:"大象"},
-  "friends":{ipa:"/frend/",pos:"n. 名词",mean:"朋友（friends 为复数/变形）"},
-  "coming":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（coming 为变形）"},
-  "finds":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现（finds 为变形）"},
-  "ella":{ipa:"",pos:"n. 专有名词",mean:"人名：艾拉"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "ears":{ipa:"/ɪə/",pos:"n. 名词",mean:"耳朵（ears 为复数/变形）"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "finn":{ipa:"",pos:"n. 专有名词",mean:"人名：芬恩"},
-  "foot":{ipa:"/fʊt/",pos:"n. 名词",mean:"脚；足"},
-  "find":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "egg":{ipa:"/eɡ/",pos:"n. 名词",mean:"蛋；鸡蛋"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "say":{ipa:"/seɪ/",pos:"v. 动词",mean:"说"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "fan":{ipa:"/fæn/",pos:"n. 名词",mean:"风扇；扇子"},
-  "fox":{ipa:"/fɒks/",pos:"n. 名词",mean:"狐狸"},
-  "elk":{ipa:"/elk/",pos:"n. 名词",mean:"驼鹿"},
-  "pat":{ipa:"/pæt/",pos:"n. 名词",mean:"轻拍；抚摸"},
-  "sit":{ipa:"/sɪt/",pos:"v. 动词",mean:"坐"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "an":{ipa:"/ən/",pos:"det. 冠词",mean:"一个（用于元音音素开头的词前）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "elephant": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
+  },
+  "friends": {
+    "ipa": "/frend/",
+    "pos": "n. 名词",
+    "mean": "朋友（friends 为复数/变形）",
+    "en": "Friends means more than one friend."
+  },
+  "coming": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（coming 为变形）",
+    "en": "Coming means moving toward here."
+  },
+  "finds": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现（finds 为变形）",
+    "en": "Finds means discovers something. We say finds with he, she and it."
+  },
+  "ella": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：艾拉",
+    "en": "Ella is a girl's name."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "ears": {
+    "ipa": "/ɪə/",
+    "pos": "n. 名词",
+    "mean": "耳朵（ears 为复数/变形）",
+    "en": "Ears is more than one ear."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "finn": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：芬恩",
+    "en": "Finn is a name."
+  },
+  "foot": {
+    "ipa": "/fʊt/",
+    "pos": "n. 名词",
+    "mean": "脚；足",
+    "en": "Your foot is the part of your body at the end of your leg."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "egg": {
+    "ipa": "/eɡ/",
+    "pos": "n. 名词",
+    "mean": "蛋；鸡蛋",
+    "en": "An egg is what a hen lays. You can eat it."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说",
+    "en": "To say is to tell with words."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "fan": {
+    "ipa": "/fæn/",
+    "pos": "n. 名词",
+    "mean": "风扇；扇子",
+    "en": "A fan is a thing that moves air to keep you cool."
+  },
+  "fox": {
+    "ipa": "/fɒks/",
+    "pos": "n. 名词",
+    "mean": "狐狸",
+    "en": "A fox is a wild animal with red fur and a big tail."
+  },
+  "elk": {
+    "ipa": "/elk/",
+    "pos": "n. 名词",
+    "mean": "驼鹿",
+    "en": "An elk is a big animal with wide horns."
+  },
+  "pat": {
+    "ipa": "/pæt/",
+    "pos": "n. 名词",
+    "mean": "轻拍；抚摸",
+    "en": "To pat is to touch someone gently with your hand."
+  },
+  "sit": {
+    "ipa": "/sɪt/",
+    "pos": "v. 动词",
+    "mean": "坐",
+    "en": "To sit is to rest on your bottom."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "an": {
+    "ipa": "/ən/",
+    "pos": "det. 冠词",
+    "mean": "一个（用于元音音素开头的词前）",
+    "en": "An means one thing, used before a word like apple."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -371,7 +522,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -440,6 +591,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

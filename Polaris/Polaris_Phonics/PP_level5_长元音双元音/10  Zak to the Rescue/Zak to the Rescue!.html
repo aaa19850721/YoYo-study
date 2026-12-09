@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,73 +224,408 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "horrible":{ipa:"/ˈhɒrəbl/",pos:"adj. 形容词",mean:"可怕的；糟糕的"},
-  "children":{ipa:"/ˈtʃɪldrən/",pos:"n. 名词",mean:"孩子们（child 的复数）"},
-  "switches":{ipa:"/swɪtʃ/",pos:"n. 名词",mean:"开关；转换（switches 为复数/变形）"},
-  "roberts":{ipa:"",pos:"n. 专有名词",mean:"人名：罗伯茨"},
-  "teacher":{ipa:"/ˈtiːtʃə/",pos:"n. 名词",mean:"老师"},
-  "robot's":{ipa:"/ˈrəʊbɒt/",pos:"n. 名词",mean:"机器人（robot's 为复数/变形）"},
-  "changes":{ipa:"/tʃeɪndʒ/",pos:"v. 动词",mean:"改变；变化（changes 为变形）"},
-  "strict":{ipa:"/strɪkt/",pos:"adj. 形容词",mean:"严格的"},
-  "pupils":{ipa:"/ˈpjuːplz/",pos:"n. 名词",mean:"小学生；瞳孔（pupil 复数）"},
-  "rescue":{ipa:"/ˈreskjuː/",pos:"v. 动词",mean:"营救；搭救"},
-  "always":{ipa:"/ˈɔːlweɪz/",pos:"adv. 副词",mean:"总是，一直"},
-  "bright":{ipa:"/braɪt/",pos:"adj. 形容词",mean:"明亮的；鲜艳的"},
-  "laughs":{ipa:"/lɑːf/",pos:"v. 动词",mean:"笑，大笑（laughs 为变形）"},
-  "humour":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "robot":{ipa:"/ˈrəʊbɒt/",pos:"n. 名词",mean:"机器人"},
-  "likes":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢（likes 为变形）"},
-  "rules":{ipa:"/ruːl/",pos:"n. 名词",mean:"规则；规定（rules 为复数/变形）"},
-  "class":{ipa:"/klɑːs/",pos:"n. 名词",mean:"班级；课"},
-  "happy":{ipa:"/ˈhæpi/",pos:"adj. 形容词",mean:"高兴的；幸福的"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "ideas":{ipa:"/aɪˈdɪə/",pos:"n. 名词",mean:"主意；想法（ideas 为复数/变形）"},
-  "finds":{ipa:"/faɪnd/",pos:"v. 动词",mean:"找到；发现（finds 为变形）"},
-  "opens":{ipa:"/ˈəʊpən/",pos:"v. 动词",mean:"打开（opens 为变形）"},
-  "tells":{ipa:"/tel/",pos:"v. 动词",mean:"告诉；讲述（tells 为变形）"},
-  "jokes":{ipa:"/dʒəʊk/",pos:"n. 名词",mean:"玩笑；笑话（jokes 为复数/变形）"},
-  "sings":{ipa:"/sɪŋ/",pos:"v. 动词",mean:"唱歌；演唱（sings 为变形）"},
-  "songs":{ipa:"/sɒŋ/",pos:"n. 名词",mean:"歌曲；歌（songs 为复数/变形）"},
-  "going":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（going 为变形）"},
-  "every":{ipa:"/ˈevri/",pos:"det. 限定词",mean:"每个；每一"},
-  "think":{ipa:"/θɪŋk/",pos:"v. 动词",mean:"想，思考；认为"},
-  "pupil":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "music":{ipa:"/ˈmjuːzɪk/",pos:"n. 名词",mean:"音乐"},
-  "laugh":{ipa:"/lɑːf/",pos:"v. 动词",mean:"笑，大笑"},
-  "cold":{ipa:"/kəʊld/",pos:"adj. 形容词",mean:"冷的；寒冷的"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "want":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要"},
-  "user":{ipa:"/ˈjuːzə(r)/",pos:"n. 名词",mean:"用户；使用者"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "when":{ipa:"/wen/",pos:"adv. 副词",mean:"什么时候"},
-  "home":{ipa:"/həʊm/",pos:"n. 名词",mean:"家"},
-  "need":{ipa:"/niːd/",pos:"v. 动词",mean:"需要"},
-  "open":{ipa:"/ˈəʊpən/",pos:"v. 动词",mean:"打开"},
-  "much":{ipa:"/mʌtʃ/",pos:"det. 限定词",mean:"许多；大量（修饰不可数名词）"},
-  "our":{ipa:"/ˈaʊə/",pos:"pron. 代词",mean:"我们的（形容词性物主代词）"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "say":{ipa:"/seɪ/",pos:"v. 动词",mean:"说"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "zak":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "off":{ipa:"/ɒf/",pos:"adv. 副词",mean:"离开；起飞（lift off 起飞）"},
-  "lot":{ipa:"/lɒt/",pos:"n. 名词",mean:"许多（a lot of）"},
-  "sad":{ipa:"/sæd/",pos:"adj. 形容词",mean:"悲伤的；难过的"},
-  "day":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子"},
-  "mr":{ipa:"/ˈmɪstə/",pos:"n. 名词",mean:"先生（Mr.，用于男子姓名前）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "b":{ipa:"",pos:"n. 名词",mean:"字母 B"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "horrible": {
+    "ipa": "/ˈhɒrəbl/",
+    "pos": "adj. 形容词",
+    "mean": "可怕的；糟糕的",
+    "en": "If something is horrible, it is very bad or scary."
+  },
+  "children": {
+    "ipa": "/ˈtʃɪldrən/",
+    "pos": "n. 名词",
+    "mean": "孩子们（child 的复数）",
+    "en": "Children is more than one child."
+  },
+  "switches": {
+    "ipa": "/swɪtʃ/",
+    "pos": "n. 名词",
+    "mean": "开关；转换（switches 为复数/变形）",
+    "en": "Switches means things you press to turn something on or off."
+  },
+  "roberts": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：罗伯茨",
+    "en": "Roberts is a name."
+  },
+  "teacher": {
+    "ipa": "/ˈtiːtʃə/",
+    "pos": "n. 名词",
+    "mean": "老师",
+    "en": "A teacher is a person whose job is to teach."
+  },
+  "robot's": {
+    "ipa": "/ˈrəʊbɒt/",
+    "pos": "n. 名词",
+    "mean": "机器人（robot's 为复数/变形）",
+    "en": "Robot's means it belongs to the robot."
+  },
+  "changes": {
+    "ipa": "/tʃeɪndʒ/",
+    "pos": "v. 动词",
+    "mean": "改变；变化（changes 为变形）",
+    "en": "Changes means makes something different. We say changes with he, she and it."
+  },
+  "strict": {
+    "ipa": "/strɪkt/",
+    "pos": "adj. 形容词",
+    "mean": "严格的",
+    "en": "If someone is strict, they want rules to be followed exactly."
+  },
+  "pupils": {
+    "ipa": "/ˈpjuːplz/",
+    "pos": "n. 名词",
+    "mean": "小学生；瞳孔（pupil 复数）",
+    "en": "Pupils means children who go to school."
+  },
+  "rescue": {
+    "ipa": "/ˈreskjuː/",
+    "pos": "v. 动词",
+    "mean": "营救；搭救",
+    "en": "To rescue is to save someone from danger."
+  },
+  "always": {
+    "ipa": "/ˈɔːlweɪz/",
+    "pos": "adv. 副词",
+    "mean": "总是，一直",
+    "en": "Always means every time."
+  },
+  "bright": {
+    "ipa": "/braɪt/",
+    "pos": "adj. 形容词",
+    "mean": "明亮的；鲜艳的",
+    "en": "If something is bright, it gives a lot of light or has a strong colour."
+  },
+  "laughs": {
+    "ipa": "/lɑːf/",
+    "pos": "v. 动词",
+    "mean": "笑，大笑（laughs 为变形）",
+    "en": "Laughs means makes a happy sound. We say laughs with he, she and it."
+  },
+  "humour": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Humour is what makes things funny."
+  },
+  "robot": {
+    "ipa": "/ˈrəʊbɒt/",
+    "pos": "n. 名词",
+    "mean": "机器人",
+    "en": "A robot is a machine that can move and do jobs."
+  },
+  "likes": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢（likes 为变形）",
+    "en": "Likes means thinks something is nice. We say likes with he, she and it."
+  },
+  "rules": {
+    "ipa": "/ruːl/",
+    "pos": "n. 名词",
+    "mean": "规则；规定（rules 为复数/变形）",
+    "en": "Rules means more than one rule."
+  },
+  "class": {
+    "ipa": "/klɑːs/",
+    "pos": "n. 名词",
+    "mean": "班级；课",
+    "en": "A class is a group of children who learn together."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "ideas": {
+    "ipa": "/aɪˈdɪə/",
+    "pos": "n. 名词",
+    "mean": "主意；想法（ideas 为复数/变形）",
+    "en": "Ideas means more than one idea."
+  },
+  "finds": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现（finds 为变形）",
+    "en": "Finds means discovers something. We say finds with he, she and it."
+  },
+  "opens": {
+    "ipa": "/ˈəʊpən/",
+    "pos": "v. 动词",
+    "mean": "打开（opens 为变形）",
+    "en": "Opens means moves something so it is not shut. We say opens with he, she and it."
+  },
+  "tells": {
+    "ipa": "/tel/",
+    "pos": "v. 动词",
+    "mean": "告诉；讲述（tells 为变形）",
+    "en": "Tells means says words to someone. We say tells with he, she and it."
+  },
+  "jokes": {
+    "ipa": "/dʒəʊk/",
+    "pos": "n. 名词",
+    "mean": "玩笑；笑话（jokes 为复数/变形）",
+    "en": "Jokes are funny things you say to make people laugh."
+  },
+  "sings": {
+    "ipa": "/sɪŋ/",
+    "pos": "v. 动词",
+    "mean": "唱歌；演唱（sings 为变形）",
+    "en": "Sings means makes music with the voice. We say sings with he, she and it."
+  },
+  "songs": {
+    "ipa": "/sɒŋ/",
+    "pos": "n. 名词",
+    "mean": "歌曲；歌（songs 为复数/变形）",
+    "en": "Songs means more than one song."
+  },
+  "going": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（going 为变形）",
+    "en": "Going means moving to a place."
+  },
+  "every": {
+    "ipa": "/ˈevri/",
+    "pos": "det. 限定词",
+    "mean": "每个；每一",
+    "en": "Every means each one of them."
+  },
+  "think": {
+    "ipa": "/θɪŋk/",
+    "pos": "v. 动词",
+    "mean": "想，思考；认为",
+    "en": "To think is to use your mind."
+  },
+  "pupil": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Pupil is a name."
+  },
+  "music": {
+    "ipa": "/ˈmjuːzɪk/",
+    "pos": "n. 名词",
+    "mean": "音乐",
+    "en": "Music is sounds that people sing or play."
+  },
+  "laugh": {
+    "ipa": "/lɑːf/",
+    "pos": "v. 动词",
+    "mean": "笑，大笑",
+    "en": "To laugh is to make a happy sound when something is funny."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  },
+  "user": {
+    "ipa": "/ˈjuːzə(r)/",
+    "pos": "n. 名词",
+    "mean": "用户；使用者",
+    "en": "A user is a person who uses something."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "when": {
+    "ipa": "/wen/",
+    "pos": "adv. 副词",
+    "mean": "什么时候",
+    "en": "When asks about the time of something."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "need": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要",
+    "en": "To need is to must have something."
+  },
+  "open": {
+    "ipa": "/ˈəʊpən/",
+    "pos": "v. 动词",
+    "mean": "打开",
+    "en": "To open is to move something so it is not shut."
+  },
+  "much": {
+    "ipa": "/mʌtʃ/",
+    "pos": "det. 限定词",
+    "mean": "许多；大量（修饰不可数名词）",
+    "en": "Much means a lot of something."
+  },
+  "our": {
+    "ipa": "/ˈaʊə/",
+    "pos": "pron. 代词",
+    "mean": "我们的（形容词性物主代词）",
+    "en": "Our means it belongs to us."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说",
+    "en": "To say is to tell with words."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "zak": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Zak is a boy's name."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "lot": {
+    "ipa": "/lɒt/",
+    "pos": "n. 名词",
+    "mean": "许多（a lot of）",
+    "en": "A lot means a great many or a great deal."
+  },
+  "sad": {
+    "ipa": "/sæd/",
+    "pos": "adj. 形容词",
+    "mean": "悲伤的；难过的",
+    "en": "If you are sad, you feel unhappy."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "mr": {
+    "ipa": "/ˈmɪstə/",
+    "pos": "n. 名词",
+    "mean": "先生（Mr.，用于男子姓名前）",
+    "en": "Mr is a word you use before a man's name."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "b": {
+    "ipa": "",
+    "pos": "n. 名词",
+    "mean": "字母 B",
+    "en": "B is a letter of the alphabet."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -430,7 +766,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -499,6 +835,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

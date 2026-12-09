@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,99 +224,564 @@ const SEG_AUDIO=["", "", "", "", "", "", "", "", "", "", "", ""];
 const SEG_SILENT=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const AUDIO_SRC="";
 const GLOSS={
-  "farmhouse":{ipa:"/ˈfɑːmhaʊs/",pos:"n. 名词",mean:"农舍；农场住宅"},
-  "squirrels":{ipa:"/ˈskwɪrəl/",pos:"n. 名词",mean:"松鼠（squirrels 为复数/变形）"},
-  "go home":{ipa:"/ɡəʊ həʊm/",pos:"phr. v. 动词短语",mean:"回家"},
-  "outside":{ipa:"/ˌaʊtˈsaɪd/",pos:"n. 名词",mean:"外面"},
-  "message":{ipa:"/ˈmesɪdʒ/",pos:"n. 名词",mean:"消息；口信"},
-  "what's":{ipa:"/wɒts/",pos:"phr. 缩写",mean:"是什么（what is 的缩写）"},
-  "winter":{ipa:"/ˈwɪntə/",pos:"n. 名词",mean:"冬天，冬季"},
-  "storks":{ipa:"/stɔːk/",pos:"n. 名词",mean:"鹳（一种长腿大鸟）（storks 为复数/变形）"},
-  "africa":{ipa:"/ˈæfrɪkə/",pos:"n. 专有名词",mean:"非洲"},
-  "stands":{ipa:"/stændz/",pos:"v. 动词",mean:"站立（stand 的第三人称单数）"},
-  "window":{ipa:"/ˈwɪndəʊ/",pos:"n. 名词",mean:"窗户"},
-  "summer":{ipa:"/ˈsʌmə/",pos:"n. 名词",mean:"夏天；夏季"},
-  "photos":{ipa:"/ˈfəʊtəʊz/",pos:"n. 名词",mean:"照片（photo 的复数）"},
-  "spring":{ipa:"/sprɪŋ/",pos:"n. 名词",mean:"春天，春季；弹簧"},
-  "chicks":{ipa:"/tʃɪk/",pos:"n. 名词",mean:"小鸡（chicks 为复数/变形）"},
-  "we've":{ipa:"/wiːv/",pos:"phr. 缩写",mean:"我们已经（we have 的缩写）"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "every":{ipa:"/ˈevri/",pos:"det. 限定词",mean:"每个；每一"},
-  "blair":{ipa:"",pos:"n. 专有名词",mean:"人名：布莱尔"},
-  "visit":{ipa:"/ˈvɪzɪt/",pos:"v. 动词",mean:"参观；拜访"},
-  "uncle":{ipa:"/ˈʌŋkl/",pos:"n. 名词",mean:"叔叔；舅舅；伯伯"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "their":{ipa:"/ðeə/",pos:"pron. 代词",mean:"他（她、它）们的（形容词性物主代词）"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "sadly":{ipa:"/ˈsædli/",pos:"adv. 副词",mean:"悲伤地；难过地"},
-  "empty":{ipa:"/ˈempti/",pos:"adj. 形容词",mean:"空的"},
-  "again":{ipa:"/əˈɡen/",pos:"adv. 副词",mean:"再一次；又一次"},
-  "never":{ipa:"/ˈnevə(r)/",pos:"adv. 副词",mean:"从不；从来没有"},
-  "where":{ipa:"/weə/",pos:"adv. 副词",mean:"在哪里"},
-  "chair":{ipa:"/tʃeə/",pos:"n. 名词",mean:"椅子"},
-  "could":{ipa:"/kəd/",pos:"v. 情态动词",mean:"能（can 的过去式；也用于客气请求）"},
-  "thank":{ipa:"/θæŋk/",pos:"v. 动词",mean:"感谢"},
-  "sends":{ipa:"/send/",pos:"v. 动词",mean:"寄；发送（sends 为变形）"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "aunt":{ipa:"/ɑːnt/",pos:"n. 名词",mean:"姑妈；姨妈；婶婶"},
-  "nest":{ipa:"/nest/",pos:"n. 名词",mean:"鸟窝；巢"},
-  "roof":{ipa:"/ruːf/",pos:"n. 名词",mean:"屋顶"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "stay":{ipa:"/steɪ/",pos:"v. 动词",mean:"停留；保持"},
-  "here":{ipa:"/hɪə/",pos:"adv. 副词",mean:"这里，在这里"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "esme":{ipa:"",pos:"n. 专有名词",mean:"人名：埃丝米"},
-  "cold":{ipa:"/kəʊld/",pos:"adj. 形容词",mean:"冷的；寒冷的"},
-  "farm":{ipa:"/fɑːm/",pos:"n. 名词",mean:"农场；饲养场"},
-  "busy":{ipa:"/ˈbɪzi/",pos:"adj. 形容词",mean:"忙碌的；繁忙的"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "soon":{ipa:"/suːn/",pos:"adv. 副词",mean:"不久；很快"},
-  "time":{ipa:"/taɪm/",pos:"n. 名词",mean:"时间；次"},
-  "home":{ipa:"/həʊm/",pos:"n. 名词",mean:"家"},
-  "will":{ipa:"/wɪl/",pos:"v. 助动词",mean:"将要（助动词，表将来）"},
-  "send":{ipa:"/send/",pos:"v. 动词",mean:"寄；发送"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "more":{ipa:"/mɔː/",pos:"det. 限定词",mean:"更多的"},
-  "pair":{ipa:"/peə/",pos:"n. 名词",mean:"一双，一对"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "sees":{ipa:"/siː/",pos:"v. 动词",mean:"看见（sees 为变形）"},
-  "next":{ipa:"/nekst/",pos:"adv. 副词",mean:"接下来；下一个"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "air":{ipa:"/eə/",pos:"n. 名词",mean:"空气；空中"},
-  "too":{ipa:"/tuː/",pos:"adv. 副词",mean:"也；太"},
-  "fly":{ipa:"/flaɪ/",pos:"v. 动词",mean:"飞；飞行"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "tom":{ipa:"/tɒm/",pos:"n. 名词",mean:"汤姆（人名）"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "sad":{ipa:"/sæd/",pos:"adj. 形容词",mean:"悲伤的；难过的"},
-  "day":{ipa:"/deɪ/",pos:"n. 名词",mean:"天；日子"},
-  "may":{ipa:"/meɪ/",pos:"v. 动词",mean:"可以；可能（情态动词）"},
-  "got":{ipa:"/ɡɒt/",pos:"v. 动词",mean:"得到；拿到（get 的过去式）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "do":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "farmhouse": {
+    "ipa": "/ˈfɑːmhaʊs/",
+    "pos": "n. 名词",
+    "mean": "农舍；农场住宅",
+    "en": "A farmhouse is the house where a farmer lives."
+  },
+  "squirrels": {
+    "ipa": "/ˈskwɪrəl/",
+    "pos": "n. 名词",
+    "mean": "松鼠（squirrels 为复数/变形）",
+    "en": "Squirrels means more than one squirrel."
+  },
+  "go home": {
+    "ipa": "/ɡəʊ həʊm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "回家",
+    "en": "Go home means to go to the place where you live."
+  },
+  "outside": {
+    "ipa": "/ˌaʊtˈsaɪd/",
+    "pos": "n. 名词",
+    "mean": "外面",
+    "en": "Outside means not inside a building."
+  },
+  "message": {
+    "ipa": "/ˈmesɪdʒ/",
+    "pos": "n. 名词",
+    "mean": "消息；口信",
+    "en": "A message is words you send to someone."
+  },
+  "what's": {
+    "ipa": "/wɒts/",
+    "pos": "phr. 缩写",
+    "mean": "是什么（what is 的缩写）",
+    "en": "What's is the short way to say what is."
+  },
+  "winter": {
+    "ipa": "/ˈwɪntə/",
+    "pos": "n. 名词",
+    "mean": "冬天，冬季",
+    "en": "Winter is the cold season of the year."
+  },
+  "storks": {
+    "ipa": "/stɔːk/",
+    "pos": "n. 名词",
+    "mean": "鹳（一种长腿大鸟）（storks 为复数/变形）",
+    "en": "Storks are big birds with long legs and long beaks."
+  },
+  "africa": {
+    "ipa": "/ˈæfrɪkə/",
+    "pos": "n. 专有名词",
+    "mean": "非洲",
+    "en": "Africa is a big continent in the world."
+  },
+  "stands": {
+    "ipa": "/stændz/",
+    "pos": "v. 动词",
+    "mean": "站立（stand 的第三人称单数）",
+    "en": "Stands means is on your feet. We say stands with he, she and it."
+  },
+  "window": {
+    "ipa": "/ˈwɪndəʊ/",
+    "pos": "n. 名词",
+    "mean": "窗户",
+    "en": "A window is a hole with glass in a wall."
+  },
+  "summer": {
+    "ipa": "/ˈsʌmə/",
+    "pos": "n. 名词",
+    "mean": "夏天；夏季",
+    "en": "Summer is the hot season of the year."
+  },
+  "photos": {
+    "ipa": "/ˈfəʊtəʊz/",
+    "pos": "n. 名词",
+    "mean": "照片（photo 的复数）",
+    "en": "Photos is more than one photo."
+  },
+  "spring": {
+    "ipa": "/sprɪŋ/",
+    "pos": "n. 名词",
+    "mean": "春天，春季；弹簧",
+    "en": "Spring is the season when flowers grow and weather gets warm."
+  },
+  "chicks": {
+    "ipa": "/tʃɪk/",
+    "pos": "n. 名词",
+    "mean": "小鸡（chicks 为复数/变形）",
+    "en": "Chicks means more than one chick."
+  },
+  "we've": {
+    "ipa": "/wiːv/",
+    "pos": "phr. 缩写",
+    "mean": "我们已经（we have 的缩写）",
+    "en": "We've is the short way to say we have."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "every": {
+    "ipa": "/ˈevri/",
+    "pos": "det. 限定词",
+    "mean": "每个；每一",
+    "en": "Every means each one of them."
+  },
+  "blair": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：布莱尔",
+    "en": "Blair is a name."
+  },
+  "visit": {
+    "ipa": "/ˈvɪzɪt/",
+    "pos": "v. 动词",
+    "mean": "参观；拜访",
+    "en": "To visit is to go to see someone or a place."
+  },
+  "uncle": {
+    "ipa": "/ˈʌŋkl/",
+    "pos": "n. 名词",
+    "mean": "叔叔；舅舅；伯伯",
+    "en": "Your uncle is the brother of your mum or dad."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "their": {
+    "ipa": "/ðeə/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们的（形容词性物主代词）",
+    "en": "Their means it belongs to them."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "sadly": {
+    "ipa": "/ˈsædli/",
+    "pos": "adv. 副词",
+    "mean": "悲伤地；难过地",
+    "en": "Sadly means in a sad way."
+  },
+  "empty": {
+    "ipa": "/ˈempti/",
+    "pos": "adj. 形容词",
+    "mean": "空的",
+    "en": "If something is empty, there is nothing inside it."
+  },
+  "again": {
+    "ipa": "/əˈɡen/",
+    "pos": "adv. 副词",
+    "mean": "再一次；又一次",
+    "en": "Again means one more time."
+  },
+  "never": {
+    "ipa": "/ˈnevə(r)/",
+    "pos": "adv. 副词",
+    "mean": "从不；从来没有",
+    "en": "Never means not at any time."
+  },
+  "where": {
+    "ipa": "/weə/",
+    "pos": "adv. 副词",
+    "mean": "在哪里",
+    "en": "Where asks about a place."
+  },
+  "chair": {
+    "ipa": "/tʃeə/",
+    "pos": "n. 名词",
+    "mean": "椅子",
+    "en": "A chair is a thing you sit on."
+  },
+  "could": {
+    "ipa": "/kəd/",
+    "pos": "v. 情态动词",
+    "mean": "能（can 的过去式；也用于客气请求）",
+    "en": "Could is the past of can. You also use it to ask politely."
+  },
+  "thank": {
+    "ipa": "/θæŋk/",
+    "pos": "v. 动词",
+    "mean": "感谢",
+    "en": "To thank someone is to tell them you are grateful."
+  },
+  "sends": {
+    "ipa": "/send/",
+    "pos": "v. 动词",
+    "mean": "寄；发送（sends 为变形）",
+    "en": "Sends means makes something go to another place. We say sends with he, she and it."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "aunt": {
+    "ipa": "/ɑːnt/",
+    "pos": "n. 名词",
+    "mean": "姑妈；姨妈；婶婶",
+    "en": "Your aunt is the sister of your mum or dad, or your uncle's wife."
+  },
+  "nest": {
+    "ipa": "/nest/",
+    "pos": "n. 名词",
+    "mean": "鸟窝；巢",
+    "en": "A nest is a home that a bird builds."
+  },
+  "roof": {
+    "ipa": "/ruːf/",
+    "pos": "n. 名词",
+    "mean": "屋顶",
+    "en": "The roof is the top cover of a house."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "stay": {
+    "ipa": "/steɪ/",
+    "pos": "v. 动词",
+    "mean": "停留；保持",
+    "en": "To stay is to remain in one place."
+  },
+  "here": {
+    "ipa": "/hɪə/",
+    "pos": "adv. 副词",
+    "mean": "这里，在这里",
+    "en": "Here means in this place."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "esme": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：埃丝米",
+    "en": "Esme is a girl's name."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "farm": {
+    "ipa": "/fɑːm/",
+    "pos": "n. 名词",
+    "mean": "农场；饲养场",
+    "en": "A farm is land where people grow food and keep animals."
+  },
+  "busy": {
+    "ipa": "/ˈbɪzi/",
+    "pos": "adj. 形容词",
+    "mean": "忙碌的；繁忙的",
+    "en": "If someone is busy, they are doing many things."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间；次",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "will": {
+    "ipa": "/wɪl/",
+    "pos": "v. 助动词",
+    "mean": "将要（助动词，表将来）",
+    "en": "Will tells about something that will happen later."
+  },
+  "send": {
+    "ipa": "/send/",
+    "pos": "v. 动词",
+    "mean": "寄；发送",
+    "en": "To send is to make something go to another place."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "more": {
+    "ipa": "/mɔː/",
+    "pos": "det. 限定词",
+    "mean": "更多的",
+    "en": "More means a bigger amount."
+  },
+  "pair": {
+    "ipa": "/peə/",
+    "pos": "n. 名词",
+    "mean": "一双，一对",
+    "en": "A pair is two things that go together."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "sees": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见（sees 为变形）",
+    "en": "Sees means uses your eyes. We say sees with he, she and it."
+  },
+  "next": {
+    "ipa": "/nekst/",
+    "pos": "adv. 副词",
+    "mean": "接下来；下一个",
+    "en": "Next means after this one."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "air": {
+    "ipa": "/eə/",
+    "pos": "n. 名词",
+    "mean": "空气；空中",
+    "en": "Air is what we breathe. It is all around us."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "tom": {
+    "ipa": "/tɒm/",
+    "pos": "n. 名词",
+    "mean": "汤姆（人名）",
+    "en": "Tom is a boy's name."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "sad": {
+    "ipa": "/sæd/",
+    "pos": "adj. 形容词",
+    "mean": "悲伤的；难过的",
+    "en": "If you are sad, you feel unhappy."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "may": {
+    "ipa": "/meɪ/",
+    "pos": "v. 动词",
+    "mean": "可以；可能（情态动词）",
+    "en": "May is a word you use to ask if you can do something."
+  },
+  "got": {
+    "ipa": "/ɡɒt/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（get 的过去式）",
+    "en": "Got is the past of get. It means received."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做",
+    "en": "To do is to make or carry out something."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -456,7 +922,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -525,6 +991,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

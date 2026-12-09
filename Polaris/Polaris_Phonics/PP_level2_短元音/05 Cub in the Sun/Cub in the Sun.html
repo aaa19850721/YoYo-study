@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,43 +202,228 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "jumps":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃（jumps 为变形）"},
-  "stuck":{ipa:"/stʌk/",pos:"adj. 形容词",mean:"卡住的；动不了的"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "sits":{ipa:"/sɪt/",pos:"v. 动词",mean:"坐（sits 为变形）"},
-  "rubs":{ipa:"/rʌbz/",pos:"v. 动词",mean:"摩擦；揉（rub 的第三人称单数）"},
-  "tnum":{ipa:"",pos:"n. 名词",mean:"（页码/文字残缺）"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "runs":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑（runs 为变形）"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "tugs":{ipa:"/tʌɡz/",pos:"v. 动词",mean:"用力拉；拖（tug 的第三人称单数）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "both":{ipa:"/bəʊθ/",pos:"det. 限定词",mean:"两个都；（两者）都"},
-  "look":{ipa:"/lʊk/",pos:"v. 动词",mean:"看"},
-  "jump":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃"},
-  "cub":{ipa:"/kʌb/",pos:"n. 名词",mean:"幼兽（狮、熊等的幼崽）"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "sun":{ipa:"/sʌn/",pos:"n. 名词",mean:"太阳"},
-  "hum":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "sit":{ipa:"/sɪt/",pos:"v. 动词",mean:"坐"},
-  "yum":{ipa:"/jʌm/",pos:"interj. 感叹词",mean:"真好吃（感叹词）"},
-  "cup":{ipa:"/kʌp/",pos:"n. 名词",mean:"杯子；一杯的量"},
-  "son":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "rob":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "tum":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "run":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑"},
-  "tag":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"}
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "jumps": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃（jumps 为变形）",
+    "en": "Jumps means pushes off the ground with your feet. We say jumps with he, she and it."
+  },
+  "stuck": {
+    "ipa": "/stʌk/",
+    "pos": "adj. 形容词",
+    "mean": "卡住的；动不了的",
+    "en": "If something is stuck, it cannot move."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "sits": {
+    "ipa": "/sɪt/",
+    "pos": "v. 动词",
+    "mean": "坐（sits 为变形）",
+    "en": "Sits means rests on your bottom. We say sits with he, she and it."
+  },
+  "rubs": {
+    "ipa": "/rʌbz/",
+    "pos": "v. 动词",
+    "mean": "摩擦；揉（rub 的第三人称单数）",
+    "en": "Rubs means moves something back and forth. We say rubs with he, she and it."
+  },
+  "tnum": {
+    "ipa": "",
+    "pos": "n. 名词",
+    "mean": "（页码/文字残缺）",
+    "en": "Tnum is a misspelling of a page number."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "runs": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑（runs 为变形）",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "tugs": {
+    "ipa": "/tʌɡz/",
+    "pos": "v. 动词",
+    "mean": "用力拉；拖（tug 的第三人称单数）",
+    "en": "Tugs means pulls hard. We say tugs with he, she and it."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "both": {
+    "ipa": "/bəʊθ/",
+    "pos": "det. 限定词",
+    "mean": "两个都；（两者）都",
+    "en": "Both means two people or two things."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "cub": {
+    "ipa": "/kʌb/",
+    "pos": "n. 名词",
+    "mean": "幼兽（狮、熊等的幼崽）",
+    "en": "A cub is a young animal like a bear or a lion."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n. 名词",
+    "mean": "太阳",
+    "en": "The sun is the bright thing that gives us light and warmth in the day."
+  },
+  "hum": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "To hum is to sing with your mouth closed."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "sit": {
+    "ipa": "/sɪt/",
+    "pos": "v. 动词",
+    "mean": "坐",
+    "en": "To sit is to rest on your bottom."
+  },
+  "yum": {
+    "ipa": "/jʌm/",
+    "pos": "interj. 感叹词",
+    "mean": "真好吃（感叹词）",
+    "en": "Yum is a sound you make when food tastes very good."
+  },
+  "cup": {
+    "ipa": "/kʌp/",
+    "pos": "n. 名词",
+    "mean": "杯子；一杯的量",
+    "en": "A cup is a small thing you drink from."
+  },
+  "son": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Son is a name."
+  },
+  "rob": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Rob is a name."
+  },
+  "tum": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Tum is a name."
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "To run is to move fast on foot."
+  },
+  "tag": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Tag is a name."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -378,7 +564,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -447,6 +633,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

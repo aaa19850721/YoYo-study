@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,78 +224,438 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "favourite":{ipa:"/ˈfeɪvərɪt/",pos:"adj. 形容词",mean:"最喜欢的"},
-  "fantastic":{ipa:"/fænˈtæstɪk/",pos:"adj. 形容词",mean:"极好的；了不起的"},
-  "saturday":{ipa:"/ˈsætədeɪ/",pos:"n. 名词",mean:"星期六"},
-  "football":{ipa:"/ˈfʊtbɔːl/",pos:"n. 名词",mean:"足球"},
-  "hospital":{ipa:"/ˈhɒspɪtl/",pos:"n. 名词",mean:"医院"},
-  "doorbell":{ipa:"/ˈdɔːbel/",pos:"n. 名词",mean:"门铃"},
-  "delivery":{ipa:"/dɪˈlɪvəri/",pos:"n. 名词",mean:"递送；投递"},
-  "tuesday":{ipa:"/ˈtjuːzdeɪ/",pos:"n. 名词",mean:"星期二"},
-  "quickly":{ipa:"/ˈkwɪkli/",pos:"adv. 副词",mean:"快地；迅速地"},
-  "concert":{ipa:"/ˈkɒnsət/",pos:"n. 名词",mean:"音乐会"},
-  "doctor":{ipa:"/ˈdɒktə(r)/",pos:"n. 名词",mean:"医生"},
-  "laughs":{ipa:"/lɑːf/",pos:"v. 动词",mean:"笑，大笑（laughs 为变形）"},
-  "ticket":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "plays":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍（plays 为变形）"},
-  "kicks":{ipa:"/kɪk/",pos:"v. 动词",mean:"踢（kicks 为变形）"},
-  "trips":{ipa:"/trɪp/",pos:"n. 名词",mean:"旅行；旅程（trips 为复数/变形）"},
-  "hurts":{ipa:"/hɜːt/",pos:"v. 动词",mean:"使受伤；使疼痛（hurts 为变形）"},
-  "ankle":{ipa:"/ˈæŋkl/",pos:"n. 名词",mean:"踝；脚踝"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "weeks":{ipa:"/wiːk/",pos:"n. 名词",mean:"星期；周（weeks 为复数/变形）"},
-  "stays":{ipa:"/steɪ/",pos:"v. 动词",mean:"停留；保持（stays 为变形）"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "rings":{ipa:"/rɪŋ/",pos:"v. 动词",mean:"（铃、钟）响；鸣响（rings 为变形）"},
-  "loves":{ipa:"/lʌv/",pos:"v. 动词",mean:"爱；喜爱（loves 为变形）"},
-  "every":{ipa:"/ˈevri/",pos:"det. 限定词",mean:"每个；每一"},
-  "sings":{ipa:"/sɪŋ/",pos:"v. 动词",mean:"唱歌；演唱（sings 为变形）"},
-  "laugh":{ipa:"/lɑːf/",pos:"v. 动词",mean:"笑，大笑"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "band":{ipa:"/bænd/",pos:"n. 名词",mean:"乐队"},
-  "good":{ipa:"/ɡʊd/",pos:"adj. 形容词",mean:"好的"},
-  "nick":{ipa:"",pos:"n. 专有名词",mean:"人名：尼克"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "wait":{ipa:"/weɪt/",pos:"v. 动词",mean:"等待；等候"},
-  "come":{ipa:"/kʌm/",pos:"v. 动词",mean:"来"},
-  "ball":{ipa:"/bɔːl/",pos:"n. 名词",mean:"球"},
-  "rock":{ipa:"/rɒk/",pos:"n. 名词",mean:"岩石；石头"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "must":{ipa:"/mʌst/",pos:"v. 情态动词",mean:"必须；一定（情态动词）"},
-  "walk":{ipa:"/wɔːk/",pos:"v. 动词",mean:"走路；散步"},
-  "poor":{ipa:"/pɔː(r)/",pos:"adj. 形容词",mean:"贫穷的；可怜的"},
-  "just":{ipa:"/dʒʌst/",pos:"adv. 副词",mean:"刚刚；正好；只是"},
-  "time":{ipa:"/taɪm/",pos:"n. 名词",mean:"时间；次"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "show":{ipa:"/ʃəʊ/",pos:"v. 动词",mean:"给……看；展示"},
-  "song":{ipa:"/sɒŋ/",pos:"n. 名词",mean:"歌曲；歌"},
-  "kick":{ipa:"/kɪk/",pos:"v. 动词",mean:"踢"},
-  "ring":{ipa:"/rɪŋ/",pos:"v. 动词",mean:"（铃、钟）响；鸣响"},
-  "sing":{ipa:"/sɪŋ/",pos:"v. 动词",mean:"唱歌；演唱"},
-  "guy":{ipa:"",pos:"n. 专有名词",mean:"人名：盖伊"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "two":{ipa:"/tuː/",pos:"num. 数词",mean:"二；两个"},
-  "bed":{ipa:"/bed/",pos:"n. 名词",mean:"床"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "man":{ipa:"/mæn/",pos:"n. 名词",mean:"男人；人"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "do":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "favourite": {
+    "ipa": "/ˈfeɪvərɪt/",
+    "pos": "adj. 形容词",
+    "mean": "最喜欢的",
+    "en": "Your favourite thing is the one you like best."
+  },
+  "fantastic": {
+    "ipa": "/fænˈtæstɪk/",
+    "pos": "adj. 形容词",
+    "mean": "极好的；了不起的",
+    "en": "If something is fantastic, it is very very good."
+  },
+  "saturday": {
+    "ipa": "/ˈsætədeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期六",
+    "en": "Saturday is the day after Friday."
+  },
+  "football": {
+    "ipa": "/ˈfʊtbɔːl/",
+    "pos": "n. 名词",
+    "mean": "足球",
+    "en": "Football is a game where you kick a ball."
+  },
+  "hospital": {
+    "ipa": "/ˈhɒspɪtl/",
+    "pos": "n. 名词",
+    "mean": "医院",
+    "en": "A hospital is a place where sick people go to get better."
+  },
+  "doorbell": {
+    "ipa": "/ˈdɔːbel/",
+    "pos": "n. 名词",
+    "mean": "门铃",
+    "en": "A doorbell is a bell you ring at a door."
+  },
+  "delivery": {
+    "ipa": "/dɪˈlɪvəri/",
+    "pos": "n. 名词",
+    "mean": "递送；投递",
+    "en": "A delivery is when something is brought to your home."
+  },
+  "tuesday": {
+    "ipa": "/ˈtjuːzdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期二",
+    "en": "Tuesday is the day after Monday."
+  },
+  "quickly": {
+    "ipa": "/ˈkwɪkli/",
+    "pos": "adv. 副词",
+    "mean": "快地；迅速地",
+    "en": "If you do something quickly, you do it fast."
+  },
+  "concert": {
+    "ipa": "/ˈkɒnsət/",
+    "pos": "n. 名词",
+    "mean": "音乐会",
+    "en": "A concert is a show where people play or sing music."
+  },
+  "doctor": {
+    "ipa": "/ˈdɒktə(r)/",
+    "pos": "n. 名词",
+    "mean": "医生",
+    "en": "A doctor is a person who helps sick people."
+  },
+  "laughs": {
+    "ipa": "/lɑːf/",
+    "pos": "v. 动词",
+    "mean": "笑，大笑（laughs 为变形）",
+    "en": "Laughs means makes a happy sound. We say laughs with he, she and it."
+  },
+  "ticket": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Ticket is a name. It is also a small piece of paper that lets you go in."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "plays": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍（plays 为变形）",
+    "en": "Plays means has fun. We say plays with he, she and it."
+  },
+  "kicks": {
+    "ipa": "/kɪk/",
+    "pos": "v. 动词",
+    "mean": "踢（kicks 为变形）",
+    "en": "Kicks means hits with the foot. We say kicks with he, she and it."
+  },
+  "trips": {
+    "ipa": "/trɪp/",
+    "pos": "n. 名词",
+    "mean": "旅行；旅程（trips 为复数/变形）",
+    "en": "Trips means journeys to places."
+  },
+  "hurts": {
+    "ipa": "/hɜːt/",
+    "pos": "v. 动词",
+    "mean": "使受伤；使疼痛（hurts 为变形）",
+    "en": "Hurts means gives pain. We say hurts with he, she and it."
+  },
+  "ankle": {
+    "ipa": "/ˈæŋkl/",
+    "pos": "n. 名词",
+    "mean": "踝；脚踝",
+    "en": "Your ankle is the joint between your foot and your leg."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "weeks": {
+    "ipa": "/wiːk/",
+    "pos": "n. 名词",
+    "mean": "星期；周（weeks 为复数/变形）",
+    "en": "Weeks means more than one week."
+  },
+  "stays": {
+    "ipa": "/steɪ/",
+    "pos": "v. 动词",
+    "mean": "停留；保持（stays 为变形）",
+    "en": "Stays means remains in a place. We say stays with he, she and it."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "rings": {
+    "ipa": "/rɪŋ/",
+    "pos": "v. 动词",
+    "mean": "（铃、钟）响；鸣响（rings 为变形）",
+    "en": "Rings means makes the sound of a bell. We say rings with he, she and it."
+  },
+  "loves": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱（loves 为变形）",
+    "en": "Loves means cares about very much. We say loves with he, she and it."
+  },
+  "every": {
+    "ipa": "/ˈevri/",
+    "pos": "det. 限定词",
+    "mean": "每个；每一",
+    "en": "Every means each one of them."
+  },
+  "sings": {
+    "ipa": "/sɪŋ/",
+    "pos": "v. 动词",
+    "mean": "唱歌；演唱（sings 为变形）",
+    "en": "Sings means makes music with the voice. We say sings with he, she and it."
+  },
+  "laugh": {
+    "ipa": "/lɑːf/",
+    "pos": "v. 动词",
+    "mean": "笑，大笑",
+    "en": "To laugh is to make a happy sound when something is funny."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "band": {
+    "ipa": "/bænd/",
+    "pos": "n. 名词",
+    "mean": "乐队",
+    "en": "A band is a group of people who play music together."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "nick": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：尼克",
+    "en": "Nick is a boy's name."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "wait": {
+    "ipa": "/weɪt/",
+    "pos": "v. 动词",
+    "mean": "等待；等候",
+    "en": "To wait is to stay until something happens."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "ball": {
+    "ipa": "/bɔːl/",
+    "pos": "n. 名词",
+    "mean": "球",
+    "en": "A ball is a round thing you can throw or kick."
+  },
+  "rock": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头",
+    "en": "A rock is a hard grey thing found on the ground."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "must": {
+    "ipa": "/mʌst/",
+    "pos": "v. 情态动词",
+    "mean": "必须；一定（情态动词）",
+    "en": "Must means you have to do something."
+  },
+  "walk": {
+    "ipa": "/wɔːk/",
+    "pos": "v. 动词",
+    "mean": "走路；散步",
+    "en": "To walk is to move on foot, not fast."
+  },
+  "poor": {
+    "ipa": "/pɔː(r)/",
+    "pos": "adj. 形容词",
+    "mean": "贫穷的；可怜的",
+    "en": "If someone is poor, they do not have much money."
+  },
+  "just": {
+    "ipa": "/dʒʌst/",
+    "pos": "adv. 副词",
+    "mean": "刚刚；正好；只是",
+    "en": "Just means only, or a very short time ago."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间；次",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "show": {
+    "ipa": "/ʃəʊ/",
+    "pos": "v. 动词",
+    "mean": "给……看；展示",
+    "en": "To show is to let someone see something."
+  },
+  "song": {
+    "ipa": "/sɒŋ/",
+    "pos": "n. 名词",
+    "mean": "歌曲；歌",
+    "en": "A song is music with words that you sing."
+  },
+  "kick": {
+    "ipa": "/kɪk/",
+    "pos": "v. 动词",
+    "mean": "踢",
+    "en": "To kick is to hit something with your foot."
+  },
+  "ring": {
+    "ipa": "/rɪŋ/",
+    "pos": "v. 动词",
+    "mean": "（铃、钟）响；鸣响",
+    "en": "To ring is to make the sound of a bell."
+  },
+  "sing": {
+    "ipa": "/sɪŋ/",
+    "pos": "v. 动词",
+    "mean": "唱歌；演唱",
+    "en": "To sing is to make music with your voice."
+  },
+  "guy": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：盖伊",
+    "en": "Guy is a name. It also means a man."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  },
+  "bed": {
+    "ipa": "/bed/",
+    "pos": "n. 名词",
+    "mean": "床",
+    "en": "A bed is a thing you sleep on at night."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "man": {
+    "ipa": "/mæn/",
+    "pos": "n. 名词",
+    "mean": "男人；人",
+    "en": "A man is a grown-up male person."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做",
+    "en": "To do is to make or carry out something."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -435,7 +796,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -504,6 +865,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

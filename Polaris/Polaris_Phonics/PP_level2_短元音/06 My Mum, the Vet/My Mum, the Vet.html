@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,45 +202,240 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "please":{ipa:"/pliːz/",pos:"interj. 感叹词",mean:"请（礼貌用语）"},
-  "jumps":{ipa:"/dʒʌmp/",pos:"v. 动词",mean:"跳；跳跃（jumps 为变形）"},
-  "he's":{ipa:"/hiːz/",pos:"phr. 缩写",mean:"他是（he is 的缩写）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "runs":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑（runs 为变形）"},
-  "hops":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳（hops 为变形）"},
-  "rats":{ipa:"/ræt/",pos:"n. 名词",mean:"老鼠；大鼠（Rats 为复数/变形）"},
-  "pets":{ipa:"/pet/",pos:"n. 名词",mean:"宠物（Pets 为复数/变形）"},
-  "dead":{ipa:"/ded/",pos:"adj. 形容词",mean:"死的；不再活动的"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "vet":{ipa:"/vet/",pos:"n. 名词",mean:"兽医"},
-  "rat":{ipa:"/ræt/",pos:"n. 名词",mean:"老鼠；大鼠"},
-  "pet":{ipa:"/pet/",pos:"n. 名词",mean:"宠物"},
-  "hop":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "bad":{ipa:"/bæd/",pos:"adj. 形容词",mean:"坏的，不好的"},
-  "leg":{ipa:"/leɡ/",pos:"n. 名词",mean:"腿"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "fix":{ipa:"/fɪks/",pos:"v. 动词",mean:"修理；固定"},
-  "yes":{ipa:"/jes/",pos:"interj. 感叹词",mean:"是的；好的（表示同意的感叹词）"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "kit":{ipa:"/kɪt/",pos:"n. 名词",mean:"工具箱；成套用品"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "off":{ipa:"/ɒf/",pos:"adv. 副词",mean:"离开；起飞（lift off 起飞）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "bed":{ipa:"/bed/",pos:"n. 名词",mean:"床"},
-  "got":{ipa:"/ɡɒt/",pos:"v. 动词",mean:"得到；拿到（get 的过去式）"},
-  "run":{ipa:"/rʌn/",pos:"v. 动词",mean:"跑；奔跑"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "oh":{ipa:"/əʊ/",pos:"interj. 感叹词",mean:"哦；哎呀（表示惊讶、感叹）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "please": {
+    "ipa": "/pliːz/",
+    "pos": "interj. 感叹词",
+    "mean": "请（礼貌用语）",
+    "en": "Please is a word you say when you ask for something nicely."
+  },
+  "jumps": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃（jumps 为变形）",
+    "en": "Jumps means pushes off the ground with your feet. We say jumps with he, she and it."
+  },
+  "he's": {
+    "ipa": "/hiːz/",
+    "pos": "phr. 缩写",
+    "mean": "他是（he is 的缩写）",
+    "en": "He's is the short way to say he is."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "runs": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑（runs 为变形）",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "hops": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳（hops 为变形）",
+    "en": "Hops means jumps on one foot. We say hops with he, she and it."
+  },
+  "rats": {
+    "ipa": "/ræt/",
+    "pos": "n. 名词",
+    "mean": "老鼠；大鼠（Rats 为复数/变形）",
+    "en": "Rats means more than one rat."
+  },
+  "pets": {
+    "ipa": "/pet/",
+    "pos": "n. 名词",
+    "mean": "宠物（Pets 为复数/变形）",
+    "en": "Pets means more than one pet."
+  },
+  "dead": {
+    "ipa": "/ded/",
+    "pos": "adj. 形容词",
+    "mean": "死的；不再活动的",
+    "en": "If something is dead, it is no longer alive."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "vet": {
+    "ipa": "/vet/",
+    "pos": "n. 名词",
+    "mean": "兽医",
+    "en": "A vet is a doctor who helps sick animals."
+  },
+  "rat": {
+    "ipa": "/ræt/",
+    "pos": "n. 名词",
+    "mean": "老鼠；大鼠",
+    "en": "A rat is an animal like a big mouse."
+  },
+  "pet": {
+    "ipa": "/pet/",
+    "pos": "n. 名词",
+    "mean": "宠物",
+    "en": "A pet is an animal you keep at home."
+  },
+  "hop": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳",
+    "en": "To hop is to jump on one foot."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "bad": {
+    "ipa": "/bæd/",
+    "pos": "adj. 形容词",
+    "mean": "坏的，不好的",
+    "en": "If something is bad, it is not good."
+  },
+  "leg": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Your leg is the part of your body you walk with."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "fix": {
+    "ipa": "/fɪks/",
+    "pos": "v. 动词",
+    "mean": "修理；固定",
+    "en": "To fix is to repair something that is broken."
+  },
+  "yes": {
+    "ipa": "/jes/",
+    "pos": "interj. 感叹词",
+    "mean": "是的；好的（表示同意的感叹词）",
+    "en": "Yes is the word you use when you agree."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "kit": {
+    "ipa": "/kɪt/",
+    "pos": "n. 名词",
+    "mean": "工具箱；成套用品",
+    "en": "A kit is a set of things you use for one job."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "bed": {
+    "ipa": "/bed/",
+    "pos": "n. 名词",
+    "mean": "床",
+    "en": "A bed is a thing you sleep on at night."
+  },
+  "got": {
+    "ipa": "/ɡɒt/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（get 的过去式）",
+    "en": "Got is the past of get. It means received."
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "To run is to move fast on foot."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "oh": {
+    "ipa": "/əʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哦；哎呀（表示惊讶、感叹）",
+    "en": "Oh is a sound you make when you are surprised."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -380,7 +576,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -449,6 +645,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,49 +224,264 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "family":{ipa:"/ˈfæməli/",pos:"n. 名词",mean:"家庭；家人"},
-  "violin":{ipa:"/ˌvaɪəˈlɪn/",pos:"n. 名词",mean:"小提琴"},
-  "don't":{ipa:"/dəʊnt/",pos:"v. 动词",mean:"不（do not 的缩写）"},
-  "plays":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍（plays 为变形）"},
-  "drums":{ipa:"/drʌm/",pos:"n. 名词",mean:"鼓（drums 为复数/变形）"},
-  "flute":{ipa:"/fluːt/",pos:"n. 名词",mean:"长笛"},
-  "cries":{ipa:"/kraɪ/",pos:"v. 动词",mean:"哭；喊叫（cries 为变形）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "june":{ipa:"",pos:"n. 专有名词",mean:"人名：琼"},
-  "luke":{ipa:"",pos:"n. 专有名词",mean:"人名：卢克"},
-  "jude":{ipa:"",pos:"n. 专有名词",mean:"人名：朱德"},
-  "rude":{ipa:"/ruːd/",pos:"adj. 形容词",mean:"粗鲁的；无礼的"},
-  "sing":{ipa:"/sɪŋ/",pos:"v. 动词",mean:"唱歌；演唱"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "frog":{ipa:"/frɒɡ/",pos:"n. 名词",mean:"青蛙"},
-  "then":{ipa:"/ðen/",pos:"adv. 副词",mean:"然后；那时"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "mean":{ipa:"/miːn/",pos:"adj. 形容词",mean:"刻薄的；吝啬的"},
-  "part":{ipa:"/pɑːt/",pos:"n. 名词",mean:"部分；部位"},
-  "rule":{ipa:"/ruːl/",pos:"n. 名词",mean:"规则；规定"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "cat":{ipa:"/kæt/",pos:"n. 名词",mean:"猫"},
-  "dog":{ipa:"/dɒɡ/",pos:"n. 名词",mean:"狗"},
-  "sad":{ipa:"/sæd/",pos:"adj. 形容词",mean:"悲伤的；难过的"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "mad":{ipa:"/mæd/",pos:"adj. 形容词",mean:"生气的"},
-  "now":{ipa:"/naʊ/",pos:"adv. 副词",mean:"现在"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "la":{ipa:"/lɑː/",pos:"interj. 感叹词",mean:"啦（唱歌时的衬词）"},
-  "be":{ipa:"/biː/",pos:"v. 动词",mean:"是（动词 be）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "me":{ipa:"/miː/",pos:"pron. 代词",mean:"我（宾格）"},
-  "am":{ipa:"/æm/",pos:"v. 动词",mean:"是（be 动词第一人称单数）"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "family": {
+    "ipa": "/ˈfæməli/",
+    "pos": "n. 名词",
+    "mean": "家庭；家人",
+    "en": "Your family is the people who live with you."
+  },
+  "violin": {
+    "ipa": "/ˌvaɪəˈlɪn/",
+    "pos": "n. 名词",
+    "mean": "小提琴",
+    "en": "A violin is a musical instrument with strings that you play with a bow."
+  },
+  "don't": {
+    "ipa": "/dəʊnt/",
+    "pos": "v. 动词",
+    "mean": "不（do not 的缩写）",
+    "en": "Don't is the short way to say do not."
+  },
+  "plays": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍（plays 为变形）",
+    "en": "Plays means has fun. We say plays with he, she and it."
+  },
+  "drums": {
+    "ipa": "/drʌm/",
+    "pos": "n. 名词",
+    "mean": "鼓（drums 为复数/变形）",
+    "en": "Drums are instruments you beat to make a loud sound."
+  },
+  "flute": {
+    "ipa": "/fluːt/",
+    "pos": "n. 名词",
+    "mean": "长笛",
+    "en": "A flute is a musical instrument you blow into."
+  },
+  "cries": {
+    "ipa": "/kraɪ/",
+    "pos": "v. 动词",
+    "mean": "哭；喊叫（cries 为变形）",
+    "en": "Cries means shouts or lets tears fall. We say cries with he, she and it."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "june": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：琼",
+    "en": "June is a girl's name. It is also a month of the year."
+  },
+  "luke": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：卢克",
+    "en": "Luke is a boy's name."
+  },
+  "jude": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：朱德",
+    "en": "Jude is a name."
+  },
+  "rude": {
+    "ipa": "/ruːd/",
+    "pos": "adj. 形容词",
+    "mean": "粗鲁的；无礼的",
+    "en": "If someone is rude, they are not polite."
+  },
+  "sing": {
+    "ipa": "/sɪŋ/",
+    "pos": "v. 动词",
+    "mean": "唱歌；演唱",
+    "en": "To sing is to make music with your voice."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "frog": {
+    "ipa": "/frɒɡ/",
+    "pos": "n. 名词",
+    "mean": "青蛙",
+    "en": "A frog is a small green animal that jumps and says ribbit."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "mean": {
+    "ipa": "/miːn/",
+    "pos": "adj. 形容词",
+    "mean": "刻薄的；吝啬的",
+    "en": "If someone is mean, they are not kind."
+  },
+  "part": {
+    "ipa": "/pɑːt/",
+    "pos": "n. 名词",
+    "mean": "部分；部位",
+    "en": "A part is one piece of a whole thing."
+  },
+  "rule": {
+    "ipa": "/ruːl/",
+    "pos": "n. 名词",
+    "mean": "规则；规定",
+    "en": "A rule is something you must or must not do."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "sad": {
+    "ipa": "/sæd/",
+    "pos": "adj. 形容词",
+    "mean": "悲伤的；难过的",
+    "en": "If you are sad, you feel unhappy."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "mad": {
+    "ipa": "/mæd/",
+    "pos": "adj. 形容词",
+    "mean": "生气的",
+    "en": "If someone is mad, they are angry."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "la": {
+    "ipa": "/lɑː/",
+    "pos": "interj. 感叹词",
+    "mean": "啦（唱歌时的衬词）",
+    "en": "La is a sound used when singing."
+  },
+  "be": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "To be is to exist or to be something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "me": {
+    "ipa": "/miː/",
+    "pos": "pron. 代词",
+    "mean": "我（宾格）",
+    "en": "Me is the word for yourself when someone does something to you."
+  },
+  "am": {
+    "ipa": "/æm/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第一人称单数）",
+    "en": "Am is the word we use with I."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -406,7 +622,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -475,6 +691,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

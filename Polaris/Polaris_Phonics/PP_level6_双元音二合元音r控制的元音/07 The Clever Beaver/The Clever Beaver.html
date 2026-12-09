@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,79 +224,444 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "brothers":{ipa:"/ˈbrʌðə/",pos:"n. 名词",mean:"哥哥；弟弟（brothers 为复数/变形）"},
-  "youngest":{ipa:"/ˈjʌŋɡɪst/",pos:"adj. 形容词",mean:"年龄最小的"},
-  "everyone":{ipa:"/ˈevriwʌn/",pos:"pron. 代词",mean:"每个人；大家"},
-  "morning":{ipa:"/ˈmɔːnɪŋ/",pos:"n. 名词",mean:"早晨；上午"},
-  "beavers":{ipa:"/ˈbiːvə/",pos:"n. 名词",mean:"海狸（beavers 为复数/变形）"},
-  "brother":{ipa:"/ˈbrʌðə/",pos:"n. 名词",mean:"哥哥；弟弟"},
-  "get in":{ipa:"/ɡet ɪn/",pos:"phr. v. 动词短语",mean:"上车；进入"},
-  "hungry":{ipa:"/ˈhʌŋɡri/",pos:"adj. 形容词",mean:"饥饿的"},
-  "stands":{ipa:"/stændz/",pos:"v. 动词",mean:"站立（stand 的第三人称单数）"},
-  "winter":{ipa:"/ˈwɪntə/",pos:"n. 名词",mean:"冬天，冬季"},
-  "beaver":{ipa:"/ˈbiːvə/",pos:"n. 名词",mean:"海狸"},
-  "family":{ipa:"/ˈfæməli/",pos:"n. 名词",mean:"家庭；家人"},
-  "starts":{ipa:"/stɑːts/",pos:"v. 动词",mean:"开始（start 的第三人称单数）"},
-  "father":{ipa:"/ˈfɑːðə(r)/",pos:"n. 名词",mean:"爸爸；父亲"},
-  "strong":{ipa:"/strɒŋ/",pos:"adj. 形容词",mean:"强壮的；坚固的"},
-  "danger":{ipa:"/ˈdeɪndʒə(r)/",pos:"n. 名词",mean:"危险"},
-  "scared":{ipa:"/skeəd/",pos:"adj. 形容词",mean:"害怕的"},
-  "mother":{ipa:"/ˈmʌðə(r)/",pos:"n. 名词",mean:"妈妈；母亲"},
-  "shouts":{ipa:"/ʃaʊt/",pos:"v. 动词",mean:"喊；大声叫（shouts 为变形）"},
-  "dinner":{ipa:"/ˈdɪnə/",pos:"n. 名词",mean:"正餐，晚餐"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "river":{ipa:"/ˈrɪvə(r)/",pos:"n. 名词",mean:"河；江"},
-  "their":{ipa:"/ðeə/",pos:"pron. 代词",mean:"他（她、它）们的（形容词性物主代词）"},
-  "claws":{ipa:"/klɔː/",pos:"n. 名词",mean:"爪子（claws 为复数/变形）"},
-  "calls":{ipa:"/kɔːl/",pos:"v. 动词",mean:"把…叫做；称呼（calls 为变形）"},
-  "water":{ipa:"/ˈwɔːtə/",pos:"n. 名词",mean:"水"},
-  "grabs":{ipa:"/ɡræbz/",pos:"v. 动词",mean:"抓住；拿起（grab 的第三人称单数）"},
-  "pulls":{ipa:"/pʊl/",pos:"v. 动词",mean:"拉；拖（pulls 为变形）"},
-  "helps":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "teeth":{ipa:"/tiːθ/",pos:"n. 名词",mean:"牙齿（tooth 的复数）"},
-  "crack":{ipa:"/kræk/",pos:"v. 动词",mean:"破裂；裂开"},
-  "crash":{ipa:"/kræʃ/",pos:"interj. 感叹词",mean:"轰隆一声（撞击声，感叹词）"},
-  "under":{ipa:"/ˈʌndə/",pos:"prep. 介词",mean:"在……下面"},
-  "wolf":{ipa:"/wʊlf/",pos:"n. 名词",mean:"狼"},
-  "safe":{ipa:"/seɪf/",pos:"adj. 形容词",mean:"安全的"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "roof":{ipa:"/ruːf/",pos:"n. 名词",mean:"屋顶"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "swim":{ipa:"/swɪm/",pos:"v. 动词",mean:"游泳"},
-  "into":{ipa:"/ˈɪntuː/",pos:"prep. 介词",mean:"到……里面"},
-  "cold":{ipa:"/kəʊld/",pos:"adj. 形容词",mean:"冷的；寒冷的"},
-  "have":{ipa:"/hæv/",pos:"v. 动词",mean:"有；拥有"},
-  "back":{ipa:"/bæk/",pos:"n. 名词",mean:"背；背部"},
-  "plan":{ipa:"/plæn/",pos:"v. 动词",mean:"计划；打算"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "bite":{ipa:"/baɪt/",pos:"v. 动词",mean:"咬"},
-  "logs":{ipa:"/lɒɡ/",pos:"n. 名词",mean:"原木；木头（logs 为复数/变形）"},
-  "one":{ipa:"/wʌn/",pos:"num. 数词",mean:"一；一个"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "top":{ipa:"/tɒp/",pos:"n. 名词",mean:"顶部；陀螺"},
-  "den":{ipa:"/den/",pos:"n. 名词",mean:"兽穴；（动物的）窝"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "dig":{ipa:"/dɪɡ/",pos:"v. 动词",mean:"挖，掘"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "now":{ipa:"/naʊ/",pos:"adv. 副词",mean:"现在"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "log":{ipa:"/lɒɡ/",pos:"n. 名词",mean:"原木；木头"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "brothers": {
+    "ipa": "/ˈbrʌðə/",
+    "pos": "n. 名词",
+    "mean": "哥哥；弟弟（brothers 为复数/变形）",
+    "en": "Brothers means more than one brother."
+  },
+  "youngest": {
+    "ipa": "/ˈjʌŋɡɪst/",
+    "pos": "adj. 形容词",
+    "mean": "年龄最小的",
+    "en": "Youngest means the most young."
+  },
+  "everyone": {
+    "ipa": "/ˈevriwʌn/",
+    "pos": "pron. 代词",
+    "mean": "每个人；大家",
+    "en": "Everyone means all the people."
+  },
+  "morning": {
+    "ipa": "/ˈmɔːnɪŋ/",
+    "pos": "n. 名词",
+    "mean": "早晨；上午",
+    "en": "Morning is the early part of the day."
+  },
+  "beavers": {
+    "ipa": "/ˈbiːvə/",
+    "pos": "n. 名词",
+    "mean": "海狸（beavers 为复数/变形）",
+    "en": "Beavers means more than one beaver."
+  },
+  "brother": {
+    "ipa": "/ˈbrʌðə/",
+    "pos": "n. 名词",
+    "mean": "哥哥；弟弟",
+    "en": "Your brother is a boy in your family."
+  },
+  "get in": {
+    "ipa": "/ɡet ɪn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "上车；进入",
+    "en": "To get in is to go inside a car or a place."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "stands": {
+    "ipa": "/stændz/",
+    "pos": "v. 动词",
+    "mean": "站立（stand 的第三人称单数）",
+    "en": "Stands means is on your feet. We say stands with he, she and it."
+  },
+  "winter": {
+    "ipa": "/ˈwɪntə/",
+    "pos": "n. 名词",
+    "mean": "冬天，冬季",
+    "en": "Winter is the cold season of the year."
+  },
+  "beaver": {
+    "ipa": "/ˈbiːvə/",
+    "pos": "n. 名词",
+    "mean": "海狸",
+    "en": "A beaver is an animal that builds dams with wood."
+  },
+  "family": {
+    "ipa": "/ˈfæməli/",
+    "pos": "n. 名词",
+    "mean": "家庭；家人",
+    "en": "Your family is the people who live with you."
+  },
+  "starts": {
+    "ipa": "/stɑːts/",
+    "pos": "v. 动词",
+    "mean": "开始（start 的第三人称单数）",
+    "en": "Starts means begins. We say starts with he, she and it."
+  },
+  "father": {
+    "ipa": "/ˈfɑːðə(r)/",
+    "pos": "n. 名词",
+    "mean": "爸爸；父亲",
+    "en": "Father is another word for dad."
+  },
+  "strong": {
+    "ipa": "/strɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "强壮的；坚固的",
+    "en": "If something is strong, it is powerful and hard to break."
+  },
+  "danger": {
+    "ipa": "/ˈdeɪndʒə(r)/",
+    "pos": "n. 名词",
+    "mean": "危险",
+    "en": "Danger is when something can hurt you."
+  },
+  "scared": {
+    "ipa": "/skeəd/",
+    "pos": "adj. 形容词",
+    "mean": "害怕的",
+    "en": "If someone is scared, they feel fear."
+  },
+  "mother": {
+    "ipa": "/ˈmʌðə(r)/",
+    "pos": "n. 名词",
+    "mean": "妈妈；母亲",
+    "en": "Mother is another word for mum."
+  },
+  "shouts": {
+    "ipa": "/ʃaʊt/",
+    "pos": "v. 动词",
+    "mean": "喊；大声叫（shouts 为变形）",
+    "en": "Shouts means says something very loudly. We say shouts with he, she and it."
+  },
+  "dinner": {
+    "ipa": "/ˈdɪnə/",
+    "pos": "n. 名词",
+    "mean": "正餐，晚餐",
+    "en": "Dinner is the main meal of the day."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "river": {
+    "ipa": "/ˈrɪvə(r)/",
+    "pos": "n. 名词",
+    "mean": "河；江",
+    "en": "A river is a long line of water that flows to the sea."
+  },
+  "their": {
+    "ipa": "/ðeə/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们的（形容词性物主代词）",
+    "en": "Their means it belongs to them."
+  },
+  "claws": {
+    "ipa": "/klɔː/",
+    "pos": "n. 名词",
+    "mean": "爪子（claws 为复数/变形）",
+    "en": "Claws means more than one claw."
+  },
+  "calls": {
+    "ipa": "/kɔːl/",
+    "pos": "v. 动词",
+    "mean": "把…叫做；称呼（calls 为变形）",
+    "en": "Calls means says someone's name or phones them. We say calls with he, she and it."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  },
+  "grabs": {
+    "ipa": "/ɡræbz/",
+    "pos": "v. 动词",
+    "mean": "抓住；拿起（grab 的第三人称单数）",
+    "en": "Grabs means takes something quickly. We say grabs with he, she and it."
+  },
+  "pulls": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖（pulls 为变形）",
+    "en": "Pulls means moves something toward you. We say pulls with he, she and it."
+  },
+  "helps": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "Helps means gives help. We say helps with he, she and it."
+  },
+  "teeth": {
+    "ipa": "/tiːθ/",
+    "pos": "n. 名词",
+    "mean": "牙齿（tooth 的复数）",
+    "en": "Teeth is more than one tooth."
+  },
+  "crack": {
+    "ipa": "/kræk/",
+    "pos": "v. 动词",
+    "mean": "破裂；裂开",
+    "en": "To crack is to break something so a line appears."
+  },
+  "crash": {
+    "ipa": "/kræʃ/",
+    "pos": "interj. 感叹词",
+    "mean": "轰隆一声（撞击声，感叹词）",
+    "en": "Crash is the loud sound of two things hitting."
+  },
+  "under": {
+    "ipa": "/ˈʌndə/",
+    "pos": "prep. 介词",
+    "mean": "在……下面",
+    "en": "Under means below something."
+  },
+  "wolf": {
+    "ipa": "/wʊlf/",
+    "pos": "n. 名词",
+    "mean": "狼",
+    "en": "A wolf is a wild animal that looks like a big dog."
+  },
+  "safe": {
+    "ipa": "/seɪf/",
+    "pos": "adj. 形容词",
+    "mean": "安全的",
+    "en": "If something is safe, it is not in danger."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "roof": {
+    "ipa": "/ruːf/",
+    "pos": "n. 名词",
+    "mean": "屋顶",
+    "en": "The roof is the top cover of a house."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "into": {
+    "ipa": "/ˈɪntuː/",
+    "pos": "prep. 介词",
+    "mean": "到……里面",
+    "en": "Into means going inside something."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "plan": {
+    "ipa": "/plæn/",
+    "pos": "v. 动词",
+    "mean": "计划；打算",
+    "en": "A plan is what you want to do later."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "bite": {
+    "ipa": "/baɪt/",
+    "pos": "v. 动词",
+    "mean": "咬",
+    "en": "To bite is to use your teeth to cut something."
+  },
+  "logs": {
+    "ipa": "/lɒɡ/",
+    "pos": "n. 名词",
+    "mean": "原木；木头（logs 为复数/变形）",
+    "en": "Logs means more than one log."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "top": {
+    "ipa": "/tɒp/",
+    "pos": "n. 名词",
+    "mean": "顶部；陀螺",
+    "en": "The top is the highest part of something."
+  },
+  "den": {
+    "ipa": "/den/",
+    "pos": "n. 名词",
+    "mean": "兽穴；（动物的）窝",
+    "en": "A den is the home of a wild animal."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "dig": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘",
+    "en": "To dig is to make a hole in the ground."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "log": {
+    "ipa": "/lɒɡ/",
+    "pos": "n. 名词",
+    "mean": "原木；木头",
+    "en": "A log is a piece of a cut tree."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -436,7 +802,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -505,6 +871,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

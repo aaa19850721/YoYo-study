@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,87 +224,492 @@ const SEG_AUDIO=["", "", "", "", "", "", "", "", "", "", "", ""];
 const SEG_SILENT=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const AUDIO_SRC="";
 const GLOSS={
-  "favourite":{ipa:"/ˈfeɪvərɪt/",pos:"adj. 形容词",mean:"最喜欢的"},
-  "drawings":{ipa:"/ˈdrɔːɪŋ/",pos:"n. 名词",mean:"图画；素描（drawings 为复数/变形）"},
-  "princess":{ipa:"/ˌprɪnˈses/",pos:"n. 名词",mean:"公主"},
-  "dressing":{ipa:"/dres/",pos:"n. 名词",mean:"连衣裙（dressing 为复数/变形）"},
-  "climbing":{ipa:"/klaɪm/",pos:"v. 动词",mean:"爬；攀爬（climbing 为变形）"},
-  "friends":{ipa:"/frend/",pos:"n. 名词",mean:"朋友（friends 为复数/变形）"},
-  "animals":{ipa:"/ˈænɪml/",pos:"n. 名词",mean:"动物（animals 为复数/变形）"},
-  "dancing":{ipa:"/dɑːns/",pos:"v. 动词",mean:"跳舞（dancing 为变形）"},
-  "attacks":{ipa:"/əˈtæk/",pos:"v. 动词",mean:"攻击；袭击（attacks 为变形）"},
-  "that's":{ipa:"/ðæts/",pos:"phr. 缩写",mean:"那是（that is 的缩写）"},
-  "things":{ipa:"/θɪŋ/",pos:"n. 名词",mean:"东西；事情（things 为复数/变形）"},
-  "dragon":{ipa:"/ˈdræɡən/",pos:"n. 名词",mean:"龙"},
-  "scared":{ipa:"/skeəd/",pos:"adj. 形容词",mean:"害怕的"},
-  "knight":{ipa:"/naɪt/",pos:"n. 名词",mean:"骑士"},
-  "climbs":{ipa:"/klaɪm/",pos:"v. 动词",mean:"爬；攀爬（climbs 为变形）"},
-  "snacks":{ipa:"/snæk/",pos:"n. 名词",mean:"小吃；零食（snacks 为复数/变形）"},
-  "don't":{ipa:"/dəʊnt/",pos:"v. 动词",mean:"不（do not 的缩写）"},
-  "bored":{ipa:"/bɔːd/",pos:"adj. 形容词",mean:"无聊的；厌烦的"},
-  "asked":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asked 为变形）"},
-  "clare":{ipa:"",pos:"n. 专有名词",mean:"人名：克莱尔"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "doing":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做（doing 为变形）"},
-  "small":{ipa:"/smɔːl/",pos:"adj. 形容词",mean:"小的"},
-  "draws":{ipa:"/drɔː/",pos:"v. 动词",mean:"画画，绘制（draws 为变形）"},
-  "being":{ipa:"/biː/",pos:"v. 动词",mean:"是（动词 be）（being 为变形）"},
-  "saves":{ipa:"/seɪv/",pos:"v. 动词",mean:"拯救；节省（saves 为变形）"},
-  "trees":{ipa:"/triː/",pos:"n. 名词",mean:"树（trees 为复数/变形）"},
-  "picks":{ipa:"/pɪk/",pos:"v. 动词",mean:"采摘；挑选（picks 为变形）"},
-  "three":{ipa:"/θriː/",pos:"num. 数词",mean:"三；三个"},
-  "pears":{ipa:"/peə(r)/",pos:"n. 名词",mean:"梨（pears 为复数/变形）"},
-  "share":{ipa:"/ʃeə/",pos:"v. 动词",mean:"分享；共用"},
-  "maybe":{ipa:"/ˈmeɪbi/",pos:"adv. 副词",mean:"也许；大概"},
-  "i've":{ipa:"/aɪv/",pos:"phr. 缩写",mean:"我已经（I have 的缩写）"},
-  "away":{ipa:"/əˈweɪ/",pos:"adv. 副词",mean:"离开；远离"},
-  "play":{ipa:"/pleɪ/",pos:"v. 动词",mean:"玩；玩耍"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "like":{ipa:"/laɪk/",pos:"v. 动词",mean:"喜欢"},
-  "same":{ipa:"/seɪm/",pos:"adj. 形容词",mean:"相同的，一样的"},
-  "anna":{ipa:"",pos:"n. 专有名词",mean:"人名：安娜"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "hate":{ipa:"/heɪt/",pos:"v. 动词",mean:"讨厌；憎恨"},
-  "pink":{ipa:"/pɪŋk/",pos:"adj. 形容词",mean:"粉红色的"},
-  "hare":{ipa:"/heə/",pos:"n. 名词",mean:"野兔"},
-  "bear":{ipa:"/beə(r)/",pos:"n. 名词",mean:"熊"},
-  "look":{ipa:"/lʊk/",pos:"v. 动词",mean:"看"},
-  "love":{ipa:"/lʌv/",pos:"v. 动词",mean:"爱；喜爱"},
-  "pear":{ipa:"/peə(r)/",pos:"n. 名词",mean:"梨"},
-  "tree":{ipa:"/triː/",pos:"n. 名词",mean:"树"},
-  "much":{ipa:"/mʌtʃ/",pos:"det. 限定词",mean:"许多；大量（修饰不可数名词）"},
-  "said":{ipa:"/sed/",pos:"v. 动词",mean:"说（say 的过去式）"},
-  "pick":{ipa:"/pɪk/",pos:"v. 动词",mean:"采摘；挑选"},
-  "i'm":{ipa:"/aɪm/",pos:"phr. 缩写",mean:"我是（I am 的缩写）"},
-  "all":{ipa:"/ɔːl/",pos:"det. 限定词",mean:"全部的，所有的"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "mum":{ipa:"/mʌm/",pos:"n. 名词",mean:"妈妈"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "one":{ipa:"/wʌn/",pos:"num. 数词",mean:"一；一个"},
-  "too":{ipa:"/tuː/",pos:"adv. 副词",mean:"也；太"},
-  "had":{ipa:"/hæd/",pos:"v. 动词",mean:"有（have 的过去式）"},
-  "fun":{ipa:"/fʌn/",pos:"n. 名词",mean:"乐趣；有趣的事"},
-  "why":{ipa:"/waɪ/",pos:"adv. 副词",mean:"为什么"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "oh":{ipa:"/əʊ/",pos:"interj. 感叹词",mean:"哦；哎呀（表示惊讶、感叹）"},
-  "we":{ipa:"/wiː/",pos:"pron. 代词",mean:"我们"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "up":{ipa:"/ʌp/",pos:"adv. 副词",mean:"向上；在上面"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "do":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "favourite": {
+    "ipa": "/ˈfeɪvərɪt/",
+    "pos": "adj. 形容词",
+    "mean": "最喜欢的",
+    "en": "Your favourite thing is the one you like best."
+  },
+  "drawings": {
+    "ipa": "/ˈdrɔːɪŋ/",
+    "pos": "n. 名词",
+    "mean": "图画；素描（drawings 为复数/变形）",
+    "en": "Drawings means more than one drawing."
+  },
+  "princess": {
+    "ipa": "/ˌprɪnˈses/",
+    "pos": "n. 名词",
+    "mean": "公主",
+    "en": "A princess is the daughter of a king or queen."
+  },
+  "dressing": {
+    "ipa": "/dres/",
+    "pos": "n. 名词",
+    "mean": "连衣裙（dressing 为复数/变形）",
+    "en": "Dressing is the -ing form of dress. It means putting on clothes."
+  },
+  "climbing": {
+    "ipa": "/klaɪm/",
+    "pos": "v. 动词",
+    "mean": "爬；攀爬（climbing 为变形）",
+    "en": "Climbing is the -ing form of climb. It means going up something."
+  },
+  "friends": {
+    "ipa": "/frend/",
+    "pos": "n. 名词",
+    "mean": "朋友（friends 为复数/变形）",
+    "en": "Friends means more than one friend."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物（animals 为复数/变形）",
+    "en": "Animals means more than one animal."
+  },
+  "dancing": {
+    "ipa": "/dɑːns/",
+    "pos": "v. 动词",
+    "mean": "跳舞（dancing 为变形）",
+    "en": "Dancing is the -ing form of dance. It means moving to music."
+  },
+  "attacks": {
+    "ipa": "/əˈtæk/",
+    "pos": "v. 动词",
+    "mean": "攻击；袭击（attacks 为变形）",
+    "en": "Attacks means tries to hurt. We say attacks with he, she and it."
+  },
+  "that's": {
+    "ipa": "/ðæts/",
+    "pos": "phr. 缩写",
+    "mean": "那是（that is 的缩写）",
+    "en": "That's is the short way to say that is."
+  },
+  "things": {
+    "ipa": "/θɪŋ/",
+    "pos": "n. 名词",
+    "mean": "东西；事情（things 为复数/变形）",
+    "en": "Things means more than one thing."
+  },
+  "dragon": {
+    "ipa": "/ˈdræɡən/",
+    "pos": "n. 名词",
+    "mean": "龙",
+    "en": "A dragon is a big imaginary animal that can breathe fire."
+  },
+  "scared": {
+    "ipa": "/skeəd/",
+    "pos": "adj. 形容词",
+    "mean": "害怕的",
+    "en": "If someone is scared, they feel fear."
+  },
+  "knight": {
+    "ipa": "/naɪt/",
+    "pos": "n. 名词",
+    "mean": "骑士",
+    "en": "A knight is a soldier who wore armour long ago."
+  },
+  "climbs": {
+    "ipa": "/klaɪm/",
+    "pos": "v. 动词",
+    "mean": "爬；攀爬（climbs 为变形）",
+    "en": "Climbs means goes up something. We say climbs with he, she and it."
+  },
+  "snacks": {
+    "ipa": "/snæk/",
+    "pos": "n. 名词",
+    "mean": "小吃；零食（snacks 为复数/变形）",
+    "en": "Snacks means more than one snack."
+  },
+  "don't": {
+    "ipa": "/dəʊnt/",
+    "pos": "v. 动词",
+    "mean": "不（do not 的缩写）",
+    "en": "Don't is the short way to say do not."
+  },
+  "bored": {
+    "ipa": "/bɔːd/",
+    "pos": "adj. 形容词",
+    "mean": "无聊的；厌烦的",
+    "en": "If you are bored, you have nothing interesting to do."
+  },
+  "asked": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asked 为变形）",
+    "en": "Asked means said a question before now."
+  },
+  "clare": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：克莱尔",
+    "en": "Clare is a girl's name."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "doing": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做（doing 为变形）",
+    "en": "Doing is the -ing form of do. It means making or carrying out something."
+  },
+  "small": {
+    "ipa": "/smɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "小的",
+    "en": "If something is small, it is not big."
+  },
+  "draws": {
+    "ipa": "/drɔː/",
+    "pos": "v. 动词",
+    "mean": "画画，绘制（draws 为变形）",
+    "en": "Draws means makes a picture with a pen or pencil. We say draws with he, she and it."
+  },
+  "being": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）（being 为变形）",
+    "en": "Being is the -ing form of be."
+  },
+  "saves": {
+    "ipa": "/seɪv/",
+    "pos": "v. 动词",
+    "mean": "拯救；节省（saves 为变形）",
+    "en": "Saves means keeps someone safe. We say saves with he, she and it."
+  },
+  "trees": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树（trees 为复数/变形）",
+    "en": "Trees means more than one tree."
+  },
+  "picks": {
+    "ipa": "/pɪk/",
+    "pos": "v. 动词",
+    "mean": "采摘；挑选（picks 为变形）",
+    "en": "Picks means chooses or takes from a plant. We say picks with he, she and it."
+  },
+  "three": {
+    "ipa": "/θriː/",
+    "pos": "num. 数词",
+    "mean": "三；三个",
+    "en": "Three is the number 3."
+  },
+  "pears": {
+    "ipa": "/peə(r)/",
+    "pos": "n. 名词",
+    "mean": "梨（pears 为复数/变形）",
+    "en": "Pears means more than one pear."
+  },
+  "share": {
+    "ipa": "/ʃeə/",
+    "pos": "v. 动词",
+    "mean": "分享；共用",
+    "en": "To share is to let someone use or have part of something."
+  },
+  "maybe": {
+    "ipa": "/ˈmeɪbi/",
+    "pos": "adv. 副词",
+    "mean": "也许；大概",
+    "en": "Maybe means perhaps or possibly."
+  },
+  "i've": {
+    "ipa": "/aɪv/",
+    "pos": "phr. 缩写",
+    "mean": "我已经（I have 的缩写）",
+    "en": "I've is the short way to say I have."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "same": {
+    "ipa": "/seɪm/",
+    "pos": "adj. 形容词",
+    "mean": "相同的，一样的",
+    "en": "If two things are the same, they are not different."
+  },
+  "anna": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：安娜",
+    "en": "Anna is a girl's name."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "hate": {
+    "ipa": "/heɪt/",
+    "pos": "v. 动词",
+    "mean": "讨厌；憎恨",
+    "en": "To hate is to dislike something very much."
+  },
+  "pink": {
+    "ipa": "/pɪŋk/",
+    "pos": "adj. 形容词",
+    "mean": "粉红色的",
+    "en": "If something is pink, it is a light red colour."
+  },
+  "hare": {
+    "ipa": "/heə/",
+    "pos": "n. 名词",
+    "mean": "野兔",
+    "en": "A hare is an animal like a rabbit with long ears."
+  },
+  "bear": {
+    "ipa": "/beə(r)/",
+    "pos": "n. 名词",
+    "mean": "熊",
+    "en": "A bear is a big wild animal with thick fur."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "love": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱",
+    "en": "To love is to care about someone very much."
+  },
+  "pear": {
+    "ipa": "/peə(r)/",
+    "pos": "n. 名词",
+    "mean": "梨",
+    "en": "A pear is a sweet fruit that is wide at the bottom."
+  },
+  "tree": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "A tree is a plant with a trunk and leaves."
+  },
+  "much": {
+    "ipa": "/mʌtʃ/",
+    "pos": "det. 限定词",
+    "mean": "许多；大量（修饰不可数名词）",
+    "en": "Much means a lot of something."
+  },
+  "said": {
+    "ipa": "/sed/",
+    "pos": "v. 动词",
+    "mean": "说（say 的过去式）",
+    "en": "Said is the past of say. It means told with words."
+  },
+  "pick": {
+    "ipa": "/pɪk/",
+    "pos": "v. 动词",
+    "mean": "采摘；挑选",
+    "en": "To pick is to choose something or take it from a plant."
+  },
+  "i'm": {
+    "ipa": "/aɪm/",
+    "pos": "phr. 缩写",
+    "mean": "我是（I am 的缩写）",
+    "en": "I'm is the short way to say I am."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "mum": {
+    "ipa": "/mʌm/",
+    "pos": "n. 名词",
+    "mean": "妈妈",
+    "en": "Mum is another word for mother."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "had": {
+    "ipa": "/hæd/",
+    "pos": "v. 动词",
+    "mean": "有（have 的过去式）",
+    "en": "Had is the past of have. It means owned or held."
+  },
+  "fun": {
+    "ipa": "/fʌn/",
+    "pos": "n. 名词",
+    "mean": "乐趣；有趣的事",
+    "en": "Fun is something that makes you laugh and enjoy yourself."
+  },
+  "why": {
+    "ipa": "/waɪ/",
+    "pos": "adv. 副词",
+    "mean": "为什么",
+    "en": "Why asks about the reason for something."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "oh": {
+    "ipa": "/əʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哦；哎呀（表示惊讶、感叹）",
+    "en": "Oh is a sound you make when you are surprised."
+  },
+  "we": {
+    "ipa": "/wiː/",
+    "pos": "pron. 代词",
+    "mean": "我们",
+    "en": "We means you and me together."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做",
+    "en": "To do is to make or carry out something."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -444,7 +850,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -513,6 +919,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

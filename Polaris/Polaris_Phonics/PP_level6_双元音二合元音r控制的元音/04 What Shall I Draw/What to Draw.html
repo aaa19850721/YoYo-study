@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,57 +224,312 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "todecidewhat":{ipa:"",pos:"v. 动词",mean:"去决定什么"},
-  "something":{ipa:"/ˈsʌmθɪŋ/",pos:"pron. 代词",mean:"某事；某物"},
-  "perhaps":{ipa:"/pəˈhæps/",pos:"adv. 副词",mean:"也许；可能"},
-  "cricket":{ipa:"/ˈkrɪkɪt/",pos:"n. 名词",mean:"板球；蟋蟀"},
-  "catches":{ipa:"/kætʃ/",pos:"v. 动词",mean:"接住；抓住（catches 为变形）"},
-  "nature":{ipa:"/ˈneɪtʃə(r)/",pos:"n. 名词",mean:"大自然；自然"},
-  "sticks":{ipa:"/stɪk/",pos:"n. 名词",mean:"树枝；棍子（sticks 为复数/变形）"},
-  "tongue":{ipa:"/tʌŋ/",pos:"n. 名词",mean:"舌头"},
-  "swoops":{ipa:"/swuːps/",pos:"v. 动词",mean:"俯冲；猛扑（swoop 的第三人称单数）"},
-  "things":{ipa:"/θɪŋ/",pos:"n. 名词",mean:"东西；事情（things 为复数/变形）"},
-  "don't":{ipa:"/dəʊnt/",pos:"v. 动词",mean:"不（do not 的缩写）"},
-  "class":{ipa:"/klɑːs/",pos:"n. 名词",mean:"班级；课"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "grass":{ipa:"/ɡrɑːs/",pos:"n. 名词",mean:"草；草地"},
-  "snake":{ipa:"/sneɪk/",pos:"n. 名词",mean:"蛇"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "johns":{ipa:"",pos:"n. 专有名词",mean:"约翰的（John's 连写）"},
-  "itwas":{ipa:"",pos:"v. 动词",mean:"它是（it was 连写）"},
-  "shall":{ipa:"/ʃæl/",pos:"v. 动词",mean:"将；会（助动词）"},
-  "i'll":{ipa:"/aɪl/",pos:"phr. 缩写",mean:"我将；我会（I will 的缩写）"},
-  "need":{ipa:"/niːd/",pos:"v. 动词",mean:"需要"},
-  "draw":{ipa:"/drɔː/",pos:"v. 动词",mean:"画画，绘制"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "know":{ipa:"/nəʊ/",pos:"v. 动词",mean:"知道；懂得"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "nice":{ipa:"/naɪs/",pos:"adj. 形容词",mean:"好的；令人愉快的"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "hops":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳（hops 为变形）"},
-  "eats":{ipa:"/iːt/",pos:"v. 动词",mean:"吃（eats 为变形）"},
-  "frog":{ipa:"/frɒɡ/",pos:"n. 名词",mean:"青蛙"},
-  "hawk":{ipa:"/hɔːk/",pos:"n. 名词",mean:"鹰，隼"},
-  "down":{ipa:"/daʊn/",pos:"adv. 副词",mean:"向下；在下面"},
-  "away":{ipa:"/əˈweɪ/",pos:"adv. 副词",mean:"离开；远离"},
-  "many":{ipa:"/ˈmeni/",pos:"det. 限定词",mean:"许多"},
-  "hard":{ipa:"/hɑːd/",pos:"adj. 形容词",mean:"硬的；困难的"},
-  "drew":{ipa:"/druː/",pos:"v. 动词",mean:"画（draw 的过去式）"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "its":{ipa:"/ɪts/",pos:"pron. 代词",mean:"它的"},
-  "saw":{ipa:"/sɔː/",pos:"v. 动词",mean:"看见（see 的过去式）"},
-  "say":{ipa:"/seɪ/",pos:"v. 动词",mean:"说"},
-  "mrs":{ipa:"/ˈmɪstə/",pos:"n. 名词",mean:"先生（Mr.，用于男子姓名前）（Mrs 为复数/变形）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "todecidewhat": {
+    "ipa": "",
+    "pos": "v. 动词",
+    "mean": "去决定什么",
+    "en": "Todecidewhat is a misspelling of to decide what."
+  },
+  "something": {
+    "ipa": "/ˈsʌmθɪŋ/",
+    "pos": "pron. 代词",
+    "mean": "某事；某物",
+    "en": "Something means a thing you do not name."
+  },
+  "perhaps": {
+    "ipa": "/pəˈhæps/",
+    "pos": "adv. 副词",
+    "mean": "也许；可能",
+    "en": "Perhaps means maybe."
+  },
+  "cricket": {
+    "ipa": "/ˈkrɪkɪt/",
+    "pos": "n. 名词",
+    "mean": "板球；蟋蟀",
+    "en": "A cricket is a small jumping insect. It is also a game with a bat and ball."
+  },
+  "catches": {
+    "ipa": "/kætʃ/",
+    "pos": "v. 动词",
+    "mean": "接住；抓住（catches 为变形）",
+    "en": "Catches means takes hold of something. We say catches with he, she and it."
+  },
+  "nature": {
+    "ipa": "/ˈneɪtʃə(r)/",
+    "pos": "n. 名词",
+    "mean": "大自然；自然",
+    "en": "Nature is the world of plants, animals, and land."
+  },
+  "sticks": {
+    "ipa": "/stɪk/",
+    "pos": "n. 名词",
+    "mean": "树枝；棍子（sticks 为复数/变形）",
+    "en": "Sticks means long thin pieces of wood."
+  },
+  "tongue": {
+    "ipa": "/tʌŋ/",
+    "pos": "n. 名词",
+    "mean": "舌头",
+    "en": "Your tongue is the soft part inside your mouth that you taste with."
+  },
+  "swoops": {
+    "ipa": "/swuːps/",
+    "pos": "v. 动词",
+    "mean": "俯冲；猛扑（swoop 的第三人称单数）",
+    "en": "Swoops means dives down quickly. We say swoops with he, she and it."
+  },
+  "things": {
+    "ipa": "/θɪŋ/",
+    "pos": "n. 名词",
+    "mean": "东西；事情（things 为复数/变形）",
+    "en": "Things means more than one thing."
+  },
+  "don't": {
+    "ipa": "/dəʊnt/",
+    "pos": "v. 动词",
+    "mean": "不（do not 的缩写）",
+    "en": "Don't is the short way to say do not."
+  },
+  "class": {
+    "ipa": "/klɑːs/",
+    "pos": "n. 名词",
+    "mean": "班级；课",
+    "en": "A class is a group of children who learn together."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "grass": {
+    "ipa": "/ɡrɑːs/",
+    "pos": "n. 名词",
+    "mean": "草；草地",
+    "en": "Grass is the green plant that covers the ground."
+  },
+  "snake": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "A snake is a long animal that slides on the ground."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "johns": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "约翰的（John's 连写）",
+    "en": "Johns is a misspelling of John's."
+  },
+  "itwas": {
+    "ipa": "",
+    "pos": "v. 动词",
+    "mean": "它是（it was 连写）",
+    "en": "Itwas is a misspelling of it was."
+  },
+  "shall": {
+    "ipa": "/ʃæl/",
+    "pos": "v. 动词",
+    "mean": "将；会（助动词）",
+    "en": "Shall is a word you use to ask or talk about the future."
+  },
+  "i'll": {
+    "ipa": "/aɪl/",
+    "pos": "phr. 缩写",
+    "mean": "我将；我会（I will 的缩写）",
+    "en": "I'll is the short way to say I will."
+  },
+  "need": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要",
+    "en": "To need is to must have something."
+  },
+  "draw": {
+    "ipa": "/drɔː/",
+    "pos": "v. 动词",
+    "mean": "画画，绘制",
+    "en": "To draw is to make a picture with a pen or pencil."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "nice": {
+    "ipa": "/naɪs/",
+    "pos": "adj. 形容词",
+    "mean": "好的；令人愉快的",
+    "en": "If something is nice, it is good and pleasant."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "hops": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳（hops 为变形）",
+    "en": "Hops means jumps on one foot. We say hops with he, she and it."
+  },
+  "eats": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃（eats 为变形）",
+    "en": "Eats means puts food in the mouth. We say eats with he, she and it."
+  },
+  "frog": {
+    "ipa": "/frɒɡ/",
+    "pos": "n. 名词",
+    "mean": "青蛙",
+    "en": "A frog is a small green animal that jumps and says ribbit."
+  },
+  "hawk": {
+    "ipa": "/hɔːk/",
+    "pos": "n. 名词",
+    "mean": "鹰，隼",
+    "en": "A hawk is a bird that hunts small animals."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "many": {
+    "ipa": "/ˈmeni/",
+    "pos": "det. 限定词",
+    "mean": "许多",
+    "en": "Many means a large number of things."
+  },
+  "hard": {
+    "ipa": "/hɑːd/",
+    "pos": "adj. 形容词",
+    "mean": "硬的；困难的",
+    "en": "If something is hard, it is not soft or easy."
+  },
+  "drew": {
+    "ipa": "/druː/",
+    "pos": "v. 动词",
+    "mean": "画（draw 的过去式）",
+    "en": "Drew is the past of draw. It means made a picture."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "its": {
+    "ipa": "/ɪts/",
+    "pos": "pron. 代词",
+    "mean": "它的",
+    "en": "Its means it belongs to a thing or animal."
+  },
+  "saw": {
+    "ipa": "/sɔː/",
+    "pos": "v. 动词",
+    "mean": "看见（see 的过去式）",
+    "en": "Saw is the past of see. It means looked at something."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说",
+    "en": "To say is to tell with words."
+  },
+  "mrs": {
+    "ipa": "/ˈmɪstə/",
+    "pos": "n. 名词",
+    "mean": "先生（Mr.，用于男子姓名前）（Mrs 为复数/变形）",
+    "en": "Mrs is a word you use before a married woman's name."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -414,7 +670,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -483,6 +739,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

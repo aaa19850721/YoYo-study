@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,35 +202,180 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "licks":{ipa:"/lɪk/",pos:"v. 动词",mean:"舔（licks 为变形）"},
-  "slips":{ipa:"/slɪps/",pos:"v. 动词",mean:"滑倒；滑落（slip 的第三人称单数）"},
-  "tips":{ipa:"/tɪps/",pos:"v. 动词",mean:"倾斜；打翻（tip 的第三人称单数）"},
-  "digs":{ipa:"/dɪɡ/",pos:"v. 动词",mean:"挖，掘（digs 为变形）"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "fish":{ipa:"/fɪʃ/",pos:"n. 名词",mean:"鱼"},
-  "milk":{ipa:"/mɪlk/",pos:"n. 名词",mean:"牛奶"},
-  "sits":{ipa:"/sɪt/",pos:"v. 动词",mean:"坐（sits 为变形）"},
-  "lips":{ipa:"/lɪp/",pos:"n. 名词",mean:"嘴唇（lips 为复数/变形）"},
-  "lick":{ipa:"/lɪk/",pos:"v. 动词",mean:"舔"},
-  "kit":{ipa:"/kɪt/",pos:"n. 名词",mean:"工具箱；成套用品"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "bin":{ipa:"/bɪn/",pos:"n. 名词",mean:"垃圾桶；箱子"},
-  "pip":{ipa:"/pɪp/",pos:"n. 名词",mean:"（水果的）籽，核"},
-  "lid":{ipa:"/lɪd/",pos:"n. 名词",mean:"盖子"},
-  "off":{ipa:"/ɒf/",pos:"adv. 副词",mean:"离开；起飞（lift off 起飞）"},
-  "tin":{ipa:"/tɪn/",pos:"n. 名词",mean:"锡罐；罐头盒"},
-  "box":{ipa:"/bɒks/",pos:"n. 名词",mean:"盒子；箱子"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "her":{ipa:"/hɜː/",pos:"pron. 代词",mean:"她的；她"},
-  "mix":{ipa:"/mɪks/",pos:"v. 动词",mean:"混合；搅拌"},
-  "yum":{ipa:"/jʌm/",pos:"interj. 感叹词",mean:"真好吃（感叹词）"},
-  "sip":{ipa:"/sɪp/",pos:"n. 名词",mean:"一小口"},
-  "dig":{ipa:"/dɪɡ/",pos:"v. 动词",mean:"挖，掘"},
-  "lip":{ipa:"/lɪp/",pos:"n. 名词",mean:"嘴唇"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "licks": {
+    "ipa": "/lɪk/",
+    "pos": "v. 动词",
+    "mean": "舔（licks 为变形）",
+    "en": "Licks means touches with the tongue. We say licks with he, she and it."
+  },
+  "slips": {
+    "ipa": "/slɪps/",
+    "pos": "v. 动词",
+    "mean": "滑倒；滑落（slip 的第三人称单数）",
+    "en": "Slips means slides and falls. We say slips with he, she and it."
+  },
+  "tips": {
+    "ipa": "/tɪps/",
+    "pos": "v. 动词",
+    "mean": "倾斜；打翻（tip 的第三人称单数）",
+    "en": "Tips means leans or pours out. We say tips with he, she and it."
+  },
+  "digs": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘（digs 为变形）",
+    "en": "Digs means makes a hole in the ground. We say digs with he, she and it."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "milk": {
+    "ipa": "/mɪlk/",
+    "pos": "n. 名词",
+    "mean": "牛奶",
+    "en": "Milk is a white drink that comes from cows."
+  },
+  "sits": {
+    "ipa": "/sɪt/",
+    "pos": "v. 动词",
+    "mean": "坐（sits 为变形）",
+    "en": "Sits means rests on your bottom. We say sits with he, she and it."
+  },
+  "lips": {
+    "ipa": "/lɪp/",
+    "pos": "n. 名词",
+    "mean": "嘴唇（lips 为复数/变形）",
+    "en": "Lips means more than one lip."
+  },
+  "lick": {
+    "ipa": "/lɪk/",
+    "pos": "v. 动词",
+    "mean": "舔",
+    "en": "To lick is to touch something with your tongue."
+  },
+  "kit": {
+    "ipa": "/kɪt/",
+    "pos": "n. 名词",
+    "mean": "工具箱；成套用品",
+    "en": "A kit is a set of things you use for one job."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "bin": {
+    "ipa": "/bɪn/",
+    "pos": "n. 名词",
+    "mean": "垃圾桶；箱子",
+    "en": "A bin is a container for rubbish."
+  },
+  "pip": {
+    "ipa": "/pɪp/",
+    "pos": "n. 名词",
+    "mean": "（水果的）籽，核",
+    "en": "A pip is a small seed inside a fruit."
+  },
+  "lid": {
+    "ipa": "/lɪd/",
+    "pos": "n. 名词",
+    "mean": "盖子",
+    "en": "A lid is a cover for a box or pot."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "tin": {
+    "ipa": "/tɪn/",
+    "pos": "n. 名词",
+    "mean": "锡罐；罐头盒",
+    "en": "A tin is a metal container for food."
+  },
+  "box": {
+    "ipa": "/bɒks/",
+    "pos": "n. 名词",
+    "mean": "盒子；箱子",
+    "en": "A box is a container with straight sides."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "her": {
+    "ipa": "/hɜː/",
+    "pos": "pron. 代词",
+    "mean": "她的；她",
+    "en": "Her means it belongs to a girl."
+  },
+  "mix": {
+    "ipa": "/mɪks/",
+    "pos": "v. 动词",
+    "mean": "混合；搅拌",
+    "en": "To mix is to put things together."
+  },
+  "yum": {
+    "ipa": "/jʌm/",
+    "pos": "interj. 感叹词",
+    "mean": "真好吃（感叹词）",
+    "en": "Yum is a sound you make when food tastes very good."
+  },
+  "sip": {
+    "ipa": "/sɪp/",
+    "pos": "n. 名词",
+    "mean": "一小口",
+    "en": "To sip is to drink a very small amount."
+  },
+  "dig": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘",
+    "en": "To dig is to make a hole in the ground."
+  },
+  "lip": {
+    "ipa": "/lɪp/",
+    "pos": "n. 名词",
+    "mean": "嘴唇",
+    "en": "Your lip is the soft edge of your mouth."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -370,7 +516,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -439,6 +585,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,31 +202,156 @@ const SEG_AUDIO=["audio/p04.mp3", "audio/p05.mp3", "audio/p06.mp3", "audio/p07.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "resting":{ipa:"/rest/",pos:"n. 名词",mean:"休息（resting 为复数/变形）"},
-  "castle":{ipa:"/ˈkɑːsl/",pos:"n. 名词",mean:"城堡"},
-  "brings":{ipa:"/brɪŋ/",pos:"v. 动词",mean:"带来；拿来（brings 为变形）"},
-  "doctor":{ipa:"/ˈdɒktə(r)/",pos:"n. 名词",mean:"医生"},
-  "royal":{ipa:"/ˈrɔɪəl/",pos:"adj. 形容词",mean:"皇家的；王室的"},
-  "quiet":{ipa:"/ˈkwaɪət/",pos:"adj. 形容词",mean:"安静的"},
-  "queen":{ipa:"/kwiːn/",pos:"n. 名词",mean:"女王；王后"},
-  "quilt":{ipa:"/kwɪlt/",pos:"n. 名词",mean:"被子；棉被"},
-  "roses":{ipa:"/ˈrəʊzɪz/",pos:"n. 名词",mean:"玫瑰花（rose 的复数）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "very":{ipa:"/ˈveri/",pos:"adv. 副词",mean:"非常；很"},
-  "maid":{ipa:"/meɪd/",pos:"n. 名词",mean:"女仆；侍女"},
-  "king":{ipa:"/kɪŋ/",pos:"n. 名词",mean:"国王"},
-  "rose":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "rest":{ipa:"/rest/",pos:"n. 名词",mean:"休息"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "red":{ipa:"/red/",pos:"adj. 形容词",mean:"红色的"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "bag":{ipa:"/bæɡ/",pos:"n. 名词",mean:"包；书包"},
-  "not":{ipa:"/nɒt/",pos:"adv. 副词",mean:"不（表示否定）"},
-  "now":{ipa:"/naʊ/",pos:"adv. 副词",mean:"现在"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "resting": {
+    "ipa": "/rest/",
+    "pos": "n. 名词",
+    "mean": "休息（resting 为复数/变形）",
+    "en": "Resting is the -ing form of rest. It means relaxing."
+  },
+  "castle": {
+    "ipa": "/ˈkɑːsl/",
+    "pos": "n. 名词",
+    "mean": "城堡",
+    "en": "A castle is a big strong building where a king or queen lived."
+  },
+  "brings": {
+    "ipa": "/brɪŋ/",
+    "pos": "v. 动词",
+    "mean": "带来；拿来（brings 为变形）",
+    "en": "Brings means carries something here. We say brings with he, she and it."
+  },
+  "doctor": {
+    "ipa": "/ˈdɒktə(r)/",
+    "pos": "n. 名词",
+    "mean": "医生",
+    "en": "A doctor is a person who helps sick people."
+  },
+  "royal": {
+    "ipa": "/ˈrɔɪəl/",
+    "pos": "adj. 形容词",
+    "mean": "皇家的；王室的",
+    "en": "If something is royal, it belongs to a king or queen."
+  },
+  "quiet": {
+    "ipa": "/ˈkwaɪət/",
+    "pos": "adj. 形容词",
+    "mean": "安静的",
+    "en": "If a place is quiet, it is very still with little sound."
+  },
+  "queen": {
+    "ipa": "/kwiːn/",
+    "pos": "n. 名词",
+    "mean": "女王；王后",
+    "en": "A queen is a woman who rules a country."
+  },
+  "quilt": {
+    "ipa": "/kwɪlt/",
+    "pos": "n. 名词",
+    "mean": "被子；棉被",
+    "en": "A quilt is a thick warm cover for a bed."
+  },
+  "roses": {
+    "ipa": "/ˈrəʊzɪz/",
+    "pos": "n. 名词",
+    "mean": "玫瑰花（rose 的复数）",
+    "en": "Roses means more than one rose."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "maid": {
+    "ipa": "/meɪd/",
+    "pos": "n. 名词",
+    "mean": "女仆；侍女",
+    "en": "A maid is a woman whose job is to clean a house."
+  },
+  "king": {
+    "ipa": "/kɪŋ/",
+    "pos": "n. 名词",
+    "mean": "国王",
+    "en": "A king is a man who rules a country."
+  },
+  "rose": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Rose is a girl's name. It is also a red flower."
+  },
+  "rest": {
+    "ipa": "/rest/",
+    "pos": "n. 名词",
+    "mean": "休息",
+    "en": "To rest is to stop and relax."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "red": {
+    "ipa": "/red/",
+    "pos": "adj. 形容词",
+    "mean": "红色的",
+    "en": "If something is red, it is the colour of blood."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "bag": {
+    "ipa": "/bæɡ/",
+    "pos": "n. 名词",
+    "mean": "包；书包",
+    "en": "A bag is a thing you use to carry things."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -366,7 +492,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -435,6 +561,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

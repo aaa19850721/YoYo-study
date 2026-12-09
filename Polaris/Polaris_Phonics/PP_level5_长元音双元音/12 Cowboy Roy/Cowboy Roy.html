@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,74 +224,414 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "grandpa's":{ipa:"/ˈɡrænpɑː/",pos:"n. 名词",mean:"爷爷；外公（口语）（Grandpa's 为复数/变形）"},
-  "brother":{ipa:"/ˈbrʌðə/",pos:"n. 名词",mean:"哥哥；弟弟"},
-  "grandpa":{ipa:"/ˈɡrænpɑː/",pos:"n. 名词",mean:"爷爷；外公（口语）"},
-  "animals":{ipa:"/ˈænɪml/",pos:"n. 名词",mean:"动物（animals 为复数/变形）"},
-  "bravest":{ipa:"/ˈbreɪvɪst/",pos:"adj. 形容词",mean:"最勇敢的（brave 的最高级）"},
-  "hamster":{ipa:"/ˈhæmstə(r)/",pos:"n. 名词",mean:"仓鼠"},
-  "you're":{ipa:"/jʊə(r)/",pos:"phr. 缩写",mean:"你是（you are 的缩写）"},
-  "cowboy":{ipa:"/ˈkaʊbɔɪ/",pos:"n. 名词",mean:"牛仔；牧牛人"},
-  "around":{ipa:"/əˈraʊnd/",pos:"prep. 介词",mean:"围绕；在……周围"},
-  "enjoys":{ipa:"/ɪnˈdʒɔɪz/",pos:"v. 动词",mean:"享受；喜欢（enjoy 的第三人称单数）"},
-  "riding":{ipa:"/raɪd/",pos:"v. 动词",mean:"骑；乘（riding 为变形）"},
-  "plains":{ipa:"/pleɪn/",pos:"n. 名词",mean:"平原（plains 为复数/变形）"},
-  "chases":{ipa:"/tʃeɪsɪz/",pos:"v. 动词",mean:"追赶（chase 的第三人称单数）"},
-  "shouts":{ipa:"/ʃaʊt/",pos:"v. 动词",mean:"喊；大声叫（shouts 为变形）"},
-  "friend":{ipa:"/frend/",pos:"n. 名词",mean:"朋友"},
-  "wants":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要（wants 为变形）"},
-  "mum's":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "scarf":{ipa:"/skɑːf/",pos:"n. 名词",mean:"围巾"},
-  "dad's":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸（Dad's 为复数/变形）"},
-  "waist":{ipa:"/weɪst/",pos:"n. 名词",mean:"腰；腰部"},
-  "gives":{ipa:"/ɡɪv/",pos:"v. 动词",mean:"给；送给（gives 为变形）"},
-  "boots":{ipa:"/buːt/",pos:"n. 名词",mean:"靴子（boots 为复数/变形）"},
-  "looks":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looks 为变形）"},
-  "great":{ipa:"/ɡreɪt/",pos:"adj. 形容词",mean:"很棒的；伟大的"},
-  "loyal":{ipa:"/ˈlɔɪəl/",pos:"adj. 形容词",mean:"忠诚的"},
-  "horse":{ipa:"/hɔːs/",pos:"n. 名词",mean:"马"},
-  "rides":{ipa:"/raɪd/",pos:"v. 动词",mean:"骑；乘（rides 为变形）"},
-  "hills":{ipa:"/hɪl/",pos:"n. 名词",mean:"小山；山丘（hills 为复数/变形）"},
-  "after":{ipa:"/ˈɑːftə/",pos:"prep. 介词",mean:"在……之后"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "enjoy":{ipa:"",pos:"n. 专有名词",mean:"专有名词（人名/地名）"},
-  "it's":{ipa:"/ɪts/",pos:"phr. 缩写",mean:"它是；它（it is / it has 的缩写）"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "head":{ipa:"/hed/",pos:"n. 名词",mean:"头"},
-  "ties":{ipa:"/taɪ/",pos:"v. 动词",mean:"系；绑（ties 为变形）"},
-  "neck":{ipa:"/nek/",pos:"n. 名词",mean:"脖子；颈"},
-  "belt":{ipa:"/belt/",pos:"n. 名词",mean:"带子；腰带"},
-  "some":{ipa:"/sʌm/",pos:"det. 限定词",mean:"一些"},
-  "them":{ipa:"/ðem/",pos:"pron. 代词",mean:"他（她、它）们（宾格）"},
-  "feet":{ipa:"/fiːt/",pos:"n. 名词",mean:"脚（foot 的复数）"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "over":{ipa:"/ˈəʊvə/",pos:"prep. 介词",mean:"在……上方；越过"},
-  "cows":{ipa:"/kaʊ/",pos:"n. 名词",mean:"奶牛；母牛（cows 为复数/变形）"},
-  "away":{ipa:"/əˈweɪ/",pos:"adv. 副词",mean:"离开；远离"},
-  "wild":{ipa:"/waɪld/",pos:"adj. 形容词",mean:"野生的；野的"},
-  "with":{ipa:"/wɪð/",pos:"prep. 介词",mean:"和……一起；用（工具）"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "ever":{ipa:"/ˈevə/",pos:"adv. 副词",mean:"曾经；从来"},
-  "sees":{ipa:"/siː/",pos:"v. 动词",mean:"看见（sees 为变形）"},
-  "best":{ipa:"/best/",pos:"adj. 形容词",mean:"最好的（good 的最高级）"},
-  "just":{ipa:"/dʒʌst/",pos:"adv. 副词",mean:"刚刚；正好；只是"},
-  "roy":{ipa:"",pos:"n. 专有名词",mean:"人名：罗伊"},
-  "hat":{ipa:"/hæt/",pos:"n. 名词",mean:"帽子"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "red":{ipa:"/red/",pos:"adj. 形容词",mean:"红色的"},
-  "him":{ipa:"/hɪm/",pos:"pron. 代词",mean:"他（he 的宾格）"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "joy":{ipa:"/dʒɔɪ/",pos:"n. 名词",mean:"欢乐；高兴"},
-  "has":{ipa:"/hæz/",pos:"v. 动词",mean:"有；吃/喝（have 的第三人称单数）"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "be":{ipa:"/biː/",pos:"v. 动词",mean:"是（动词 be）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "grandpa's": {
+    "ipa": "/ˈɡrænpɑː/",
+    "pos": "n. 名词",
+    "mean": "爷爷；外公（口语）（Grandpa's 为复数/变形）",
+    "en": "Grandpa's means it belongs to Grandpa."
+  },
+  "brother": {
+    "ipa": "/ˈbrʌðə/",
+    "pos": "n. 名词",
+    "mean": "哥哥；弟弟",
+    "en": "Your brother is a boy in your family."
+  },
+  "grandpa": {
+    "ipa": "/ˈɡrænpɑː/",
+    "pos": "n. 名词",
+    "mean": "爷爷；外公（口语）",
+    "en": "Grandpa is another word for grandfather."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物（animals 为复数/变形）",
+    "en": "Animals means more than one animal."
+  },
+  "bravest": {
+    "ipa": "/ˈbreɪvɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最勇敢的（brave 的最高级）",
+    "en": "Bravest means the most brave."
+  },
+  "hamster": {
+    "ipa": "/ˈhæmstə(r)/",
+    "pos": "n. 名词",
+    "mean": "仓鼠",
+    "en": "A hamster is a small animal with a round body that stores food in its cheeks."
+  },
+  "you're": {
+    "ipa": "/jʊə(r)/",
+    "pos": "phr. 缩写",
+    "mean": "你是（you are 的缩写）",
+    "en": "You're is the short way to say you are."
+  },
+  "cowboy": {
+    "ipa": "/ˈkaʊbɔɪ/",
+    "pos": "n. 名词",
+    "mean": "牛仔；牧牛人",
+    "en": "A cowboy is a man who looks after cows on a farm."
+  },
+  "around": {
+    "ipa": "/əˈraʊnd/",
+    "pos": "prep. 介词",
+    "mean": "围绕；在……周围",
+    "en": "Around means in a circle or near a place."
+  },
+  "enjoys": {
+    "ipa": "/ɪnˈdʒɔɪz/",
+    "pos": "v. 动词",
+    "mean": "享受；喜欢（enjoy 的第三人称单数）",
+    "en": "Enjoys means likes doing something. We say enjoys with he, she and it."
+  },
+  "riding": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘（riding 为变形）",
+    "en": "Riding is the -ing form of ride. It means sitting on a horse or bike as it moves."
+  },
+  "plains": {
+    "ipa": "/pleɪn/",
+    "pos": "n. 名词",
+    "mean": "平原（plains 为复数/变形）",
+    "en": "Plains means more than one plain."
+  },
+  "chases": {
+    "ipa": "/tʃeɪsɪz/",
+    "pos": "v. 动词",
+    "mean": "追赶（chase 的第三人称单数）",
+    "en": "Chases means runs after something. We say chases with he, she and it."
+  },
+  "shouts": {
+    "ipa": "/ʃaʊt/",
+    "pos": "v. 动词",
+    "mean": "喊；大声叫（shouts 为变形）",
+    "en": "Shouts means says something very loudly. We say shouts with he, she and it."
+  },
+  "friend": {
+    "ipa": "/frend/",
+    "pos": "n. 名词",
+    "mean": "朋友",
+    "en": "A friend is someone you like and play with."
+  },
+  "wants": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要（wants 为变形）",
+    "en": "Wants means wishes for something. We say wants with he, she and it."
+  },
+  "mum's": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "Mum's means it belongs to Mum."
+  },
+  "scarf": {
+    "ipa": "/skɑːf/",
+    "pos": "n. 名词",
+    "mean": "围巾",
+    "en": "A scarf is a long soft thing you wear around your neck."
+  },
+  "dad's": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸（Dad's 为复数/变形）",
+    "en": "Dad's means it belongs to Dad."
+  },
+  "waist": {
+    "ipa": "/weɪst/",
+    "pos": "n. 名词",
+    "mean": "腰；腰部",
+    "en": "Your waist is the middle part of your body."
+  },
+  "gives": {
+    "ipa": "/ɡɪv/",
+    "pos": "v. 动词",
+    "mean": "给；送给（gives 为变形）",
+    "en": "Gives means hands something to someone. We say gives with he, she and it."
+  },
+  "boots": {
+    "ipa": "/buːt/",
+    "pos": "n. 名词",
+    "mean": "靴子（boots 为复数/变形）",
+    "en": "Boots are shoes that cover your feet and legs."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looks 为变形）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "great": {
+    "ipa": "/ɡreɪt/",
+    "pos": "adj. 形容词",
+    "mean": "很棒的；伟大的",
+    "en": "If something is great, it is very good."
+  },
+  "loyal": {
+    "ipa": "/ˈlɔɪəl/",
+    "pos": "adj. 形容词",
+    "mean": "忠诚的",
+    "en": "If someone is loyal, they stay with and help their friends."
+  },
+  "horse": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "A horse is a big animal that people can ride."
+  },
+  "rides": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘（rides 为变形）",
+    "en": "Rides means sits on a horse or bike as it moves. We say rides with he, she and it."
+  },
+  "hills": {
+    "ipa": "/hɪl/",
+    "pos": "n. 名词",
+    "mean": "小山；山丘（hills 为复数/变形）",
+    "en": "Hills means more than one hill."
+  },
+  "after": {
+    "ipa": "/ˈɑːftə/",
+    "pos": "prep. 介词",
+    "mean": "在……之后",
+    "en": "After means later than something."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "enjoy": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "专有名词（人名/地名）",
+    "en": "To enjoy is to like doing something."
+  },
+  "it's": {
+    "ipa": "/ɪts/",
+    "pos": "phr. 缩写",
+    "mean": "它是；它（it is / it has 的缩写）",
+    "en": "It's is the short way to say it is."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "head": {
+    "ipa": "/hed/",
+    "pos": "n. 名词",
+    "mean": "头",
+    "en": "Your head is the top part of your body."
+  },
+  "ties": {
+    "ipa": "/taɪ/",
+    "pos": "v. 动词",
+    "mean": "系；绑（ties 为变形）",
+    "en": "Ties means joins or holds with a string. We say ties with he, she and it."
+  },
+  "neck": {
+    "ipa": "/nek/",
+    "pos": "n. 名词",
+    "mean": "脖子；颈",
+    "en": "Your neck is the part between your head and your body."
+  },
+  "belt": {
+    "ipa": "/belt/",
+    "pos": "n. 名词",
+    "mean": "带子；腰带",
+    "en": "A belt is a strap you wear around your waist."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "them": {
+    "ipa": "/ðem/",
+    "pos": "pron. 代词",
+    "mean": "他（她、它）们（宾格）",
+    "en": "Them is the word for people or things when someone does something to them."
+  },
+  "feet": {
+    "ipa": "/fiːt/",
+    "pos": "n. 名词",
+    "mean": "脚（foot 的复数）",
+    "en": "Feet is more than one foot."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "over": {
+    "ipa": "/ˈəʊvə/",
+    "pos": "prep. 介词",
+    "mean": "在……上方；越过",
+    "en": "Over means above something or from one side to the other."
+  },
+  "cows": {
+    "ipa": "/kaʊ/",
+    "pos": "n. 名词",
+    "mean": "奶牛；母牛（cows 为复数/变形）",
+    "en": "Cows means more than one cow."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "wild": {
+    "ipa": "/waɪld/",
+    "pos": "adj. 形容词",
+    "mean": "野生的；野的",
+    "en": "If an animal is wild, it lives in nature and is not a pet."
+  },
+  "with": {
+    "ipa": "/wɪð/",
+    "pos": "prep. 介词",
+    "mean": "和……一起；用（工具）",
+    "en": "With means together with someone or something."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "ever": {
+    "ipa": "/ˈevə/",
+    "pos": "adv. 副词",
+    "mean": "曾经；从来",
+    "en": "Ever means at any time before now."
+  },
+  "sees": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见（sees 为变形）",
+    "en": "Sees means uses your eyes. We say sees with he, she and it."
+  },
+  "best": {
+    "ipa": "/best/",
+    "pos": "adj. 形容词",
+    "mean": "最好的（good 的最高级）",
+    "en": "Best means better than all the others."
+  },
+  "just": {
+    "ipa": "/dʒʌst/",
+    "pos": "adv. 副词",
+    "mean": "刚刚；正好；只是",
+    "en": "Just means only, or a very short time ago."
+  },
+  "roy": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：罗伊",
+    "en": "Roy is a boy's name."
+  },
+  "hat": {
+    "ipa": "/hæt/",
+    "pos": "n. 名词",
+    "mean": "帽子",
+    "en": "A hat is a thing you wear on your head."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "red": {
+    "ipa": "/red/",
+    "pos": "adj. 形容词",
+    "mean": "红色的",
+    "en": "If something is red, it is the colour of blood."
+  },
+  "him": {
+    "ipa": "/hɪm/",
+    "pos": "pron. 代词",
+    "mean": "他（he 的宾格）",
+    "en": "Him is the word for a boy when someone does something to him."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "joy": {
+    "ipa": "/dʒɔɪ/",
+    "pos": "n. 名词",
+    "mean": "欢乐；高兴",
+    "en": "Joy is a feeling of great happiness."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有；吃/喝（have 的第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "be": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "To be is to exist or to be something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -431,7 +772,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -500,6 +841,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

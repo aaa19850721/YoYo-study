@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,119 +224,684 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "friendship":{ipa:"/ˈfrendʃɪp/",pos:"n. 名词",mean:"友谊；友情"},
-  "somewhere":{ipa:"/ˈsʌmweə(r)/",pos:"adv. 副词",mean:"某处；某个地方"},
-  "look for":{ipa:"/lʊk fɔː(r)/",pos:"phr. v. 动词短语",mean:"寻找"},
-  "creature":{ipa:"/ˈkriːtʃə(r)/",pos:"n. 名词",mean:"生物；动物"},
-  "question":{ipa:"/ˈkwestʃən/",pos:"n. 名词",mean:"问题"},
-  "look at":{ipa:"/lʊk æt/",pos:"phr. v. 动词短语",mean:"看"},
-  "million":{ipa:"/ˈmɪljən/",pos:"num. 数词",mean:"百万"},
-  "tonight":{ipa:"/təˈnaɪt/",pos:"adv. 副词",mean:"今晚"},
-  "silvery":{ipa:"/ˈsɪlvəri/",pos:"adj. 形容词",mean:"银色的；银白的"},
-  "forever":{ipa:"/fərˈevə(r)/",pos:"adv. 副词",mean:"永远"},
-  "crane's":{ipa:"/kreɪn/",pos:"n. 名词",mean:"起重机；鹤（Crane's 为复数/变形）"},
-  "friends":{ipa:"/frend/",pos:"n. 名词",mean:"朋友（friends 为复数/变形）"},
-  "you're":{ipa:"/jʊə(r)/",pos:"phr. 缩写",mean:"你是（you are 的缩写）"},
-  "bright":{ipa:"/braɪt/",pos:"adj. 形容词",mean:"明亮的；鲜艳的"},
-  "wanted":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要（wanted 为变形）"},
-  "looked":{ipa:"/lʊk/",pos:"v. 动词",mean:"看（looked 为变形）"},
-  "passed":{ipa:"/pɑːst/",pos:"v. 动词",mean:"通过；经过"},
-  "friend":{ipa:"/frend/",pos:"n. 名词",mean:"朋友"},
-  "lifted":{ipa:"/lɪft/",pos:"v. 动词",mean:"举起，抬起（lifted 为变形）"},
-  "stars":{ipa:"/stɑː/",pos:"n. 名词",mean:"星星；明星（stars 为复数/变形）"},
-  "shine":{ipa:"/ʃaɪn/",pos:"v. 动词",mean:"照耀；发光"},
-  "tells":{ipa:"/tel/",pos:"v. 动词",mean:"告诉；讲述（tells 为变形）"},
-  "story":{ipa:"/ˈstɔːri/",pos:"n. 名词",mean:"故事"},
-  "lived":{ipa:"/lɪv/",pos:"v. 动词",mean:"居住（lived 为变形）"},
-  "hated":{ipa:"/hæt/",pos:"n. 名词",mean:"帽子（hated 为复数/变形）"},
-  "night":{ipa:"/naɪt/",pos:"n. 名词",mean:"夜晚"},
-  "shiny":{ipa:"/ˈʃaɪni/",pos:"adj. 形容词",mean:"闪亮的"},
-  "sight":{ipa:"/saɪt/",pos:"n. 名词",mean:"视力；景象"},
-  "light":{ipa:"/laɪt/",pos:"adj. 形容词",mean:"轻的；明亮的"},
-  "asked":{ipa:"/ɑːsk/",pos:"v. 动词",mean:"问；询问（asked 为变形）"},
-  "every":{ipa:"/ˈevri/",pos:"det. 限定词",mean:"每个；每一"},
-  "crane":{ipa:"/kreɪn/",pos:"n. 名词",mean:"鹤；起重机"},
-  "there":{ipa:"/ðeə/",pos:"adv. 副词",mean:"那里；在那里（there be 表示有）"},
-  "heavy":{ipa:"/ˈhevi/",pos:"adj. 形容词",mean:"重的"},
-  "thank":{ipa:"/θæŋk/",pos:"v. 动词",mean:"感谢"},
-  "wiped":{ipa:"/waɪpt/",pos:"v. 动词",mean:"擦；抹（wipe 的过去式）"},
-  "place":{ipa:"/pleɪs/",pos:"n. 名词",mean:"地方；地点"},
-  "today":{ipa:"/təˈdeɪ/",pos:"adv. 副词",mean:"今天"},
-  "steps":{ipa:"/step/",pos:"n. 名词",mean:"台阶；脚步（steps 为复数/变形）"},
-  "takes":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去（takes 为变形）"},
-  "dance":{ipa:"/dɑːns/",pos:"v. 动词",mean:"跳舞"},
-  "never":{ipa:"/ˈnevə(r)/",pos:"adv. 副词",mean:"从不；从来没有"},
-  "i'll":{ipa:"/aɪl/",pos:"phr. 缩写",mean:"我将；我会（I will 的缩写）"},
-  "dark":{ipa:"/dɑːk/",pos:"adj. 形容词",mean:"黑暗的；深色的"},
-  "moon":{ipa:"/muːn/",pos:"n. 名词",mean:"月亮"},
-  "hare":{ipa:"/heə/",pos:"n. 名词",mean:"野兔"},
-  "long":{ipa:"/lɒŋ/",pos:"adj. 形容词",mean:"长的"},
-  "when":{ipa:"/wen/",pos:"adv. 副词",mean:"什么时候"},
-  "land":{ipa:"/lænd/",pos:"n. 名词",mean:"陆地；土地"},
-  "snow":{ipa:"/snəʊ/",pos:"n. 名词",mean:"雪"},
-  "cold":{ipa:"/kəʊld/",pos:"adj. 形容词",mean:"冷的；寒冷的"},
-  "live":{ipa:"/lɪv/",pos:"v. 动词",mean:"居住"},
-  "what":{ipa:"/wɒt/",pos:"pron. 代词",mean:"什么"},
-  "that":{ipa:"/ðæt/",pos:"pron. 代词",mean:"那；那个"},
-  "ever":{ipa:"/ˈevə/",pos:"adv. 副词",mean:"曾经；从来"},
-  "want":{ipa:"/wɒnt/",pos:"v. 动词",mean:"想要"},
-  "know":{ipa:"/nəʊ/",pos:"v. 动词",mean:"知道；懂得"},
-  "said":{ipa:"/sed/",pos:"v. 动词",mean:"说（say 的过去式）"},
-  "bird":{ipa:"/bɜːd/",pos:"n. 名词",mean:"鸟"},
-  "soon":{ipa:"/suːn/",pos:"adv. 副词",mean:"不久；很快"},
-  "take":{ipa:"/teɪk/",pos:"v. 动词",mean:"拿；带去"},
-  "flew":{ipa:"/fluː/",pos:"v. 动词",mean:"飞（fly 的过去式）"},
-  "legs":{ipa:"/leɡ/",pos:"n. 名词",mean:"腿（legs 为复数/变形）"},
-  "they":{ipa:"/ðeɪ/",pos:"pron. 代词",mean:"他们；她们；它们"},
-  "grew":{ipa:"/ɡruː/",pos:"v. 动词",mean:"生长；长大（grow 的过去式）"},
-  "head":{ipa:"/hed/",pos:"n. 名词",mean:"头"},
-  "tear":{ipa:"/tɪə(r)/",pos:"n. 名词",mean:"眼泪"},
-  "from":{ipa:"/frɒm/",pos:"prep. 介词",mean:"从……；来自"},
-  "face":{ipa:"/feɪs/",pos:"n. 名词",mean:"脸"},
-  "left":{ipa:"/left/",pos:"n. 名词",mean:"左边"},
-  "mark":{ipa:"",pos:"n. 专有名词",mean:"人名：马克"},
-  "lake":{ipa:"/leɪk/",pos:"n. 名词",mean:"湖；湖泊"},
-  "look":{ipa:"/lʊk/",pos:"v. 动词",mean:"看"},
-  "eyes":{ipa:"/aɪ/",pos:"n. 名词",mean:"眼睛（eyes 为复数/变形）"},
-  "ends":{ipa:"/end/",pos:"n. 名词",mean:"末端，尽头；结束（ends 为复数/变形）"},
-  "best":{ipa:"/best/",pos:"adj. 形容词",mean:"最好的（good 的最高级）"},
-  "i'm":{ipa:"/aɪm/",pos:"phr. 缩写",mean:"我是（I am 的缩写）"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "sky":{ipa:"/skaɪ/",pos:"n. 名词",mean:"天空"},
-  "ago":{ipa:"/əˈɡəʊ/",pos:"adv. 副词",mean:"以前；之前"},
-  "ice":{ipa:"/aɪs/",pos:"n. 名词",mean:"冰"},
-  "and":{ipa:"/ænd/",pos:"conj. 连词",mean:"和；并且（连词）"},
-  "its":{ipa:"/ɪts/",pos:"pron. 代词",mean:"它的"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "how":{ipa:"/haʊ/",pos:"adv. 副词",mean:"怎样；多么"},
-  "fly":{ipa:"/flaɪ/",pos:"v. 动词",mean:"飞；飞行"},
-  "can":{ipa:"/kæn/",pos:"v. 情态动词",mean:"能；会；可以"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "was":{ipa:"/wɒz/",pos:"v. 动词",mean:"是（is/am 的过去式）"},
-  "his":{ipa:"/hɪz/",pos:"pron. 代词",mean:"他的"},
-  "got":{ipa:"/ɡɒt/",pos:"v. 动词",mean:"得到；拿到（get 的过去式）"},
-  "paw":{ipa:"/pɔː/",pos:"n. 名词",mean:"爪子"},
-  "red":{ipa:"/red/",pos:"adj. 形容词",mean:"红色的"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "him":{ipa:"/hɪm/",pos:"pron. 代词",mean:"他（he 的宾格）"},
-  "for":{ipa:"/fɔː(r)/",pos:"prep. 介词",mean:"为了；给（介词）"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "at":{ipa:"/ət/",pos:"prep. 介词",mean:"在（某地/某时）；朝"},
-  "oh":{ipa:"/əʊ/",pos:"interj. 感叹词",mean:"哦；哎呀（表示惊讶、感叹）"},
-  "by":{ipa:"/baɪ/",pos:"prep. 介词",mean:"由；被；乘（车船等）"},
-  "go":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走"},
-  "do":{ipa:"/duː/",pos:"v. 助动词",mean:"（助动词，构成疑问句和否定句）；做"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "as":{ipa:"/æz/",pos:"conj. 连词",mean:"像……一样；如同（比较结构用词）"},
-  "my":{ipa:"/maɪ/",pos:"pron. 代词",mean:"我的"},
-  "if":{ipa:"/ɪf/",pos:"conj. 连词",mean:"如果；假如"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"},
-  "i":{ipa:"/aɪ/",pos:"pron. 代词",mean:"我"}
+  "friendship": {
+    "ipa": "/ˈfrendʃɪp/",
+    "pos": "n. 名词",
+    "mean": "友谊；友情",
+    "en": "Friendship is the feeling between friends."
+  },
+  "somewhere": {
+    "ipa": "/ˈsʌmweə(r)/",
+    "pos": "adv. 副词",
+    "mean": "某处；某个地方",
+    "en": "Somewhere means in a place you do not name."
+  },
+  "look for": {
+    "ipa": "/lʊk fɔː(r)/",
+    "pos": "phr. v. 动词短语",
+    "mean": "寻找",
+    "en": "To look for something is to try to find it."
+  },
+  "creature": {
+    "ipa": "/ˈkriːtʃə(r)/",
+    "pos": "n. 名词",
+    "mean": "生物；动物",
+    "en": "A creature is a living thing or animal."
+  },
+  "question": {
+    "ipa": "/ˈkwestʃən/",
+    "pos": "n. 名词",
+    "mean": "问题",
+    "en": "A question is something you ask to find out about something."
+  },
+  "look at": {
+    "ipa": "/lʊk æt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "million": {
+    "ipa": "/ˈmɪljən/",
+    "pos": "num. 数词",
+    "mean": "百万",
+    "en": "A million is one thousand thousand."
+  },
+  "tonight": {
+    "ipa": "/təˈnaɪt/",
+    "pos": "adv. 副词",
+    "mean": "今晚",
+    "en": "Tonight is this evening."
+  },
+  "silvery": {
+    "ipa": "/ˈsɪlvəri/",
+    "pos": "adj. 形容词",
+    "mean": "银色的；银白的",
+    "en": "If something is silvery, it shines like silver."
+  },
+  "forever": {
+    "ipa": "/fərˈevə(r)/",
+    "pos": "adv. 副词",
+    "mean": "永远",
+    "en": "Forever means for all time."
+  },
+  "crane's": {
+    "ipa": "/kreɪn/",
+    "pos": "n. 名词",
+    "mean": "起重机；鹤（Crane's 为复数/变形）",
+    "en": "Crane's means it belongs to the crane."
+  },
+  "friends": {
+    "ipa": "/frend/",
+    "pos": "n. 名词",
+    "mean": "朋友（friends 为复数/变形）",
+    "en": "Friends means more than one friend."
+  },
+  "you're": {
+    "ipa": "/jʊə(r)/",
+    "pos": "phr. 缩写",
+    "mean": "你是（you are 的缩写）",
+    "en": "You're is the short way to say you are."
+  },
+  "bright": {
+    "ipa": "/braɪt/",
+    "pos": "adj. 形容词",
+    "mean": "明亮的；鲜艳的",
+    "en": "If something is bright, it gives a lot of light or has a strong colour."
+  },
+  "wanted": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要（wanted 为变形）",
+    "en": "Wanted is the past of want. It means wished for something."
+  },
+  "looked": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看（looked 为变形）",
+    "en": "Looked means used your eyes before now."
+  },
+  "passed": {
+    "ipa": "/pɑːst/",
+    "pos": "v. 动词",
+    "mean": "通过；经过",
+    "en": "Passed means went by or succeeded."
+  },
+  "friend": {
+    "ipa": "/frend/",
+    "pos": "n. 名词",
+    "mean": "朋友",
+    "en": "A friend is someone you like and play with."
+  },
+  "lifted": {
+    "ipa": "/lɪft/",
+    "pos": "v. 动词",
+    "mean": "举起，抬起（lifted 为变形）",
+    "en": "Lifted means moved something up before now."
+  },
+  "stars": {
+    "ipa": "/stɑː/",
+    "pos": "n. 名词",
+    "mean": "星星；明星（stars 为复数/变形）",
+    "en": "Stars means more than one star."
+  },
+  "shine": {
+    "ipa": "/ʃaɪn/",
+    "pos": "v. 动词",
+    "mean": "照耀；发光",
+    "en": "To shine is to give out bright light."
+  },
+  "tells": {
+    "ipa": "/tel/",
+    "pos": "v. 动词",
+    "mean": "告诉；讲述（tells 为变形）",
+    "en": "Tells means says words to someone. We say tells with he, she and it."
+  },
+  "story": {
+    "ipa": "/ˈstɔːri/",
+    "pos": "n. 名词",
+    "mean": "故事",
+    "en": "A story is a set of events that someone tells or writes."
+  },
+  "lived": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住（lived 为变形）",
+    "en": "Lived is the past of live. It means had a home in a place."
+  },
+  "hated": {
+    "ipa": "/hæt/",
+    "pos": "n. 名词",
+    "mean": "帽子（hated 为复数/变形）",
+    "en": "Hated is the past of hate. It means disliked very much."
+  },
+  "night": {
+    "ipa": "/naɪt/",
+    "pos": "n. 名词",
+    "mean": "夜晚",
+    "en": "Night is the dark time when the sun is gone."
+  },
+  "shiny": {
+    "ipa": "/ˈʃaɪni/",
+    "pos": "adj. 形容词",
+    "mean": "闪亮的",
+    "en": "If something is shiny, it reflects light."
+  },
+  "sight": {
+    "ipa": "/saɪt/",
+    "pos": "n. 名词",
+    "mean": "视力；景象",
+    "en": "Sight is the ability to see, or something you can see."
+  },
+  "light": {
+    "ipa": "/laɪt/",
+    "pos": "adj. 形容词",
+    "mean": "轻的；明亮的",
+    "en": "If something is light, it is not heavy, or it gives out brightness."
+  },
+  "asked": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问（asked 为变形）",
+    "en": "Asked means said a question before now."
+  },
+  "every": {
+    "ipa": "/ˈevri/",
+    "pos": "det. 限定词",
+    "mean": "每个；每一",
+    "en": "Every means each one of them."
+  },
+  "crane": {
+    "ipa": "/kreɪn/",
+    "pos": "n. 名词",
+    "mean": "鹤；起重机",
+    "en": "A crane is a big bird with a long neck. It is also a big machine that lifts heavy things."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "heavy": {
+    "ipa": "/ˈhevi/",
+    "pos": "adj. 形容词",
+    "mean": "重的",
+    "en": "If something is heavy, it is hard to lift."
+  },
+  "thank": {
+    "ipa": "/θæŋk/",
+    "pos": "v. 动词",
+    "mean": "感谢",
+    "en": "To thank someone is to tell them you are grateful."
+  },
+  "wiped": {
+    "ipa": "/waɪpt/",
+    "pos": "v. 动词",
+    "mean": "擦；抹（wipe 的过去式）",
+    "en": "Wiped means cleaned by rubbing before now."
+  },
+  "place": {
+    "ipa": "/pleɪs/",
+    "pos": "n. 名词",
+    "mean": "地方；地点",
+    "en": "A place is a spot or area."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "steps": {
+    "ipa": "/step/",
+    "pos": "n. 名词",
+    "mean": "台阶；脚步（steps 为复数/变形）",
+    "en": "Steps means more than one step."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去（takes 为变形）",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "dance": {
+    "ipa": "/dɑːns/",
+    "pos": "v. 动词",
+    "mean": "跳舞",
+    "en": "To dance is to move your body to music."
+  },
+  "never": {
+    "ipa": "/ˈnevə(r)/",
+    "pos": "adv. 副词",
+    "mean": "从不；从来没有",
+    "en": "Never means not at any time."
+  },
+  "i'll": {
+    "ipa": "/aɪl/",
+    "pos": "phr. 缩写",
+    "mean": "我将；我会（I will 的缩写）",
+    "en": "I'll is the short way to say I will."
+  },
+  "dark": {
+    "ipa": "/dɑːk/",
+    "pos": "adj. 形容词",
+    "mean": "黑暗的；深色的",
+    "en": "If it is dark, there is little or no light."
+  },
+  "moon": {
+    "ipa": "/muːn/",
+    "pos": "n. 名词",
+    "mean": "月亮",
+    "en": "The moon is the round thing you see in the sky at night."
+  },
+  "hare": {
+    "ipa": "/heə/",
+    "pos": "n. 名词",
+    "mean": "野兔",
+    "en": "A hare is an animal like a rabbit with long ears."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "when": {
+    "ipa": "/wen/",
+    "pos": "adv. 副词",
+    "mean": "什么时候",
+    "en": "When asks about the time of something."
+  },
+  "land": {
+    "ipa": "/lænd/",
+    "pos": "n. 名词",
+    "mean": "陆地；土地",
+    "en": "Land is the solid part of the earth."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "live": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "To live is to have your home in a place."
+  },
+  "what": {
+    "ipa": "/wɒt/",
+    "pos": "pron. 代词",
+    "mean": "什么",
+    "en": "What asks about a thing or an idea."
+  },
+  "that": {
+    "ipa": "/ðæt/",
+    "pos": "pron. 代词",
+    "mean": "那；那个",
+    "en": "That points to a thing far from you."
+  },
+  "ever": {
+    "ipa": "/ˈevə/",
+    "pos": "adv. 副词",
+    "mean": "曾经；从来",
+    "en": "Ever means at any time before now."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "said": {
+    "ipa": "/sed/",
+    "pos": "v. 动词",
+    "mean": "说（say 的过去式）",
+    "en": "Said is the past of say. It means told with words."
+  },
+  "bird": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "A bird is an animal with wings and feathers that can fly."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "flew": {
+    "ipa": "/fluː/",
+    "pos": "v. 动词",
+    "mean": "飞（fly 的过去式）",
+    "en": "Flew is the past of fly. It means moved through the air."
+  },
+  "legs": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿（legs 为复数/变形）",
+    "en": "Legs is more than one leg."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "pron. 代词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  },
+  "grew": {
+    "ipa": "/ɡruː/",
+    "pos": "v. 动词",
+    "mean": "生长；长大（grow 的过去式）",
+    "en": "Grew is the past of grow. It means became bigger."
+  },
+  "head": {
+    "ipa": "/hed/",
+    "pos": "n. 名词",
+    "mean": "头",
+    "en": "Your head is the top part of your body."
+  },
+  "tear": {
+    "ipa": "/tɪə(r)/",
+    "pos": "n. 名词",
+    "mean": "眼泪",
+    "en": "A tear is a drop of water that comes from your eye when you cry."
+  },
+  "from": {
+    "ipa": "/frɒm/",
+    "pos": "prep. 介词",
+    "mean": "从……；来自",
+    "en": "From tells where something starts."
+  },
+  "face": {
+    "ipa": "/feɪs/",
+    "pos": "n. 名词",
+    "mean": "脸",
+    "en": "Your face is the front part of your head."
+  },
+  "left": {
+    "ipa": "/left/",
+    "pos": "n. 名词",
+    "mean": "左边",
+    "en": "Left is the side of your body where your heart is."
+  },
+  "mark": {
+    "ipa": "",
+    "pos": "n. 专有名词",
+    "mean": "人名：马克",
+    "en": "Mark is a boy's name."
+  },
+  "lake": {
+    "ipa": "/leɪk/",
+    "pos": "n. 名词",
+    "mean": "湖；湖泊",
+    "en": "A lake is a big pool of water with land all around."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "eyes": {
+    "ipa": "/aɪ/",
+    "pos": "n. 名词",
+    "mean": "眼睛（eyes 为复数/变形）",
+    "en": "Eyes is more than one eye."
+  },
+  "ends": {
+    "ipa": "/end/",
+    "pos": "n. 名词",
+    "mean": "末端，尽头；结束（ends 为复数/变形）",
+    "en": "Ends means more than one end."
+  },
+  "best": {
+    "ipa": "/best/",
+    "pos": "adj. 形容词",
+    "mean": "最好的（good 的最高级）",
+    "en": "Best means better than all the others."
+  },
+  "i'm": {
+    "ipa": "/aɪm/",
+    "pos": "phr. 缩写",
+    "mean": "我是（I am 的缩写）",
+    "en": "I'm is the short way to say I am."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "sky": {
+    "ipa": "/skaɪ/",
+    "pos": "n. 名词",
+    "mean": "天空",
+    "en": "The sky is the space above the earth where the clouds are."
+  },
+  "ago": {
+    "ipa": "/əˈɡəʊ/",
+    "pos": "adv. 副词",
+    "mean": "以前；之前",
+    "en": "Ago means before now."
+  },
+  "ice": {
+    "ipa": "/aɪs/",
+    "pos": "n. 名词",
+    "mean": "冰",
+    "en": "Ice is frozen water. It is cold and hard."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "its": {
+    "ipa": "/ɪts/",
+    "pos": "pron. 代词",
+    "mean": "它的",
+    "en": "Its means it belongs to a thing or animal."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "how": {
+    "ipa": "/haʊ/",
+    "pos": "adv. 副词",
+    "mean": "怎样；多么",
+    "en": "How asks about the way something is done."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 情态动词",
+    "mean": "能；会；可以",
+    "en": "Can means you are able to do something."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "was": {
+    "ipa": "/wɒz/",
+    "pos": "v. 动词",
+    "mean": "是（is/am 的过去式）",
+    "en": "Was is the past of is and am."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "pron. 代词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "got": {
+    "ipa": "/ɡɒt/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（get 的过去式）",
+    "en": "Got is the past of get. It means received."
+  },
+  "paw": {
+    "ipa": "/pɔː/",
+    "pos": "n. 名词",
+    "mean": "爪子",
+    "en": "A paw is the foot of an animal like a cat or dog."
+  },
+  "red": {
+    "ipa": "/red/",
+    "pos": "adj. 形容词",
+    "mean": "红色的",
+    "en": "If something is red, it is the colour of blood."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "him": {
+    "ipa": "/hɪm/",
+    "pos": "pron. 代词",
+    "mean": "他（he 的宾格）",
+    "en": "Him is the word for a boy when someone does something to him."
+  },
+  "for": {
+    "ipa": "/fɔː(r)/",
+    "pos": "prep. 介词",
+    "mean": "为了；给（介词）",
+    "en": "If something is for you, it belongs to you."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "at": {
+    "ipa": "/ət/",
+    "pos": "prep. 介词",
+    "mean": "在（某地/某时）；朝",
+    "en": "At tells the place or the time of something."
+  },
+  "oh": {
+    "ipa": "/əʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "哦；哎呀（表示惊讶、感叹）",
+    "en": "Oh is a sound you make when you are surprised."
+  },
+  "by": {
+    "ipa": "/baɪ/",
+    "pos": "prep. 介词",
+    "mean": "由；被；乘（车船等）",
+    "en": "By means near something or using something."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 助动词",
+    "mean": "（助动词，构成疑问句和否定句）；做",
+    "en": "To do is to make or carry out something."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "as": {
+    "ipa": "/æz/",
+    "pos": "conj. 连词",
+    "mean": "像……一样；如同（比较结构用词）",
+    "en": "As means like something else."
+  },
+  "my": {
+    "ipa": "/maɪ/",
+    "pos": "pron. 代词",
+    "mean": "我的",
+    "en": "My means it belongs to me."
+  },
+  "if": {
+    "ipa": "/ɪf/",
+    "pos": "conj. 连词",
+    "mean": "如果；假如",
+    "en": "If means on the condition that something happens."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  },
+  "i": {
+    "ipa": "/aɪ/",
+    "pos": "pron. 代词",
+    "mean": "我",
+    "en": "I is the word you use for yourself."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -476,7 +1042,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -545,6 +1111,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

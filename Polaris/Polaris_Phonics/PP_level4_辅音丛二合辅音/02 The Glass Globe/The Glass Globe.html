@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -223,64 +224,354 @@ const SEG_AUDIO=["audio/p03.mp3", "audio/p04.mp3", "audio/p05.mp3", "audio/p06.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "dragonfly":{ipa:"/ˈdræɡənflaɪ/",pos:"n. 名词",mean:"蜻蜓"},
-  "beetle":{ipa:"/ˈbiːtl/",pos:"n. 名词",mean:"甲虫"},
-  "inside":{ipa:"/ˌɪnˈsaɪd/",pos:"adv. 副词",mean:"在里面；向里"},
-  "slowly":{ipa:"/ˈsləʊli/",pos:"adv. 副词",mean:"缓慢地，慢速地"},
-  "slides":{ipa:"/slaɪd/",pos:"n. 名词",mean:"滑梯；滑道（slides 为复数/变形）"},
-  "let's":{ipa:"/lets/",pos:"phr. 缩写",mean:"让我们（let us 的缩写）"},
-  "can't":{ipa:"/kɑːnt/",pos:"v. 动词",mean:"不能；不会（cannot 的缩写）"},
-  "light":{ipa:"/laɪt/",pos:"adj. 形容词",mean:"轻的；明亮的"},
-  "glass":{ipa:"/ɡlɑːs/",pos:"n. 名词",mean:"玻璃；玻璃杯"},
-  "globe":{ipa:"/ɡləʊb/",pos:"n. 名词",mean:"地球仪；球体"},
-  "stuck":{ipa:"/stʌk/",pos:"adj. 形容词",mean:"卡住的；动不了的"},
-  "comes":{ipa:"/kʌm/",pos:"v. 动词",mean:"来（comes 为变形）"},
-  "flies":{ipa:"/flaɪ/",pos:"v. 动词",mean:"飞；飞行（flies 为变形）"},
-  "tries":{ipa:"/traɪz/",pos:"v. 动词",mean:"尝试（try 的第三人称单数）"},
-  "short":{ipa:"/ʃɔːt/",pos:"adj. 形容词",mean:"短的；矮的"},
-  "place":{ipa:"/pleɪs/",pos:"n. 名词",mean:"地方；地点"},
-  "dad's":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸（Dad's 为复数/变形）"},
-  "going":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（going 为变形）"},
-  "story":{ipa:"/ˈstɔːri/",pos:"n. 名词",mean:"故事"},
-  "slide":{ipa:"/slaɪd/",pos:"n. 名词",mean:"滑梯；滑道"},
-  "puts":{ipa:"/pʊt/",pos:"v. 动词",mean:"放（puts 为变形）"},
-  "shed":{ipa:"/ʃed/",pos:"n. 名词",mean:"棚屋；小屋"},
-  "goes":{ipa:"/ɡəʊ/",pos:"v. 动词",mean:"去；走（goes 为变形）"},
-  "gets":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到（gets 为变形）"},
-  "help":{ipa:"/help/",pos:"interj. 感叹词",mean:"救命（呼救，感叹词）；帮助"},
-  "worm":{ipa:"/wɜːm/",pos:"n. 名词",mean:"虫；蠕虫"},
-  "slug":{ipa:"/slʌɡ/",pos:"n. 名词",mean:"鼻涕虫；蛞蝓"},
-  "next":{ipa:"/nekst/",pos:"adv. 副词",mean:"接下来；下一个"},
-  "into":{ipa:"/ˈɪntuː/",pos:"prep. 介词",mean:"到……里面"},
-  "glad":{ipa:"/ɡlæd/",pos:"adj. 形容词",mean:"高兴的；乐意的"},
-  "here":{ipa:"/hɪə/",pos:"adv. 副词",mean:"这里，在这里"},
-  "says":{ipa:"/seɪ/",pos:"v. 动词",mean:"说（says 为变形）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "tell":{ipa:"/tel/",pos:"v. 动词",mean:"告诉；讲述"},
-  "plan":{ipa:"/plæn/",pos:"v. 动词",mean:"计划；打算"},
-  "i'm":{ipa:"/aɪm/",pos:"phr. 缩写",mean:"我是（I am 的缩写）"},
-  "dad":{ipa:"/dæd/",pos:"n. 名词",mean:"爸爸"},
-  "new":{ipa:"/njuː/",pos:"adj. 形容词",mean:"新的"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "big":{ipa:"/bɪɡ/",pos:"adj. 形容词",mean:"大的"},
-  "see":{ipa:"/siː/",pos:"v. 动词",mean:"看见"},
-  "but":{ipa:"/bʌt/",pos:"conj. 连词",mean:"但是"},
-  "she":{ipa:"/ʃiː/",pos:"pron. 代词",mean:"她"},
-  "get":{ipa:"/ɡet/",pos:"v. 动词",mean:"得到；拿到"},
-  "out":{ipa:"/aʊt/",pos:"adv. 副词",mean:"出去；在外；熄灭"},
-  "too":{ipa:"/tuː/",pos:"adv. 副词",mean:"也；太"},
-  "you":{ipa:"/juː/",pos:"pron. 代词",mean:"你；你们"},
-  "are":{ipa:"/ɑː(r)/",pos:"v. 动词",mean:"是（be 动词复数/第二人称）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "it":{ipa:"/ɪt/",pos:"pron. 代词",mean:"它"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "to":{ipa:"/tuː/",pos:"prep. 介词",mean:"到；向"},
-  "he":{ipa:"/hiː/",pos:"pron. 代词",mean:"他"},
-  "so":{ipa:"/səʊ/",pos:"adv. 副词",mean:"如此；这么"},
-  "of":{ipa:"/ɒv/",pos:"prep. 介词",mean:"……的（表示所属、数量等）"},
-  "no":{ipa:"/nəʊ/",pos:"interj. 感叹词",mean:"不；不行（表示否定的回答）"},
-  "us":{ipa:"/ʌs/",pos:"pron. 代词",mean:"我们（宾格）"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "dragonfly": {
+    "ipa": "/ˈdræɡənflaɪ/",
+    "pos": "n. 名词",
+    "mean": "蜻蜓",
+    "en": "A dragonfly is a small insect with shiny wings that flies fast."
+  },
+  "beetle": {
+    "ipa": "/ˈbiːtl/",
+    "pos": "n. 名词",
+    "mean": "甲虫",
+    "en": "A beetle is a small insect with a hard shell."
+  },
+  "inside": {
+    "ipa": "/ˌɪnˈsaɪd/",
+    "pos": "adv. 副词",
+    "mean": "在里面；向里",
+    "en": "Inside means in a place or in something."
+  },
+  "slowly": {
+    "ipa": "/ˈsləʊli/",
+    "pos": "adv. 副词",
+    "mean": "缓慢地，慢速地",
+    "en": "Slowly means not fast."
+  },
+  "slides": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道（slides 为复数/变形）",
+    "en": "Slides means more than one slide."
+  },
+  "let's": {
+    "ipa": "/lets/",
+    "pos": "phr. 缩写",
+    "mean": "让我们（let us 的缩写）",
+    "en": "Let's is the short way to say let us. It asks someone to do something with you."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会（cannot 的缩写）",
+    "en": "Can't is the short way to say cannot."
+  },
+  "light": {
+    "ipa": "/laɪt/",
+    "pos": "adj. 形容词",
+    "mean": "轻的；明亮的",
+    "en": "If something is light, it is not heavy, or it gives out brightness."
+  },
+  "glass": {
+    "ipa": "/ɡlɑːs/",
+    "pos": "n. 名词",
+    "mean": "玻璃；玻璃杯",
+    "en": "Glass is a hard clear material. A glass is also a thing you drink from."
+  },
+  "globe": {
+    "ipa": "/ɡləʊb/",
+    "pos": "n. 名词",
+    "mean": "地球仪；球体",
+    "en": "A globe is a round model of the world."
+  },
+  "stuck": {
+    "ipa": "/stʌk/",
+    "pos": "adj. 形容词",
+    "mean": "卡住的；动不了的",
+    "en": "If something is stuck, it cannot move."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来（comes 为变形）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "flies": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行（flies 为变形）",
+    "en": "Flies means moves through the air. We say flies with he, she and it."
+  },
+  "tries": {
+    "ipa": "/traɪz/",
+    "pos": "v. 动词",
+    "mean": "尝试（try 的第三人称单数）",
+    "en": "Tries means attempts to do something. We say tries with he, she and it."
+  },
+  "short": {
+    "ipa": "/ʃɔːt/",
+    "pos": "adj. 形容词",
+    "mean": "短的；矮的",
+    "en": "If something is short, it is not long or tall."
+  },
+  "place": {
+    "ipa": "/pleɪs/",
+    "pos": "n. 名词",
+    "mean": "地方；地点",
+    "en": "A place is a spot or area."
+  },
+  "dad's": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸（Dad's 为复数/变形）",
+    "en": "Dad's means it belongs to Dad."
+  },
+  "going": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（going 为变形）",
+    "en": "Going means moving to a place."
+  },
+  "story": {
+    "ipa": "/ˈstɔːri/",
+    "pos": "n. 名词",
+    "mean": "故事",
+    "en": "A story is a set of events that someone tells or writes."
+  },
+  "slide": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道",
+    "en": "A slide is a thing you go down fast in a playground."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放（puts 为变形）",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "shed": {
+    "ipa": "/ʃed/",
+    "pos": "n. 名词",
+    "mean": "棚屋；小屋",
+    "en": "A shed is a small building for keeping things."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走（goes 为变形）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（gets 为变形）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "help": {
+    "ipa": "/help/",
+    "pos": "interj. 感叹词",
+    "mean": "救命（呼救，感叹词）；帮助",
+    "en": "To help is to do something for someone."
+  },
+  "worm": {
+    "ipa": "/wɜːm/",
+    "pos": "n. 名词",
+    "mean": "虫；蠕虫",
+    "en": "A worm is a small thin animal that lives in soil."
+  },
+  "slug": {
+    "ipa": "/slʌɡ/",
+    "pos": "n. 名词",
+    "mean": "鼻涕虫；蛞蝓",
+    "en": "A slug is a slow animal like a snail without a shell."
+  },
+  "next": {
+    "ipa": "/nekst/",
+    "pos": "adv. 副词",
+    "mean": "接下来；下一个",
+    "en": "Next means after this one."
+  },
+  "into": {
+    "ipa": "/ˈɪntuː/",
+    "pos": "prep. 介词",
+    "mean": "到……里面",
+    "en": "Into means going inside something."
+  },
+  "glad": {
+    "ipa": "/ɡlæd/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；乐意的",
+    "en": "If you are glad, you are happy about something."
+  },
+  "here": {
+    "ipa": "/hɪə/",
+    "pos": "adv. 副词",
+    "mean": "这里，在这里",
+    "en": "Here means in this place."
+  },
+  "says": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说（says 为变形）",
+    "en": "Says means tells with words. We say says with he, she and it."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "tell": {
+    "ipa": "/tel/",
+    "pos": "v. 动词",
+    "mean": "告诉；讲述",
+    "en": "To tell is to say something to someone."
+  },
+  "plan": {
+    "ipa": "/plæn/",
+    "pos": "v. 动词",
+    "mean": "计划；打算",
+    "en": "A plan is what you want to do later."
+  },
+  "i'm": {
+    "ipa": "/aɪm/",
+    "pos": "phr. 缩写",
+    "mean": "我是（I am 的缩写）",
+    "en": "I'm is the short way to say I am."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "but": {
+    "ipa": "/bʌt/",
+    "pos": "conj. 连词",
+    "mean": "但是",
+    "en": "But joins two ideas that are different."
+  },
+  "she": {
+    "ipa": "/ʃiː/",
+    "pos": "pron. 代词",
+    "mean": "她",
+    "en": "She is a girl."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "you": {
+    "ipa": "/juː/",
+    "pos": "pron. 代词",
+    "mean": "你；你们",
+    "en": "You is the word for the person you are talking to."
+  },
+  "are": {
+    "ipa": "/ɑː(r)/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词复数/第二人称）",
+    "en": "Are is the word we use with you, we and they."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "it": {
+    "ipa": "/ɪt/",
+    "pos": "pron. 代词",
+    "mean": "它",
+    "en": "It means a thing, an animal, or an idea."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "to": {
+    "ipa": "/tuː/",
+    "pos": "prep. 介词",
+    "mean": "到；向",
+    "en": "To means going toward a place or doing something."
+  },
+  "he": {
+    "ipa": "/hiː/",
+    "pos": "pron. 代词",
+    "mean": "他",
+    "en": "He is a boy."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "如此；这么",
+    "en": "So means very or in this way."
+  },
+  "of": {
+    "ipa": "/ɒv/",
+    "pos": "prep. 介词",
+    "mean": "……的（表示所属、数量等）",
+    "en": "Of shows what something is made of or who it belongs to."
+  },
+  "no": {
+    "ipa": "/nəʊ/",
+    "pos": "interj. 感叹词",
+    "mean": "不；不行（表示否定的回答）",
+    "en": "No is the word you use when you do not agree."
+  },
+  "us": {
+    "ipa": "/ʌs/",
+    "pos": "pron. 代词",
+    "mean": "我们（宾格）",
+    "en": "Us is the word for me and the others when someone does something to us."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -421,7 +712,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -490,6 +781,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

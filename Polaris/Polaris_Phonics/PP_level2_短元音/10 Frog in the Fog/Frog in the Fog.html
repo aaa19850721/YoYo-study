@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -201,25 +202,120 @@ const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.m
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
-  "behind":{ipa:"/bɪˈhaɪnd/",pos:"prep. 介词",mean:"在……后面"},
-  "spots":{ipa:"/spɒt/",pos:"n. 名词",mean:"斑点；地点（spots 为复数/变形）"},
-  "this":{ipa:"/ðɪs/",pos:"pron. 代词",mean:"这个；这"},
-  "frog":{ipa:"/frɒɡ/",pos:"n. 名词",mean:"青蛙"},
-  "hops":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳（hops 为变形）"},
-  "onto":{ipa:"/ˈɒntuː/",pos:"prep. 介词",mean:"到…上面"},
-  "into":{ipa:"/ˈɪntuː/",pos:"prep. 介词",mean:"到……里面"},
-  "rock":{ipa:"/rɒk/",pos:"n. 名词",mean:"岩石；石头"},
-  "pond":{ipa:"/pɒnd/",pos:"n. 名词",mean:"池塘"},
-  "the":{ipa:"/ðə/",pos:"det. 冠词",mean:"定冠词，指已提到或双方都知道的事物"},
-  "fog":{ipa:"/fɒɡ/",pos:"n. 名词",mean:"雾"},
-  "fox":{ipa:"/fɒks/",pos:"n. 名词",mean:"狐狸"},
-  "log":{ipa:"/lɒɡ/",pos:"n. 名词",mean:"原木；木头"},
-  "pot":{ipa:"/pɒt/",pos:"n. 名词",mean:"锅；壶"},
-  "hop":{ipa:"/hɒp/",pos:"v. 动词",mean:"单脚跳；蹦跳"},
-  "is":{ipa:"/ɪz/",pos:"v. 动词",mean:"是（be 动词第三人称单数）"},
-  "in":{ipa:"/ɪn/",pos:"adv. 副词",mean:"进入；在里面"},
-  "on":{ipa:"/ɒn/",pos:"prep. 介词",mean:"在…上面"},
-  "a":{ipa:"/ə/",pos:"det. 冠词",mean:"一个（不定冠词）"}
+  "behind": {
+    "ipa": "/bɪˈhaɪnd/",
+    "pos": "prep. 介词",
+    "mean": "在……后面",
+    "en": "Behind means at the back of something."
+  },
+  "spots": {
+    "ipa": "/spɒt/",
+    "pos": "n. 名词",
+    "mean": "斑点；地点（spots 为复数/变形）",
+    "en": "Spots means small marks or places."
+  },
+  "this": {
+    "ipa": "/ðɪs/",
+    "pos": "pron. 代词",
+    "mean": "这个；这",
+    "en": "This points to a thing near you."
+  },
+  "frog": {
+    "ipa": "/frɒɡ/",
+    "pos": "n. 名词",
+    "mean": "青蛙",
+    "en": "A frog is a small green animal that jumps and says ribbit."
+  },
+  "hops": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳（hops 为变形）",
+    "en": "Hops means jumps on one foot. We say hops with he, she and it."
+  },
+  "onto": {
+    "ipa": "/ˈɒntuː/",
+    "pos": "prep. 介词",
+    "mean": "到…上面",
+    "en": "Onto means moving to the top of something."
+  },
+  "into": {
+    "ipa": "/ˈɪntuː/",
+    "pos": "prep. 介词",
+    "mean": "到……里面",
+    "en": "Into means going inside something."
+  },
+  "rock": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头",
+    "en": "A rock is a hard grey thing found on the ground."
+  },
+  "pond": {
+    "ipa": "/pɒnd/",
+    "pos": "n. 名词",
+    "mean": "池塘",
+    "en": "A pond is a small pool of water."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 冠词",
+    "mean": "定冠词，指已提到或双方都知道的事物",
+    "en": "The points to a thing you and I both know about."
+  },
+  "fog": {
+    "ipa": "/fɒɡ/",
+    "pos": "n. 名词",
+    "mean": "雾",
+    "en": "Fog is a thick cloud close to the ground that makes it hard to see."
+  },
+  "fox": {
+    "ipa": "/fɒks/",
+    "pos": "n. 名词",
+    "mean": "狐狸",
+    "en": "A fox is a wild animal with red fur and a big tail."
+  },
+  "log": {
+    "ipa": "/lɒɡ/",
+    "pos": "n. 名词",
+    "mean": "原木；木头",
+    "en": "A log is a piece of a cut tree."
+  },
+  "pot": {
+    "ipa": "/pɒt/",
+    "pos": "n. 名词",
+    "mean": "锅；壶",
+    "en": "A pot is a deep container for cooking."
+  },
+  "hop": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳",
+    "en": "To hop is to jump on one foot."
+  },
+  "is": {
+    "ipa": "/ɪz/",
+    "pos": "v. 动词",
+    "mean": "是（be 动词第三人称单数）",
+    "en": "Is tells what someone or something is. We use it with he, she and it."
+  },
+  "in": {
+    "ipa": "/ɪn/",
+    "pos": "adv. 副词",
+    "mean": "进入；在里面",
+    "en": "In means inside something."
+  },
+  "on": {
+    "ipa": "/ɒn/",
+    "pos": "prep. 介词",
+    "mean": "在…上面",
+    "en": "On means on top of something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 冠词",
+    "mean": "一个（不定冠词）",
+    "en": "A means one thing, but not a special one."
+  }
 };
 
 const PHONICS_TIP="拼读要点：读的时候留意含本级别目标音的单词。";
@@ -360,7 +456,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -429,6 +525,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });

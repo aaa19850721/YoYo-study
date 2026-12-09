@@ -89,6 +89,7 @@ header{text-align:center;padding:12px 8px 14px}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .retell-box{background:#faf7ff;border-radius:16px;padding:20px;text-align:center;border:2px dashed var(--purple)}
 .retell-box .hint{font-size:12pt;color:var(--muted);margin-bottom:12px}
 .book-closed{background:#fff;border-radius:14px;padding:18px;margin-top:8px;text-align:center;border:2px solid var(--line)}
@@ -226,57 +227,68 @@ const GLOSS={
   "one": {
     "ipa": "/wʌn/",
     "pos": "num. 数词",
-    "mean": "一；一个"
+    "mean": "一；一个",
+    "en": "One is the number 1."
   },
   "two": {
     "ipa": "/tuː/",
     "pos": "num. 数词",
-    "mean": "二；两个"
+    "mean": "二；两个",
+    "en": "Two is the number 2."
   },
   "three": {
     "ipa": "/θriː/",
     "pos": "num. 数词",
-    "mean": "三；三个"
+    "mean": "三；三个",
+    "en": "Three is the number 3."
   },
   "four": {
     "ipa": "/fɔː/",
     "pos": "num. 数词",
-    "mean": "四；四个"
+    "mean": "四；四个",
+    "en": "Four is the number 4."
   },
   "five": {
     "ipa": "/faɪv/",
     "pos": "num. 数词",
-    "mean": "五；五个"
+    "mean": "五；五个",
+    "en": "Five is the number 5."
   },
   "six": {
     "ipa": "/sɪks/",
     "pos": "num. 数词",
-    "mean": "六；六个"
+    "mean": "六；六个",
+    "en": "Six is the number 6."
   },
   "seven": {
     "ipa": "/ˈsevn/",
     "pos": "num. 数词",
-    "mean": "七；七个"
+    "mean": "七；七个",
+    "en": "Seven is the number 7."
   },
   "eight": {
     "ipa": "/eɪt/",
     "pos": "num. 数词",
-    "mean": "八；八个"
+    "mean": "八；八个",
+    "en": "Eight is the number 8."
   },
   "nine": {
     "ipa": "/naɪn/",
     "pos": "num. 数词",
-    "mean": "九；九个"
+    "mean": "九；九个",
+    "en": "Nine is the number 9."
   },
   "ten": {
     "ipa": "/ten/",
     "pos": "num. 数词",
-    "mean": "十；十个"
+    "mean": "十；十个",
+    "en": "Ten is the number 10."
   },
   "twelve": {
     "ipa": "/twelv/",
     "pos": "num. 数词",
-    "mean": "十二"
+    "mean": "十二",
+    "en": "Twelve is the number 12."
   }
 };
 /* ===== 通用工具 ===== */
@@ -416,7 +428,7 @@ function makeSlider(viewId,prevId,posId,nextId,count){
   window.addEventListener('resize',function(){view.scrollTo({left:X(idx)});});
   upd();return go;
 }
-var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div></div>';
+var glossCardHtml='<div class="gloss-card"><div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div><div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div><div class="gc-mean"></div><div class="gc-en"></div></div>';
 /* ===== 第一步 盲听整本 ===== */
 var blind=true;
 document.getElementById('blindSw').classList.add('on');
@@ -485,6 +497,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';placeGloss(el,card,host);
   });
 });
