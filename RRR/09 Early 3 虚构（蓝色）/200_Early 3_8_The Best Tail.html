@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,212 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"like that":{"ipa":"/laɪk/ /ðæt/","pos":"phr. 短语","mean":"像那样"},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"fat":{"ipa":"/fæt/","pos":"adj. 形容词","mean":"肥的；胖的"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"flying":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"here":{"ipa":"/hɪə/","pos":"adv. 副词","mean":"这里，在这里"},"hit":{"ipa":"/hɪt/","pos":"v. 动词","mean":"打；击打"},"hitting":{"ipa":"/hɪt/","pos":"v. 动词","mean":"打；击打"},"holding":{"ipa":"/həʊld/","pos":"v. 动词","mean":"拿着，握住"},"jump":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"jumping":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"monkey":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"not":{"ipa":"/nɒt/","pos":"adv. 副词","mean":"不（表示否定）"},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"},"slide":{"ipa":"/slaɪd/","pos":"n. 名词","mean":"滑梯；滑道"},"sliding":{"ipa":"/slaɪd/","pos":"n. 名词","mean":"滑梯；滑道"},"snake":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"swim":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"swimming":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"swing":{"ipa":"/swɪŋ/","pos":"n. 名词","mean":"秋千"},"swinging":{"ipa":"/swɪŋ/","pos":"n. 名词","mean":"秋千"},"tail":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴"},"trunk":{"ipa":"/trʌŋk/","pos":"n. 名词","mean":"象鼻；树干"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"}};
+const GLOSS={
+  "look at": {
+    "ipa": "/lʊk/ /ət/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "like that": {
+    "ipa": "/laɪk/ /ðæt/",
+    "pos": "phr. 短语",
+    "mean": "像那样",
+    "en": "If you do something like that, you do it in that way."
+  },
+  "bird": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "A bird is an animal with wings and feathers that can fly."
+  },
+  "crocodile": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "A crocodile is a big animal with sharp teeth that lives in water."
+  },
+  "elephant": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
+  },
+  "fat": {
+    "ipa": "/fæt/",
+    "pos": "adj. 形容词",
+    "mean": "肥的；胖的",
+    "en": "If an animal is fat, it has a lot of body weight."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "flying": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "Flying is moving through the air like a bird."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "here": {
+    "ipa": "/hɪə/",
+    "pos": "adv. 副词",
+    "mean": "这里，在这里",
+    "en": "Here means in this place."
+  },
+  "hit": {
+    "ipa": "/hɪt/",
+    "pos": "v. 动词",
+    "mean": "打；击打",
+    "en": "To hit something is to knock it with your hand or an object."
+  },
+  "hitting": {
+    "ipa": "/hɪt/",
+    "pos": "v. 动词",
+    "mean": "打；击打",
+    "en": "Hitting is knocking something with force."
+  },
+  "holding": {
+    "ipa": "/həʊld/",
+    "pos": "v. 动词",
+    "mean": "拿着，握住",
+    "en": "Holding is keeping something in your hands."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "jumping": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "Jumping is pushing off the ground and going up into the air."
+  },
+  "kangaroo": {
+    "ipa": "/ˌkæŋɡəˈruː/",
+    "pos": "n. 名词",
+    "mean": "袋鼠",
+    "en": "A kangaroo is a large Australian animal that jumps and carries its young in a pouch."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "monkey": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "A monkey is an animal that climbs trees and likes bananas."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "rabbit": {
+    "ipa": "/ˈræbɪt/",
+    "pos": "n. 名词",
+    "mean": "兔子",
+    "en": "A rabbit is a small animal with long ears that hops."
+  },
+  "slide": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道",
+    "en": "A slide is a thing you go down fast in a playground."
+  },
+  "sliding": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道",
+    "en": "Sliding is moving smoothly along a surface."
+  },
+  "snake": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "A snake is a long animal that slides on the ground."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "swimming": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "Swimming is moving through water by using your arms and legs."
+  },
+  "swing": {
+    "ipa": "/swɪŋ/",
+    "pos": "n. 名词",
+    "mean": "秋千",
+    "en": "A swing is a seat on ropes that you can sit on and move back and forth."
+  },
+  "swinging": {
+    "ipa": "/swɪŋ/",
+    "pos": "n. 名词",
+    "mean": "秋千",
+    "en": "Swinging is moving back and forth, like on a swing."
+  },
+  "tail": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴",
+    "en": "A tail is the part at the back of an animal."
+  },
+  "trunk": {
+    "ipa": "/trʌŋk/",
+    "pos": "n. 名词",
+    "mean": "象鼻；树干",
+    "en": "A trunk is the thick stem of a tree. It is also the long nose of an elephant."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1104,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1119,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

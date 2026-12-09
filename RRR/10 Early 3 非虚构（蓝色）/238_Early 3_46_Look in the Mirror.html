@@ -143,6 +143,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,47 +867,252 @@ document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak(
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
 const GLOSS={
-  'at the back of':{ipa:'/æt ðə bæk ɒv/',pos:'phr. 介词短语',mean:'在……后面'},
-  'telescopes':{ipa:'/ˈtelɪskəʊps/',pos:'n. 名词',mean:'望远镜（复数）'},
-  'look back':{ipa:'/lʊk bæk/',pos:'phr. v. 动词短语',mean:'回头看'},
-  'look like':{ipa:'/lʊk laɪk/',pos:'phr. v. 动词短语',mean:'看起来像'},
-  'play with':{ipa:'/pleɪ wɪð/',pos:'phr. v. 动词短语',mean:'玩……；和……一起玩'},
-  'sometimes':{ipa:'/ˈsʌmtaɪmz/',pos:'adv. 副词',mean:'有时'},
-  'dentists':{ipa:'/ˈdentɪsts/',pos:'n. 名词',mean:'牙医（复数）'},
-  'drivers':{ipa:'/ˈdraɪvəz/',pos:'n. 名词',mean:'司机（复数）'},
-  'look at':{ipa:'/lʊk æt/',pos:'phr. v. 动词短语',mean:'看'},
-  'look in':{ipa:'/lʊk ɪn/',pos:'phr. v. 动词短语',mean:'照；往里看'},
-  'mirrors':{ipa:'/ˈmɪrəz/',pos:'n. 名词',mean:'镜子（复数）'},
-  'monkeys':{ipa:'/ˈmʌŋkiz/',pos:'n. 名词',mean:'猴子（复数）'},
-  'picture':{ipa:'/ˈpɪktʃə/',pos:'n. 名词',mean:'图画；照片'},
-  'houses':{ipa:'/ˈhaʊzɪz/',pos:'n. 名词',mean:'房子（复数）'},
-  'mirror':{ipa:'/ˈmɪrə/',pos:'n. 名词',mean:'镜子'},
-  'mouths':{ipa:'/maʊθz/',pos:'n. 名词',mean:'嘴（复数）'},
-  'people':{ipa:'/ˈpiːpl/',pos:'n. 名词',mean:'人们'},
-  'things':{ipa:'/θɪŋz/',pos:'n. 名词',mean:'东西；物品'},
-  'small':{ipa:'/smɔːl/',pos:'adj. 形容词',mean:'小的'},
-  'space':{ipa:'/speɪs/',pos:'n. 名词',mean:'太空；空间'},
-  'teeth':{ipa:'/tiːθ/',pos:'n. 名词',mean:'牙齿（复数）'},
-  'their':{ipa:'/ðeə(r)/',pos:'det. 限定词',mean:'他们的；她们的；它们的'},
-  'water':{ipa:'/ˈwɔːtə(r)/',pos:'n. 名词',mean:'水'},
-  'back':{ipa:'/bæk/',pos:'adv. 副词',mean:'回；向后'},
-  'bird':{ipa:'/bɜːd/',pos:'n. 名词',mean:'鸟'},
-  'cage':{ipa:'/keɪdʒ/',pos:'n. 名词',mean:'笼子'},
-  'cars':{ipa:'/kɑːz/',pos:'n. 名词',mean:'汽车（复数）'},
-  'lake':{ipa:'/leɪk/',pos:'n. 名词',mean:'湖'},
-  'look':{ipa:'/lʊk/',pos:'v. 动词',mean:'看；看起来'},
-  'make':{ipa:'/meɪk/',pos:'v. 动词',mean:'做；制作'},
-  'pets':{ipa:'/pets/',pos:'n. 名词',mean:'宠物（复数）'},
-  'play':{ipa:'/pleɪ/',pos:'v. 动词',mean:'玩；玩耍'},
-  'some':{ipa:'/sʌm/',pos:'det. 限定词',mean:'一些；某个'},
-  'big':{ipa:'/bɪɡ/',pos:'adj. 形容词',mean:'大的'},
-  'can':{ipa:'/kæn/',pos:'v. 动词',mean:'能；会（情态动词）'},
-  'put':{ipa:'/pʊt/',pos:'v. 动词',mean:'放'},
-  'see':{ipa:'/siː/',pos:'v. 动词',mean:'看见'},
-  'the':{ipa:'/ðə/',pos:'det. 限定词',mean:'这个；那个'},
-  'zoo':{ipa:'/zuː/',pos:'n. 名词',mean:'动物园'},
-  'so':{ipa:'/səʊ/',pos:'adv. 副词',mean:'所以；如此'},
-  'a':{ipa:'/ə/',pos:'det. 限定词',mean:'一个；某一'}
+  "at the back of": {
+    "ipa": "/æt ðə bæk ɒv/",
+    "pos": "phr. 介词短语",
+    "mean": "在……后面",
+    "en": "At the back of means behind something."
+  },
+  "telescopes": {
+    "ipa": "/ˈtelɪskəʊps/",
+    "pos": "n. 名词",
+    "mean": "望远镜（复数）",
+    "en": "Telescopes are devices you look through to see distant things."
+  },
+  "look back": {
+    "ipa": "/lʊk bæk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "回头看",
+    "en": "To look back is to turn and look behind you."
+  },
+  "look like": {
+    "ipa": "/lʊk laɪk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看起来像",
+    "en": "If something looks like another thing, it has a similar appearance."
+  },
+  "play with": {
+    "ipa": "/pleɪ wɪð/",
+    "pos": "phr. v. 动词短语",
+    "mean": "玩……；和……一起玩",
+    "en": "To play with something is to use it for fun."
+  },
+  "sometimes": {
+    "ipa": "/ˈsʌmtaɪmz/",
+    "pos": "adv. 副词",
+    "mean": "有时",
+    "en": "Sometimes means on some occasions, but not always."
+  },
+  "dentists": {
+    "ipa": "/ˈdentɪsts/",
+    "pos": "n. 名词",
+    "mean": "牙医（复数）",
+    "en": "Dentists are doctors who look after teeth."
+  },
+  "drivers": {
+    "ipa": "/ˈdraɪvəz/",
+    "pos": "n. 名词",
+    "mean": "司机（复数）",
+    "en": "Drivers are people who steer and control vehicles."
+  },
+  "look at": {
+    "ipa": "/lʊk æt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "look in": {
+    "ipa": "/lʊk ɪn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "照；往里看",
+    "en": "To look in is to look inside something or glance briefly."
+  },
+  "mirrors": {
+    "ipa": "/ˈmɪrəz/",
+    "pos": "n. 名词",
+    "mean": "镜子（复数）",
+    "en": "Mirrors are pieces of glass that show your reflection."
+  },
+  "monkeys": {
+    "ipa": "/ˈmʌŋkiz/",
+    "pos": "n. 名词",
+    "mean": "猴子（复数）",
+    "en": "Monkeys are animals with long tails that can climb trees."
+  },
+  "picture": {
+    "ipa": "/ˈpɪktʃə/",
+    "pos": "n. 名词",
+    "mean": "图画；照片",
+    "en": "A picture is a drawing or a photo."
+  },
+  "houses": {
+    "ipa": "/ˈhaʊzɪz/",
+    "pos": "n. 名词",
+    "mean": "房子（复数）",
+    "en": "Houses are buildings where people live."
+  },
+  "mirror": {
+    "ipa": "/ˈmɪrə/",
+    "pos": "n. 名词",
+    "mean": "镜子",
+    "en": "A mirror is a piece of glass that shows your reflection."
+  },
+  "mouths": {
+    "ipa": "/maʊθz/",
+    "pos": "n. 名词",
+    "mean": "嘴（复数）",
+    "en": "Mouths are the parts of your face you use to eat and speak."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们",
+    "en": "People is more than one person."
+  },
+  "things": {
+    "ipa": "/θɪŋz/",
+    "pos": "n. 名词",
+    "mean": "东西；物品",
+    "en": "Things means more than one thing."
+  },
+  "small": {
+    "ipa": "/smɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "小的",
+    "en": "If something is small, it is not big."
+  },
+  "space": {
+    "ipa": "/speɪs/",
+    "pos": "n. 名词",
+    "mean": "太空；空间",
+    "en": "Space is the huge empty area beyond the Earth where the stars are."
+  },
+  "teeth": {
+    "ipa": "/tiːθ/",
+    "pos": "n. 名词",
+    "mean": "牙齿（复数）",
+    "en": "Teeth is more than one tooth."
+  },
+  "their": {
+    "ipa": "/ðeə(r)/",
+    "pos": "det. 限定词",
+    "mean": "他们的；她们的；它们的",
+    "en": "Their means it belongs to them."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə(r)/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "adv. 副词",
+    "mean": "回；向后",
+    "en": "Back is the part of your body behind you."
+  },
+  "bird": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "A bird is an animal with wings and feathers that can fly."
+  },
+  "cage": {
+    "ipa": "/keɪdʒ/",
+    "pos": "n. 名词",
+    "mean": "笼子",
+    "en": "A cage is a box with bars to keep an animal in."
+  },
+  "cars": {
+    "ipa": "/kɑːz/",
+    "pos": "n. 名词",
+    "mean": "汽车（复数）",
+    "en": "Cars means more than one car."
+  },
+  "lake": {
+    "ipa": "/leɪk/",
+    "pos": "n. 名词",
+    "mean": "湖",
+    "en": "A lake is a big pool of water with land all around."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看；看起来",
+    "en": "To look is to use your eyes."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "做；制作",
+    "en": "To make is to create something."
+  },
+  "pets": {
+    "ipa": "/pets/",
+    "pos": "n. 名词",
+    "mean": "宠物（复数）",
+    "en": "Pets means more than one pet."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些；某个",
+    "en": "Some means a few or a little of something."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 动词",
+    "mean": "能；会（情态动词）",
+    "en": "Can means you are able to do something."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 限定词",
+    "mean": "这个；那个",
+    "en": "The points to a thing you and I both know about."
+  },
+  "zoo": {
+    "ipa": "/zuː/",
+    "pos": "n. 名词",
+    "mean": "动物园",
+    "en": "A zoo is a place where you can see wild animals."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "所以；如此",
+    "en": "So means very or in this way."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 限定词",
+    "mean": "一个；某一",
+    "en": "A means one thing, but not a special one."
+  }
 };
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
@@ -939,7 +1145,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 
@@ -955,6 +1161,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

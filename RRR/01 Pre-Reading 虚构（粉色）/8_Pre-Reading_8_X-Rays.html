@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -899,7 +900,50 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"arm":{"ipa":"/ɑːm/","pos":"n. 名词","mean":"手臂；胳膊"},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"foot":{"ipa":"/fʊt/","pos":"n. 名词","mean":"脚；足"},"leg":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿"},"neck":{"ipa":"/nek/","pos":"n. 名词","mean":"脖子；颈"},"wing":{"ipa":"/wɪŋ/","pos":"n. 名词","mean":"翅膀；翼"},"x-rays":{"ipa":"/ˈeks reɪ/","pos":"n. 名词","mean":"X 光；X 光片"}};
+const GLOSS={
+  "arm": {
+    "ipa": "/ɑːm/",
+    "pos": "n. 名词",
+    "mean": "手臂；胳膊",
+    "en": "Your arm is the part of your body from your shoulder to your hand."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "foot": {
+    "ipa": "/fʊt/",
+    "pos": "n. 名词",
+    "mean": "脚；足",
+    "en": "Your foot is the part of your body at the end of your leg."
+  },
+  "leg": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Your leg is the part of your body you walk with."
+  },
+  "neck": {
+    "ipa": "/nek/",
+    "pos": "n. 名词",
+    "mean": "脖子；颈",
+    "en": "Your neck is the part between your head and your body."
+  },
+  "wing": {
+    "ipa": "/wɪŋ/",
+    "pos": "n. 名词",
+    "mean": "翅膀；翼",
+    "en": "A wing is the part that a bird or insect uses to fly."
+  },
+  "x-rays": {
+    "ipa": "/ˈeks reɪ/",
+    "pos": "n. 名词",
+    "mean": "X 光；X 光片",
+    "en": "X-rays are a kind of light that can show the inside of your body in a picture."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -932,7 +976,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-ls2]').forEach(b=>b.onclick=()=>{stopAudio();speak(SEGS[+b.dataset.ls2],b,b.closest('.seg-card').querySelector('.seg-en'));});
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>{
@@ -953,6 +997,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

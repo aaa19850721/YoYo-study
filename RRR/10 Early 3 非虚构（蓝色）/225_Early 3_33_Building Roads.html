@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,86 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"dig up":{"ipa":"/dɪɡ/ /ʌp/","pos":"phr. 短语","mean":"挖出"},"come to":{"ipa":"/kʌm/ /tuː/","pos":"phr. 短语","mean":"来到"},"go into":{"ipa":"/ɡəʊ/ /ˈɪntuː/","pos":"phr. 短语","mean":"进入"},"go over":{"ipa":"/ɡəʊ/ /ˈəʊvə/","pos":"phr. 短语","mean":"复习"},"be over":{"ipa":"/biː/ /ˈəʊvə/","pos":"phr. 短语","mean":"结束"},"will":{"ipa":"/wɪl/","pos":"word 单词","mean":"将要（助动词，表将来）"},"work":{"ipa":"/wɜːk/","pos":"n. 名词","mean":"工作；劳动"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"way":{"ipa":"/weɪ/","pos":"n. 名词","mean":"路；路线；方式"},"new":{"ipa":"/njuː/","pos":"adj. 形容词","mean":"新的"},"now":{"ipa":"/naʊ/","pos":"adv. 副词","mean":"现在"}};
+const GLOSS={
+  "dig up": {
+    "ipa": "/dɪɡ/ /ʌp/",
+    "pos": "phr. 短语",
+    "mean": "挖出",
+    "en": "To dig up is to remove something from the ground by digging."
+  },
+  "come to": {
+    "ipa": "/kʌm/ /tuː/",
+    "pos": "phr. 短语",
+    "mean": "来到",
+    "en": "To come to a place is to arrive there."
+  },
+  "go into": {
+    "ipa": "/ɡəʊ/ /ˈɪntuː/",
+    "pos": "phr. 短语",
+    "mean": "进入",
+    "en": "To go into a place is to enter it."
+  },
+  "go over": {
+    "ipa": "/ɡəʊ/ /ˈəʊvə/",
+    "pos": "phr. 短语",
+    "mean": "复习",
+    "en": "To go over something is to look at it again or review it."
+  },
+  "be over": {
+    "ipa": "/biː/ /ˈəʊvə/",
+    "pos": "phr. 短语",
+    "mean": "结束",
+    "en": "If something is over, it has finished."
+  },
+  "will": {
+    "ipa": "/wɪl/",
+    "pos": "word 单词",
+    "mean": "将要（助动词，表将来）",
+    "en": "Will tells about something that will happen later."
+  },
+  "work": {
+    "ipa": "/wɜːk/",
+    "pos": "n. 名词",
+    "mean": "工作；劳动",
+    "en": "To work is to do a job."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "tree": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "A tree is a plant with a trunk and leaves."
+  },
+  "way": {
+    "ipa": "/weɪ/",
+    "pos": "n. 名词",
+    "mean": "路；路线；方式",
+    "en": "A way is a route or a method of doing something."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +978,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +993,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

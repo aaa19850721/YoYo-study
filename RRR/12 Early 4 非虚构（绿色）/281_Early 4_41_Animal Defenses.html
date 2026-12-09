@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,572 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"fly away":{"ipa":"/flaɪ/ /əˈweɪ/","pos":"phr. 短语","mean":"飞走"},"look for":{"ipa":"/lʊk/ /fɔː(r)/","pos":"phr. v. 动词短语","mean":"寻找"},"again":{"ipa":"/əˈɡen/","pos":"adv. 副词","mean":"再一次；又一次"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"animal":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"attack":{"ipa":"/əˈtæk/","pos":"v. 动词","mean":"攻击；袭击"},"attacked":{"ipa":"/əˈtæk/","pos":"v. 动词","mean":"攻击；袭击"},"attacking":{"ipa":"/əˈtæk/","pos":"v. 动词","mean":"攻击；袭击"},"attacks":{"ipa":"/əˈtæk/","pos":"v. 动词","mean":"攻击；袭击"},"away":{"ipa":"/əˈweɪ/","pos":"adv. 副词","mean":"离开；远离"},"bad":{"ipa":"/bæd/","pos":"adj. 形容词","mean":"坏的，不好的"},"ball":{"ipa":"/bɔːl/","pos":"n. 名词","mean":"球"},"beautiful":{"ipa":"/ˈbjuːtɪfl/","pos":"adj. 形容词","mean":"美丽的；漂亮的"},"bees":{"ipa":"/biː/","pos":"v. 动词","mean":"是（动词 be）"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"black":{"ipa":"/blæk/","pos":"adj. 形容词","mean":"黑色的"},"body":{"ipa":"/ˈbɒdi/","pos":"n. 名词","mean":"身体；躯体"},"bright":{"ipa":"/braɪt/","pos":"adj. 形容词","mean":"明亮的；鲜艳的"},"butterflies":{"ipa":"/ˈbʌtəflaɪ/","pos":"n. 名词","mean":"蝴蝶"},"butterfly":{"ipa":"/ˈbʌtəflaɪ/","pos":"n. 名词","mean":"蝴蝶"},"claws":{"ipa":"/klɔː/","pos":"n. 名词","mean":"爪子"},"crabs":{"ipa":"/kræb/","pos":"n. 名词","mean":"螃蟹"},"danger":{"ipa":"/ˈdeɪndʒə(r)/","pos":"n. 名词","mean":"危险"},"dig":{"ipa":"/dɪɡ/","pos":"v. 动词","mean":"挖，掘"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"drop":{"ipa":"/drɒp/","pos":"n. 名词","mean":"滴；水滴"},"enemy":{"ipa":"/ˈenəmi/","pos":"n. 名词","mean":"敌人，仇敌"},"fast":{"ipa":"/fɑːst/","pos":"adj. 形容词","mean":"快的；迅速的"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"grass":{"ipa":"/ɡrɑːs/","pos":"n. 名词","mean":"草；草地"},"grow":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"head":{"ipa":"/hed/","pos":"n. 名词","mean":"头"},"hedgehog":{"ipa":"/ˈhedʒhɒg/","pos":"n. 名词","mean":"刺猬"},"hide":{"ipa":"/haɪd/","pos":"v. 动词","mean":"躲藏，隐藏"},"hiss":{"ipa":"/hɪs/","pos":"v. 动词","mean":"发出嘶嘶声"},"hungry":{"ipa":"/ˈhʌŋɡri/","pos":"adj. 形容词","mean":"饥饿的"},"ink":{"ipa":"/ɪŋk/","pos":"n. 名词","mean":"墨水；墨汁"},"keep":{"ipa":"/kiːp/","pos":"v. 动词","mean":"保持；保存"},"know":{"ipa":"/nəʊ/","pos":"v. 动词","mean":"知道；懂得"},"knows":{"ipa":"/nəʊ/","pos":"v. 动词","mean":"知道；懂得"},"legs":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿"},"lets":{"ipa":"/let/","pos":"v. 动词","mean":"让；允许"},"lizard":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"looking":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"makes":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"new":{"ipa":"/njuː/","pos":"adj. 形容词","mean":"新的"},"not":{"ipa":"/nɒt/","pos":"adv. 副词","mean":"不（表示否定）"},"octopus":{"ipa":"/ˈɒktəpəs/","pos":"n. 名词","mean":"章鱼"},"off":{"ipa":"/ɒf/","pos":"adv. 副词","mean":"离开；起飞（lift off 起飞）"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"only":{"ipa":"/ˈəʊnli/","pos":"adv. 副词","mean":"仅仅；只"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"pools":{"ipa":"/puːl/","pos":"n. 名词","mean":"水池；游泳池"},"prickles":{"ipa":"/ˈprɪkl/","pos":"n. 名词","mean":"（动植物身上的）刺"},"prickly":{"ipa":"/ˈprɪkli/","pos":"adj. 形容词","mean":"多刺的；扎手的"},"puts":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"rock":{"ipa":"/rɒk/","pos":"n. 名词","mean":"岩石；石头"},"rocks":{"ipa":"/rɒk/","pos":"n. 名词","mean":"岩石；石头"},"rolls":{"ipa":"/rəʊl/","pos":"v. 动词","mean":"滚动"},"run":{"ipa":"/rʌn/","pos":"v. 动词","mean":"跑；奔跑"},"runs":{"ipa":"/rʌn/","pos":"v. 动词","mean":"跑；奔跑"},"safe":{"ipa":"/seɪf/","pos":"adj. 形容词","mean":"安全的"},"sand":{"ipa":"/sænd/","pos":"n. 名词","mean":"沙；沙子"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"sees":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"skunk":{"ipa":"/skʌŋk/","pos":"n. 名词","mean":"臭鼬"},"slide":{"ipa":"/slaɪd/","pos":"n. 名词","mean":"滑梯；滑道"},"smell":{"ipa":"/smel/","pos":"v. 动词","mean":"闻，嗅；闻起来"},"snake":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"snakes":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"soon":{"ipa":"/suːn/","pos":"adv. 副词","mean":"不久；很快"},"still":{"ipa":"/stɪl/","pos":"adj. 形容词","mean":"静止的；不动的"},"sting":{"ipa":"/stɪŋ/","pos":"v. 动词","mean":"蜇；刺"},"stings":{"ipa":"/stɪŋ/","pos":"v. 动词","mean":"蜇；刺"},"stop":{"ipa":"/stɒp/","pos":"v. 动词","mean":"停止；停下"},"swimming":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"tail":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴"},"taste":{"ipa":"/teɪst/","pos":"n. 名词","mean":"味道"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"thing":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情"},"use":{"ipa":"/juːz/","pos":"v. 动词","mean":"使用；利用"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"wants":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"},"ways":{"ipa":"/weɪ/","pos":"n. 名词","mean":"路；路线；方式"},"wings":{"ipa":"/wɪŋ/","pos":"n. 名词","mean":"翅膀；翼"}};
+const GLOSS={
+  "fly away": {
+    "ipa": "/flaɪ/ /əˈweɪ/",
+    "pos": "phr. 短语",
+    "mean": "飞走",
+    "en": "To fly away is to leave by flying."
+  },
+  "look for": {
+    "ipa": "/lʊk/ /fɔː(r)/",
+    "pos": "phr. v. 动词短语",
+    "mean": "寻找",
+    "en": "To look for something is to try to find it."
+  },
+  "again": {
+    "ipa": "/əˈɡen/",
+    "pos": "adv. 副词",
+    "mean": "再一次；又一次",
+    "en": "Again means one more time."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "animal": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "An animal is a living thing that can move, like a dog or a bird."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "attack": {
+    "ipa": "/əˈtæk/",
+    "pos": "v. 动词",
+    "mean": "攻击；袭击",
+    "en": "To attack is to try to hurt someone."
+  },
+  "attacked": {
+    "ipa": "/əˈtæk/",
+    "pos": "v. 动词",
+    "mean": "攻击；袭击",
+    "en": "Attacked is the past form of attack. If something attacked, it struck to hurt."
+  },
+  "attacking": {
+    "ipa": "/əˈtæk/",
+    "pos": "v. 动词",
+    "mean": "攻击；袭击",
+    "en": "Attacking is trying to hurt or fight something."
+  },
+  "attacks": {
+    "ipa": "/əˈtæk/",
+    "pos": "v. 动词",
+    "mean": "攻击；袭击",
+    "en": "Attacks means tries to hurt. We say attacks with he, she and it."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "bad": {
+    "ipa": "/bæd/",
+    "pos": "adj. 形容词",
+    "mean": "坏的，不好的",
+    "en": "If something is bad, it is not good."
+  },
+  "ball": {
+    "ipa": "/bɔːl/",
+    "pos": "n. 名词",
+    "mean": "球",
+    "en": "A ball is a round thing you can throw or kick."
+  },
+  "beautiful": {
+    "ipa": "/ˈbjuːtɪfl/",
+    "pos": "adj. 形容词",
+    "mean": "美丽的；漂亮的",
+    "en": "If something is beautiful, it is very pretty to look at."
+  },
+  "bees": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "Bees means more than one bee."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "black": {
+    "ipa": "/blæk/",
+    "pos": "adj. 形容词",
+    "mean": "黑色的",
+    "en": "If something is black, it is the colour of night."
+  },
+  "body": {
+    "ipa": "/ˈbɒdi/",
+    "pos": "n. 名词",
+    "mean": "身体；躯体",
+    "en": "Your body is all the parts of you, like your head, arms and legs."
+  },
+  "bright": {
+    "ipa": "/braɪt/",
+    "pos": "adj. 形容词",
+    "mean": "明亮的；鲜艳的",
+    "en": "If something is bright, it gives a lot of light or has a strong colour."
+  },
+  "butterflies": {
+    "ipa": "/ˈbʌtəflaɪ/",
+    "pos": "n. 名词",
+    "mean": "蝴蝶",
+    "en": "Butterflies are insects with colourful wings that can fly."
+  },
+  "butterfly": {
+    "ipa": "/ˈbʌtəflaɪ/",
+    "pos": "n. 名词",
+    "mean": "蝴蝶",
+    "en": "A butterfly is an insect with colourful wings that can fly."
+  },
+  "claws": {
+    "ipa": "/klɔː/",
+    "pos": "n. 名词",
+    "mean": "爪子",
+    "en": "Claws means more than one claw."
+  },
+  "crabs": {
+    "ipa": "/kræb/",
+    "pos": "n. 名词",
+    "mean": "螃蟹",
+    "en": "Crabs are animals with a hard shell and claws that live near water."
+  },
+  "danger": {
+    "ipa": "/ˈdeɪndʒə(r)/",
+    "pos": "n. 名词",
+    "mean": "危险",
+    "en": "Danger is when something can hurt you."
+  },
+  "dig": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘",
+    "en": "To dig is to make a hole in the ground."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "drop": {
+    "ipa": "/drɒp/",
+    "pos": "n. 名词",
+    "mean": "滴；水滴",
+    "en": "A drop is a small amount of liquid."
+  },
+  "enemy": {
+    "ipa": "/ˈenəmi/",
+    "pos": "n. 名词",
+    "mean": "敌人，仇敌",
+    "en": "An enemy is a person or animal that wants to harm you."
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "pos": "adj. 形容词",
+    "mean": "快的；迅速的",
+    "en": "If something is fast, it moves quickly."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "grass": {
+    "ipa": "/ɡrɑːs/",
+    "pos": "n. 名词",
+    "mean": "草；草地",
+    "en": "Grass is the green plant that covers the ground."
+  },
+  "grow": {
+    "ipa": "/ɡrəʊ/",
+    "pos": "v. 动词",
+    "mean": "生长；种植",
+    "en": "To grow is to become bigger or taller over time."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "head": {
+    "ipa": "/hed/",
+    "pos": "n. 名词",
+    "mean": "头",
+    "en": "Your head is the top part of your body."
+  },
+  "hedgehog": {
+    "ipa": "/ˈhedʒhɒg/",
+    "pos": "n. 名词",
+    "mean": "刺猬",
+    "en": "A hedgehog is a small animal with sharp spines on its back."
+  },
+  "hide": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏",
+    "en": "To hide is to put yourself where no one can see you."
+  },
+  "hiss": {
+    "ipa": "/hɪs/",
+    "pos": "v. 动词",
+    "mean": "发出嘶嘶声",
+    "en": "To hiss is to make a sharp sss sound like a snake."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "ink": {
+    "ipa": "/ɪŋk/",
+    "pos": "n. 名词",
+    "mean": "墨水；墨汁",
+    "en": "Ink is a dark liquid used for writing or printing."
+  },
+  "keep": {
+    "ipa": "/kiːp/",
+    "pos": "v. 动词",
+    "mean": "保持；保存",
+    "en": "To keep is to hold on to something."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "knows": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "Knows means has something in the mind. We say knows with he, she and it."
+  },
+  "legs": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Legs is more than one leg."
+  },
+  "lets": {
+    "ipa": "/let/",
+    "pos": "v. 动词",
+    "mean": "让；允许",
+    "en": "Lets is the third form of let. It means allows someone to do something."
+  },
+  "lizard": {
+    "ipa": "/ˈlɪzəd/",
+    "pos": "n. 名词",
+    "mean": "蜥蜴",
+    "en": "A lizard is a small animal with a long tail and short legs."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "looking": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "Looking is using your eyes to see something."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "new": {
+    "ipa": "/njuː/",
+    "pos": "adj. 形容词",
+    "mean": "新的",
+    "en": "If something is new, it was made not long ago."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "octopus": {
+    "ipa": "/ˈɒktəpəs/",
+    "pos": "n. 名词",
+    "mean": "章鱼",
+    "en": "An octopus is a sea animal with eight arms."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "only": {
+    "ipa": "/ˈəʊnli/",
+    "pos": "adv. 副词",
+    "mean": "仅仅；只",
+    "en": "Only means just one or no more than that."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "pools": {
+    "ipa": "/puːl/",
+    "pos": "n. 名词",
+    "mean": "水池；游泳池",
+    "en": "Pools are small areas of water for swimming or playing."
+  },
+  "prickles": {
+    "ipa": "/ˈprɪkl/",
+    "pos": "n. 名词",
+    "mean": "（动植物身上的）刺",
+    "en": "Prickles are small sharp points on a plant or animal."
+  },
+  "prickly": {
+    "ipa": "/ˈprɪkli/",
+    "pos": "adj. 形容词",
+    "mean": "多刺的；扎手的",
+    "en": "If something is prickly, it has small sharp points that can hurt."
+  },
+  "puts": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "Puts means places something somewhere. We say puts with he, she and it."
+  },
+  "rock": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头",
+    "en": "A rock is a hard grey thing found on the ground."
+  },
+  "rocks": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头",
+    "en": "Rocks means more than one rock."
+  },
+  "rolls": {
+    "ipa": "/rəʊl/",
+    "pos": "v. 动词",
+    "mean": "滚动",
+    "en": "Rolls is the third form of roll. It means turns over and over."
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "To run is to move fast on foot."
+  },
+  "runs": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "safe": {
+    "ipa": "/seɪf/",
+    "pos": "adj. 形容词",
+    "mean": "安全的",
+    "en": "If something is safe, it is not in danger."
+  },
+  "sand": {
+    "ipa": "/sænd/",
+    "pos": "n. 名词",
+    "mean": "沙；沙子",
+    "en": "Sand is the tiny grains of rock found on beaches."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "sees": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "Sees means uses your eyes. We say sees with he, she and it."
+  },
+  "skunk": {
+    "ipa": "/skʌŋk/",
+    "pos": "n. 名词",
+    "mean": "臭鼬",
+    "en": "A skunk is a black and white animal that can spray a bad-smelling liquid."
+  },
+  "slide": {
+    "ipa": "/slaɪd/",
+    "pos": "n. 名词",
+    "mean": "滑梯；滑道",
+    "en": "A slide is a thing you go down fast in a playground."
+  },
+  "smell": {
+    "ipa": "/smel/",
+    "pos": "v. 动词",
+    "mean": "闻，嗅；闻起来",
+    "en": "To smell is to notice a scent with your nose."
+  },
+  "snake": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "A snake is a long animal that slides on the ground."
+  },
+  "snakes": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "Snakes means more than one snake."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "still": {
+    "ipa": "/stɪl/",
+    "pos": "adj. 形容词",
+    "mean": "静止的；不动的",
+    "en": "If something is still, it does not move."
+  },
+  "sting": {
+    "ipa": "/stɪŋ/",
+    "pos": "v. 动词",
+    "mean": "蜇；刺",
+    "en": "To sting is to hurt with a sharp point, like a bee or a nettle."
+  },
+  "stings": {
+    "ipa": "/stɪŋ/",
+    "pos": "v. 动词",
+    "mean": "蜇；刺",
+    "en": "Stings is the third form of sting. To sting is to hurt with a sharp point."
+  },
+  "stop": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下",
+    "en": "To stop is to not do something any more."
+  },
+  "swimming": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "Swimming is moving through water by using your arms and legs."
+  },
+  "tail": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴",
+    "en": "A tail is the part at the back of an animal."
+  },
+  "taste": {
+    "ipa": "/teɪst/",
+    "pos": "n. 名词",
+    "mean": "味道",
+    "en": "Taste is what food feels like in your mouth."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "thing": {
+    "ipa": "/θɪŋ/",
+    "pos": "n. 名词",
+    "mean": "东西；事情",
+    "en": "A thing is any object or idea you can talk about."
+  },
+  "use": {
+    "ipa": "/juːz/",
+    "pos": "v. 动词",
+    "mean": "使用；利用",
+    "en": "To use is to do something with a thing for a purpose."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "wants": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "Wants means wishes for something. We say wants with he, she and it."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  },
+  "ways": {
+    "ipa": "/weɪ/",
+    "pos": "n. 名词",
+    "mean": "路；路线；方式",
+    "en": "Ways are methods or paths for doing something."
+  },
+  "wings": {
+    "ipa": "/wɪŋ/",
+    "pos": "n. 名词",
+    "mean": "翅膀；翼",
+    "en": "Wings are the parts that birds and insects use to fly."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1464,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1479,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

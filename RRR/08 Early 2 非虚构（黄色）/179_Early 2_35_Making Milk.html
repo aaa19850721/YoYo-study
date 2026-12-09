@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,200 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be good to":{"ipa":"/biː/ /ɡʊd/ /tuː/","pos":"phr. v. 动词短语","mean":"对……好"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"bottles":{"ipa":"/ˈbɒtl/","pos":"n. 名词","mean":"瓶子"},"cartons":{"ipa":"/ˈkɑːtn/","pos":"n. 名词","mean":"纸盒；（装牛奶等的）纸箱"},"cows":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛"},"drink":{"ipa":"/drɪŋk/","pos":"v. 动词","mean":"喝；饮"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"factory":{"ipa":"/ˈfæktəri/","pos":"n. 名词","mean":"工厂"},"farm":{"ipa":"/fɑːm/","pos":"n. 名词","mean":"农场；饲养场"},"farmers":{"ipa":"/ˈfɑːmə(r)/","pos":"n. 名词","mean":"农民；农场主"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"goats":{"ipa":"/ɡəʊt/","pos":"n. 名词","mean":"山羊"},"goes":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"grass":{"ipa":"/ɡrɑːs/","pos":"n. 名词","mean":"草；草地"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"home":{"ipa":"/həʊm/","pos":"n. 名词","mean":"家"},"machine":{"ipa":"/məˈʃiːn/","pos":"n. 名词","mean":"机器"},"milk":{"ipa":"/mɪlk/","pos":"n. 名词","mean":"牛奶"},"milking":{"ipa":"/mɪlk/","pos":"n. 名词","mean":"牛奶"},"refrigerator":{"ipa":"/rɪˈfrɪdʒəreɪtə/","pos":"n. 名词","mean":"冰箱"},"shed":{"ipa":"/ʃed/","pos":"n. 名词","mean":"棚屋；小屋"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"stores":{"ipa":"/stɔː/","pos":"n. 名词","mean":"商店"},"supermarket":{"ipa":"/ˈsuːpəmɑːkɪt/","pos":"n. 名词","mean":"超市"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"takes":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"tanker":{"ipa":"/ˈtæŋkə/","pos":"n. 名词","mean":"油轮；油罐车"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"truck":{"ipa":"/trʌk/","pos":"n. 名词","mean":"卡车"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
+const GLOSS={
+  "be good to": {
+    "ipa": "/biː/ /ɡʊd/ /tuː/",
+    "pos": "phr. v. 动词短语",
+    "mean": "对……好",
+    "en": "To be good to someone is to treat them kindly."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "bottles": {
+    "ipa": "/ˈbɒtl/",
+    "pos": "n. 名词",
+    "mean": "瓶子",
+    "en": "Bottles means more than one bottle."
+  },
+  "cartons": {
+    "ipa": "/ˈkɑːtn/",
+    "pos": "n. 名词",
+    "mean": "纸盒；（装牛奶等的）纸箱",
+    "en": "Cartons are boxes made of cardboard for holding food or drinks."
+  },
+  "cows": {
+    "ipa": "/kaʊ/",
+    "pos": "n. 名词",
+    "mean": "奶牛；母牛",
+    "en": "Cows means more than one cow."
+  },
+  "drink": {
+    "ipa": "/drɪŋk/",
+    "pos": "v. 动词",
+    "mean": "喝；饮",
+    "en": "To drink is to take liquid into your mouth."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "factory": {
+    "ipa": "/ˈfæktəri/",
+    "pos": "n. 名词",
+    "mean": "工厂",
+    "en": "A factory is a building where things are made by machines and workers."
+  },
+  "farm": {
+    "ipa": "/fɑːm/",
+    "pos": "n. 名词",
+    "mean": "农场；饲养场",
+    "en": "A farm is land where people grow food and keep animals."
+  },
+  "farmers": {
+    "ipa": "/ˈfɑːmə(r)/",
+    "pos": "n. 名词",
+    "mean": "农民；农场主",
+    "en": "Farmers are people who grow food or keep animals on a farm."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "goats": {
+    "ipa": "/ɡəʊt/",
+    "pos": "n. 名词",
+    "mean": "山羊",
+    "en": "Goats means more than one goat."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "grass": {
+    "ipa": "/ɡrɑːs/",
+    "pos": "n. 名词",
+    "mean": "草；草地",
+    "en": "Grass is the green plant that covers the ground."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "machine": {
+    "ipa": "/məˈʃiːn/",
+    "pos": "n. 名词",
+    "mean": "机器",
+    "en": "A machine is a device that helps us do work."
+  },
+  "milk": {
+    "ipa": "/mɪlk/",
+    "pos": "n. 名词",
+    "mean": "牛奶",
+    "en": "Milk is a white drink that comes from cows."
+  },
+  "milking": {
+    "ipa": "/mɪlk/",
+    "pos": "n. 名词",
+    "mean": "牛奶",
+    "en": "Milking is taking milk from a cow or goat."
+  },
+  "refrigerator": {
+    "ipa": "/rɪˈfrɪdʒəreɪtə/",
+    "pos": "n. 名词",
+    "mean": "冰箱",
+    "en": "A refrigerator is a machine that keeps food cold."
+  },
+  "shed": {
+    "ipa": "/ʃed/",
+    "pos": "n. 名词",
+    "mean": "棚屋；小屋",
+    "en": "A shed is a small building for keeping things."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "stores": {
+    "ipa": "/stɔː/",
+    "pos": "n. 名词",
+    "mean": "商店",
+    "en": "Stores are shops where you can buy things."
+  },
+  "supermarket": {
+    "ipa": "/ˈsuːpəmɑːkɪt/",
+    "pos": "n. 名词",
+    "mean": "超市",
+    "en": "A supermarket is a big shop where you buy food and other things."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "tanker": {
+    "ipa": "/ˈtæŋkə/",
+    "pos": "n. 名词",
+    "mean": "油轮；油罐车",
+    "en": "A tanker is a ship or truck that carries liquid in a large tank."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "truck": {
+    "ipa": "/trʌk/",
+    "pos": "n. 名词",
+    "mean": "卡车",
+    "en": "A truck is a big vehicle that carries heavy things."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1092,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1107,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

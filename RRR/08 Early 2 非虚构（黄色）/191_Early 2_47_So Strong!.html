@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,194 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"like this":{"ipa":"/laɪk/ /ðɪs/","pos":"phr. 短语","mean":"像这样"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"blow":{"ipa":"/bləʊ/","pos":"v. 动词","mean":"吹；刮"},"car":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车"},"carry":{"ipa":"/ˈkæri/","pos":"v. 动词","mean":"携带；搬运"},"cart":{"ipa":"/kɑːt/","pos":"n. 名词","mean":"手推车；二轮运货马车"},"crane":{"ipa":"/kreɪn/","pos":"n. 名词","mean":"起重机；鹤"},"dig":{"ipa":"/dɪɡ/","pos":"v. 动词","mean":"挖，掘"},"digger":{"ipa":"/ˈdɪɡə/","pos":"n. 名词","mean":"挖掘机；挖掘者"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"engine":{"ipa":"/ˈendʒɪn/","pos":"n. 名词","mean":"发动机；引擎"},"heavy":{"ipa":"/ˈhevi/","pos":"adj. 形容词","mean":"重的"},"holes":{"ipa":"/həʊl/","pos":"n. 名词","mean":"洞；孔"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"lift":{"ipa":"/lɪft/","pos":"v. 动词","mean":"举起，抬起"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"logs":{"ipa":"/lɒɡ/","pos":"n. 名词","mean":"原木；木头"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"pull":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖"},"rope":{"ipa":"/rəʊp/","pos":"n. 名词","mean":"绳子"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"ship":{"ipa":"/ʃɪp/","pos":"n. 名词","mean":"轮船"},"strong":{"ipa":"/strɒŋ/","pos":"adj. 形容词","mean":"强壮的；坚固的"},"things":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情"},"tie":{"ipa":"/taɪ/","pos":"v. 动词","mean":"系；绑"},"train":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车"},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"waves":{"ipa":"/weɪv/","pos":"n. 名词","mean":"波浪；海浪"},"wind":{"ipa":"/wɪnd/","pos":"n. 名词","mean":"风"}};
+const GLOSS={
+  "like this": {
+    "ipa": "/laɪk/ /ðɪs/",
+    "pos": "phr. 短语",
+    "mean": "像这样",
+    "en": "If you do something like this, you do it in this way."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "blow": {
+    "ipa": "/bləʊ/",
+    "pos": "v. 动词",
+    "mean": "吹；刮",
+    "en": "To blow is to send air out of your mouth."
+  },
+  "car": {
+    "ipa": "/kɑː/",
+    "pos": "n. 名词",
+    "mean": "小汽车",
+    "en": "A car is a thing that takes people on roads."
+  },
+  "carry": {
+    "ipa": "/ˈkæri/",
+    "pos": "v. 动词",
+    "mean": "携带；搬运",
+    "en": "To carry is to take something with you as you move."
+  },
+  "cart": {
+    "ipa": "/kɑːt/",
+    "pos": "n. 名词",
+    "mean": "手推车；二轮运货马车",
+    "en": "A cart is a small vehicle with wheels that is pulled by hand or an animal."
+  },
+  "crane": {
+    "ipa": "/kreɪn/",
+    "pos": "n. 名词",
+    "mean": "起重机；鹤",
+    "en": "A crane is a big bird with a long neck. It is also a big machine that lifts heavy things."
+  },
+  "dig": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘",
+    "en": "To dig is to make a hole in the ground."
+  },
+  "digger": {
+    "ipa": "/ˈdɪɡə/",
+    "pos": "n. 名词",
+    "mean": "挖掘机；挖掘者",
+    "en": "A digger is a big machine used to move earth."
+  },
+  "elephant": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
+  },
+  "engine": {
+    "ipa": "/ˈendʒɪn/",
+    "pos": "n. 名词",
+    "mean": "发动机；引擎",
+    "en": "An engine is a machine that gives power to a car or plane."
+  },
+  "heavy": {
+    "ipa": "/ˈhevi/",
+    "pos": "adj. 形容词",
+    "mean": "重的",
+    "en": "If something is heavy, it is hard to lift."
+  },
+  "holes": {
+    "ipa": "/həʊl/",
+    "pos": "n. 名词",
+    "mean": "洞；孔",
+    "en": "Holes are empty spaces or openings in something."
+  },
+  "horse": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "A horse is a big animal that people can ride."
+  },
+  "lift": {
+    "ipa": "/lɪft/",
+    "pos": "v. 动词",
+    "mean": "举起，抬起",
+    "en": "To lift is to move something up."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "logs": {
+    "ipa": "/lɒɡ/",
+    "pos": "n. 名词",
+    "mean": "原木；木头",
+    "en": "Logs means more than one log."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "pull": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖",
+    "en": "To pull is to move something toward you."
+  },
+  "rope": {
+    "ipa": "/rəʊp/",
+    "pos": "n. 名词",
+    "mean": "绳子",
+    "en": "A rope is a thick cord you can tie or pull."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海；海洋",
+    "en": "The sea is a very big body of salt water."
+  },
+  "ship": {
+    "ipa": "/ʃɪp/",
+    "pos": "n. 名词",
+    "mean": "轮船",
+    "en": "A ship is a big thing that carries people or goods on water."
+  },
+  "strong": {
+    "ipa": "/strɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "强壮的；坚固的",
+    "en": "If something is strong, it is powerful and hard to break."
+  },
+  "things": {
+    "ipa": "/θɪŋ/",
+    "pos": "n. 名词",
+    "mean": "东西；事情",
+    "en": "Things means more than one thing."
+  },
+  "tie": {
+    "ipa": "/taɪ/",
+    "pos": "v. 动词",
+    "mean": "系；绑",
+    "en": "To tie is to fasten something with string or a knot."
+  },
+  "train": {
+    "ipa": "/treɪn/",
+    "pos": "n. 名词",
+    "mean": "火车",
+    "en": "A train is a line of cars that moves on rails."
+  },
+  "tree": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "A tree is a plant with a trunk and leaves."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "waves": {
+    "ipa": "/weɪv/",
+    "pos": "n. 名词",
+    "mean": "波浪；海浪",
+    "en": "Waves means more than one wave."
+  },
+  "wind": {
+    "ipa": "/wɪnd/",
+    "pos": "n. 名词",
+    "mean": "风",
+    "en": "Wind is moving air that you can feel."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1086,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1101,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

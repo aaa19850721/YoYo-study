@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,170 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"have a picnic":{"ipa":"/hæv/ /ə/ /ˈpɪknɪk/","pos":"phr. v. 动词短语","mean":"野餐"},"have a swim":{"ipa":"/hæv/ /ə/ /swɪm/","pos":"phr. v. 动词短语","mean":"游泳"},"go home":{"ipa":"/ɡəʊ/ /həʊm/","pos":"phr. v. 动词短语","mean":"回家"},"play with":{"ipa":"/pleɪ/ /wɪð/","pos":"phr. v. 动词短语","mean":"玩……"},"ball":{"ipa":"/bɔːl/","pos":"n. 名词","mean":"球"},"books":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"field":{"ipa":"/fiːld/","pos":"n. 名词","mean":"田地；场地"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"home":{"ipa":"/həʊm/","pos":"n. 名词","mean":"家"},"kick":{"ipa":"/kɪk/","pos":"v. 动词","mean":"踢"},"library":{"ipa":"/ˈlaɪbrəri/","pos":"n. 名词","mean":"图书馆"},"park":{"ipa":"/pɑːk/","pos":"n. 名词","mean":"公园"},"picnic":{"ipa":"/ˈpɪknɪk/","pos":"n. 名词","mean":"野餐"},"play":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"playground":{"ipa":"/ˈpleɪɡraʊnd/","pos":"n. 名词","mean":"操场；游乐场"},"pool":{"ipa":"/puːl/","pos":"n. 名词","mean":"水池；游泳池"},"school":{"ipa":"/skuːl/","pos":"n. 名词","mean":"学校"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"supermarket":{"ipa":"/ˈsuːpəmɑːkɪt/","pos":"n. 名词","mean":"超市"},"swim":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"swimming":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"swing":{"ipa":"/swɪŋ/","pos":"n. 名词","mean":"秋千"}};
+const GLOSS={
+  "have a picnic": {
+    "ipa": "/hæv/ /ə/ /ˈpɪknɪk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "野餐",
+    "en": "To have a picnic is to eat a meal outdoors."
+  },
+  "have a swim": {
+    "ipa": "/hæv/ /ə/ /swɪm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "游泳",
+    "en": "To have a swim is to swim for fun."
+  },
+  "go home": {
+    "ipa": "/ɡəʊ/ /həʊm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "回家",
+    "en": "Go home means to go to the place where you live."
+  },
+  "play with": {
+    "ipa": "/pleɪ/ /wɪð/",
+    "pos": "phr. v. 动词短语",
+    "mean": "玩……",
+    "en": "To play with something is to use it for fun."
+  },
+  "ball": {
+    "ipa": "/bɔːl/",
+    "pos": "n. 名词",
+    "mean": "球",
+    "en": "A ball is a round thing you can throw or kick."
+  },
+  "books": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本",
+    "en": "Books means more than one book."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "field": {
+    "ipa": "/fiːld/",
+    "pos": "n. 名词",
+    "mean": "田地；场地",
+    "en": "A field is an open area of land, often used for growing crops or playing."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "kick": {
+    "ipa": "/kɪk/",
+    "pos": "v. 动词",
+    "mean": "踢",
+    "en": "To kick is to hit something with your foot."
+  },
+  "library": {
+    "ipa": "/ˈlaɪbrəri/",
+    "pos": "n. 名词",
+    "mean": "图书馆",
+    "en": "A library is a place with many books you can read."
+  },
+  "park": {
+    "ipa": "/pɑːk/",
+    "pos": "n. 名词",
+    "mean": "公园",
+    "en": "A park is a place with grass and trees where people play."
+  },
+  "picnic": {
+    "ipa": "/ˈpɪknɪk/",
+    "pos": "n. 名词",
+    "mean": "野餐",
+    "en": "A picnic is a meal eaten outdoors."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "playground": {
+    "ipa": "/ˈpleɪɡraʊnd/",
+    "pos": "n. 名词",
+    "mean": "操场；游乐场",
+    "en": "A playground is a place where children play."
+  },
+  "pool": {
+    "ipa": "/puːl/",
+    "pos": "n. 名词",
+    "mean": "水池；游泳池",
+    "en": "A pool is a place filled with water for swimming."
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n. 名词",
+    "mean": "学校",
+    "en": "A school is a place where children go to learn."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "supermarket": {
+    "ipa": "/ˈsuːpəmɑːkɪt/",
+    "pos": "n. 名词",
+    "mean": "超市",
+    "en": "A supermarket is a big shop where you buy food and other things."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "swimming": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "Swimming is moving through water by using your arms and legs."
+  },
+  "swing": {
+    "ipa": "/swɪŋ/",
+    "pos": "n. 名词",
+    "mean": "秋千",
+    "en": "A swing is a seat on ropes that you can sit on and move back and forth."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1062,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1077,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,128 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"clean up":{"ipa":"/kliːn/ /ʌp/","pos":"phr. 短语","mean":"清理"},"go out":{"ipa":"/ɡəʊ/ /aʊt/","pos":"phr. v. 动词短语","mean":"出去"},"blocks":{"ipa":"/blɒk/","pos":"n. 名词","mean":"积木；大块"},"books":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本"},"brushes":{"ipa":"/brʌʃ/","pos":"n. 名词","mean":"刷子；画笔"},"clean":{"ipa":"/kliːn/","pos":"v. 动词","mean":"打扫，清理"},"crayons":{"ipa":"/ˈkreɪən/","pos":"n. 名词","mean":"蜡笔"},"floor":{"ipa":"/flɔː/","pos":"n. 名词","mean":"地板；楼层"},"glue":{"ipa":"/ɡluː/","pos":"n. 名词","mean":"胶水"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"hands":{"ipa":"/hænd/","pos":"n. 名词","mean":"手"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"paints":{"ipa":"/peɪnt/","pos":"v. 动词","mean":"绘画；用颜料画"},"paper":{"ipa":"/ˈpeɪpə/","pos":"n. 名词","mean":"纸"},"pencils":{"ipa":"/ˈpensl/","pos":"n. 名词","mean":"铅笔"},"play":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"scissors":{"ipa":"/ˈsɪzəz/","pos":"n. 名词","mean":"剪刀"},"tables":{"ipa":"/ˈteɪbl/","pos":"n. 名词","mean":"桌子"},"toys":{"ipa":"/tɔɪ/","pos":"n. 名词","mean":"玩具"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"}};
+const GLOSS={
+  "clean up": {
+    "ipa": "/kliːn/ /ʌp/",
+    "pos": "phr. 短语",
+    "mean": "清理",
+    "en": "To clean up is to tidy a place and remove dirt."
+  },
+  "go out": {
+    "ipa": "/ɡəʊ/ /aʊt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "出去",
+    "en": "To go out is to leave the place where you are."
+  },
+  "blocks": {
+    "ipa": "/blɒk/",
+    "pos": "n. 名词",
+    "mean": "积木；大块",
+    "en": "Blocks are large pieces of wood or plastic used for building or playing."
+  },
+  "books": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本",
+    "en": "Books means more than one book."
+  },
+  "brushes": {
+    "ipa": "/brʌʃ/",
+    "pos": "n. 名词",
+    "mean": "刷子；画笔",
+    "en": "Brushes are tools with bristles used for painting or cleaning."
+  },
+  "clean": {
+    "ipa": "/kliːn/",
+    "pos": "v. 动词",
+    "mean": "打扫，清理",
+    "en": "To clean is to make something not dirty."
+  },
+  "crayons": {
+    "ipa": "/ˈkreɪən/",
+    "pos": "n. 名词",
+    "mean": "蜡笔",
+    "en": "Crayons means more than one crayon."
+  },
+  "floor": {
+    "ipa": "/flɔː/",
+    "pos": "n. 名词",
+    "mean": "地板；楼层",
+    "en": "The floor is the bottom part of a room you walk on."
+  },
+  "glue": {
+    "ipa": "/ɡluː/",
+    "pos": "n. 名词",
+    "mean": "胶水",
+    "en": "Glue is a sticky liquid used to join things together."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "hands": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手",
+    "en": "Hands is more than one hand."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "paints": {
+    "ipa": "/peɪnt/",
+    "pos": "v. 动词",
+    "mean": "绘画；用颜料画",
+    "en": "Paints means puts colour on something. We say paints with he, she and it."
+  },
+  "paper": {
+    "ipa": "/ˈpeɪpə/",
+    "pos": "n. 名词",
+    "mean": "纸",
+    "en": "Paper is a thin thing you write or draw on."
+  },
+  "pencils": {
+    "ipa": "/ˈpensl/",
+    "pos": "n. 名词",
+    "mean": "铅笔",
+    "en": "Pencils are thin sticks you use to write or draw."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "scissors": {
+    "ipa": "/ˈsɪzəz/",
+    "pos": "n. 名词",
+    "mean": "剪刀",
+    "en": "Scissors are a tool with two blades used to cut paper."
+  },
+  "tables": {
+    "ipa": "/ˈteɪbl/",
+    "pos": "n. 名词",
+    "mean": "桌子",
+    "en": "Tables are pieces of furniture with a flat top and legs."
+  },
+  "toys": {
+    "ipa": "/tɔɪ/",
+    "pos": "n. 名词",
+    "mean": "玩具",
+    "en": "Toys are things children play with."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1020,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1035,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

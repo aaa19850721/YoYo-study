@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,122 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"arms":{"ipa":"/ɑːm/","pos":"n. 名词","mean":"手臂；胳膊"},"baby":{"ipa":"/ˈbeɪbi/","pos":"n. 名词","mean":"婴儿；宝宝"},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"boy":{"ipa":"/bɔɪ/","pos":"n. 名词","mean":"男孩"},"carries":{"ipa":"/ˈkæri/","pos":"v. 动词","mean":"携带；搬运"},"carry":{"ipa":"/ˈkæri/","pos":"v. 动词","mean":"携带；搬运"},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"father":{"ipa":"/ˈfɑːðə(r)/","pos":"n. 名词","mean":"爸爸；父亲"},"hippo":{"ipa":"/ˈhɪpəʊ/","pos":"n. 名词","mean":"河马"},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠"},"kitten":{"ipa":"/ˈkɪtn/","pos":"n. 名词","mean":"小猫"},"koala":{"ipa":"/kəʊˈɑːlə/","pos":"n. 名词","mean":"考拉；树袋熊"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"monkey":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"mother":{"ipa":"/ˈmʌðə(r)/","pos":"n. 名词","mean":"妈妈；母亲"},"mouth":{"ipa":"/maʊθ/","pos":"n. 名词","mean":"嘴"},"pouch":{"ipa":"/paʊtʃ/","pos":"n. 名词","mean":"育儿袋；小袋子"},"shoulders":{"ipa":"/ˈʃəʊldə/","pos":"n. 名词","mean":"肩膀"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"}};
+const GLOSS={
+  "arms": {
+    "ipa": "/ɑːm/",
+    "pos": "n. 名词",
+    "mean": "手臂；胳膊",
+    "en": "Your arms are the parts of your body between your shoulders and hands."
+  },
+  "baby": {
+    "ipa": "/ˈbeɪbi/",
+    "pos": "n. 名词",
+    "mean": "婴儿；宝宝",
+    "en": "A baby is a very young child."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "boy": {
+    "ipa": "/bɔɪ/",
+    "pos": "n. 名词",
+    "mean": "男孩",
+    "en": "A boy is a young male person."
+  },
+  "carries": {
+    "ipa": "/ˈkæri/",
+    "pos": "v. 动词",
+    "mean": "携带；搬运",
+    "en": "Carries means takes something from one place to another. We say carries with he, she and it."
+  },
+  "carry": {
+    "ipa": "/ˈkæri/",
+    "pos": "v. 动词",
+    "mean": "携带；搬运",
+    "en": "To carry is to take something with you as you move."
+  },
+  "crocodile": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "A crocodile is a big animal with sharp teeth that lives in water."
+  },
+  "father": {
+    "ipa": "/ˈfɑːðə(r)/",
+    "pos": "n. 名词",
+    "mean": "爸爸；父亲",
+    "en": "Father is another word for dad."
+  },
+  "hippo": {
+    "ipa": "/ˈhɪpəʊ/",
+    "pos": "n. 名词",
+    "mean": "河马",
+    "en": "A hippo is a large African animal that lives in rivers."
+  },
+  "kangaroo": {
+    "ipa": "/ˌkæŋɡəˈruː/",
+    "pos": "n. 名词",
+    "mean": "袋鼠",
+    "en": "A kangaroo is a large Australian animal that jumps and carries its young in a pouch."
+  },
+  "kitten": {
+    "ipa": "/ˈkɪtn/",
+    "pos": "n. 名词",
+    "mean": "小猫",
+    "en": "A kitten is a young cat."
+  },
+  "koala": {
+    "ipa": "/kəʊˈɑːlə/",
+    "pos": "n. 名词",
+    "mean": "考拉；树袋熊",
+    "en": "A koala is a grey Australian animal that lives in trees and eats leaves."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "monkey": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "A monkey is an animal that climbs trees and likes bananas."
+  },
+  "mother": {
+    "ipa": "/ˈmʌðə(r)/",
+    "pos": "n. 名词",
+    "mean": "妈妈；母亲",
+    "en": "Mother is another word for mum."
+  },
+  "mouth": {
+    "ipa": "/maʊθ/",
+    "pos": "n. 名词",
+    "mean": "嘴",
+    "en": "Your mouth is the part of your face you eat and talk with."
+  },
+  "pouch": {
+    "ipa": "/paʊtʃ/",
+    "pos": "n. 名词",
+    "mean": "育儿袋；小袋子",
+    "en": "A pouch is a small bag or pocket, like the one a kangaroo carries its young in."
+  },
+  "shoulders": {
+    "ipa": "/ˈʃəʊldə/",
+    "pos": "n. 名词",
+    "mean": "肩膀",
+    "en": "Your shoulders are the parts where your arms join your body."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1014,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1029,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

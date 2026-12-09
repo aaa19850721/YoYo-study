@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,104 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a lot of":{"ipa":"/ə/ /lɒt/ /ɒv/","pos":"phr. 名词短语","mean":"许多"},"coins":{"ipa":"/kɔɪn/","pos":"n. 名词","mean":"硬币"},"collect":{"ipa":"/kəˈlekt/","pos":"v. 动词","mean":"收集；收藏"},"collecting":{"ipa":"/kəˈlekt/","pos":"v. 动词","mean":"收集；收藏"},"dolls":{"ipa":"/dɒl/","pos":"n. 名词","mean":"玩具娃娃"},"jewels":{"ipa":"/ˈdʒuːəl/","pos":"n. 名词","mean":"宝石；珠宝"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"lot":{"ipa":"/lɒt/","pos":"n. 名词","mean":"许多（a lot of）"},"marbles":{"ipa":"/ˈmɑːbl/","pos":"n. 名词","mean":"弹珠；玻璃球"},"medals":{"ipa":"/ˈmedl/","pos":"n. 名词","mean":"奖牌；勋章"},"model":{"ipa":"/ˈmɒdl/","pos":"n. 名词","mean":"模型；模范"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"shells":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"stamps":{"ipa":"/stæmp/","pos":"n. 名词","mean":"邮票；印章"},"trains":{"ipa":"/treɪn/","pos":"n. 名词","mean":"火车"}};
+const GLOSS={
+  "a lot of": {
+    "ipa": "/ə/ /lɒt/ /ɒv/",
+    "pos": "phr. 名词短语",
+    "mean": "许多",
+    "en": "A lot of means a very large number or amount."
+  },
+  "coins": {
+    "ipa": "/kɔɪn/",
+    "pos": "n. 名词",
+    "mean": "硬币",
+    "en": "Coins are small round pieces of metal used as money."
+  },
+  "collect": {
+    "ipa": "/kəˈlekt/",
+    "pos": "v. 动词",
+    "mean": "收集；收藏",
+    "en": "To collect is to gather things together."
+  },
+  "collecting": {
+    "ipa": "/kəˈlekt/",
+    "pos": "v. 动词",
+    "mean": "收集；收藏",
+    "en": "Collecting is gathering things together as a hobby or job."
+  },
+  "dolls": {
+    "ipa": "/dɒl/",
+    "pos": "n. 名词",
+    "mean": "玩具娃娃",
+    "en": "Dolls are toys that look like people."
+  },
+  "jewels": {
+    "ipa": "/ˈdʒuːəl/",
+    "pos": "n. 名词",
+    "mean": "宝石；珠宝",
+    "en": "Jewels are precious stones like diamonds used for decoration."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "lot": {
+    "ipa": "/lɒt/",
+    "pos": "n. 名词",
+    "mean": "许多（a lot of）",
+    "en": "A lot means a great many or a great deal."
+  },
+  "marbles": {
+    "ipa": "/ˈmɑːbl/",
+    "pos": "n. 名词",
+    "mean": "弹珠；玻璃球",
+    "en": "Marbles are small glass balls used in a children's game."
+  },
+  "medals": {
+    "ipa": "/ˈmedl/",
+    "pos": "n. 名词",
+    "mean": "奖牌；勋章",
+    "en": "Medals are small metal discs given as prizes."
+  },
+  "model": {
+    "ipa": "/ˈmɒdl/",
+    "pos": "n. 名词",
+    "mean": "模型；模范",
+    "en": "A model is a small copy of a real thing, or a person who shows clothes."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "shells": {
+    "ipa": "/ʃel/",
+    "pos": "n. 名词",
+    "mean": "贝壳；外壳",
+    "en": "Shells are the hard outer parts of sea animals."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "stamps": {
+    "ipa": "/stæmp/",
+    "pos": "n. 名词",
+    "mean": "邮票；印章",
+    "en": "Stamps are small sticks of paper used to show postage is paid on a letter."
+  },
+  "trains": {
+    "ipa": "/treɪn/",
+    "pos": "n. 名词",
+    "mean": "火车",
+    "en": "Trains are vehicles that run on rails and carry people or goods."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +996,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1011,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

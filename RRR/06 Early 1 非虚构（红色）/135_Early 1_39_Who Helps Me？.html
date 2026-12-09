@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,104 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"books":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本"},"bus":{"ipa":"/bʌs/","pos":"n. 名词","mean":"公共汽车"},"coach":{"ipa":"/kəʊtʃ/","pos":"n. 名词","mean":"教练"},"dentist":{"ipa":"/ˈdentɪst/","pos":"n. 名词","mean":"牙医"},"doctor":{"ipa":"/ˈdɒktə(r)/","pos":"n. 名词","mean":"医生"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"driver":{"ipa":"/ˈdraɪvə/","pos":"n. 名词","mean":"司机；驾驶员"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"hospital":{"ipa":"/ˈhɒspɪtl/","pos":"n. 名词","mean":"医院"},"librarian":{"ipa":"/laɪˈbreəriən/","pos":"n. 名词","mean":"图书管理员"},"policeman":{"ipa":"/pəˈliːsmən/","pos":"n. 名词","mean":"男警察"},"school":{"ipa":"/skuːl/","pos":"n. 名词","mean":"学校"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"sport":{"ipa":"/spɔːt/","pos":"n. 名词","mean":"体育运动"},"teacher":{"ipa":"/ˈtiːtʃə/","pos":"n. 名词","mean":"老师"},"vet":{"ipa":"/vet/","pos":"n. 名词","mean":"兽医"}};
+const GLOSS={
+  "books": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本",
+    "en": "Books means more than one book."
+  },
+  "bus": {
+    "ipa": "/bʌs/",
+    "pos": "n. 名词",
+    "mean": "公共汽车",
+    "en": "A bus is a big vehicle that carries many people."
+  },
+  "coach": {
+    "ipa": "/kəʊtʃ/",
+    "pos": "n. 名词",
+    "mean": "教练",
+    "en": "A coach is a person who trains and teaches a sports team."
+  },
+  "dentist": {
+    "ipa": "/ˈdentɪst/",
+    "pos": "n. 名词",
+    "mean": "牙医",
+    "en": "A dentist is a doctor who looks after your teeth."
+  },
+  "doctor": {
+    "ipa": "/ˈdɒktə(r)/",
+    "pos": "n. 名词",
+    "mean": "医生",
+    "en": "A doctor is a person who helps sick people."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "driver": {
+    "ipa": "/ˈdraɪvə/",
+    "pos": "n. 名词",
+    "mean": "司机；驾驶员",
+    "en": "A driver is a person who drives a car or a bus."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "hospital": {
+    "ipa": "/ˈhɒspɪtl/",
+    "pos": "n. 名词",
+    "mean": "医院",
+    "en": "A hospital is a place where sick people go to get better."
+  },
+  "librarian": {
+    "ipa": "/laɪˈbreəriən/",
+    "pos": "n. 名词",
+    "mean": "图书管理员",
+    "en": "A librarian is a person whose job is to look after a library."
+  },
+  "policeman": {
+    "ipa": "/pəˈliːsmən/",
+    "pos": "n. 名词",
+    "mean": "男警察",
+    "en": "A policeman is a person whose job is to keep people safe."
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n. 名词",
+    "mean": "学校",
+    "en": "A school is a place where children go to learn."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "sport": {
+    "ipa": "/spɔːt/",
+    "pos": "n. 名词",
+    "mean": "体育运动",
+    "en": "Sport is a game or activity that you do for fun and exercise."
+  },
+  "teacher": {
+    "ipa": "/ˈtiːtʃə/",
+    "pos": "n. 名词",
+    "mean": "老师",
+    "en": "A teacher is a person whose job is to teach."
+  },
+  "vet": {
+    "ipa": "/vet/",
+    "pos": "n. 名词",
+    "mean": "兽医",
+    "en": "A vet is a doctor who helps sick animals."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +996,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1011,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

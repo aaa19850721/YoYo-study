@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,98 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"as high as":{"ipa":"/æz/ /haɪ/ /æz/","pos":"phr. 短语","mean":"和……一样高"},"blow":{"ipa":"/bləʊ/","pos":"v. 动词","mean":"吹；刮"},"deep":{"ipa":"/diːp/","pos":"adj. 形容词","mean":"深的"},"dig":{"ipa":"/dɪɡ/","pos":"v. 动词","mean":"挖，掘"},"far":{"ipa":"/fɑː/","pos":"adj. 形容词","mean":"远的"},"fast":{"ipa":"/fɑːst/","pos":"adj. 形容词","mean":"快的；迅速的"},"hard":{"ipa":"/hɑːd/","pos":"adj. 形容词","mean":"硬的；困难的"},"high":{"ipa":"/haɪ/","pos":"adj. 形容词","mean":"高的"},"hit":{"ipa":"/hɪt/","pos":"v. 动词","mean":"打；击打"},"jump":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"loud":{"ipa":"/laʊd/","pos":"adj. 形容词","mean":"大声的，响亮的"},"quietly":{"ipa":"/ˈkwaɪətli/","pos":"adv. 副词","mean":"安静地，轻轻地"},"run":{"ipa":"/rʌn/","pos":"v. 动词","mean":"跑；奔跑"},"whisper":{"ipa":"/ˈwɪspə/","pos":"v. 动词","mean":"低声说，耳语"},"yell":{"ipa":"/jel/","pos":"v. 动词","mean":"大喊，叫喊"}};
+const GLOSS={
+  "as high as": {
+    "ipa": "/æz/ /haɪ/ /æz/",
+    "pos": "phr. 短语",
+    "mean": "和……一样高",
+    "en": "If something is as high as another, it has the same height."
+  },
+  "blow": {
+    "ipa": "/bləʊ/",
+    "pos": "v. 动词",
+    "mean": "吹；刮",
+    "en": "To blow is to send air out of your mouth."
+  },
+  "deep": {
+    "ipa": "/diːp/",
+    "pos": "adj. 形容词",
+    "mean": "深的",
+    "en": "If something is deep, it goes far down from the top."
+  },
+  "dig": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘",
+    "en": "To dig is to make a hole in the ground."
+  },
+  "far": {
+    "ipa": "/fɑː/",
+    "pos": "adj. 形容词",
+    "mean": "远的",
+    "en": "If something is far, it is a long way away."
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "pos": "adj. 形容词",
+    "mean": "快的；迅速的",
+    "en": "If something is fast, it moves quickly."
+  },
+  "hard": {
+    "ipa": "/hɑːd/",
+    "pos": "adj. 形容词",
+    "mean": "硬的；困难的",
+    "en": "If something is hard, it is not soft or easy."
+  },
+  "high": {
+    "ipa": "/haɪ/",
+    "pos": "adj. 形容词",
+    "mean": "高的",
+    "en": "If something is high, it is far up above the ground."
+  },
+  "hit": {
+    "ipa": "/hɪt/",
+    "pos": "v. 动词",
+    "mean": "打；击打",
+    "en": "To hit something is to knock it with your hand or an object."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "loud": {
+    "ipa": "/laʊd/",
+    "pos": "adj. 形容词",
+    "mean": "大声的，响亮的",
+    "en": "If a sound is loud, it is not quiet."
+  },
+  "quietly": {
+    "ipa": "/ˈkwaɪətli/",
+    "pos": "adv. 副词",
+    "mean": "安静地，轻轻地",
+    "en": "If you do something quietly, you make very little sound."
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "To run is to move fast on foot."
+  },
+  "whisper": {
+    "ipa": "/ˈwɪspə/",
+    "pos": "v. 动词",
+    "mean": "低声说，耳语",
+    "en": "To whisper is to speak very softly and quietly."
+  },
+  "yell": {
+    "ipa": "/jel/",
+    "pos": "v. 动词",
+    "mean": "大喊，叫喊",
+    "en": "To yell is to shout loudly."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +990,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1005,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,200 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"get out of":{"ipa":"/ɡet/ /aʊt/ /ɒv/","pos":"phr. v. 动词短语","mean":"从……出来"},"get out":{"ipa":"/ɡet/ /aʊt/","pos":"phr. v. 动词短语","mean":"出去"},"after all":{"ipa":"/ˈɑːftə/ /ɔːl/","pos":"phr. 短语","mean":"毕竟"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"away":{"ipa":"/əˈweɪ/","pos":"adv. 副词","mean":"离开；远离"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"come":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"coming":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"crab":{"ipa":"/kræb/","pos":"n. 名词","mean":"螃蟹"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"hole":{"ipa":"/həʊl/","pos":"n. 名词","mean":"洞；孔"},"hungry":{"ipa":"/ˈhʌŋɡri/","pos":"adj. 形容词","mean":"饥饿的"},"let":{"ipa":"/let/","pos":"v. 动词","mean":"让；允许"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"looking":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"net":{"ipa":"/net/","pos":"n. 名词","mean":"网，网状物"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"shark":{"ipa":"/ʃɑːk/","pos":"n. 名词","mean":"鲨鱼"},"shouted":{"ipa":"/ʃaʊt/","pos":"v. 动词","mean":"喊；大声叫"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"swim":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"thank":{"ipa":"/θæŋk/","pos":"v. 动词","mean":"感谢"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
+const GLOSS={
+  "get out of": {
+    "ipa": "/ɡet/ /aʊt/ /ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "从……出来",
+    "en": "To get out of a place is to leave it."
+  },
+  "get out": {
+    "ipa": "/ɡet/ /aʊt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "出去",
+    "en": "To get out is to leave a place or a vehicle."
+  },
+  "after all": {
+    "ipa": "/ˈɑːftə/ /ɔːl/",
+    "pos": "phr. 短语",
+    "mean": "毕竟",
+    "en": "After all means in the end or considering everything."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "coming": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "Coming means moving toward here."
+  },
+  "crab": {
+    "ipa": "/kræb/",
+    "pos": "n. 名词",
+    "mean": "螃蟹",
+    "en": "A crab is an animal with a hard shell and claws that lives in or near water."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "hole": {
+    "ipa": "/həʊl/",
+    "pos": "n. 名词",
+    "mean": "洞；孔",
+    "en": "A hole is an opening in something."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "let": {
+    "ipa": "/let/",
+    "pos": "v. 动词",
+    "mean": "让；允许",
+    "en": "To let is to allow someone to do something."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "looking": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "Looking is using your eyes to see something."
+  },
+  "net": {
+    "ipa": "/net/",
+    "pos": "n. 名词",
+    "mean": "网，网状物",
+    "en": "A net is a thing made of string with holes used to catch things."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "shark": {
+    "ipa": "/ʃɑːk/",
+    "pos": "n. 名词",
+    "mean": "鲨鱼",
+    "en": "A shark is a big sea fish with sharp teeth."
+  },
+  "shouted": {
+    "ipa": "/ʃaʊt/",
+    "pos": "v. 动词",
+    "mean": "喊；大声叫",
+    "en": "Shouted is the past form of shout. If you shouted, you called out loudly."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "thank": {
+    "ipa": "/θæŋk/",
+    "pos": "v. 动词",
+    "mean": "感谢",
+    "en": "To thank someone is to tell them you are grateful."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1092,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1107,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

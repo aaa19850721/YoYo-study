@@ -143,6 +143,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -929,61 +930,336 @@ document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak(
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
 const GLOSS={
-  'dives for fish':{ipa:'/daɪvz fɔː fɪʃ/',pos:'phr. v. 动词短语',mean:'潜水捕鱼'},
-  'in the world':{ipa:'/ɪn ðə wɜːld/',pos:'phr. 介词短语',mean:'在世界上'},
-  'Do you know':{ipa:'/duː juː nəʊ/',pos:'phr. v. 动词短语',mean:'你知道吗'},
-  'hummingbird':{ipa:'/ˈhʌmɪŋbɜːd/',pos:'n. 名词',mean:'蜂鸟'},
-  'albatross':{ipa:'/ˈælbətrɒs/',pos:'n. 名词',mean:'信天翁'},
-  'beautiful':{ipa:'/ˈbjuːtɪfl/',pos:'adj. 形容词',mean:'美丽的；漂亮的'},
-  'can\'t fly':{ipa:'/kɑːnt flaɪ/',pos:'phr. v. 动词短语',mean:'不会飞'},
-  'is called':{ipa:'/ɪz kɔːld/',pos:'phr. v. 动词短语',mean:'叫作；被称为'},
-  'a lot of':{ipa:'/ə lɒt ɒv/',pos:'phr. 限定词短语',mean:'许多'},
-  'at night':{ipa:'/æt naɪt/',pos:'phr. 副词短语',mean:'在夜里'},
-  'can swim':{ipa:'/kæn swɪm/',pos:'phr. v. 动词短语',mean:'会游泳'},
-  'feathers':{ipa:'/ˈfeðəz/',pos:'n. 名词',mean:'羽毛（复数）'},
-  'smallest':{ipa:'/ˈsmɔːlɪst/',pos:'adj. 形容词',mean:'最小的'},
-  'biggest':{ipa:'/ˈbɪɡɪst/',pos:'adj. 形容词',mean:'最大的'},
-  'ostrich':{ipa:'/ˈɒstrɪtʃ/',pos:'n. 名词',mean:'鸵鸟'},
-  'peacock':{ipa:'/ˈpiːkɒk/',pos:'n. 名词',mean:'孔雀'},
-  'pelican':{ipa:'/ˈpelɪkən/',pos:'n. 名词',mean:'鹈鹕'},
-  'penguin':{ipa:'/ˈpeŋɡwɪn/',pos:'n. 名词',mean:'企鹅'},
-  'bright':{ipa:'/braɪt/',pos:'adj. 形容词',mean:'明亮的；鲜艳的'},
-  'called':{ipa:'/kɔːld/',pos:'v. 动词',mean:'叫作；被称为'},
-  'parrot':{ipa:'/ˈpærət/',pos:'n. 名词',mean:'鹦鹉'},
-  'sleeps':{ipa:'/sliːps/',pos:'v. 动词',mean:'睡觉（第三人称单数）'},
-  'can\'t':{ipa:'/kɑːnt/',pos:'v. 动词',mean:'不能；不会'},
-  'comes':{ipa:'/kʌmz/',pos:'v. 动词',mean:'来（第三人称单数）'},
-  'dives':{ipa:'/daɪvz/',pos:'v. 动词',mean:'潜水（第三人称单数）'},
-  'flies':{ipa:'/flaɪz/',pos:'v. 动词',mean:'飞（第三人称单数）'},
-  'night':{ipa:'/naɪt/',pos:'n. 名词',mean:'夜晚'},
-  'sleep':{ipa:'/sliːp/',pos:'v. 动词',mean:'睡觉'},
-  'wings':{ipa:'/wɪŋz/',pos:'n. 名词',mean:'翅膀'},
-  'world':{ipa:'/wɜːld/',pos:'n. 名词',mean:'世界'},
-  'bird':{ipa:'/bɜːd/',pos:'n. 名词',mean:'鸟'},
-  'fast':{ipa:'/fɑːst/',pos:'adv. 副词',mean:'快地；迅速地'},
-  'fish':{ipa:'/fɪʃ/',pos:'n. 名词',mean:'鱼'},
-  'know':{ipa:'/nəʊ/',pos:'v. 动词',mean:'知道；懂得'},
-  'name':{ipa:'/neɪm/',pos:'n. 名词',mean:'名字；名称'},
-  'runs':{ipa:'/rʌnz/',pos:'v. 动词',mean:'跑（第三人称单数）'},
-  'swim':{ipa:'/swɪm/',pos:'v./n. 动词/名词',mean:'游泳'},
-  'tail':{ipa:'/teɪl/',pos:'n. 名词',mean:'尾巴'},
-  'talk':{ipa:'/tɔːk/',pos:'v. 动词',mean:'说话；交谈'},
-  'very':{ipa:'/ˈveri/',pos:'adv. 副词',mean:'非常'},
-  'all':{ipa:'/ɔːl/',pos:'det. 限定词',mean:'所有的；全部的'},
-  'big':{ipa:'/bɪɡ/',pos:'adj. 形容词',mean:'大的'},
-  'can':{ipa:'/kæn/',pos:'v. 动词',mean:'能；会（情态动词）'},
-  'fan':{ipa:'/fæn/',pos:'n. 名词',mean:'风扇；扇子'},
-  'fly':{ipa:'/flaɪ/',pos:'v. 动词',mean:'飞；飞行'},
-  'get':{ipa:'/ɡet/',pos:'v. 动词',mean:'得到；获得'},
-  'has':{ipa:'/hæz/',pos:'v. 动词',mean:'有（第三人称单数）'},
-  'its':{ipa:'/ɪts/',pos:'det. 限定词',mean:'它的'},
-  'lot':{ipa:'/lɒt/',pos:'n. 名词',mean:'许多；大量'},
-  'owl':{ipa:'/aʊl/',pos:'n. 名词',mean:'猫头鹰'},
-  'sea':{ipa:'/siː/',pos:'n. 名词',mean:'海'},
-  'the':{ipa:'/ðə/',pos:'det. 限定词',mean:'这个；那个'},
-  'an':{ipa:'/ən/',pos:'det. 限定词',mean:'一个；某一'},
-  'do':{ipa:'/duː/',pos:'v. 动词',mean:'做；助动词'},
-  'a':{ipa:'/ə/',pos:'det. 限定词',mean:'一个；某一'}
+  "dives for fish": {
+    "ipa": "/daɪvz fɔː fɪʃ/",
+    "pos": "phr. v. 动词短语",
+    "mean": "潜水捕鱼",
+    "en": "Dives for fish means jumps into water to catch fish."
+  },
+  "in the world": {
+    "ipa": "/ɪn ðə wɜːld/",
+    "pos": "phr. 介词短语",
+    "mean": "在世界上",
+    "en": "In the world means anywhere on Earth."
+  },
+  "Do you know": {
+    "ipa": "/duː juː nəʊ/",
+    "pos": "phr. v. 动词短语",
+    "mean": "你知道吗",
+    "en": "Do you know is a question asking if someone has information about something."
+  },
+  "hummingbird": {
+    "ipa": "/ˈhʌmɪŋbɜːd/",
+    "pos": "n. 名词",
+    "mean": "蜂鸟",
+    "en": "A hummingbird is a very small bird that can hover and flap its wings fast."
+  },
+  "albatross": {
+    "ipa": "/ˈælbətrɒs/",
+    "pos": "n. 名词",
+    "mean": "信天翁",
+    "en": "An albatross is a very large seabird with long wings."
+  },
+  "beautiful": {
+    "ipa": "/ˈbjuːtɪfl/",
+    "pos": "adj. 形容词",
+    "mean": "美丽的；漂亮的",
+    "en": "If something is beautiful, it is very pretty to look at."
+  },
+  "can't fly": {
+    "ipa": "/kɑːnt flaɪ/",
+    "pos": "phr. v. 动词短语",
+    "mean": "不会飞",
+    "en": "Can't fly means not having the ability to fly."
+  },
+  "is called": {
+    "ipa": "/ɪz kɔːld/",
+    "pos": "phr. v. 动词短语",
+    "mean": "叫作；被称为",
+    "en": "Is called means has the name of."
+  },
+  "a lot of": {
+    "ipa": "/ə lɒt ɒv/",
+    "pos": "phr. 限定词短语",
+    "mean": "许多",
+    "en": "A lot of means a very large number or amount."
+  },
+  "at night": {
+    "ipa": "/æt naɪt/",
+    "pos": "phr. 副词短语",
+    "mean": "在夜里",
+    "en": "At night means during the time when it is dark outside."
+  },
+  "can swim": {
+    "ipa": "/kæn swɪm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "会游泳",
+    "en": "Can swim means to have the ability to swim."
+  },
+  "feathers": {
+    "ipa": "/ˈfeðəz/",
+    "pos": "n. 名词",
+    "mean": "羽毛（复数）",
+    "en": "Feathers are the soft, light parts that cover a bird's body."
+  },
+  "smallest": {
+    "ipa": "/ˈsmɔːlɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最小的",
+    "en": "Smallest means the least in size of all."
+  },
+  "biggest": {
+    "ipa": "/ˈbɪɡɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最大的",
+    "en": "Biggest means the most big."
+  },
+  "ostrich": {
+    "ipa": "/ˈɒstrɪtʃ/",
+    "pos": "n. 名词",
+    "mean": "鸵鸟",
+    "en": "An ostrich is a large African bird with long legs that cannot fly."
+  },
+  "peacock": {
+    "ipa": "/ˈpiːkɒk/",
+    "pos": "n. 名词",
+    "mean": "孔雀",
+    "en": "A peacock is a large bird with beautiful green feathers that it can spread out."
+  },
+  "pelican": {
+    "ipa": "/ˈpelɪkən/",
+    "pos": "n. 名词",
+    "mean": "鹈鹕",
+    "en": "A pelican is a large seabird with a big beak and a pouch for holding fish."
+  },
+  "penguin": {
+    "ipa": "/ˈpeŋɡwɪn/",
+    "pos": "n. 名词",
+    "mean": "企鹅",
+    "en": "A penguin is a black and white bird that swims but cannot fly."
+  },
+  "bright": {
+    "ipa": "/braɪt/",
+    "pos": "adj. 形容词",
+    "mean": "明亮的；鲜艳的",
+    "en": "If something is bright, it gives a lot of light or has a strong colour."
+  },
+  "called": {
+    "ipa": "/kɔːld/",
+    "pos": "v. 动词",
+    "mean": "叫作；被称为",
+    "en": "Called is the past form of call. If you are called a name, people use that name for you."
+  },
+  "parrot": {
+    "ipa": "/ˈpærət/",
+    "pos": "n. 名词",
+    "mean": "鹦鹉",
+    "en": "A parrot is a colourful bird that can copy sounds."
+  },
+  "sleeps": {
+    "ipa": "/sliːps/",
+    "pos": "v. 动词",
+    "mean": "睡觉（第三人称单数）",
+    "en": "Sleeps is the third form of sleep. If someone sleeps, they rest with eyes closed."
+  },
+  "can't": {
+    "ipa": "/kɑːnt/",
+    "pos": "v. 动词",
+    "mean": "不能；不会",
+    "en": "Can't is the short way to say cannot."
+  },
+  "comes": {
+    "ipa": "/kʌmz/",
+    "pos": "v. 动词",
+    "mean": "来（第三人称单数）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "dives": {
+    "ipa": "/daɪvz/",
+    "pos": "v. 动词",
+    "mean": "潜水（第三人称单数）",
+    "en": "Dives is the third form of dive. It means jumps head first into water."
+  },
+  "flies": {
+    "ipa": "/flaɪz/",
+    "pos": "v. 动词",
+    "mean": "飞（第三人称单数）",
+    "en": "Flies means moves through the air. We say flies with he, she and it."
+  },
+  "night": {
+    "ipa": "/naɪt/",
+    "pos": "n. 名词",
+    "mean": "夜晚",
+    "en": "Night is the dark time when the sun is gone."
+  },
+  "sleep": {
+    "ipa": "/sliːp/",
+    "pos": "v. 动词",
+    "mean": "睡觉",
+    "en": "To sleep is to close your eyes and rest at night."
+  },
+  "wings": {
+    "ipa": "/wɪŋz/",
+    "pos": "n. 名词",
+    "mean": "翅膀",
+    "en": "Wings are the parts that birds and insects use to fly."
+  },
+  "world": {
+    "ipa": "/wɜːld/",
+    "pos": "n. 名词",
+    "mean": "世界",
+    "en": "The world is the earth and all the people and things on it."
+  },
+  "bird": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "A bird is an animal with wings and feathers that can fly."
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "pos": "adv. 副词",
+    "mean": "快地；迅速地",
+    "en": "If something is fast, it moves quickly."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "name": {
+    "ipa": "/neɪm/",
+    "pos": "n. 名词",
+    "mean": "名字；名称",
+    "en": "A name is what you call a person or a thing."
+  },
+  "runs": {
+    "ipa": "/rʌnz/",
+    "pos": "v. 动词",
+    "mean": "跑（第三人称单数）",
+    "en": "Runs means moves fast on foot. We say runs with he, she and it."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v./n. 动词/名词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "tail": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴",
+    "en": "A tail is the part at the back of an animal."
+  },
+  "talk": {
+    "ipa": "/tɔːk/",
+    "pos": "v. 动词",
+    "mean": "说话；交谈",
+    "en": "To talk is to speak to someone."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常",
+    "en": "Very means a lot or really."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "所有的；全部的",
+    "en": "All means every one of them."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 动词",
+    "mean": "能；会（情态动词）",
+    "en": "Can means you are able to do something."
+  },
+  "fan": {
+    "ipa": "/fæn/",
+    "pos": "n. 名词",
+    "mean": "风扇；扇子",
+    "en": "A fan is a thing that moves air to keep you cool."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；获得",
+    "en": "To get something is to receive it."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有（第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "its": {
+    "ipa": "/ɪts/",
+    "pos": "det. 限定词",
+    "mean": "它的",
+    "en": "Its means it belongs to a thing or animal."
+  },
+  "lot": {
+    "ipa": "/lɒt/",
+    "pos": "n. 名词",
+    "mean": "许多；大量",
+    "en": "A lot means a great many or a great deal."
+  },
+  "owl": {
+    "ipa": "/aʊl/",
+    "pos": "n. 名词",
+    "mean": "猫头鹰",
+    "en": "An owl is a bird with big eyes that hunts at night."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海",
+    "en": "The sea is a very big body of salt water."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 限定词",
+    "mean": "这个；那个",
+    "en": "The points to a thing you and I both know about."
+  },
+  "an": {
+    "ipa": "/ən/",
+    "pos": "det. 限定词",
+    "mean": "一个；某一",
+    "en": "An means one thing, used before a word like apple."
+  },
+  "do": {
+    "ipa": "/duː/",
+    "pos": "v. 动词",
+    "mean": "做；助动词",
+    "en": "To do is to make or carry out something."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 限定词",
+    "mean": "一个；某一",
+    "en": "A means one thing, but not a special one."
+  }
 };
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
@@ -1016,7 +1292,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 
@@ -1032,6 +1308,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

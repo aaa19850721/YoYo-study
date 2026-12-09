@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,296 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"talk to":{"ipa":"/tɔːk/ /tuː/","pos":"phr. v. 动词短语","mean":"和……交谈"},"after all":{"ipa":"/ˈɑːftə/ /ɔːl/","pos":"phr. 短语","mean":"毕竟"},"lots of":{"ipa":"/lɒts/ /ɒv/","pos":"phr. 短语","mean":"许多"},"play with":{"ipa":"/pleɪ/ /wɪð/","pos":"phr. v. 动词短语","mean":"玩……"},"a lot of":{"ipa":"/ə/ /lɒt/ /ɒv/","pos":"phr. 名词短语","mean":"许多"},"be scared of":{"ipa":"/biː/ /skeəd/ /ɒv/","pos":"phr. v. 动词短语","mean":"害怕"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"care":{"ipa":"/keə/","pos":"n. 名词","mean":"照顾，照料；关心"},"cat":{"ipa":"/kæt/","pos":"n. 名词","mean":"猫"},"cats":{"ipa":"/kæt/","pos":"n. 名词","mean":"猫"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"easy":{"ipa":"/ˈiːzi/","pos":"adj. 形容词","mean":"容易的"},"father":{"ipa":"/ˈfɑːðə(r)/","pos":"n. 名词","mean":"爸爸；父亲"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"frog":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙"},"frogs":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙"},"fun":{"ipa":"/fʌn/","pos":"n. 名词","mean":"乐趣；有趣的事"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"horses":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"know":{"ipa":"/nəʊ/","pos":"v. 动词","mean":"知道；懂得"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"lot":{"ipa":"/lɒt/","pos":"n. 名词","mean":"许多（a lot of）"},"lots":{"ipa":"/lɒts/","pos":"det. 限定词","mean":"很多；大量"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"much":{"ipa":"/mʌtʃ/","pos":"det. 限定词","mean":"许多；大量（修饰不可数名词）"},"need":{"ipa":"/niːd/","pos":"v. 动词","mean":"需要"},"noise":{"ipa":"/nɔɪz/","pos":"n. 名词","mean":"噪音；响声"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"perfect":{"ipa":"/ˈpɜːfɪkt/","pos":"adj. 形容词","mean":"完美的，极好的"},"pet":{"ipa":"/pet/","pos":"n. 名词","mean":"宠物"},"play":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"rat":{"ipa":"/ræt/","pos":"n. 名词","mean":"老鼠；大鼠"},"rats":{"ipa":"/ræt/","pos":"n. 名词","mean":"老鼠；大鼠"},"ride":{"ipa":"/raɪd/","pos":"v. 动词","mean":"骑；乘"},"scared":{"ipa":"/skeəd/","pos":"adj. 形容词","mean":"害怕的，恐惧的"},"sleep":{"ipa":"/sliːp/","pos":"v. 动词","mean":"睡觉；入睡"},"space":{"ipa":"/speɪs/","pos":"n. 名词","mean":"太空；空间"},"talk":{"ipa":"/tɔːk/","pos":"v. 动词","mean":"说话；交谈"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"tortoise":{"ipa":"/ˈtɔːtəs/","pos":"n. 名词","mean":"陆龟；乌龟"},"want":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要"}};
+const GLOSS={
+  "talk to": {
+    "ipa": "/tɔːk/ /tuː/",
+    "pos": "phr. v. 动词短语",
+    "mean": "和……交谈",
+    "en": "To talk to someone is to speak with them."
+  },
+  "after all": {
+    "ipa": "/ˈɑːftə/ /ɔːl/",
+    "pos": "phr. 短语",
+    "mean": "毕竟",
+    "en": "After all means in the end or considering everything."
+  },
+  "lots of": {
+    "ipa": "/lɒts/ /ɒv/",
+    "pos": "phr. 短语",
+    "mean": "许多",
+    "en": "Lots of means a very large number of things."
+  },
+  "play with": {
+    "ipa": "/pleɪ/ /wɪð/",
+    "pos": "phr. v. 动词短语",
+    "mean": "玩……",
+    "en": "To play with something is to use it for fun."
+  },
+  "a lot of": {
+    "ipa": "/ə/ /lɒt/ /ɒv/",
+    "pos": "phr. 名词短语",
+    "mean": "许多",
+    "en": "A lot of means a very large number or amount."
+  },
+  "be scared of": {
+    "ipa": "/biː/ /skeəd/ /ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "害怕",
+    "en": "To be scared of something is to feel afraid of it."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "bird": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "A bird is an animal with wings and feathers that can fly."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "care": {
+    "ipa": "/keə/",
+    "pos": "n. 名词",
+    "mean": "照顾，照料；关心",
+    "en": "To care is to look after someone or feel concern for them."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "cats": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "Cats means more than one cat."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "dogs": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "Dogs are animals that can bark and are often kept as pets."
+  },
+  "easy": {
+    "ipa": "/ˈiːzi/",
+    "pos": "adj. 形容词",
+    "mean": "容易的",
+    "en": "If something is easy, it is not hard to do."
+  },
+  "father": {
+    "ipa": "/ˈfɑːðə(r)/",
+    "pos": "n. 名词",
+    "mean": "爸爸；父亲",
+    "en": "Father is another word for dad."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "frog": {
+    "ipa": "/frɒɡ/",
+    "pos": "n. 名词",
+    "mean": "青蛙",
+    "en": "A frog is a small green animal that jumps and says ribbit."
+  },
+  "frogs": {
+    "ipa": "/frɒɡ/",
+    "pos": "n. 名词",
+    "mean": "青蛙",
+    "en": "Frogs are small animals that jump and can swim."
+  },
+  "fun": {
+    "ipa": "/fʌn/",
+    "pos": "n. 名词",
+    "mean": "乐趣；有趣的事",
+    "en": "Fun is something that makes you laugh and enjoy yourself."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "horse": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "A horse is a big animal that people can ride."
+  },
+  "horses": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "Horses are large animals that can run fast and carry people."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "lot": {
+    "ipa": "/lɒt/",
+    "pos": "n. 名词",
+    "mean": "许多（a lot of）",
+    "en": "A lot means a great many or a great deal."
+  },
+  "lots": {
+    "ipa": "/lɒts/",
+    "pos": "det. 限定词",
+    "mean": "很多；大量",
+    "en": "Lots means a great many."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "much": {
+    "ipa": "/mʌtʃ/",
+    "pos": "det. 限定词",
+    "mean": "许多；大量（修饰不可数名词）",
+    "en": "Much means a lot of something."
+  },
+  "need": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要",
+    "en": "To need is to must have something."
+  },
+  "noise": {
+    "ipa": "/nɔɪz/",
+    "pos": "n. 名词",
+    "mean": "噪音；响声",
+    "en": "Noise is a sound that is not quiet."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "perfect": {
+    "ipa": "/ˈpɜːfɪkt/",
+    "pos": "adj. 形容词",
+    "mean": "完美的，极好的",
+    "en": "If something is perfect, it is without any fault."
+  },
+  "pet": {
+    "ipa": "/pet/",
+    "pos": "n. 名词",
+    "mean": "宠物",
+    "en": "A pet is an animal you keep at home."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "rat": {
+    "ipa": "/ræt/",
+    "pos": "n. 名词",
+    "mean": "老鼠；大鼠",
+    "en": "A rat is an animal like a big mouse."
+  },
+  "rats": {
+    "ipa": "/ræt/",
+    "pos": "n. 名词",
+    "mean": "老鼠；大鼠",
+    "en": "Rats means more than one rat."
+  },
+  "ride": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘",
+    "en": "To ride is to sit on a horse or bike as it moves."
+  },
+  "scared": {
+    "ipa": "/skeəd/",
+    "pos": "adj. 形容词",
+    "mean": "害怕的，恐惧的",
+    "en": "If someone is scared, they feel fear."
+  },
+  "sleep": {
+    "ipa": "/sliːp/",
+    "pos": "v. 动词",
+    "mean": "睡觉；入睡",
+    "en": "To sleep is to close your eyes and rest at night."
+  },
+  "space": {
+    "ipa": "/speɪs/",
+    "pos": "n. 名词",
+    "mean": "太空；空间",
+    "en": "Space is the huge empty area beyond the Earth where the stars are."
+  },
+  "talk": {
+    "ipa": "/tɔːk/",
+    "pos": "v. 动词",
+    "mean": "说话；交谈",
+    "en": "To talk is to speak to someone."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "tortoise": {
+    "ipa": "/ˈtɔːtəs/",
+    "pos": "n. 名词",
+    "mean": "陆龟；乌龟",
+    "en": "A tortoise is an animal with a hard shell that lives on land."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1188,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1203,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

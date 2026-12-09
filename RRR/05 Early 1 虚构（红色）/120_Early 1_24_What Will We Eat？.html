@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,128 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be going to":{"ipa":"/biː/ /tuː/","pos":"phr. v. 动词短语","mean":"打算；将要"},"bananas":{"ipa":"/bəˈnɑːnə/","pos":"n. 名词","mean":"香蕉"},"bones":{"ipa":"/bəʊn/","pos":"n. 名词","mean":"骨头"},"carrots":{"ipa":"/ˈkærət/","pos":"n. 名词","mean":"胡萝卜"},"cows":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛"},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"giraffes":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"hay":{"ipa":"/heɪ/","pos":"n. 名词","mean":"干草"},"hippos":{"ipa":"/ˈhɪpəʊ/","pos":"n. 名词","mean":"河马"},"leaves":{"ipa":"/liːv/","pos":"v. 动词","mean":"离开；留下"},"meat":{"ipa":"/miːt/","pos":"n. 名词","mean":"肉"},"monkeys":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"rabbits":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"},"seals":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"tigers":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"vegetables":{"ipa":"/ˈvedʒtəbl/","pos":"n. 名词","mean":"蔬菜"}};
+const GLOSS={
+  "be going to": {
+    "ipa": "/biː/ /tuː/",
+    "pos": "phr. v. 动词短语",
+    "mean": "打算；将要",
+    "en": "Be going to means you plan or intend to do something."
+  },
+  "bananas": {
+    "ipa": "/bəˈnɑːnə/",
+    "pos": "n. 名词",
+    "mean": "香蕉",
+    "en": "Bananas are long yellow fruit that you peel to eat."
+  },
+  "bones": {
+    "ipa": "/bəʊn/",
+    "pos": "n. 名词",
+    "mean": "骨头",
+    "en": "Bones means more than one bone."
+  },
+  "carrots": {
+    "ipa": "/ˈkærət/",
+    "pos": "n. 名词",
+    "mean": "胡萝卜",
+    "en": "Carrots are long orange vegetables that grow in the ground."
+  },
+  "cows": {
+    "ipa": "/kaʊ/",
+    "pos": "n. 名词",
+    "mean": "奶牛；母牛",
+    "en": "Cows means more than one cow."
+  },
+  "dogs": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "Dogs are animals that can bark and are often kept as pets."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "giraffes": {
+    "ipa": "/dʒəˈrɑːf/",
+    "pos": "n. 名词",
+    "mean": "长颈鹿",
+    "en": "Giraffes are very tall animals with long necks and spots."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "hay": {
+    "ipa": "/heɪ/",
+    "pos": "n. 名词",
+    "mean": "干草",
+    "en": "Hay is dry grass used as food for animals."
+  },
+  "hippos": {
+    "ipa": "/ˈhɪpəʊ/",
+    "pos": "n. 名词",
+    "mean": "河马",
+    "en": "Hippos are large African animals that live in rivers."
+  },
+  "leaves": {
+    "ipa": "/liːv/",
+    "pos": "v. 动词",
+    "mean": "离开；留下",
+    "en": "Leaves means goes away. It is also more than one leaf."
+  },
+  "meat": {
+    "ipa": "/miːt/",
+    "pos": "n. 名词",
+    "mean": "肉",
+    "en": "Meat is the flesh of an animal that people eat."
+  },
+  "monkeys": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "Monkeys are animals with long tails that can climb trees."
+  },
+  "rabbits": {
+    "ipa": "/ˈræbɪt/",
+    "pos": "n. 名词",
+    "mean": "兔子",
+    "en": "Rabbits are small furry animals with long ears that hop."
+  },
+  "seals": {
+    "ipa": "/siːl/",
+    "pos": "n. 名词",
+    "mean": "海豹",
+    "en": "Seals are animals that live in the sea and have flippers."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "tigers": {
+    "ipa": "/ˈtaɪɡə/",
+    "pos": "n. 名词",
+    "mean": "老虎",
+    "en": "Tigers are large wild cats with orange fur and black stripes."
+  },
+  "vegetables": {
+    "ipa": "/ˈvedʒtəbl/",
+    "pos": "n. 名词",
+    "mean": "蔬菜",
+    "en": "Vegetables are plants like carrots and beans that we eat."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1020,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1035,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

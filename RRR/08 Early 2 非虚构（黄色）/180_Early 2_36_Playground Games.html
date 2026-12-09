@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,218 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"at school":{"ipa":"/ət/ /skuːl/","pos":"phr. 介词短语","mean":"在学校"},"play games":{"ipa":"/pleɪ/ /ɡeɪm/","pos":"phr. v. 动词短语","mean":"玩游戏"},"play with":{"ipa":"/pleɪ/ /wɪð/","pos":"phr. v. 动词短语","mean":"玩……"},"jump over":{"ipa":"/dʒʌmp/ /ˈəʊvə/","pos":"phr. 短语","mean":"跳过"},"balls":{"ipa":"/bɔːl/","pos":"n. 名词","mean":"球"},"counting":{"ipa":"/kaʊnt/","pos":"v. 动词","mean":"数；计算"},"each":{"ipa":"/iːtʃ/","pos":"det. 限定词","mean":"每个；各自的"},"follow":{"ipa":"/ˈfɒləʊ/","pos":"v. 动词","mean":"跟随；跟着"},"game":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛"},"games":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"hide":{"ipa":"/haɪd/","pos":"v. 动词","mean":"躲藏，隐藏"},"hiding":{"ipa":"/haɪd/","pos":"v. 动词","mean":"躲藏，隐藏"},"hoop":{"ipa":"/huːp/","pos":"n. 名词","mean":"环；圈（铁环玩具）"},"hoops":{"ipa":"/huːp/","pos":"n. 名词","mean":"环；圈（铁环玩具）"},"hopping":{"ipa":"/hɒp/","pos":"v. 动词","mean":"单脚跳；蹦跳"},"hopscotch":{"ipa":"/ˈhɒpskɒtʃ/","pos":"n. 名词","mean":"跳房子（游戏）"},"jump":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"jumping":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"leader":{"ipa":"/ˈliːdə/","pos":"n. 名词","mean":"领队；带头人"},"leapfrog":{"ipa":"/ˈliːpfrɒɡ/","pos":"n. 名词","mean":"跳背游戏（游戏）"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"marbles":{"ipa":"/ˈmɑːbl/","pos":"n. 名词","mean":"弹珠；玻璃球"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"play":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"playground":{"ipa":"/ˈpleɪɡraʊnd/","pos":"n. 名词","mean":"操场；游乐场"},"playing":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"ropes":{"ipa":"/rəʊp/","pos":"n. 名词","mean":"绳子"},"round":{"ipa":"/raʊnd/","pos":"adv. 副词","mean":"环绕；在周围"},"school":{"ipa":"/skuːl/","pos":"n. 名词","mean":"学校"},"skipping":{"ipa":"/skɪp/","pos":"v. 动词","mean":"跳绳；跳过"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"}};
+const GLOSS={
+  "at school": {
+    "ipa": "/ət/ /skuːl/",
+    "pos": "phr. 介词短语",
+    "mean": "在学校",
+    "en": "At school means in the building where you go to learn."
+  },
+  "play games": {
+    "ipa": "/pleɪ/ /ɡeɪm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "玩游戏",
+    "en": "To play games is to take part in fun activities with rules."
+  },
+  "play with": {
+    "ipa": "/pleɪ/ /wɪð/",
+    "pos": "phr. v. 动词短语",
+    "mean": "玩……",
+    "en": "To play with something is to use it for fun."
+  },
+  "jump over": {
+    "ipa": "/dʒʌmp/ /ˈəʊvə/",
+    "pos": "phr. 短语",
+    "mean": "跳过",
+    "en": "To jump over something is to go over it with a jump."
+  },
+  "balls": {
+    "ipa": "/bɔːl/",
+    "pos": "n. 名词",
+    "mean": "球",
+    "en": "Balls are round objects that you can throw, kick or bounce."
+  },
+  "counting": {
+    "ipa": "/kaʊnt/",
+    "pos": "v. 动词",
+    "mean": "数；计算",
+    "en": "Counting is saying numbers to find how many things there are."
+  },
+  "each": {
+    "ipa": "/iːtʃ/",
+    "pos": "det. 限定词",
+    "mean": "每个；各自的",
+    "en": "Each means every one of a group."
+  },
+  "follow": {
+    "ipa": "/ˈfɒləʊ/",
+    "pos": "v. 动词",
+    "mean": "跟随；跟着",
+    "en": "To follow is to go after someone."
+  },
+  "game": {
+    "ipa": "/ɡeɪm/",
+    "pos": "n. 名词",
+    "mean": "游戏；比赛",
+    "en": "A game is something you play for fun."
+  },
+  "games": {
+    "ipa": "/ɡeɪm/",
+    "pos": "n. 名词",
+    "mean": "游戏；比赛",
+    "en": "Games means more than one game."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "hide": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏",
+    "en": "To hide is to put yourself where no one can see you."
+  },
+  "hiding": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏",
+    "en": "Hiding is the -ing form of hide. It means keeping out of sight."
+  },
+  "hoop": {
+    "ipa": "/huːp/",
+    "pos": "n. 名词",
+    "mean": "环；圈（铁环玩具）",
+    "en": "A hoop is a round ring, often used as a toy."
+  },
+  "hoops": {
+    "ipa": "/huːp/",
+    "pos": "n. 名词",
+    "mean": "环；圈（铁环玩具）",
+    "en": "Hoops are round rings used in games or as toys."
+  },
+  "hopping": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳",
+    "en": "Hopping is jumping on one foot or in short bounces."
+  },
+  "hopscotch": {
+    "ipa": "/ˈhɒpskɒtʃ/",
+    "pos": "n. 名词",
+    "mean": "跳房子（游戏）",
+    "en": "Hopscotch is a game where you hop over numbered squares."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "jumping": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "Jumping is pushing off the ground and going up into the air."
+  },
+  "leader": {
+    "ipa": "/ˈliːdə/",
+    "pos": "n. 名词",
+    "mean": "领队；带头人",
+    "en": "A leader is a person who guides a group."
+  },
+  "leapfrog": {
+    "ipa": "/ˈliːpfrɒɡ/",
+    "pos": "n. 名词",
+    "mean": "跳背游戏（游戏）",
+    "en": "Leapfrog is a game where children jump over one another."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "marbles": {
+    "ipa": "/ˈmɑːbl/",
+    "pos": "n. 名词",
+    "mean": "弹珠；玻璃球",
+    "en": "Marbles are small glass balls used in a children's game."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "playground": {
+    "ipa": "/ˈpleɪɡraʊnd/",
+    "pos": "n. 名词",
+    "mean": "操场；游乐场",
+    "en": "A playground is a place where children play."
+  },
+  "playing": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "Playing is the -ing form of play. It means having fun."
+  },
+  "ropes": {
+    "ipa": "/rəʊp/",
+    "pos": "n. 名词",
+    "mean": "绳子",
+    "en": "Ropes are thick strings used for tying or pulling."
+  },
+  "round": {
+    "ipa": "/raʊnd/",
+    "pos": "adv. 副词",
+    "mean": "环绕；在周围",
+    "en": "Round means in a circle or all around something."
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n. 名词",
+    "mean": "学校",
+    "en": "A school is a place where children go to learn."
+  },
+  "skipping": {
+    "ipa": "/skɪp/",
+    "pos": "v. 动词",
+    "mean": "跳绳；跳过",
+    "en": "Skipping is jumping lightly over a rope."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1110,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1125,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

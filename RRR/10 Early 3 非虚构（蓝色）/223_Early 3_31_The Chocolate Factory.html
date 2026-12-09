@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,62 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be ready for":{"ipa":"/biː/ /ˈredi/ /fɔː(r)/","pos":"phr. 短语","mean":"为……准备好"},"just":{"ipa":"/dʒʌst/","pos":"adv. 副词","mean":"刚刚；正好；只是"},"know":{"ipa":"/nəʊ/","pos":"v. 动词","mean":"知道；懂得"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"off":{"ipa":"/ɒf/","pos":"adv. 副词","mean":"离开；起飞（lift off 起飞）"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"sent":{"ipa":"/send/","pos":"v. 动词","mean":"sent"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"they":{"ipa":"/ðeɪ/","pos":"word 单词","mean":"他们；她们；它们"}};
+const GLOSS={
+  "be ready for": {
+    "ipa": "/biː/ /ˈredi/ /fɔː(r)/",
+    "pos": "phr. 短语",
+    "mean": "为……准备好",
+    "en": "To be ready for something is to be prepared for it."
+  },
+  "just": {
+    "ipa": "/dʒʌst/",
+    "pos": "adv. 副词",
+    "mean": "刚刚；正好；只是",
+    "en": "Just means only, or a very short time ago."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "sent": {
+    "ipa": "/send/",
+    "pos": "v. 动词",
+    "mean": "sent",
+    "en": "Sent is the past form of send. If you sent something, you got it to someone else."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "they": {
+    "ipa": "/ðeɪ/",
+    "pos": "word 单词",
+    "mean": "他们；她们；它们",
+    "en": "They means more than one person or thing."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +954,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +969,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

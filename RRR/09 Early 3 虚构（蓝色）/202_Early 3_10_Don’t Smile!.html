@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,224 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"put on":{"ipa":"/pʊt/ /ɒn/","pos":"phr. v. 动词短语","mean":"穿上"},"asked":{"ipa":"/ɑːsk/","pos":"v. 动词","mean":"问；询问"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"bigger":{"ipa":"/ˈbɪɡə/","pos":"adj. 形容词","mean":"更大的（big 的比较级）"},"charlie":{"ipa":"/ˈtʃɑːli/","pos":"n. 名词","mean":"查理（人名）"},"dad":{"ipa":"/dæd/","pos":"n. 名词","mean":"爸爸"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"face":{"ipa":"/feɪs/","pos":"n. 名词","mean":"脸"},"feel":{"ipa":"/fiːl/","pos":"v. 动词","mean":"感觉；摸起来"},"funny":{"ipa":"/ˈfʌni/","pos":"adj. 形容词","mean":"滑稽的，好笑的"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"gorilla":{"ipa":"/ɡəˈrɪlə/","pos":"n. 名词","mean":"大猩猩"},"grandma":{"ipa":"/ˈɡrænmɑː/","pos":"n. 名词","mean":"奶奶；外婆"},"grandpa":{"ipa":"/ˈɡrænpɑː/","pos":"n. 名词","mean":"爷爷；外公（口语）"},"grumpy":{"ipa":"/ˈɡrʌmpi/","pos":"adj. 形容词","mean":"脾气坏的；爱生气的"},"hands":{"ipa":"/hænd/","pos":"n. 名词","mean":"手"},"joke":{"ipa":"/dʒəʊk/","pos":"n. 名词","mean":"玩笑；笑话"},"kate":{"ipa":"/keɪt/","pos":"n. 名词","mean":"凯特（人名）"},"laugh":{"ipa":"/lɑːf/","pos":"v. 动词","mean":"笑，大笑"},"listen":{"ipa":"/ˈlɪsn/","pos":"v. 动词","mean":"听"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"looked":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"mask":{"ipa":"/mɑːsk/","pos":"n. 名词","mean":"面具；口罩"},"now":{"ipa":"/naʊ/","pos":"adv. 副词","mean":"现在"},"outside":{"ipa":"/ˌaʊtˈsaɪd/","pos":"n. 名词","mean":"外面"},"play":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"rainy":{"ipa":"/ˈreɪni/","pos":"adj. 形容词","mean":"下雨的；多雨的"},"riddle":{"ipa":"/ˈrɪdl/","pos":"n. 名词","mean":"谜语"},"sam":{"ipa":"/sæm/","pos":"n. 名词","mean":"萨姆（人名）"},"smile":{"ipa":"/smaɪl/","pos":"v. 动词","mean":"微笑"},"smiled":{"ipa":"/smaɪl/","pos":"v. 动词","mean":"微笑"},"sue":{"ipa":"/suː/","pos":"n. 名词","mean":"苏（人名）"},"trick":{"ipa":"/trɪk/","pos":"n. 名词","mean":"把戏；戏法"},"walked":{"ipa":"/wɔːk/","pos":"v. 动词","mean":"走路；散步"}};
+const GLOSS={
+  "put on": {
+    "ipa": "/pʊt/ /ɒn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "穿上",
+    "en": "To put on clothes is to dress yourself in them."
+  },
+  "asked": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问",
+    "en": "Asked means said a question before now."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "bigger": {
+    "ipa": "/ˈbɪɡə/",
+    "pos": "adj. 形容词",
+    "mean": "更大的（big 的比较级）",
+    "en": "Bigger means more big."
+  },
+  "charlie": {
+    "ipa": "/ˈtʃɑːli/",
+    "pos": "n. 名词",
+    "mean": "查理（人名）",
+    "en": "Charlie is a boy's name."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "face": {
+    "ipa": "/feɪs/",
+    "pos": "n. 名词",
+    "mean": "脸",
+    "en": "Your face is the front part of your head."
+  },
+  "feel": {
+    "ipa": "/fiːl/",
+    "pos": "v. 动词",
+    "mean": "感觉；摸起来",
+    "en": "To feel is to touch something or to have a feeling."
+  },
+  "funny": {
+    "ipa": "/ˈfʌni/",
+    "pos": "adj. 形容词",
+    "mean": "滑稽的，好笑的",
+    "en": "If something is funny, it makes you laugh."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "gorilla": {
+    "ipa": "/ɡəˈrɪlə/",
+    "pos": "n. 名词",
+    "mean": "大猩猩",
+    "en": "A gorilla is a large, strong ape that lives in Africa."
+  },
+  "grandma": {
+    "ipa": "/ˈɡrænmɑː/",
+    "pos": "n. 名词",
+    "mean": "奶奶；外婆",
+    "en": "Grandma is another word for grandmother."
+  },
+  "grandpa": {
+    "ipa": "/ˈɡrænpɑː/",
+    "pos": "n. 名词",
+    "mean": "爷爷；外公（口语）",
+    "en": "Grandpa is another word for grandfather."
+  },
+  "grumpy": {
+    "ipa": "/ˈɡrʌmpi/",
+    "pos": "adj. 形容词",
+    "mean": "脾气坏的；爱生气的",
+    "en": "If someone is grumpy, they are in a bad mood."
+  },
+  "hands": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手",
+    "en": "Hands is more than one hand."
+  },
+  "joke": {
+    "ipa": "/dʒəʊk/",
+    "pos": "n. 名词",
+    "mean": "玩笑；笑话",
+    "en": "A joke is something you say to make people laugh."
+  },
+  "kate": {
+    "ipa": "/keɪt/",
+    "pos": "n. 名词",
+    "mean": "凯特（人名）",
+    "en": "Kate is a girl's name."
+  },
+  "laugh": {
+    "ipa": "/lɑːf/",
+    "pos": "v. 动词",
+    "mean": "笑，大笑",
+    "en": "To laugh is to make a happy sound when something is funny."
+  },
+  "listen": {
+    "ipa": "/ˈlɪsn/",
+    "pos": "v. 动词",
+    "mean": "听",
+    "en": "To listen is to pay attention with your ears."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "looked": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "Looked means used your eyes before now."
+  },
+  "mask": {
+    "ipa": "/mɑːsk/",
+    "pos": "n. 名词",
+    "mean": "面具；口罩",
+    "en": "A mask is something you wear over your face."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "outside": {
+    "ipa": "/ˌaʊtˈsaɪd/",
+    "pos": "n. 名词",
+    "mean": "外面",
+    "en": "Outside means not inside a building."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "rainy": {
+    "ipa": "/ˈreɪni/",
+    "pos": "adj. 形容词",
+    "mean": "下雨的；多雨的",
+    "en": "If it is rainy, a lot of rain is falling."
+  },
+  "riddle": {
+    "ipa": "/ˈrɪdl/",
+    "pos": "n. 名词",
+    "mean": "谜语",
+    "en": "A riddle is a clever question with a surprising answer."
+  },
+  "sam": {
+    "ipa": "/sæm/",
+    "pos": "n. 名词",
+    "mean": "萨姆（人名）",
+    "en": "Sam is a boy's name."
+  },
+  "smile": {
+    "ipa": "/smaɪl/",
+    "pos": "v. 动词",
+    "mean": "微笑",
+    "en": "A smile is a happy look on your face."
+  },
+  "smiled": {
+    "ipa": "/smaɪl/",
+    "pos": "v. 动词",
+    "mean": "微笑",
+    "en": "Smiled is the past form of smile. If you smiled, you turned your mouth up in joy."
+  },
+  "sue": {
+    "ipa": "/suː/",
+    "pos": "n. 名词",
+    "mean": "苏（人名）",
+    "en": "Sue is a girl's name."
+  },
+  "trick": {
+    "ipa": "/trɪk/",
+    "pos": "n. 名词",
+    "mean": "把戏；戏法",
+    "en": "A trick is a clever act done to surprise or fool someone."
+  },
+  "walked": {
+    "ipa": "/wɔːk/",
+    "pos": "v. 动词",
+    "mean": "走路；散步",
+    "en": "Walked is the past form of walk. If you walked, you moved on foot."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1116,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1131,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

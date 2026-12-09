@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,230 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"building":{"ipa":"/ˈbɪldɪŋ/","pos":"n. 名词","mean":"建筑物；楼房"},"bulldozers":{"ipa":"/ˈbʊldəʊzə/","pos":"n. 名词","mean":"推土机"},"carry":{"ipa":"/ˈkæri/","pos":"v. 动词","mean":"携带；搬运"},"cars":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车"},"crane":{"ipa":"/kreɪn/","pos":"n. 名词","mean":"起重机；鹤"},"cranes":{"ipa":"/kreɪn/","pos":"n. 名词","mean":"起重机；鹤"},"dig":{"ipa":"/dɪɡ/","pos":"v. 动词","mean":"挖，掘"},"digger":{"ipa":"/ˈdɪɡə/","pos":"n. 名词","mean":"挖掘机；挖掘者"},"diggers":{"ipa":"/ˈdɪɡə/","pos":"n. 名词","mean":"挖掘机；挖掘者"},"earth":{"ipa":"/ɜːθ/","pos":"n. 名词","mean":"地球"},"farms":{"ipa":"/fɑːm/","pos":"n. 名词","mean":"农场；饲养场"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"ground":{"ipa":"/ɡraʊnd/","pos":"n. 名词","mean":"地面；土地"},"heavy":{"ipa":"/ˈhevi/","pos":"adj. 形容词","mean":"重的"},"lift":{"ipa":"/lɪft/","pos":"v. 动词","mean":"举起，抬起"},"loader":{"ipa":"/ˈləʊdə/","pos":"n. 名词","mean":"装载机"},"loaders":{"ipa":"/ˈləʊdə/","pos":"n. 名词","mean":"装载机"},"loads":{"ipa":"/ləʊd/","pos":"n. 名词","mean":"负载；装载的货物"},"logs":{"ipa":"/lɒɡ/","pos":"n. 名词","mean":"原木；木头"},"machines":{"ipa":"/məˈʃiːn/","pos":"n. 名词","mean":"机器"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"off":{"ipa":"/ɒf/","pos":"adv. 副词","mean":"离开；起飞（lift off 起飞）"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"planes":{"ipa":"/plæn/","pos":"v. 动词","mean":"计划；打算"},"pull":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖"},"push":{"ipa":"/pʊʃ/","pos":"v. 动词","mean":"推；挤"},"roads":{"ipa":"/rəʊd/","pos":"n. 名词","mean":"路；道路"},"rocks":{"ipa":"/rɒk/","pos":"n. 名词","mean":"岩石；石头"},"sail":{"ipa":"/seɪl/","pos":"v. 动词","mean":"航行"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"ships":{"ipa":"/ʃɪp/","pos":"n. 名词","mean":"轮船"},"sky":{"ipa":"/skaɪ/","pos":"n. 名词","mean":"天空"},"tractors":{"ipa":"/ˈtræktə/","pos":"n. 名词","mean":"拖拉机"},"truck":{"ipa":"/trʌk/","pos":"n. 名词","mean":"卡车"},"trucks":{"ipa":"/trʌk/","pos":"n. 名词","mean":"卡车"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"}};
+const GLOSS={
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "building": {
+    "ipa": "/ˈbɪldɪŋ/",
+    "pos": "n. 名词",
+    "mean": "建筑物；楼房",
+    "en": "A building is a place with walls and a roof where people work or live."
+  },
+  "bulldozers": {
+    "ipa": "/ˈbʊldəʊzə/",
+    "pos": "n. 名词",
+    "mean": "推土机",
+    "en": "Bulldozers are strong machines used to push earth and clear land."
+  },
+  "carry": {
+    "ipa": "/ˈkæri/",
+    "pos": "v. 动词",
+    "mean": "携带；搬运",
+    "en": "To carry is to take something with you as you move."
+  },
+  "cars": {
+    "ipa": "/kɑː/",
+    "pos": "n. 名词",
+    "mean": "小汽车",
+    "en": "Cars means more than one car."
+  },
+  "crane": {
+    "ipa": "/kreɪn/",
+    "pos": "n. 名词",
+    "mean": "起重机；鹤",
+    "en": "A crane is a big bird with a long neck. It is also a big machine that lifts heavy things."
+  },
+  "cranes": {
+    "ipa": "/kreɪn/",
+    "pos": "n. 名词",
+    "mean": "起重机；鹤",
+    "en": "Cranes are tall machines that lift heavy things, or large long-legged birds."
+  },
+  "dig": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘",
+    "en": "To dig is to make a hole in the ground."
+  },
+  "digger": {
+    "ipa": "/ˈdɪɡə/",
+    "pos": "n. 名词",
+    "mean": "挖掘机；挖掘者",
+    "en": "A digger is a big machine used to move earth."
+  },
+  "diggers": {
+    "ipa": "/ˈdɪɡə/",
+    "pos": "n. 名词",
+    "mean": "挖掘机；挖掘者",
+    "en": "Diggers are big machines used to move earth."
+  },
+  "earth": {
+    "ipa": "/ɜːθ/",
+    "pos": "n. 名词",
+    "mean": "地球",
+    "en": "The Earth is the planet we live on."
+  },
+  "farms": {
+    "ipa": "/fɑːm/",
+    "pos": "n. 名词",
+    "mean": "农场；饲养场",
+    "en": "Farms are areas of land where people grow food and keep animals."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "ground": {
+    "ipa": "/ɡraʊnd/",
+    "pos": "n. 名词",
+    "mean": "地面；土地",
+    "en": "The ground is the hard earth under your feet."
+  },
+  "heavy": {
+    "ipa": "/ˈhevi/",
+    "pos": "adj. 形容词",
+    "mean": "重的",
+    "en": "If something is heavy, it is hard to lift."
+  },
+  "lift": {
+    "ipa": "/lɪft/",
+    "pos": "v. 动词",
+    "mean": "举起，抬起",
+    "en": "To lift is to move something up."
+  },
+  "loader": {
+    "ipa": "/ˈləʊdə/",
+    "pos": "n. 名词",
+    "mean": "装载机",
+    "en": "A loader is a big machine that lifts and moves heavy things."
+  },
+  "loaders": {
+    "ipa": "/ˈləʊdə/",
+    "pos": "n. 名词",
+    "mean": "装载机",
+    "en": "Loaders are big machines that lift and move heavy things."
+  },
+  "loads": {
+    "ipa": "/ləʊd/",
+    "pos": "n. 名词",
+    "mean": "负载；装载的货物",
+    "en": "Loads means a lot of things."
+  },
+  "logs": {
+    "ipa": "/lɒɡ/",
+    "pos": "n. 名词",
+    "mean": "原木；木头",
+    "en": "Logs means more than one log."
+  },
+  "machines": {
+    "ipa": "/məˈʃiːn/",
+    "pos": "n. 名词",
+    "mean": "机器",
+    "en": "Machines are devices that help us do work."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "planes": {
+    "ipa": "/plæn/",
+    "pos": "v. 动词",
+    "mean": "计划；打算",
+    "en": "Planes are machines with wings that fly in the sky."
+  },
+  "pull": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖",
+    "en": "To pull is to move something toward you."
+  },
+  "push": {
+    "ipa": "/pʊʃ/",
+    "pos": "v. 动词",
+    "mean": "推；挤",
+    "en": "To push is to move something away from you."
+  },
+  "roads": {
+    "ipa": "/rəʊd/",
+    "pos": "n. 名词",
+    "mean": "路；道路",
+    "en": "Roads are flat paths where cars and people travel."
+  },
+  "rocks": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头",
+    "en": "Rocks means more than one rock."
+  },
+  "sail": {
+    "ipa": "/seɪl/",
+    "pos": "v. 动词",
+    "mean": "航行",
+    "en": "To sail is to travel on water in a boat."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海；海洋",
+    "en": "The sea is a very big body of salt water."
+  },
+  "ships": {
+    "ipa": "/ʃɪp/",
+    "pos": "n. 名词",
+    "mean": "轮船",
+    "en": "Ships are large boats that carry people or goods across the sea."
+  },
+  "sky": {
+    "ipa": "/skaɪ/",
+    "pos": "n. 名词",
+    "mean": "天空",
+    "en": "The sky is the space above the earth where the clouds are."
+  },
+  "tractors": {
+    "ipa": "/ˈtræktə/",
+    "pos": "n. 名词",
+    "mean": "拖拉机",
+    "en": "Tractors are strong vehicles used on farms."
+  },
+  "truck": {
+    "ipa": "/trʌk/",
+    "pos": "n. 名词",
+    "mean": "卡车",
+    "en": "A truck is a big vehicle that carries heavy things."
+  },
+  "trucks": {
+    "ipa": "/trʌk/",
+    "pos": "n. 名词",
+    "mean": "卡车",
+    "en": "Trucks are large vehicles used to carry heavy goods."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1122,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1137,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,200 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"animal":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"asked":{"ipa":"/ɑːsk/","pos":"v. 动词","mean":"问；询问"},"beautiful":{"ipa":"/ˈbjuːtɪfl/","pos":"adj. 形容词","mean":"美丽的；漂亮的"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"black":{"ipa":"/blæk/","pos":"adj. 形容词","mean":"黑色的"},"call":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"把…叫做；称呼"},"called":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"把…叫做；称呼"},"charlie":{"ipa":"/ˈtʃɑːli/","pos":"n. 名词","mean":"查理（人名）"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"ears":{"ipa":"/ɪə/","pos":"n. 名词","mean":"耳朵"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"friend":{"ipa":"/frend/","pos":"n. 名词","mean":"朋友"},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿"},"here":{"ipa":"/hɪə/","pos":"adv. 副词","mean":"这里，在这里"},"horns":{"ipa":"/hɔːn/","pos":"n. 名词","mean":"角；号角"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的"},"neck":{"ipa":"/nek/","pos":"n. 名词","mean":"脖子；颈"},"nose":{"ipa":"/nəʊz/","pos":"n. 名词","mean":"鼻子"},"rhino":{"ipa":"/ˈraɪnəʊ/","pos":"n. 名词","mean":"犀牛"},"robot":{"ipa":"/ˈrəʊbɒt/","pos":"n. 名词","mean":"机器人"},"shell":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"snake":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"spots":{"ipa":"/spɒt/","pos":"n. 名词","mean":"斑点；地点"},"stripes":{"ipa":"/straɪp/","pos":"n. 名词","mean":"条纹"},"tortoise":{"ipa":"/ˈtɔːtəs/","pos":"n. 名词","mean":"陆龟；乌龟"},"white":{"ipa":"/waɪt/","pos":"adj. 形容词","mean":"白色的"},"yellow":{"ipa":"/ˈjeləʊ/","pos":"adj. 形容词","mean":"黄色的"},"zebra":{"ipa":"/ˈzebrə/","pos":"n. 名词","mean":"斑马"},"zoo":{"ipa":"/zuː/","pos":"n. 名词","mean":"动物园"}};
+const GLOSS={
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "animal": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "An animal is a living thing that can move, like a dog or a bird."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "asked": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问",
+    "en": "Asked means said a question before now."
+  },
+  "beautiful": {
+    "ipa": "/ˈbjuːtɪfl/",
+    "pos": "adj. 形容词",
+    "mean": "美丽的；漂亮的",
+    "en": "If something is beautiful, it is very pretty to look at."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "black": {
+    "ipa": "/blæk/",
+    "pos": "adj. 形容词",
+    "mean": "黑色的",
+    "en": "If something is black, it is the colour of night."
+  },
+  "call": {
+    "ipa": "/kɔːl/",
+    "pos": "v. 动词",
+    "mean": "把…叫做；称呼",
+    "en": "To call someone is to say their name or phone them."
+  },
+  "called": {
+    "ipa": "/kɔːl/",
+    "pos": "v. 动词",
+    "mean": "把…叫做；称呼",
+    "en": "Called is the past form of call. If you are called a name, people use that name for you."
+  },
+  "charlie": {
+    "ipa": "/ˈtʃɑːli/",
+    "pos": "n. 名词",
+    "mean": "查理（人名）",
+    "en": "Charlie is a boy's name."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "ears": {
+    "ipa": "/ɪə/",
+    "pos": "n. 名词",
+    "mean": "耳朵",
+    "en": "Ears is more than one ear."
+  },
+  "elephant": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
+  },
+  "friend": {
+    "ipa": "/frend/",
+    "pos": "n. 名词",
+    "mean": "朋友",
+    "en": "A friend is someone you like and play with."
+  },
+  "giraffe": {
+    "ipa": "/dʒəˈrɑːf/",
+    "pos": "n. 名词",
+    "mean": "长颈鹿",
+    "en": "A giraffe is a tall animal with a very long neck."
+  },
+  "here": {
+    "ipa": "/hɪə/",
+    "pos": "adv. 副词",
+    "mean": "这里，在这里",
+    "en": "Here means in this place."
+  },
+  "horns": {
+    "ipa": "/hɔːn/",
+    "pos": "n. 名词",
+    "mean": "角；号角",
+    "en": "Horns are hard, pointed parts on the head of an animal like a cow."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "neck": {
+    "ipa": "/nek/",
+    "pos": "n. 名词",
+    "mean": "脖子；颈",
+    "en": "Your neck is the part between your head and your body."
+  },
+  "nose": {
+    "ipa": "/nəʊz/",
+    "pos": "n. 名词",
+    "mean": "鼻子",
+    "en": "Your nose is the part of your face you smell with."
+  },
+  "rhino": {
+    "ipa": "/ˈraɪnəʊ/",
+    "pos": "n. 名词",
+    "mean": "犀牛",
+    "en": "A rhino is a large grey animal with a horn on its nose."
+  },
+  "robot": {
+    "ipa": "/ˈrəʊbɒt/",
+    "pos": "n. 名词",
+    "mean": "机器人",
+    "en": "A robot is a machine that can move and do jobs."
+  },
+  "shell": {
+    "ipa": "/ʃel/",
+    "pos": "n. 名词",
+    "mean": "贝壳；外壳",
+    "en": "A shell is the hard outer part of an animal like a snail or crab."
+  },
+  "snake": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "A snake is a long animal that slides on the ground."
+  },
+  "spots": {
+    "ipa": "/spɒt/",
+    "pos": "n. 名词",
+    "mean": "斑点；地点",
+    "en": "Spots means small marks or places."
+  },
+  "stripes": {
+    "ipa": "/straɪp/",
+    "pos": "n. 名词",
+    "mean": "条纹",
+    "en": "Stripes are long, narrow lines of a different colour."
+  },
+  "tortoise": {
+    "ipa": "/ˈtɔːtəs/",
+    "pos": "n. 名词",
+    "mean": "陆龟；乌龟",
+    "en": "A tortoise is an animal with a hard shell that lives on land."
+  },
+  "white": {
+    "ipa": "/waɪt/",
+    "pos": "adj. 形容词",
+    "mean": "白色的",
+    "en": "If something is white, it is the colour of snow."
+  },
+  "yellow": {
+    "ipa": "/ˈjeləʊ/",
+    "pos": "adj. 形容词",
+    "mean": "黄色的",
+    "en": "If something is yellow, it is the colour of the sun."
+  },
+  "zebra": {
+    "ipa": "/ˈzebrə/",
+    "pos": "n. 名词",
+    "mean": "斑马",
+    "en": "A zebra is an animal like a horse with black and white stripes."
+  },
+  "zoo": {
+    "ipa": "/zuː/",
+    "pos": "n. 名词",
+    "mean": "动物园",
+    "en": "A zoo is a place where you can see wild animals."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1092,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1107,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

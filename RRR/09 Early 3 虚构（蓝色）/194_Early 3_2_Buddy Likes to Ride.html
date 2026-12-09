@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,140 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"beach":{"ipa":"/biːtʃ/","pos":"n. 名词","mean":"海滩"},"buddy":{"ipa":"/ˈbʌdi/","pos":"n. 名词","mean":"巴迪（狗名）；好朋友，伙伴"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"farm":{"ipa":"/fɑːm/","pos":"n. 名词","mean":"农场；饲养场"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"here":{"ipa":"/hɪə/","pos":"adv. 副词","mean":"这里，在这里"},"jumped":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"park":{"ipa":"/pɑːk/","pos":"n. 名词","mean":"公园"},"ride":{"ipa":"/raɪd/","pos":"v. 动词","mean":"骑；乘"},"rides":{"ipa":"/raɪd/","pos":"v. 动词","mean":"骑；乘"},"skateboard":{"ipa":"/ˈskeɪtbɔːd/","pos":"n. 名词","mean":"滑板"},"skateboards":{"ipa":"/ˈskeɪtbɔːd/","pos":"n. 名词","mean":"滑板"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"snowboard":{"ipa":"/ˈsnəʊbɔːd/","pos":"n. 名词","mean":"滑雪板；单板滑雪"},"snowboards":{"ipa":"/ˈsnəʊbɔːd/","pos":"n. 名词","mean":"滑雪板；单板滑雪"},"surfboard":{"ipa":"/ˈsɜːfbɔːd/","pos":"n. 名词","mean":"冲浪板"},"today":{"ipa":"/təˈdeɪ/","pos":"adv. 副词","mean":"今天"},"tom":{"ipa":"/tɒm/","pos":"n. 名词","mean":"汤姆（人名）"},"tractor":{"ipa":"/ˈtræktə/","pos":"n. 名词","mean":"拖拉机"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"wait":{"ipa":"/weɪt/","pos":"v. 动词","mean":"等待；等候"}};
+const GLOSS={
+  "beach": {
+    "ipa": "/biːtʃ/",
+    "pos": "n. 名词",
+    "mean": "海滩",
+    "en": "A beach is the sandy land beside the sea."
+  },
+  "buddy": {
+    "ipa": "/ˈbʌdi/",
+    "pos": "n. 名词",
+    "mean": "巴迪（狗名）；好朋友，伙伴",
+    "en": "Buddy is a name for a friend."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "dogs": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "Dogs are animals that can bark and are often kept as pets."
+  },
+  "farm": {
+    "ipa": "/fɑːm/",
+    "pos": "n. 名词",
+    "mean": "农场；饲养场",
+    "en": "A farm is land where people grow food and keep animals."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "here": {
+    "ipa": "/hɪə/",
+    "pos": "adv. 副词",
+    "mean": "这里，在这里",
+    "en": "Here means in this place."
+  },
+  "jumped": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "Jumped is the past form of jump. If you jumped, you sprang off the ground."
+  },
+  "park": {
+    "ipa": "/pɑːk/",
+    "pos": "n. 名词",
+    "mean": "公园",
+    "en": "A park is a place with grass and trees where people play."
+  },
+  "ride": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘",
+    "en": "To ride is to sit on a horse or bike as it moves."
+  },
+  "rides": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘",
+    "en": "Rides means sits on a horse or bike as it moves. We say rides with he, she and it."
+  },
+  "skateboard": {
+    "ipa": "/ˈskeɪtbɔːd/",
+    "pos": "n. 名词",
+    "mean": "滑板",
+    "en": "A skateboard is a small board with wheels that you ride on."
+  },
+  "skateboards": {
+    "ipa": "/ˈskeɪtbɔːd/",
+    "pos": "n. 名词",
+    "mean": "滑板",
+    "en": "Skateboards are small boards with wheels that you ride on."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "snowboard": {
+    "ipa": "/ˈsnəʊbɔːd/",
+    "pos": "n. 名词",
+    "mean": "滑雪板；单板滑雪",
+    "en": "A snowboard is a wide board you ride down a snowy slope."
+  },
+  "snowboards": {
+    "ipa": "/ˈsnəʊbɔːd/",
+    "pos": "n. 名词",
+    "mean": "滑雪板；单板滑雪",
+    "en": "Snowboards are wide boards you ride down a snowy slope."
+  },
+  "surfboard": {
+    "ipa": "/ˈsɜːfbɔːd/",
+    "pos": "n. 名词",
+    "mean": "冲浪板",
+    "en": "A surfboard is a long, flat board you ride on waves."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "tom": {
+    "ipa": "/tɒm/",
+    "pos": "n. 名词",
+    "mean": "汤姆（人名）",
+    "en": "Tom is a boy's name."
+  },
+  "tractor": {
+    "ipa": "/ˈtræktə/",
+    "pos": "n. 名词",
+    "mean": "拖拉机",
+    "en": "A tractor is a strong vehicle used on farms."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "wait": {
+    "ipa": "/weɪt/",
+    "pos": "v. 动词",
+    "mean": "等待；等候",
+    "en": "To wait is to stay until something happens."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1032,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1047,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

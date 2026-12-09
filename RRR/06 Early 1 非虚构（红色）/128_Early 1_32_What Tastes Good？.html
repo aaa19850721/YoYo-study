@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,98 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"apples":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果"},"birthday":{"ipa":"/ˈbɜːθdeɪ/","pos":"n. 名词","mean":"生日"},"cake":{"ipa":"/keɪk/","pos":"n. 名词","mean":"蛋糕"},"corn":{"ipa":"/kɔːn/","pos":"n. 名词","mean":"玉米"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"eggs":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"grapes":{"ipa":"/ɡreɪp/","pos":"n. 名词","mean":"葡萄"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"oranges":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"pasta":{"ipa":"/ˈpæstə/","pos":"n. 名词","mean":"意大利面食"},"taste":{"ipa":"/teɪst/","pos":"n. 名词","mean":"味道"},"tastes":{"ipa":"/teɪst/","pos":"n. 名词","mean":"味道"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"watermelon":{"ipa":"/ˈwɔːtəmelən/","pos":"n. 名词","mean":"西瓜"}};
+const GLOSS={
+  "apples": {
+    "ipa": "/ˈæpl/",
+    "pos": "n. 名词",
+    "mean": "苹果",
+    "en": "Apples means more than one apple."
+  },
+  "birthday": {
+    "ipa": "/ˈbɜːθdeɪ/",
+    "pos": "n. 名词",
+    "mean": "生日",
+    "en": "Your birthday is the day you were born."
+  },
+  "cake": {
+    "ipa": "/keɪk/",
+    "pos": "n. 名词",
+    "mean": "蛋糕",
+    "en": "Cake is a sweet food we eat at a party."
+  },
+  "corn": {
+    "ipa": "/kɔːn/",
+    "pos": "n. 名词",
+    "mean": "玉米",
+    "en": "Corn is a yellow vegetable that grows on a cob."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "eggs": {
+    "ipa": "/eɡ/",
+    "pos": "n. 名词",
+    "mean": "蛋；鸡蛋",
+    "en": "Eggs are what hens lay. We can eat them."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "grapes": {
+    "ipa": "/ɡreɪp/",
+    "pos": "n. 名词",
+    "mean": "葡萄",
+    "en": "Grapes are small round fruit that grow in bunches."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "oranges": {
+    "ipa": "/ˈɒrɪndʒ/",
+    "pos": "n. 名词",
+    "mean": "橙子；橙色",
+    "en": "Oranges are round orange fruit that you can peel and eat."
+  },
+  "pasta": {
+    "ipa": "/ˈpæstə/",
+    "pos": "n. 名词",
+    "mean": "意大利面食",
+    "en": "Pasta is an Italian food made from flour and water, like noodles."
+  },
+  "taste": {
+    "ipa": "/teɪst/",
+    "pos": "n. 名词",
+    "mean": "味道",
+    "en": "Taste is what food feels like in your mouth."
+  },
+  "tastes": {
+    "ipa": "/teɪst/",
+    "pos": "n. 名词",
+    "mean": "味道",
+    "en": "Tastes is the third form of taste. It means has a certain flavour."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "watermelon": {
+    "ipa": "/ˈwɔːtəmelən/",
+    "pos": "n. 名词",
+    "mean": "西瓜",
+    "en": "A watermelon is a big green fruit with red sweet inside."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +990,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1005,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

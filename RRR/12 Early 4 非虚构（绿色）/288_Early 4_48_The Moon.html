@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,434 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be made of":{"ipa":"/biː/ /ɒv/","pos":"phr. v. 动词短语","mean":"由……制成"},"find out":{"ipa":"/faɪnd/ /aʊt/","pos":"phr. v. 动词短语","mean":"查明；弄清楚"},"be like":{"ipa":"/biː/ /laɪk/","pos":"phr. v. 动词短语","mean":"像"},"air":{"ipa":"/eə/","pos":"n. 名词","mean":"空气；空中"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"always":{"ipa":"/ˈɔːlweɪz/","pos":"adv. 副词","mean":"总是，一直"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"astronauts":{"ipa":"/ˈæstrənɔːt/","pos":"n. 名词","mean":"宇航员"},"away":{"ipa":"/əˈweɪ/","pos":"adv. 副词","mean":"离开；远离"},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"ball":{"ipa":"/bɔːl/","pos":"n. 名词","mean":"球"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"called":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"把…叫做；称呼"},"cold":{"ipa":"/kəʊld/","pos":"adj. 形容词","mean":"冷的；寒冷的"},"craters":{"ipa":"/ˈkreɪtə/","pos":"n. 名词","mean":"环形山；（月球上的）陨石坑"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"days":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"dust":{"ipa":"/dʌst/","pos":"n. 名词","mean":"灰尘；尘土"},"earth":{"ipa":"/ɜːθ/","pos":"n. 名词","mean":"地球"},"far":{"ipa":"/fɑː/","pos":"adj. 形容词","mean":"远的"},"find":{"ipa":"/faɪnd/","pos":"v. 动词","mean":"找到；发现"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"goes":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"grow":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植"},"half":{"ipa":"/hɑːf/","pos":"n. 名词","mean":"一半"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"helpers":{"ipa":"/ˈhelpə/","pos":"n. 名词","mean":"帮手；助手"},"high":{"ipa":"/haɪ/","pos":"adj. 形容词","mean":"高的"},"holes":{"ipa":"/həʊl/","pos":"n. 名词","mean":"洞；孔"},"home":{"ipa":"/həʊm/","pos":"n. 名词","mean":"家"},"homes":{"ipa":"/həʊm/","pos":"n. 名词","mean":"家"},"hot":{"ipa":"/hɒt/","pos":"adj. 形容词","mean":"热的；辣的"},"light":{"ipa":"/laɪt/","pos":"adj. 形容词","mean":"轻的；明亮的"},"lights":{"ipa":"/laɪt/","pos":"adj. 形容词","mean":"轻的；明亮的"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"live":{"ipa":"/lɪv/","pos":"v. 动词","mean":"居住"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"makes":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"moon":{"ipa":"/muːn/","pos":"n. 名词","mean":"月亮"},"more":{"ipa":"/mɔː/","pos":"det. 限定词","mean":"更多的"},"mountains":{"ipa":"/ˈmaʊntən/","pos":"n. 名词","mean":"山；高山"},"night":{"ipa":"/naɪt/","pos":"n. 名词","mean":"夜晚"},"nights":{"ipa":"/naɪt/","pos":"n. 名词","mean":"夜晚"},"not":{"ipa":"/nɒt/","pos":"adv. 副词","mean":"不（表示否定）"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"only":{"ipa":"/ˈəʊnli/","pos":"adv. 副词","mean":"仅仅；只"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"plants":{"ipa":"/plɑːnt/","pos":"n. 名词","mean":"植物"},"quarter":{"ipa":"/ˈkwɔːtə/","pos":"n. 名词","mean":"四分之一；一刻钟"},"robot":{"ipa":"/ˈrəʊbɒt/","pos":"n. 名词","mean":"机器人"},"robots":{"ipa":"/ˈrəʊbɒt/","pos":"n. 名词","mean":"机器人"},"rocks":{"ipa":"/rɒk/","pos":"n. 名词","mean":"岩石；石头"},"round":{"ipa":"/raʊnd/","pos":"adv. 副词","mean":"环绕；在周围"},"same":{"ipa":"/seɪm/","pos":"adj. 形容词","mean":"相同的，一样的"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"shadow":{"ipa":"/ˈʃædəʊ/","pos":"n. 名词","mean":"影子，阴影"},"side":{"ipa":"/saɪd/","pos":"n. 名词","mean":"边；侧面"},"sky":{"ipa":"/skaɪ/","pos":"n. 名词","mean":"天空"},"small":{"ipa":"/smɔːl/","pos":"adj. 形容词","mean":"小的"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"sometimes":{"ipa":"/ˈsʌmtaɪmz/","pos":"adv. 副词","mean":"有时；间或"},"space":{"ipa":"/speɪs/","pos":"n. 名词","mean":"太空；空间"},"spaceships":{"ipa":"/ˈspeɪsʃɪp/","pos":"n. 名词","mean":"宇宙飞船"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"there":{"ipa":"/ðeə/","pos":"adv. 副词","mean":"那里；在那里（there be 表示有）"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
+const GLOSS={
+  "be made of": {
+    "ipa": "/biː/ /ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "由……制成",
+    "en": "If something is made of a material, that material is what it is built from."
+  },
+  "find out": {
+    "ipa": "/faɪnd/ /aʊt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "查明；弄清楚",
+    "en": "To find out is to learn something you did not know."
+  },
+  "be like": {
+    "ipa": "/biː/ /laɪk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "像",
+    "en": "If something is like another thing, it is similar to it."
+  },
+  "air": {
+    "ipa": "/eə/",
+    "pos": "n. 名词",
+    "mean": "空气；空中",
+    "en": "Air is what we breathe. It is all around us."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "always": {
+    "ipa": "/ˈɔːlweɪz/",
+    "pos": "adv. 副词",
+    "mean": "总是，一直",
+    "en": "Always means every time."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "astronauts": {
+    "ipa": "/ˈæstrənɔːt/",
+    "pos": "n. 名词",
+    "mean": "宇航员",
+    "en": "Astronauts are people who travel into space."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "ball": {
+    "ipa": "/bɔːl/",
+    "pos": "n. 名词",
+    "mean": "球",
+    "en": "A ball is a round thing you can throw or kick."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "called": {
+    "ipa": "/kɔːl/",
+    "pos": "v. 动词",
+    "mean": "把…叫做；称呼",
+    "en": "Called is the past form of call. If you are called a name, people use that name for you."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "craters": {
+    "ipa": "/ˈkreɪtə/",
+    "pos": "n. 名词",
+    "mean": "环形山；（月球上的）陨石坑",
+    "en": "Craters are large bowl-shaped holes in the ground or on the moon."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "days": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "Days means more than one day."
+  },
+  "dust": {
+    "ipa": "/dʌst/",
+    "pos": "n. 名词",
+    "mean": "灰尘；尘土",
+    "en": "Dust is fine dry dirt that settles on things."
+  },
+  "earth": {
+    "ipa": "/ɜːθ/",
+    "pos": "n. 名词",
+    "mean": "地球",
+    "en": "The Earth is the planet we live on."
+  },
+  "far": {
+    "ipa": "/fɑː/",
+    "pos": "adj. 形容词",
+    "mean": "远的",
+    "en": "If something is far, it is a long way away."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "grow": {
+    "ipa": "/ɡrəʊ/",
+    "pos": "v. 动词",
+    "mean": "生长；种植",
+    "en": "To grow is to become bigger or taller over time."
+  },
+  "half": {
+    "ipa": "/hɑːf/",
+    "pos": "n. 名词",
+    "mean": "一半",
+    "en": "Half means one of two equal parts."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "helpers": {
+    "ipa": "/ˈhelpə/",
+    "pos": "n. 名词",
+    "mean": "帮手；助手",
+    "en": "Helpers are people who help with a job."
+  },
+  "high": {
+    "ipa": "/haɪ/",
+    "pos": "adj. 形容词",
+    "mean": "高的",
+    "en": "If something is high, it is far up above the ground."
+  },
+  "holes": {
+    "ipa": "/həʊl/",
+    "pos": "n. 名词",
+    "mean": "洞；孔",
+    "en": "Holes are empty spaces or openings in something."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "homes": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Homes are places where people live."
+  },
+  "hot": {
+    "ipa": "/hɒt/",
+    "pos": "adj. 形容词",
+    "mean": "热的；辣的",
+    "en": "If something is hot, it is very warm."
+  },
+  "light": {
+    "ipa": "/laɪt/",
+    "pos": "adj. 形容词",
+    "mean": "轻的；明亮的",
+    "en": "If something is light, it is not heavy, or it gives out brightness."
+  },
+  "lights": {
+    "ipa": "/laɪt/",
+    "pos": "adj. 形容词",
+    "mean": "轻的；明亮的",
+    "en": "Lights means more than one light."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "live": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "To live is to have your home in a place."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "moon": {
+    "ipa": "/muːn/",
+    "pos": "n. 名词",
+    "mean": "月亮",
+    "en": "The moon is the round thing you see in the sky at night."
+  },
+  "more": {
+    "ipa": "/mɔː/",
+    "pos": "det. 限定词",
+    "mean": "更多的",
+    "en": "More means a bigger amount."
+  },
+  "mountains": {
+    "ipa": "/ˈmaʊntən/",
+    "pos": "n. 名词",
+    "mean": "山；高山",
+    "en": "Mountains are very high areas of land."
+  },
+  "night": {
+    "ipa": "/naɪt/",
+    "pos": "n. 名词",
+    "mean": "夜晚",
+    "en": "Night is the dark time when the sun is gone."
+  },
+  "nights": {
+    "ipa": "/naɪt/",
+    "pos": "n. 名词",
+    "mean": "夜晚",
+    "en": "Nights are the dark times when the sun goes down."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "only": {
+    "ipa": "/ˈəʊnli/",
+    "pos": "adv. 副词",
+    "mean": "仅仅；只",
+    "en": "Only means just one or no more than that."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "plants": {
+    "ipa": "/plɑːnt/",
+    "pos": "n. 名词",
+    "mean": "植物",
+    "en": "Plants are living things that grow in soil and use sunlight."
+  },
+  "quarter": {
+    "ipa": "/ˈkwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "四分之一；一刻钟",
+    "en": "A quarter is one of four equal parts, or fifteen minutes of an hour."
+  },
+  "robot": {
+    "ipa": "/ˈrəʊbɒt/",
+    "pos": "n. 名词",
+    "mean": "机器人",
+    "en": "A robot is a machine that can move and do jobs."
+  },
+  "robots": {
+    "ipa": "/ˈrəʊbɒt/",
+    "pos": "n. 名词",
+    "mean": "机器人",
+    "en": "Robots are machines that can do jobs automatically."
+  },
+  "rocks": {
+    "ipa": "/rɒk/",
+    "pos": "n. 名词",
+    "mean": "岩石；石头",
+    "en": "Rocks means more than one rock."
+  },
+  "round": {
+    "ipa": "/raʊnd/",
+    "pos": "adv. 副词",
+    "mean": "环绕；在周围",
+    "en": "Round means in a circle or all around something."
+  },
+  "same": {
+    "ipa": "/seɪm/",
+    "pos": "adj. 形容词",
+    "mean": "相同的，一样的",
+    "en": "If two things are the same, they are not different."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "shadow": {
+    "ipa": "/ˈʃædəʊ/",
+    "pos": "n. 名词",
+    "mean": "影子，阴影",
+    "en": "A shadow is the dark shape on the ground when light is blocked."
+  },
+  "side": {
+    "ipa": "/saɪd/",
+    "pos": "n. 名词",
+    "mean": "边；侧面",
+    "en": "A side is one part of a thing."
+  },
+  "sky": {
+    "ipa": "/skaɪ/",
+    "pos": "n. 名词",
+    "mean": "天空",
+    "en": "The sky is the space above the earth where the clouds are."
+  },
+  "small": {
+    "ipa": "/smɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "小的",
+    "en": "If something is small, it is not big."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "sometimes": {
+    "ipa": "/ˈsʌmtaɪmz/",
+    "pos": "adv. 副词",
+    "mean": "有时；间或",
+    "en": "Sometimes means on some occasions, but not always."
+  },
+  "space": {
+    "ipa": "/speɪs/",
+    "pos": "n. 名词",
+    "mean": "太空；空间",
+    "en": "Space is the huge empty area beyond the Earth where the stars are."
+  },
+  "spaceships": {
+    "ipa": "/ˈspeɪsʃɪp/",
+    "pos": "n. 名词",
+    "mean": "宇宙飞船",
+    "en": "Spaceships are vehicles that travel into space."
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n. 名词",
+    "mean": "太阳",
+    "en": "The sun is the bright thing that gives us light and warmth in the day."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1326,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1341,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

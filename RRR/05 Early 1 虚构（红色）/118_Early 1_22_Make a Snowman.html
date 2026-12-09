@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,146 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"make a snowman":{"ipa":"/meɪk/ /ə/ /ˈsnəʊmæn/","pos":"phr. v. 动词短语","mean":"堆雪人"},"like this":{"ipa":"/laɪk/ /ðɪs/","pos":"phr. 短语","mean":"像这样"},"arms":{"ipa":"/ɑːm/","pos":"n. 名词","mean":"手臂；胳膊"},"ball":{"ipa":"/bɔːl/","pos":"n. 名词","mean":"球"},"balls":{"ipa":"/bɔːl/","pos":"n. 名词","mean":"球"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"buttons":{"ipa":"/ˈbʌtn/","pos":"n. 名词","mean":"纽扣；按钮"},"carrot":{"ipa":"/ˈkærət/","pos":"n. 名词","mean":"胡萝卜"},"eyes":{"ipa":"/aɪ/","pos":"n. 名词","mean":"眼睛"},"hat":{"ipa":"/hæt/","pos":"n. 名词","mean":"帽子"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"head":{"ipa":"/hed/","pos":"n. 名词","mean":"头"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"mouth":{"ipa":"/maʊθ/","pos":"n. 名词","mean":"嘴"},"nose":{"ipa":"/nəʊz/","pos":"n. 名词","mean":"鼻子"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"snowman":{"ipa":"/ˈsnəʊmæn/","pos":"n. 名词","mean":"雪人"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"sticks":{"ipa":"/stɪk/","pos":"n. 名词","mean":"树枝；棍子"},"stones":{"ipa":"/stəʊn/","pos":"n. 名词","mean":"石头；（桃等的）核"}};
+const GLOSS={
+  "make a snowman": {
+    "ipa": "/meɪk/ /ə/ /ˈsnəʊmæn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "堆雪人",
+    "en": "To make a snowman is to build a figure out of snow."
+  },
+  "like this": {
+    "ipa": "/laɪk/ /ðɪs/",
+    "pos": "phr. 短语",
+    "mean": "像这样",
+    "en": "If you do something like this, you do it in this way."
+  },
+  "arms": {
+    "ipa": "/ɑːm/",
+    "pos": "n. 名词",
+    "mean": "手臂；胳膊",
+    "en": "Your arms are the parts of your body between your shoulders and hands."
+  },
+  "ball": {
+    "ipa": "/bɔːl/",
+    "pos": "n. 名词",
+    "mean": "球",
+    "en": "A ball is a round thing you can throw or kick."
+  },
+  "balls": {
+    "ipa": "/bɔːl/",
+    "pos": "n. 名词",
+    "mean": "球",
+    "en": "Balls are round objects that you can throw, kick or bounce."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "buttons": {
+    "ipa": "/ˈbʌtn/",
+    "pos": "n. 名词",
+    "mean": "纽扣；按钮",
+    "en": "Buttons are small round things on clothes that you can fasten."
+  },
+  "carrot": {
+    "ipa": "/ˈkærət/",
+    "pos": "n. 名词",
+    "mean": "胡萝卜",
+    "en": "A carrot is a long orange vegetable."
+  },
+  "eyes": {
+    "ipa": "/aɪ/",
+    "pos": "n. 名词",
+    "mean": "眼睛",
+    "en": "Eyes is more than one eye."
+  },
+  "hat": {
+    "ipa": "/hæt/",
+    "pos": "n. 名词",
+    "mean": "帽子",
+    "en": "A hat is a thing you wear on your head."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "head": {
+    "ipa": "/hed/",
+    "pos": "n. 名词",
+    "mean": "头",
+    "en": "Your head is the top part of your body."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "mouth": {
+    "ipa": "/maʊθ/",
+    "pos": "n. 名词",
+    "mean": "嘴",
+    "en": "Your mouth is the part of your face you eat and talk with."
+  },
+  "nose": {
+    "ipa": "/nəʊz/",
+    "pos": "n. 名词",
+    "mean": "鼻子",
+    "en": "Your nose is the part of your face you smell with."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "snowman": {
+    "ipa": "/ˈsnəʊmæn/",
+    "pos": "n. 名词",
+    "mean": "雪人",
+    "en": "A snowman is a figure made of snow that looks like a person."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "sticks": {
+    "ipa": "/stɪk/",
+    "pos": "n. 名词",
+    "mean": "树枝；棍子",
+    "en": "Sticks means long thin pieces of wood."
+  },
+  "stones": {
+    "ipa": "/stəʊn/",
+    "pos": "n. 名词",
+    "mean": "石头；（桃等的）核",
+    "en": "Stones are small, hard pieces of rock."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1038,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1053,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

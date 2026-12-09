@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,122 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"come out":{"ipa":"/kʌm/ /aʊt/","pos":"phr. v. 动词短语","mean":"出来；出现"},"come out of":{"ipa":"/kʌm/ /aʊt/ /ɒv/","pos":"phr. v. 动词短语","mean":"从……出来"},"look out":{"ipa":"/lʊk/ /aʊt/","pos":"phr. v. 动词短语","mean":"当心"},"baby":{"ipa":"/ˈbeɪbi/","pos":"n. 名词","mean":"婴儿；宝宝"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"caterpillars":{"ipa":"/ˈkætəpɪlə/","pos":"n. 名词","mean":"毛毛虫"},"chickens":{"ipa":"/ˈtʃɪkɪn/","pos":"n. 名词","mean":"小鸡；鸡肉"},"come":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"coming":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"crocodiles":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"eggs":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"snakes":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"spiders":{"ipa":"/ˈspaɪdə/","pos":"n. 名词","mean":"蜘蛛"},"turtles":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"}};
+const GLOSS={
+  "look at": {
+    "ipa": "/lʊk/ /ət/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "come out": {
+    "ipa": "/kʌm/ /aʊt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "出来；出现",
+    "en": "To come out is to appear or move out from a place."
+  },
+  "come out of": {
+    "ipa": "/kʌm/ /aʊt/ /ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "从……出来",
+    "en": "To come out of a place is to move from inside it to outside."
+  },
+  "look out": {
+    "ipa": "/lʊk/ /aʊt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "当心",
+    "en": "Look out means to be careful and watch for danger."
+  },
+  "baby": {
+    "ipa": "/ˈbeɪbi/",
+    "pos": "n. 名词",
+    "mean": "婴儿；宝宝",
+    "en": "A baby is a very young child."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "caterpillars": {
+    "ipa": "/ˈkætəpɪlə/",
+    "pos": "n. 名词",
+    "mean": "毛毛虫",
+    "en": "Caterpillars are small crawling animals that become butterflies."
+  },
+  "chickens": {
+    "ipa": "/ˈtʃɪkɪn/",
+    "pos": "n. 名词",
+    "mean": "小鸡；鸡肉",
+    "en": "Chickens are birds kept on farms for their eggs and meat."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "coming": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "Coming means moving toward here."
+  },
+  "crocodiles": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "Crocodiles are large animals with sharp teeth that live in water."
+  },
+  "eggs": {
+    "ipa": "/eɡ/",
+    "pos": "n. 名词",
+    "mean": "蛋；鸡蛋",
+    "en": "Eggs are what hens lay. We can eat them."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "snakes": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "Snakes means more than one snake."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "spiders": {
+    "ipa": "/ˈspaɪdə/",
+    "pos": "n. 名词",
+    "mean": "蜘蛛",
+    "en": "Spiders are small animals with eight legs that spin webs."
+  },
+  "turtles": {
+    "ipa": "/ˈtɜːtl/",
+    "pos": "n. 名词",
+    "mean": "海龟；龟",
+    "en": "Turtles are animals with a hard shell that live in or near water."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1014,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1029,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

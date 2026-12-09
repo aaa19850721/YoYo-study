@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,80 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be good for":{"ipa":"/biː/ /ɡʊd/ /fɔː(r)/","pos":"phr. v. 动词短语","mean":"对……有益"},"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"clapping":{"ipa":"/klæp/","pos":"v. 动词","mean":"拍手，鼓掌"},"drawing":{"ipa":"/ˈdrɔːɪŋ/","pos":"n. 名词","mean":"图画；素描"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"hands":{"ipa":"/hænd/","pos":"n. 名词","mean":"手"},"holding":{"ipa":"/həʊld/","pos":"v. 动词","mean":"拿着，握住"},"lifting":{"ipa":"/lɪft/","pos":"v. 动词","mean":"举起，抬起"},"pointing":{"ipa":"/pɔɪnt/","pos":"v. 动词","mean":"指，指向"},"touching":{"ipa":"/tʌtʃ/","pos":"v. 动词","mean":"触摸，碰"},"waving":{"ipa":"/weɪv/","pos":"n. 名词","mean":"波浪；海浪"},"writing":{"ipa":"/raɪt/","pos":"v. 动词","mean":"写；写作"}};
+const GLOSS={
+  "be good for": {
+    "ipa": "/biː/ /ɡʊd/ /fɔː(r)/",
+    "pos": "phr. v. 动词短语",
+    "mean": "对……有益",
+    "en": "If something is good for you, it helps your health."
+  },
+  "look at": {
+    "ipa": "/lʊk/ /ət/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "clapping": {
+    "ipa": "/klæp/",
+    "pos": "v. 动词",
+    "mean": "拍手，鼓掌",
+    "en": "Clapping is hitting your hands together to make a sound."
+  },
+  "drawing": {
+    "ipa": "/ˈdrɔːɪŋ/",
+    "pos": "n. 名词",
+    "mean": "图画；素描",
+    "en": "A drawing is a picture you make with a pencil or pen."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "hands": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手",
+    "en": "Hands is more than one hand."
+  },
+  "holding": {
+    "ipa": "/həʊld/",
+    "pos": "v. 动词",
+    "mean": "拿着，握住",
+    "en": "Holding is keeping something in your hands."
+  },
+  "lifting": {
+    "ipa": "/lɪft/",
+    "pos": "v. 动词",
+    "mean": "举起，抬起",
+    "en": "Lifting is raising something up."
+  },
+  "pointing": {
+    "ipa": "/pɔɪnt/",
+    "pos": "v. 动词",
+    "mean": "指，指向",
+    "en": "Pointing is showing a direction or thing with your finger."
+  },
+  "touching": {
+    "ipa": "/tʌtʃ/",
+    "pos": "v. 动词",
+    "mean": "触摸，碰",
+    "en": "Touching is putting your hand or finger on something."
+  },
+  "waving": {
+    "ipa": "/weɪv/",
+    "pos": "n. 名词",
+    "mean": "波浪；海浪",
+    "en": "Waving is moving your hand back and forth to greet someone, or moving in waves."
+  },
+  "writing": {
+    "ipa": "/raɪt/",
+    "pos": "v. 动词",
+    "mean": "写；写作",
+    "en": "Writing is making words with a pen or pencil."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +972,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +987,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

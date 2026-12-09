@@ -143,6 +143,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,63 +867,348 @@ document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak(
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
 const GLOSS={
-  'take water away':{ipa:'/teɪk ˈwɔːtə əˈweɪ/',pos:'phr. v. 动词短语',mean:'把水带走'},
-  'good to drink':{ipa:'/ɡʊd tə drɪŋk/',pos:'phr. 形容词短语',mean:'适合饮用'},
-  'is made from':{ipa:'/ɪz meɪd frɒm/',pos:'phr. v. 动词短语',mean:'由……制成（原料已改变）'},
-  'comes down':{ipa:'/kʌmz daʊn/',pos:'phr. v. 动词短语',mean:'落下'},
-  'comes from':{ipa:'/kʌmz frɒm/',pos:'phr. v. 动词短语',mean:'来自'},
-  'is made of':{ipa:'/ɪz meɪd ɒv/',pos:'phr. v. 动词短语',mean:'由……制成（看得出原料）'},
-  'goes back':{ipa:'/ɡəʊz bæk/',pos:'phr. v. 动词短语',mean:'回去'},
-  'goes down':{ipa:'/ɡəʊz daʊn/',pos:'phr. v. 动词短语',mean:'下沉；下降'},
-  'goes into':{ipa:'/ɡəʊz ˈɪntuː/',pos:'phr. v. 动词短语',mean:'进入'},
-  'animals':{ipa:'/ˈænɪmlz/',pos:'n. 名词',mean:'动物（复数）'},
-  'puddles':{ipa:'/ˈpʌdlz/',pos:'n. 名词',mean:'水坑（复数）'},
-  'streams':{ipa:'/striːmz/',pos:'n. 名词',mean:'小溪（复数）'},
-  'all of':{ipa:'/ɔːl ɒv/',pos:'phr. 限定词短语',mean:'……的全部'},
-  'clouds':{ipa:'/klaʊdz/',pos:'n. 名词',mean:'云（复数）'},
-  'ground':{ipa:'/ɡraʊnd/',pos:'n. 名词',mean:'地面'},
-  'little':{ipa:'/ˈlɪtl/',pos:'adj. 形容词',mean:'小的；一点'},
-  'people':{ipa:'/ˈpiːpl/',pos:'n. 名词',mean:'人们'},
-  'plants':{ipa:'/plɑːnts/',pos:'n. 名词',mean:'植物（复数）'},
-  'rivers':{ipa:'/ˈrɪvəz/',pos:'n. 名词',mean:'河流（复数）'},
-  'things':{ipa:'/θɪŋz/',pos:'n. 名词',mean:'东西；物品'},
-  'comes':{ipa:'/kʌmz/',pos:'v. 动词',mean:'来（第三人称单数）'},
-  'drink':{ipa:'/drɪŋk/',pos:'v. 动词',mean:'喝'},
-  'lakes':{ipa:'/leɪks/',pos:'n. 名词',mean:'湖（复数）'},
-  'makes':{ipa:'/meɪks/',pos:'v. 动词',mean:'制作（make 的第三人称单数）'},
-  'steam':{ipa:'/stiːm/',pos:'n. 名词',mean:'蒸汽'},
-  'their':{ipa:'/ðeə(r)/',pos:'det. 限定词',mean:'他们的；她们的；它们的'},
-  'water':{ipa:'/ˈwɔːtə(r)/',pos:'n. 名词',mean:'水'},
-  'where':{ipa:'/weə(r)/',pos:'adv. 副词',mean:'在哪里；到哪里'},
-  'world':{ipa:'/wɜːld/',pos:'n. 名词',mean:'世界'},
-  'away':{ipa:'/əˈweɪ/',pos:'adv. 副词',mean:'离开；远离'},
-  'back':{ipa:'/bæk/',pos:'adv. 副词',mean:'回；向后'},
-  'cold':{ipa:'/kəʊld/',pos:'adj. 形容词',mean:'冷的'},
-  'down':{ipa:'/daʊn/',pos:'adv. 副词',mean:'向下'},
-  'goes':{ipa:'/ɡəʊz/',pos:'v. 动词',mean:'去（第三人称单数）'},
-  'good':{ipa:'/ɡʊd/',pos:'adj. 形容词',mean:'好的'},
-  'grow':{ipa:'/ɡrəʊ/',pos:'v. 动词',mean:'生长；长大'},
-  'hail':{ipa:'/heɪl/',pos:'n. 名词',mean:'冰雹'},
-  'made':{ipa:'/meɪd/',pos:'v. 动词',mean:'制作（make 的过去分词）'},
-  'make':{ipa:'/meɪk/',pos:'v. 动词',mean:'做；制作'},
-  'need':{ipa:'/niːd/',pos:'v. 动词',mean:'需要'},
-  'rain':{ipa:'/reɪn/',pos:'n. 名词',mean:'雨'},
-  'snow':{ipa:'/snəʊ/',pos:'n. 名词',mean:'雪'},
-  'some':{ipa:'/sʌm/',pos:'det. 限定词',mean:'一些；某个'},
-  'take':{ipa:'/teɪk/',pos:'v. 动词',mean:'带走；拿'},
-  'very':{ipa:'/ˈveri/',pos:'adv. 副词',mean:'非常'},
-  'all':{ipa:'/ɔːl/',pos:'det. 限定词',mean:'所有的；全部的'},
-  'big':{ipa:'/bɪɡ/',pos:'adj. 形容词',mean:'大的'},
-  'get':{ipa:'/ɡet/',pos:'v. 动词',mean:'得到；获得'},
-  'hot':{ipa:'/hɒt/',pos:'adj. 形容词',mean:'热的'},
-  'ice':{ipa:'/aɪs/',pos:'n. 名词',mean:'冰'},
-  'sea':{ipa:'/siː/',pos:'n. 名词',mean:'海'},
-  'sky':{ipa:'/skaɪ/',pos:'n. 名词',mean:'天空'},
-  'sun':{ipa:'/sʌn/',pos:'n. 名词',mean:'太阳'},
-  'the':{ipa:'/ðə/',pos:'det. 限定词',mean:'这个；那个'},
-  'too':{ipa:'/tuː/',pos:'adv. 副词',mean:'也；太'},
-  'go':{ipa:'/ɡəʊ/',pos:'v. 动词',mean:'去'},
-  'up':{ipa:'/ʌp/',pos:'adv. 副词',mean:'向上'}
+  "take water away": {
+    "ipa": "/teɪk ˈwɔːtə əˈweɪ/",
+    "pos": "phr. v. 动词短语",
+    "mean": "把水带走",
+    "en": "To take water away is to remove water from a place."
+  },
+  "good to drink": {
+    "ipa": "/ɡʊd tə drɪŋk/",
+    "pos": "phr. 形容词短语",
+    "mean": "适合饮用",
+    "en": "If water is good to drink, it is clean and safe for drinking."
+  },
+  "is made from": {
+    "ipa": "/ɪz meɪd frɒm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "由……制成（原料已改变）",
+    "en": "Is made from means is built using a material that has changed."
+  },
+  "comes down": {
+    "ipa": "/kʌmz daʊn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "落下",
+    "en": "Comes down is the third form of come down. It means moves to a lower place."
+  },
+  "comes from": {
+    "ipa": "/kʌmz frɒm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "来自",
+    "en": "Comes from is the third form of come from. It means originates in a place."
+  },
+  "is made of": {
+    "ipa": "/ɪz meɪd ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "由……制成（看得出原料）",
+    "en": "Is made of means is built using a material you can still see."
+  },
+  "goes back": {
+    "ipa": "/ɡəʊz bæk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "回去",
+    "en": "Goes back is the third form of go back. It means returns to where you came from."
+  },
+  "goes down": {
+    "ipa": "/ɡəʊz daʊn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "下沉；下降",
+    "en": "Goes down is the third form of go down. It means moves to a lower place."
+  },
+  "goes into": {
+    "ipa": "/ɡəʊz ˈɪntuː/",
+    "pos": "phr. v. 动词短语",
+    "mean": "进入",
+    "en": "Goes into is the third form of go into. It means enters a place."
+  },
+  "animals": {
+    "ipa": "/ˈænɪmlz/",
+    "pos": "n. 名词",
+    "mean": "动物（复数）",
+    "en": "Animals means more than one animal."
+  },
+  "puddles": {
+    "ipa": "/ˈpʌdlz/",
+    "pos": "n. 名词",
+    "mean": "水坑（复数）",
+    "en": "Puddles are small pools of water on the ground after rain."
+  },
+  "streams": {
+    "ipa": "/striːmz/",
+    "pos": "n. 名词",
+    "mean": "小溪（复数）",
+    "en": "Streams are small flows of water in the countryside."
+  },
+  "all of": {
+    "ipa": "/ɔːl ɒv/",
+    "pos": "phr. 限定词短语",
+    "mean": "……的全部",
+    "en": "All of means every part of a group or thing."
+  },
+  "clouds": {
+    "ipa": "/klaʊdz/",
+    "pos": "n. 名词",
+    "mean": "云（复数）",
+    "en": "Clouds means more than one cloud."
+  },
+  "ground": {
+    "ipa": "/ɡraʊnd/",
+    "pos": "n. 名词",
+    "mean": "地面",
+    "en": "The ground is the hard earth under your feet."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；一点",
+    "en": "If something is little, it is small."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们",
+    "en": "People is more than one person."
+  },
+  "plants": {
+    "ipa": "/plɑːnts/",
+    "pos": "n. 名词",
+    "mean": "植物（复数）",
+    "en": "Plants are living things that grow in soil and use sunlight."
+  },
+  "rivers": {
+    "ipa": "/ˈrɪvəz/",
+    "pos": "n. 名词",
+    "mean": "河流（复数）",
+    "en": "Rivers are long streams of water that flow to the sea."
+  },
+  "things": {
+    "ipa": "/θɪŋz/",
+    "pos": "n. 名词",
+    "mean": "东西；物品",
+    "en": "Things means more than one thing."
+  },
+  "comes": {
+    "ipa": "/kʌmz/",
+    "pos": "v. 动词",
+    "mean": "来（第三人称单数）",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "drink": {
+    "ipa": "/drɪŋk/",
+    "pos": "v. 动词",
+    "mean": "喝",
+    "en": "To drink is to take liquid into your mouth."
+  },
+  "lakes": {
+    "ipa": "/leɪks/",
+    "pos": "n. 名词",
+    "mean": "湖（复数）",
+    "en": "Lakes are large areas of water surrounded by land."
+  },
+  "makes": {
+    "ipa": "/meɪks/",
+    "pos": "v. 动词",
+    "mean": "制作（make 的第三人称单数）",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "steam": {
+    "ipa": "/stiːm/",
+    "pos": "n. 名词",
+    "mean": "蒸汽",
+    "en": "Steam is the white cloud of vapour that comes from boiling water."
+  },
+  "their": {
+    "ipa": "/ðeə(r)/",
+    "pos": "det. 限定词",
+    "mean": "他们的；她们的；它们的",
+    "en": "Their means it belongs to them."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə(r)/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  },
+  "where": {
+    "ipa": "/weə(r)/",
+    "pos": "adv. 副词",
+    "mean": "在哪里；到哪里",
+    "en": "Where asks about a place."
+  },
+  "world": {
+    "ipa": "/wɜːld/",
+    "pos": "n. 名词",
+    "mean": "世界",
+    "en": "The world is the earth and all the people and things on it."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "adv. 副词",
+    "mean": "回；向后",
+    "en": "Back is the part of your body behind you."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下",
+    "en": "Down means toward a lower place."
+  },
+  "goes": {
+    "ipa": "/ɡəʊz/",
+    "pos": "v. 动词",
+    "mean": "去（第三人称单数）",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "grow": {
+    "ipa": "/ɡrəʊ/",
+    "pos": "v. 动词",
+    "mean": "生长；长大",
+    "en": "To grow is to become bigger or taller over time."
+  },
+  "hail": {
+    "ipa": "/heɪl/",
+    "pos": "n. 名词",
+    "mean": "冰雹",
+    "en": "Hail is small balls of ice that fall from the sky."
+  },
+  "made": {
+    "ipa": "/meɪd/",
+    "pos": "v. 动词",
+    "mean": "制作（make 的过去分词）",
+    "en": "Made is the past of make. It means created."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "做；制作",
+    "en": "To make is to create something."
+  },
+  "need": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要",
+    "en": "To need is to must have something."
+  },
+  "rain": {
+    "ipa": "/reɪn/",
+    "pos": "n. 名词",
+    "mean": "雨",
+    "en": "Rain is water that falls from the clouds."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些；某个",
+    "en": "Some means a few or a little of something."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "带走；拿",
+    "en": "To take is to hold something and move it away."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常",
+    "en": "Very means a lot or really."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "所有的；全部的",
+    "en": "All means every one of them."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；获得",
+    "en": "To get something is to receive it."
+  },
+  "hot": {
+    "ipa": "/hɒt/",
+    "pos": "adj. 形容词",
+    "mean": "热的",
+    "en": "If something is hot, it is very warm."
+  },
+  "ice": {
+    "ipa": "/aɪs/",
+    "pos": "n. 名词",
+    "mean": "冰",
+    "en": "Ice is frozen water. It is cold and hard."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海",
+    "en": "The sea is a very big body of salt water."
+  },
+  "sky": {
+    "ipa": "/skaɪ/",
+    "pos": "n. 名词",
+    "mean": "天空",
+    "en": "The sky is the space above the earth where the clouds are."
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n. 名词",
+    "mean": "太阳",
+    "en": "The sun is the bright thing that gives us light and warmth in the day."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 限定词",
+    "mean": "这个；那个",
+    "en": "The points to a thing you and I both know about."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去",
+    "en": "To go is to move from one place to another."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上",
+    "en": "Up means toward a higher place."
+  }
 };
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
@@ -955,7 +1241,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 
@@ -971,6 +1257,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

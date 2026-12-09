@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,122 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"book":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本"},"boy":{"ipa":"/bɔɪ/","pos":"n. 名词","mean":"男孩"},"clock":{"ipa":"/klɒk/","pos":"n. 名词","mean":"钟"},"dress":{"ipa":"/dres/","pos":"n. 名词","mean":"连衣裙"},"face":{"ipa":"/feɪs/","pos":"n. 名词","mean":"脸"},"flowers":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"frightened":{"ipa":"/ˈfraɪtnd/","pos":"adj. 形容词","mean":"害怕的，受惊的"},"funny":{"ipa":"/ˈfʌni/","pos":"adj. 形容词","mean":"滑稽的，好笑的"},"girl":{"ipa":"/ɡɜːl/","pos":"n. 名词","mean":"女孩"},"happy":{"ipa":"/ˈhæpi/","pos":"adj. 形容词","mean":"高兴的；幸福的"},"kitten":{"ipa":"/ˈkɪtn/","pos":"n. 名词","mean":"小猫"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"mirror":{"ipa":"/ˈmɪrə/","pos":"n. 名词","mean":"镜子"},"sad":{"ipa":"/sæd/","pos":"adj. 形容词","mean":"悲伤的；难过的"},"sleepy":{"ipa":"/ˈsliːpi/","pos":"adj. 形容词","mean":"困的，想睡的"},"surprised":{"ipa":"/səˈpraɪzd/","pos":"adj. 形容词","mean":"惊讶的"},"tongue":{"ipa":"/tʌŋ/","pos":"n. 名词","mean":"舌头"},"tooth":{"ipa":"/tuːθ/","pos":"n. 名词","mean":"牙齿"}};
+const GLOSS={
+  "look at": {
+    "ipa": "/lʊk/ /ət/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "book": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本",
+    "en": "A book is pages with words to read."
+  },
+  "boy": {
+    "ipa": "/bɔɪ/",
+    "pos": "n. 名词",
+    "mean": "男孩",
+    "en": "A boy is a young male person."
+  },
+  "clock": {
+    "ipa": "/klɒk/",
+    "pos": "n. 名词",
+    "mean": "钟",
+    "en": "A clock is a thing that tells the time."
+  },
+  "dress": {
+    "ipa": "/dres/",
+    "pos": "n. 名词",
+    "mean": "连衣裙",
+    "en": "A dress is a piece of clothing a girl or woman wears."
+  },
+  "face": {
+    "ipa": "/feɪs/",
+    "pos": "n. 名词",
+    "mean": "脸",
+    "en": "Your face is the front part of your head."
+  },
+  "flowers": {
+    "ipa": "/ˈflaʊə/",
+    "pos": "n. 名词",
+    "mean": "花",
+    "en": "Flowers means more than one flower."
+  },
+  "frightened": {
+    "ipa": "/ˈfraɪtnd/",
+    "pos": "adj. 形容词",
+    "mean": "害怕的，受惊的",
+    "en": "If you are frightened, you feel afraid."
+  },
+  "funny": {
+    "ipa": "/ˈfʌni/",
+    "pos": "adj. 形容词",
+    "mean": "滑稽的，好笑的",
+    "en": "If something is funny, it makes you laugh."
+  },
+  "girl": {
+    "ipa": "/ɡɜːl/",
+    "pos": "n. 名词",
+    "mean": "女孩",
+    "en": "A girl is a young female person."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "kitten": {
+    "ipa": "/ˈkɪtn/",
+    "pos": "n. 名词",
+    "mean": "小猫",
+    "en": "A kitten is a young cat."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "mirror": {
+    "ipa": "/ˈmɪrə/",
+    "pos": "n. 名词",
+    "mean": "镜子",
+    "en": "A mirror is a piece of glass that shows your reflection."
+  },
+  "sad": {
+    "ipa": "/sæd/",
+    "pos": "adj. 形容词",
+    "mean": "悲伤的；难过的",
+    "en": "If you are sad, you feel unhappy."
+  },
+  "sleepy": {
+    "ipa": "/ˈsliːpi/",
+    "pos": "adj. 形容词",
+    "mean": "困的，想睡的",
+    "en": "If you are sleepy, you feel like sleeping."
+  },
+  "surprised": {
+    "ipa": "/səˈpraɪzd/",
+    "pos": "adj. 形容词",
+    "mean": "惊讶的",
+    "en": "If you are surprised, something unexpected happened and you feel amazed."
+  },
+  "tongue": {
+    "ipa": "/tʌŋ/",
+    "pos": "n. 名词",
+    "mean": "舌头",
+    "en": "Your tongue is the soft part inside your mouth that you taste with."
+  },
+  "tooth": {
+    "ipa": "/tuːθ/",
+    "pos": "n. 名词",
+    "mean": "牙齿",
+    "en": "A tooth is one of the hard white parts in your mouth used for biting."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1014,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1029,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

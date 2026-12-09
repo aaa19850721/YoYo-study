@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,128 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"asked":{"ipa":"/ɑːsk/","pos":"v. 动词","mean":"问；询问"},"blowing":{"ipa":"/bləʊ/","pos":"v. 动词","mean":"吹；刮"},"boy":{"ipa":"/bɔɪ/","pos":"n. 名词","mean":"男孩"},"coming":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"crack":{"ipa":"/kræk/","pos":"v. 动词","mean":"破裂；裂开"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"ground":{"ipa":"/ɡraʊnd/","pos":"n. 名词","mean":"地面；土地"},"hear":{"ipa":"/hɪə/","pos":"v. 动词","mean":"听见"},"mud":{"ipa":"/mʌd/","pos":"n. 名词","mean":"泥；泥浆"},"noise":{"ipa":"/nɔɪz/","pos":"n. 名词","mean":"噪音；响声"},"rain":{"ipa":"/reɪn/","pos":"n. 名词","mean":"雨；雨水"},"rainbow":{"ipa":"/ˈreɪnbəʊ/","pos":"n. 名词","mean":"彩虹"},"robot":{"ipa":"/ˈrəʊbɒt/","pos":"n. 名词","mean":"机器人"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"shining":{"ipa":"/ʃaɪn/","pos":"v. 动词","mean":"照耀；发光"},"sky":{"ipa":"/skaɪ/","pos":"n. 名词","mean":"天空"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"thunder":{"ipa":"/ˈθʌndə/","pos":"n. 名词","mean":"雷；雷声"},"wind":{"ipa":"/wɪnd/","pos":"n. 名词","mean":"风"}};
+const GLOSS={
+  "asked": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问",
+    "en": "Asked means said a question before now."
+  },
+  "blowing": {
+    "ipa": "/bləʊ/",
+    "pos": "v. 动词",
+    "mean": "吹；刮",
+    "en": "Blowing is sending air out of your mouth."
+  },
+  "boy": {
+    "ipa": "/bɔɪ/",
+    "pos": "n. 名词",
+    "mean": "男孩",
+    "en": "A boy is a young male person."
+  },
+  "coming": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "Coming means moving toward here."
+  },
+  "crack": {
+    "ipa": "/kræk/",
+    "pos": "v. 动词",
+    "mean": "破裂；裂开",
+    "en": "To crack is to break something so a line appears."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "ground": {
+    "ipa": "/ɡraʊnd/",
+    "pos": "n. 名词",
+    "mean": "地面；土地",
+    "en": "The ground is the hard earth under your feet."
+  },
+  "hear": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见",
+    "en": "To hear is to listen with your ears."
+  },
+  "mud": {
+    "ipa": "/mʌd/",
+    "pos": "n. 名词",
+    "mean": "泥；泥浆",
+    "en": "Mud is wet soft earth."
+  },
+  "noise": {
+    "ipa": "/nɔɪz/",
+    "pos": "n. 名词",
+    "mean": "噪音；响声",
+    "en": "Noise is a sound that is not quiet."
+  },
+  "rain": {
+    "ipa": "/reɪn/",
+    "pos": "n. 名词",
+    "mean": "雨；雨水",
+    "en": "Rain is water that falls from the clouds."
+  },
+  "rainbow": {
+    "ipa": "/ˈreɪnbəʊ/",
+    "pos": "n. 名词",
+    "mean": "彩虹",
+    "en": "A rainbow is the curved band of colours you see in the sky after rain."
+  },
+  "robot": {
+    "ipa": "/ˈrəʊbɒt/",
+    "pos": "n. 名词",
+    "mean": "机器人",
+    "en": "A robot is a machine that can move and do jobs."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "shining": {
+    "ipa": "/ʃaɪn/",
+    "pos": "v. 动词",
+    "mean": "照耀；发光",
+    "en": "Shining is giving off a bright light."
+  },
+  "sky": {
+    "ipa": "/skaɪ/",
+    "pos": "n. 名词",
+    "mean": "天空",
+    "en": "The sky is the space above the earth where the clouds are."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n. 名词",
+    "mean": "太阳",
+    "en": "The sun is the bright thing that gives us light and warmth in the day."
+  },
+  "thunder": {
+    "ipa": "/ˈθʌndə/",
+    "pos": "n. 名词",
+    "mean": "雷；雷声",
+    "en": "Thunder is the loud rumbling sound heard after lightning."
+  },
+  "wind": {
+    "ipa": "/wɪnd/",
+    "pos": "n. 名词",
+    "mean": "风",
+    "en": "Wind is moving air that you can feel."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1020,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1035,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

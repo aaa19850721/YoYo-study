@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -899,7 +900,104 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"bat":{"ipa":"/bæt/","pos":"n. 名词","mean":"蝙蝠；球棒"},"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"camel":{"ipa":"/ˈkæml/","pos":"n. 名词","mean":"骆驼"},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"eagle":{"ipa":"/ˈiːɡl/","pos":"n. 名词","mean":"鹰"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"lion":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子"},"lizard":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴"},"parrot":{"ipa":"/ˈpærət/","pos":"n. 名词","mean":"鹦鹉"},"penguin":{"ipa":"/ˈpeŋɡwɪn/","pos":"n. 名词","mean":"企鹅"},"seal":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹"},"snake":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"turtle":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"},"zebra":{"ipa":"/ˈzebrə/","pos":"n. 名词","mean":"斑马"},"zoo":{"ipa":"/zuː/","pos":"n. 名词","mean":"动物园"}};
+const GLOSS={
+  "bat": {
+    "ipa": "/bæt/",
+    "pos": "n. 名词",
+    "mean": "蝙蝠；球棒",
+    "en": "A bat is an animal that flies at night. It is also a thing used to hit a ball."
+  },
+  "bear": {
+    "ipa": "/beə(r)/",
+    "pos": "n. 名词",
+    "mean": "熊",
+    "en": "A bear is a big wild animal with thick fur."
+  },
+  "camel": {
+    "ipa": "/ˈkæml/",
+    "pos": "n. 名词",
+    "mean": "骆驼",
+    "en": "A camel is a desert animal with one or two humps on its back."
+  },
+  "crocodile": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "A crocodile is a big animal with sharp teeth that lives in water."
+  },
+  "eagle": {
+    "ipa": "/ˈiːɡl/",
+    "pos": "n. 名词",
+    "mean": "鹰",
+    "en": "An eagle is a big bird with a curved beak that flies high."
+  },
+  "elephant": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
+  },
+  "lion": {
+    "ipa": "/ˈlaɪən/",
+    "pos": "n. 名词",
+    "mean": "狮子",
+    "en": "A lion is a big wild cat with golden fur."
+  },
+  "lizard": {
+    "ipa": "/ˈlɪzəd/",
+    "pos": "n. 名词",
+    "mean": "蜥蜴",
+    "en": "A lizard is a small animal with a long tail and short legs."
+  },
+  "parrot": {
+    "ipa": "/ˈpærət/",
+    "pos": "n. 名词",
+    "mean": "鹦鹉",
+    "en": "A parrot is a colourful bird that can copy sounds."
+  },
+  "penguin": {
+    "ipa": "/ˈpeŋɡwɪn/",
+    "pos": "n. 名词",
+    "mean": "企鹅",
+    "en": "A penguin is a black and white bird that swims but cannot fly."
+  },
+  "seal": {
+    "ipa": "/siːl/",
+    "pos": "n. 名词",
+    "mean": "海豹",
+    "en": "A seal is an animal that lives in the sea and has flippers."
+  },
+  "snake": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "A snake is a long animal that slides on the ground."
+  },
+  "tiger": {
+    "ipa": "/ˈtaɪɡə/",
+    "pos": "n. 名词",
+    "mean": "老虎",
+    "en": "A tiger is a big wild cat with stripes."
+  },
+  "turtle": {
+    "ipa": "/ˈtɜːtl/",
+    "pos": "n. 名词",
+    "mean": "海龟；龟",
+    "en": "A turtle is an animal with a hard shell that lives in or near water."
+  },
+  "zebra": {
+    "ipa": "/ˈzebrə/",
+    "pos": "n. 名词",
+    "mean": "斑马",
+    "en": "A zebra is an animal like a horse with black and white stripes."
+  },
+  "zoo": {
+    "ipa": "/zuː/",
+    "pos": "n. 名词",
+    "mean": "动物园",
+    "en": "A zoo is a place where you can see wild animals."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -932,7 +1030,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-ls2]').forEach(b=>b.onclick=()=>{stopAudio();speak(SEGS[+b.dataset.ls2],b,b.closest('.seg-card').querySelector('.seg-en'));});
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>{
@@ -953,6 +1051,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

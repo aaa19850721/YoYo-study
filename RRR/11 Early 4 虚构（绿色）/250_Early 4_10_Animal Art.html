@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,218 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"animal":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"artist":{"ipa":"/ˈɑːtɪst/","pos":"n. 名词","mean":"画家；艺术家"},"beautiful":{"ipa":"/ˈbjuːtɪfl/","pos":"adj. 形容词","mean":"美丽的；漂亮的"},"best":{"ipa":"/best/","pos":"adj. 形容词","mean":"最好的（good 的最高级）"},"elephant":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"horn":{"ipa":"/hɔːn/","pos":"n. 名词","mean":"角；号角"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的"},"monkey":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"neck":{"ipa":"/nek/","pos":"n. 名词","mean":"脖子；颈"},"nose":{"ipa":"/nəʊz/","pos":"n. 名词","mean":"鼻子"},"not":{"ipa":"/nɒt/","pos":"adv. 副词","mean":"不（表示否定）"},"now":{"ipa":"/naʊ/","pos":"adv. 副词","mean":"现在"},"paint":{"ipa":"/peɪnt/","pos":"v. 动词","mean":"绘画；用颜料画"},"painted":{"ipa":"/peɪnt/","pos":"v. 动词","mean":"绘画；用颜料画"},"peacock":{"ipa":"/ˈpiːkɒk/","pos":"n. 名词","mean":"孔雀"},"picture":{"ipa":"/ˈpɪktʃə/","pos":"n. 名词","mean":"图画；照片"},"pictures":{"ipa":"/ˈpɪktʃə/","pos":"n. 名词","mean":"图画；照片"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"rhino":{"ipa":"/ˈraɪnəʊ/","pos":"n. 名词","mean":"犀牛"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"shell":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"snake":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"spots":{"ipa":"/spɒt/","pos":"n. 名词","mean":"斑点；地点"},"stripes":{"ipa":"/straɪp/","pos":"n. 名词","mean":"条纹"},"swing":{"ipa":"/swɪŋ/","pos":"n. 名词","mean":"秋千"},"tail":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"tortoise":{"ipa":"/ˈtɔːtəs/","pos":"n. 名词","mean":"陆龟；乌龟"},"want":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要"},"wanted":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要"},"zebra":{"ipa":"/ˈzebrə/","pos":"n. 名词","mean":"斑马"}};
+const GLOSS={
+  "animal": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "An animal is a living thing that can move, like a dog or a bird."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "artist": {
+    "ipa": "/ˈɑːtɪst/",
+    "pos": "n. 名词",
+    "mean": "画家；艺术家",
+    "en": "An artist is a person who makes paintings or other art."
+  },
+  "beautiful": {
+    "ipa": "/ˈbjuːtɪfl/",
+    "pos": "adj. 形容词",
+    "mean": "美丽的；漂亮的",
+    "en": "If something is beautiful, it is very pretty to look at."
+  },
+  "best": {
+    "ipa": "/best/",
+    "pos": "adj. 形容词",
+    "mean": "最好的（good 的最高级）",
+    "en": "Best means better than all the others."
+  },
+  "elephant": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "An elephant is a very big animal with a long nose."
+  },
+  "giraffe": {
+    "ipa": "/dʒəˈrɑːf/",
+    "pos": "n. 名词",
+    "mean": "长颈鹿",
+    "en": "A giraffe is a tall animal with a very long neck."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "horn": {
+    "ipa": "/hɔːn/",
+    "pos": "n. 名词",
+    "mean": "角；号角",
+    "en": "A horn is a hard pointed part on an animal's head, or a device that makes a loud sound."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "monkey": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "A monkey is an animal that climbs trees and likes bananas."
+  },
+  "neck": {
+    "ipa": "/nek/",
+    "pos": "n. 名词",
+    "mean": "脖子；颈",
+    "en": "Your neck is the part between your head and your body."
+  },
+  "nose": {
+    "ipa": "/nəʊz/",
+    "pos": "n. 名词",
+    "mean": "鼻子",
+    "en": "Your nose is the part of your face you smell with."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "paint": {
+    "ipa": "/peɪnt/",
+    "pos": "v. 动词",
+    "mean": "绘画；用颜料画",
+    "en": "To paint is to put colour on something with a brush."
+  },
+  "painted": {
+    "ipa": "/peɪnt/",
+    "pos": "v. 动词",
+    "mean": "绘画；用颜料画",
+    "en": "Painted is the past form of paint. If something was painted, colour was put on it."
+  },
+  "peacock": {
+    "ipa": "/ˈpiːkɒk/",
+    "pos": "n. 名词",
+    "mean": "孔雀",
+    "en": "A peacock is a large bird with beautiful green feathers that it can spread out."
+  },
+  "picture": {
+    "ipa": "/ˈpɪktʃə/",
+    "pos": "n. 名词",
+    "mean": "图画；照片",
+    "en": "A picture is a drawing or a photo."
+  },
+  "pictures": {
+    "ipa": "/ˈpɪktʃə/",
+    "pos": "n. 名词",
+    "mean": "图画；照片",
+    "en": "Pictures means more than one picture."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "rhino": {
+    "ipa": "/ˈraɪnəʊ/",
+    "pos": "n. 名词",
+    "mean": "犀牛",
+    "en": "A rhino is a large grey animal with a horn on its nose."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "shell": {
+    "ipa": "/ʃel/",
+    "pos": "n. 名词",
+    "mean": "贝壳；外壳",
+    "en": "A shell is the hard outer part of an animal like a snail or crab."
+  },
+  "snake": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "A snake is a long animal that slides on the ground."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "spots": {
+    "ipa": "/spɒt/",
+    "pos": "n. 名词",
+    "mean": "斑点；地点",
+    "en": "Spots means small marks or places."
+  },
+  "stripes": {
+    "ipa": "/straɪp/",
+    "pos": "n. 名词",
+    "mean": "条纹",
+    "en": "Stripes are long, narrow lines of a different colour."
+  },
+  "swing": {
+    "ipa": "/swɪŋ/",
+    "pos": "n. 名词",
+    "mean": "秋千",
+    "en": "A swing is a seat on ropes that you can sit on and move back and forth."
+  },
+  "tail": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴",
+    "en": "A tail is the part at the back of an animal."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "tortoise": {
+    "ipa": "/ˈtɔːtəs/",
+    "pos": "n. 名词",
+    "mean": "陆龟；乌龟",
+    "en": "A tortoise is an animal with a hard shell that lives on land."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  },
+  "wanted": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "Wanted is the past of want. It means wished for something."
+  },
+  "zebra": {
+    "ipa": "/ˈzebrə/",
+    "pos": "n. 名词",
+    "mean": "斑马",
+    "en": "A zebra is an animal like a horse with black and white stripes."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1110,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1125,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

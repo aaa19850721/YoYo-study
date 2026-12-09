@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,194 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"at school":{"ipa":"/ət/ /skuːl/","pos":"phr. 介词短语","mean":"在学校"},"apple":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果"},"apples":{"ipa":"/ˈæpl/","pos":"n. 名词","mean":"苹果"},"banana":{"ipa":"/bəˈnɑːnə/","pos":"n. 名词","mean":"香蕉"},"bananas":{"ipa":"/bəˈnɑːnə/","pos":"n. 名词","mean":"香蕉"},"bowl":{"ipa":"/bəʊl/","pos":"v. 动词","mean":"投球；打保龄球"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"delicious":{"ipa":"/dɪˈlɪʃəs/","pos":"adj. 形容词","mean":"美味的；可口的"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"every":{"ipa":"/ˈevri/","pos":"det. 限定词","mean":"每个；每一"},"friday":{"ipa":"/ˈfraɪdeɪ/","pos":"n. 名词","mean":"星期五"},"fruit":{"ipa":"/fruːt/","pos":"n. 名词","mean":"水果"},"grapes":{"ipa":"/ɡreɪp/","pos":"n. 名词","mean":"葡萄"},"hungry":{"ipa":"/ˈhʌŋɡri/","pos":"adj. 形容词","mean":"饥饿的"},"love":{"ipa":"/lʌv/","pos":"v. 动词","mean":"爱；喜爱"},"monday":{"ipa":"/ˈmʌndeɪ/","pos":"n. 名词","mean":"星期一"},"morning":{"ipa":"/ˈmɔːnɪŋ/","pos":"n. 名词","mean":"早晨；上午"},"orange":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"oranges":{"ipa":"/ˈɒrɪndʒ/","pos":"n. 名词","mean":"橙子；橙色"},"pear":{"ipa":"/peə(r)/","pos":"n. 名词","mean":"梨"},"plum":{"ipa":"/plʌm/","pos":"n. 名词","mean":"李子"},"saturday":{"ipa":"/ˈsætədeɪ/","pos":"n. 名词","mean":"星期六"},"school":{"ipa":"/skuːl/","pos":"n. 名词","mean":"学校"},"snack":{"ipa":"/snæk/","pos":"n. 名词","mean":"小吃；零食"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"strawberries":{"ipa":"/ˈstrɔːbəri/","pos":"n. 名词","mean":"草莓"},"sunday":{"ipa":"/ˈsʌndeɪ/","pos":"n. 名词","mean":"星期日"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"thursday":{"ipa":"/ˈθɜːzdeɪ/","pos":"n. 名词","mean":"星期四"},"tuesday":{"ipa":"/ˈtjuːzdeɪ/","pos":"n. 名词","mean":"星期二"},"wednesday":{"ipa":"/ˈwenzdeɪ/","pos":"n. 名词","mean":"星期三"}};
+const GLOSS={
+  "at school": {
+    "ipa": "/ət/ /skuːl/",
+    "pos": "phr. 介词短语",
+    "mean": "在学校",
+    "en": "At school means in the building where you go to learn."
+  },
+  "apple": {
+    "ipa": "/ˈæpl/",
+    "pos": "n. 名词",
+    "mean": "苹果",
+    "en": "An apple is a round fruit. It can be red, green or yellow."
+  },
+  "apples": {
+    "ipa": "/ˈæpl/",
+    "pos": "n. 名词",
+    "mean": "苹果",
+    "en": "Apples means more than one apple."
+  },
+  "banana": {
+    "ipa": "/bəˈnɑːnə/",
+    "pos": "n. 名词",
+    "mean": "香蕉",
+    "en": "A banana is a long yellow fruit. You peel it before you eat it."
+  },
+  "bananas": {
+    "ipa": "/bəˈnɑːnə/",
+    "pos": "n. 名词",
+    "mean": "香蕉",
+    "en": "Bananas are long yellow fruit that you peel to eat."
+  },
+  "bowl": {
+    "ipa": "/bəʊl/",
+    "pos": "v. 动词",
+    "mean": "投球；打保龄球",
+    "en": "A bowl is a deep round dish for food."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "delicious": {
+    "ipa": "/dɪˈlɪʃəs/",
+    "pos": "adj. 形容词",
+    "mean": "美味的；可口的",
+    "en": "If food is delicious, it tastes very good."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "every": {
+    "ipa": "/ˈevri/",
+    "pos": "det. 限定词",
+    "mean": "每个；每一",
+    "en": "Every means each one of them."
+  },
+  "friday": {
+    "ipa": "/ˈfraɪdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期五",
+    "en": "Friday is the day between Thursday and Saturday."
+  },
+  "fruit": {
+    "ipa": "/fruːt/",
+    "pos": "n. 名词",
+    "mean": "水果",
+    "en": "Fruit is food that grows on plants, like apples and bananas."
+  },
+  "grapes": {
+    "ipa": "/ɡreɪp/",
+    "pos": "n. 名词",
+    "mean": "葡萄",
+    "en": "Grapes are small round fruit that grow in bunches."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "love": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱",
+    "en": "To love is to care about someone very much."
+  },
+  "monday": {
+    "ipa": "/ˈmʌndeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期一",
+    "en": "Monday is the day after Sunday."
+  },
+  "morning": {
+    "ipa": "/ˈmɔːnɪŋ/",
+    "pos": "n. 名词",
+    "mean": "早晨；上午",
+    "en": "Morning is the early part of the day."
+  },
+  "orange": {
+    "ipa": "/ˈɒrɪndʒ/",
+    "pos": "n. 名词",
+    "mean": "橙子；橙色",
+    "en": "An orange is a round fruit. It is also a colour."
+  },
+  "oranges": {
+    "ipa": "/ˈɒrɪndʒ/",
+    "pos": "n. 名词",
+    "mean": "橙子；橙色",
+    "en": "Oranges are round orange fruit that you can peel and eat."
+  },
+  "pear": {
+    "ipa": "/peə(r)/",
+    "pos": "n. 名词",
+    "mean": "梨",
+    "en": "A pear is a sweet fruit that is wide at the bottom."
+  },
+  "plum": {
+    "ipa": "/plʌm/",
+    "pos": "n. 名词",
+    "mean": "李子",
+    "en": "A plum is a small soft fruit with a stone inside."
+  },
+  "saturday": {
+    "ipa": "/ˈsætədeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期六",
+    "en": "Saturday is the day after Friday."
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n. 名词",
+    "mean": "学校",
+    "en": "A school is a place where children go to learn."
+  },
+  "snack": {
+    "ipa": "/snæk/",
+    "pos": "n. 名词",
+    "mean": "小吃；零食",
+    "en": "A snack is a small food you eat between meals."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "strawberries": {
+    "ipa": "/ˈstrɔːbəri/",
+    "pos": "n. 名词",
+    "mean": "草莓",
+    "en": "Strawberries are small red fruit with seeds on the outside."
+  },
+  "sunday": {
+    "ipa": "/ˈsʌndeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期日",
+    "en": "Sunday is the first day of the week."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "thursday": {
+    "ipa": "/ˈθɜːzdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期四",
+    "en": "Thursday is the day between Wednesday and Friday."
+  },
+  "tuesday": {
+    "ipa": "/ˈtjuːzdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期二",
+    "en": "Tuesday is the day after Monday."
+  },
+  "wednesday": {
+    "ipa": "/ˈwenzdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期三",
+    "en": "Wednesday is the day after Tuesday."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1086,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1101,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

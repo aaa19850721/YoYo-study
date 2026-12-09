@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,428 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"find food":{"ipa":"/faɪnd/ /fuːd/","pos":"phr. v. 动词短语","mean":"寻找食物"},"all over the world":{"ipa":"/ɔːl/ /ˈəʊvə/ /ðə/ /wɜːld/","pos":"phr. 短语","mean":"全世界"},"come from":{"ipa":"/kʌm/ /frɒm/","pos":"phr. v. 动词短语","mean":"来自"},"air":{"ipa":"/eə/","pos":"n. 名词","mean":"空气；空中"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"ant":{"ipa":"/ænt/","pos":"n. 名词","mean":"蚂蚁"},"ants":{"ipa":"/ænt/","pos":"n. 名词","mean":"蚂蚁"},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"backwards":{"ipa":"/ˈbækwədz/","pos":"adv. 副词","mean":"向后，倒退地"},"beautiful":{"ipa":"/ˈbjuːtɪfl/","pos":"adj. 形容词","mean":"美丽的；漂亮的"},"bees":{"ipa":"/biː/","pos":"v. 动词","mean":"是（动词 be）"},"black":{"ipa":"/blæk/","pos":"adj. 形容词","mean":"黑色的"},"bugs":{"ipa":"/bʌɡ/","pos":"n. 名词","mean":"小虫子；虫子"},"butterflies":{"ipa":"/ˈbʌtəflaɪ/","pos":"n. 名词","mean":"蝴蝶"},"caterpillars":{"ipa":"/ˈkætəpɪlə/","pos":"n. 名词","mean":"毛毛虫"},"come":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"crawl":{"ipa":"/krɔːl/","pos":"v. 动词","mean":"爬；爬行"},"dirty":{"ipa":"/ˈdɜːti/","pos":"adj. 形容词","mean":"脏的"},"dragonflies":{"ipa":"/ˈdræɡənflaɪ/","pos":"n. 名词","mean":"蜻蜓"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"fast":{"ipa":"/fɑːst/","pos":"adj. 形容词","mean":"快的；迅速的"},"find":{"ipa":"/faɪnd/","pos":"v. 动词","mean":"找到；发现"},"flies":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"flowers":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"grasshoppers":{"ipa":"/ˈɡrɑːsˌhɒpə/","pos":"n. 名词","mean":"蚱蜢；蚂蚱"},"green":{"ipa":"/ɡriːn/","pos":"adj. 形容词","mean":"绿色的"},"ground":{"ipa":"/ɡraʊnd/","pos":"n. 名词","mean":"地面；土地"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"honey":{"ipa":"/ˈhʌni/","pos":"n. 名词","mean":"蜂蜜"},"hop":{"ipa":"/hɒp/","pos":"v. 动词","mean":"单脚跳；蹦跳"},"houses":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子"},"insects":{"ipa":"/ˈɪnsekt/","pos":"n. 名词","mean":"昆虫"},"ladybugs":{"ipa":"/ˈleɪdɪbʌɡ/","pos":"n. 名词","mean":"瓢虫"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"live":{"ipa":"/lɪv/","pos":"v. 动词","mean":"居住"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的"},"looking":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"nectar":{"ipa":"/ˈnektə/","pos":"n. 名词","mean":"花蜜"},"nests":{"ipa":"/nest/","pos":"n. 名词","mean":"鸟窝；巢"},"noise":{"ipa":"/nɔɪz/","pos":"n. 名词","mean":"噪音；响声"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"places":{"ipa":"/pleɪs/","pos":"n. 名词","mean":"地方；地点"},"plants":{"ipa":"/plɑːnt/","pos":"n. 名词","mean":"植物"},"ponds":{"ipa":"/pɒnd/","pos":"n. 名词","mean":"池塘"},"red":{"ipa":"/red/","pos":"adj. 形容词","mean":"红色的"},"rivers":{"ipa":"/ˈrɪvə(r)/","pos":"n. 名词","mean":"河；江"},"round":{"ipa":"/raʊnd/","pos":"adv. 副词","mean":"环绕；在周围"},"shines":{"ipa":"/ʃaɪn/","pos":"v. 动词","mean":"照耀；发光"},"sing":{"ipa":"/sɪŋ/","pos":"v. 动词","mean":"唱歌；演唱"},"small":{"ipa":"/smɔːl/","pos":"adj. 形容词","mean":"小的"},"spots":{"ipa":"/spɒt/","pos":"n. 名词","mean":"斑点；地点"},"sting":{"ipa":"/stɪŋ/","pos":"v. 动词","mean":"蜇；刺"},"stop":{"ipa":"/stɒp/","pos":"v. 动词","mean":"停止；停下"},"stripes":{"ipa":"/straɪp/","pos":"n. 名词","mean":"条纹"},"summer":{"ipa":"/ˈsʌmə/","pos":"n. 名词","mean":"夏天；夏季"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"things":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"wasps":{"ipa":"/wɒsp/","pos":"n. 名词","mean":"黄蜂；马蜂"},"way":{"ipa":"/weɪ/","pos":"n. 名词","mean":"路；路线；方式"},"world":{"ipa":"/wɜːld/","pos":"n. 名词","mean":"世界"},"yellow":{"ipa":"/ˈjeləʊ/","pos":"adj. 形容词","mean":"黄色的"}};
+const GLOSS={
+  "find food": {
+    "ipa": "/faɪnd/ /fuːd/",
+    "pos": "phr. v. 动词短语",
+    "mean": "寻找食物",
+    "en": "To find food is to search for something to eat."
+  },
+  "all over the world": {
+    "ipa": "/ɔːl/ /ˈəʊvə/ /ðə/ /wɜːld/",
+    "pos": "phr. 短语",
+    "mean": "全世界",
+    "en": "All over the world means in every country."
+  },
+  "come from": {
+    "ipa": "/kʌm/ /frɒm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "来自",
+    "en": "To come from a place is to be born or originate there."
+  },
+  "air": {
+    "ipa": "/eə/",
+    "pos": "n. 名词",
+    "mean": "空气；空中",
+    "en": "Air is what we breathe. It is all around us."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "ant": {
+    "ipa": "/ænt/",
+    "pos": "n. 名词",
+    "mean": "蚂蚁",
+    "en": "An ant is a tiny insect that lives in large groups."
+  },
+  "ants": {
+    "ipa": "/ænt/",
+    "pos": "n. 名词",
+    "mean": "蚂蚁",
+    "en": "Ants are tiny insects that live in groups and walk in lines."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "backwards": {
+    "ipa": "/ˈbækwədz/",
+    "pos": "adv. 副词",
+    "mean": "向后，倒退地",
+    "en": "Backwards means moving toward the back or in the opposite direction."
+  },
+  "beautiful": {
+    "ipa": "/ˈbjuːtɪfl/",
+    "pos": "adj. 形容词",
+    "mean": "美丽的；漂亮的",
+    "en": "If something is beautiful, it is very pretty to look at."
+  },
+  "bees": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "Bees means more than one bee."
+  },
+  "black": {
+    "ipa": "/blæk/",
+    "pos": "adj. 形容词",
+    "mean": "黑色的",
+    "en": "If something is black, it is the colour of night."
+  },
+  "bugs": {
+    "ipa": "/bʌɡ/",
+    "pos": "n. 名词",
+    "mean": "小虫子；虫子",
+    "en": "Bugs are small insects."
+  },
+  "butterflies": {
+    "ipa": "/ˈbʌtəflaɪ/",
+    "pos": "n. 名词",
+    "mean": "蝴蝶",
+    "en": "Butterflies are insects with colourful wings that can fly."
+  },
+  "caterpillars": {
+    "ipa": "/ˈkætəpɪlə/",
+    "pos": "n. 名词",
+    "mean": "毛毛虫",
+    "en": "Caterpillars are small crawling animals that become butterflies."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "crawl": {
+    "ipa": "/krɔːl/",
+    "pos": "v. 动词",
+    "mean": "爬；爬行",
+    "en": "To crawl is to move on your hands and knees."
+  },
+  "dirty": {
+    "ipa": "/ˈdɜːti/",
+    "pos": "adj. 形容词",
+    "mean": "脏的",
+    "en": "If something is dirty, it is not clean."
+  },
+  "dragonflies": {
+    "ipa": "/ˈdræɡənflaɪ/",
+    "pos": "n. 名词",
+    "mean": "蜻蜓",
+    "en": "Dragonflies are insects with long bodies and two pairs of wings."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "pos": "adj. 形容词",
+    "mean": "快的；迅速的",
+    "en": "If something is fast, it moves quickly."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "flies": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "Flies means moves through the air. We say flies with he, she and it."
+  },
+  "flowers": {
+    "ipa": "/ˈflaʊə/",
+    "pos": "n. 名词",
+    "mean": "花",
+    "en": "Flowers means more than one flower."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "grasshoppers": {
+    "ipa": "/ˈɡrɑːsˌhɒpə/",
+    "pos": "n. 名词",
+    "mean": "蚱蜢；蚂蚱",
+    "en": "Grasshoppers are small green insects that jump."
+  },
+  "green": {
+    "ipa": "/ɡriːn/",
+    "pos": "adj. 形容词",
+    "mean": "绿色的",
+    "en": "If something is green, it is the colour of grass."
+  },
+  "ground": {
+    "ipa": "/ɡraʊnd/",
+    "pos": "n. 名词",
+    "mean": "地面；土地",
+    "en": "The ground is the hard earth under your feet."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "honey": {
+    "ipa": "/ˈhʌni/",
+    "pos": "n. 名词",
+    "mean": "蜂蜜",
+    "en": "Honey is a sweet, sticky food made by bees."
+  },
+  "hop": {
+    "ipa": "/hɒp/",
+    "pos": "v. 动词",
+    "mean": "单脚跳；蹦跳",
+    "en": "To hop is to jump on one foot."
+  },
+  "houses": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "Houses are buildings where people live."
+  },
+  "insects": {
+    "ipa": "/ˈɪnsekt/",
+    "pos": "n. 名词",
+    "mean": "昆虫",
+    "en": "Insects are small animals with six legs, like ants and bees."
+  },
+  "ladybugs": {
+    "ipa": "/ˈleɪdɪbʌɡ/",
+    "pos": "n. 名词",
+    "mean": "瓢虫",
+    "en": "Ladybugs are small red insects with black spots."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "live": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "To live is to have your home in a place."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "looking": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "Looking is using your eyes to see something."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "nectar": {
+    "ipa": "/ˈnektə/",
+    "pos": "n. 名词",
+    "mean": "花蜜",
+    "en": "Nectar is a sweet liquid found in flowers that bees drink."
+  },
+  "nests": {
+    "ipa": "/nest/",
+    "pos": "n. 名词",
+    "mean": "鸟窝；巢",
+    "en": "Nests are the homes that birds build with sticks and grass."
+  },
+  "noise": {
+    "ipa": "/nɔɪz/",
+    "pos": "n. 名词",
+    "mean": "噪音；响声",
+    "en": "Noise is a sound that is not quiet."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "places": {
+    "ipa": "/pleɪs/",
+    "pos": "n. 名词",
+    "mean": "地方；地点",
+    "en": "Places are locations or spots where things are."
+  },
+  "plants": {
+    "ipa": "/plɑːnt/",
+    "pos": "n. 名词",
+    "mean": "植物",
+    "en": "Plants are living things that grow in soil and use sunlight."
+  },
+  "ponds": {
+    "ipa": "/pɒnd/",
+    "pos": "n. 名词",
+    "mean": "池塘",
+    "en": "Ponds are small areas of still water."
+  },
+  "red": {
+    "ipa": "/red/",
+    "pos": "adj. 形容词",
+    "mean": "红色的",
+    "en": "If something is red, it is the colour of blood."
+  },
+  "rivers": {
+    "ipa": "/ˈrɪvə(r)/",
+    "pos": "n. 名词",
+    "mean": "河；江",
+    "en": "Rivers are long streams of water that flow to the sea."
+  },
+  "round": {
+    "ipa": "/raʊnd/",
+    "pos": "adv. 副词",
+    "mean": "环绕；在周围",
+    "en": "Round means in a circle or all around something."
+  },
+  "shines": {
+    "ipa": "/ʃaɪn/",
+    "pos": "v. 动词",
+    "mean": "照耀；发光",
+    "en": "Shines means gives out light. We say shines with he, she and it."
+  },
+  "sing": {
+    "ipa": "/sɪŋ/",
+    "pos": "v. 动词",
+    "mean": "唱歌；演唱",
+    "en": "To sing is to make music with your voice."
+  },
+  "small": {
+    "ipa": "/smɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "小的",
+    "en": "If something is small, it is not big."
+  },
+  "spots": {
+    "ipa": "/spɒt/",
+    "pos": "n. 名词",
+    "mean": "斑点；地点",
+    "en": "Spots means small marks or places."
+  },
+  "sting": {
+    "ipa": "/stɪŋ/",
+    "pos": "v. 动词",
+    "mean": "蜇；刺",
+    "en": "To sting is to hurt with a sharp point, like a bee or a nettle."
+  },
+  "stop": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下",
+    "en": "To stop is to not do something any more."
+  },
+  "stripes": {
+    "ipa": "/straɪp/",
+    "pos": "n. 名词",
+    "mean": "条纹",
+    "en": "Stripes are long, narrow lines of a different colour."
+  },
+  "summer": {
+    "ipa": "/ˈsʌmə/",
+    "pos": "n. 名词",
+    "mean": "夏天；夏季",
+    "en": "Summer is the hot season of the year."
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n. 名词",
+    "mean": "太阳",
+    "en": "The sun is the bright thing that gives us light and warmth in the day."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "things": {
+    "ipa": "/θɪŋ/",
+    "pos": "n. 名词",
+    "mean": "东西；事情",
+    "en": "Things means more than one thing."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "wasps": {
+    "ipa": "/wɒsp/",
+    "pos": "n. 名词",
+    "mean": "黄蜂；马蜂",
+    "en": "Wasps are insects that can sting and often have yellow and black stripes."
+  },
+  "way": {
+    "ipa": "/weɪ/",
+    "pos": "n. 名词",
+    "mean": "路；路线；方式",
+    "en": "A way is a route or a method of doing something."
+  },
+  "world": {
+    "ipa": "/wɜːld/",
+    "pos": "n. 名词",
+    "mean": "世界",
+    "en": "The world is the earth and all the people and things on it."
+  },
+  "yellow": {
+    "ipa": "/ˈjeləʊ/",
+    "pos": "adj. 形容词",
+    "mean": "黄色的",
+    "en": "If something is yellow, it is the colour of the sun."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1320,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1335,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

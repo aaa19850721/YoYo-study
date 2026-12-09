@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,218 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"sit down":{"ipa":"/sɪt/ /daʊn/","pos":"phr. 短语","mean":"坐下"},"again":{"ipa":"/əˈɡen/","pos":"adv. 副词","mean":"再一次；又一次"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"another":{"ipa":"/əˈnʌðə/","pos":"det. 限定词","mean":"另一个；再一个"},"away":{"ipa":"/əˈweɪ/","pos":"adv. 副词","mean":"离开；远离"},"chair":{"ipa":"/tʃeə/","pos":"n. 名词","mean":"椅子"},"chairs":{"ipa":"/tʃeə/","pos":"n. 名词","mean":"椅子"},"circle":{"ipa":"/ˈsɜːkl/","pos":"n. 名词","mean":"圆圈"},"crown":{"ipa":"/kraʊn/","pos":"n. 名词","mean":"王冠；皇冠"},"dad":{"ipa":"/dæd/","pos":"n. 名词","mean":"爸爸"},"danced":{"ipa":"/dɑːns/","pos":"v. 动词","mean":"跳舞"},"dancer":{"ipa":"/ˈdɑːnsə/","pos":"n. 名词","mean":"舞者；舞蹈演员"},"dancers":{"ipa":"/ˈdɑːnsə/","pos":"n. 名词","mean":"舞者；舞蹈演员"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"five":{"ipa":"/faɪv/","pos":"num. 数词","mean":"五；五个"},"four":{"ipa":"/fɔː/","pos":"num. 数词","mean":"四；四个"},"game":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛"},"head":{"ipa":"/hed/","pos":"n. 名词","mean":"头"},"left":{"ipa":"/left/","pos":"n. 名词","mean":"左边"},"music":{"ipa":"/ˈmjuːzɪk/","pos":"n. 名词","mean":"音乐"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"only":{"ipa":"/ˈəʊnli/","pos":"adv. 副词","mean":"仅仅；只"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"played":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"sit":{"ipa":"/sɪt/","pos":"v. 动词","mean":"坐"},"six":{"ipa":"/sɪks/","pos":"num. 数词","mean":"六；六个"},"slow":{"ipa":"/sləʊ/","pos":"adj. 形容词","mean":"慢的"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"there":{"ipa":"/ðeə/","pos":"adv. 副词","mean":"那里；在那里（there be 表示有）"},"three":{"ipa":"/θriː/","pos":"num. 数词","mean":"三；三个"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个"},"winner":{"ipa":"/ˈwɪnə/","pos":"n. 名词","mean":"获胜者；赢家"}};
+const GLOSS={
+  "sit down": {
+    "ipa": "/sɪt/ /daʊn/",
+    "pos": "phr. 短语",
+    "mean": "坐下",
+    "en": "To sit down is to lower yourself onto a seat."
+  },
+  "again": {
+    "ipa": "/əˈɡen/",
+    "pos": "adv. 副词",
+    "mean": "再一次；又一次",
+    "en": "Again means one more time."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "another": {
+    "ipa": "/əˈnʌðə/",
+    "pos": "det. 限定词",
+    "mean": "另一个；再一个",
+    "en": "Another means one more thing of the same kind."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "chair": {
+    "ipa": "/tʃeə/",
+    "pos": "n. 名词",
+    "mean": "椅子",
+    "en": "A chair is a thing you sit on."
+  },
+  "chairs": {
+    "ipa": "/tʃeə/",
+    "pos": "n. 名词",
+    "mean": "椅子",
+    "en": "Chairs are seats with a back that you sit on."
+  },
+  "circle": {
+    "ipa": "/ˈsɜːkl/",
+    "pos": "n. 名词",
+    "mean": "圆圈",
+    "en": "A circle is a round shape."
+  },
+  "crown": {
+    "ipa": "/kraʊn/",
+    "pos": "n. 名词",
+    "mean": "王冠；皇冠",
+    "en": "A crown is a gold ring a king or queen wears on their head."
+  },
+  "dad": {
+    "ipa": "/dæd/",
+    "pos": "n. 名词",
+    "mean": "爸爸",
+    "en": "Dad is another word for father."
+  },
+  "danced": {
+    "ipa": "/dɑːns/",
+    "pos": "v. 动词",
+    "mean": "跳舞",
+    "en": "Danced is the past form of dance. If you danced, you moved to music."
+  },
+  "dancer": {
+    "ipa": "/ˈdɑːnsə/",
+    "pos": "n. 名词",
+    "mean": "舞者；舞蹈演员",
+    "en": "A dancer is a person who moves to music."
+  },
+  "dancers": {
+    "ipa": "/ˈdɑːnsə/",
+    "pos": "n. 名词",
+    "mean": "舞者；舞蹈演员",
+    "en": "Dancers are people who move to music."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "five": {
+    "ipa": "/faɪv/",
+    "pos": "num. 数词",
+    "mean": "五；五个",
+    "en": "Five is the number 5."
+  },
+  "four": {
+    "ipa": "/fɔː/",
+    "pos": "num. 数词",
+    "mean": "四；四个",
+    "en": "Four is the number 4."
+  },
+  "game": {
+    "ipa": "/ɡeɪm/",
+    "pos": "n. 名词",
+    "mean": "游戏；比赛",
+    "en": "A game is something you play for fun."
+  },
+  "head": {
+    "ipa": "/hed/",
+    "pos": "n. 名词",
+    "mean": "头",
+    "en": "Your head is the top part of your body."
+  },
+  "left": {
+    "ipa": "/left/",
+    "pos": "n. 名词",
+    "mean": "左边",
+    "en": "Left is the side of your body where your heart is."
+  },
+  "music": {
+    "ipa": "/ˈmjuːzɪk/",
+    "pos": "n. 名词",
+    "mean": "音乐",
+    "en": "Music is sounds that people sing or play."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "only": {
+    "ipa": "/ˈəʊnli/",
+    "pos": "adv. 副词",
+    "mean": "仅仅；只",
+    "en": "Only means just one or no more than that."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "played": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "Played is the past form of play. If you played, you took part in a game."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "sit": {
+    "ipa": "/sɪt/",
+    "pos": "v. 动词",
+    "mean": "坐",
+    "en": "To sit is to rest on your bottom."
+  },
+  "six": {
+    "ipa": "/sɪks/",
+    "pos": "num. 数词",
+    "mean": "六；六个",
+    "en": "Six is the number 6."
+  },
+  "slow": {
+    "ipa": "/sləʊ/",
+    "pos": "adj. 形容词",
+    "mean": "慢的",
+    "en": "If something is slow, it does not move fast."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "three": {
+    "ipa": "/θriː/",
+    "pos": "num. 数词",
+    "mean": "三；三个",
+    "en": "Three is the number 3."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  },
+  "winner": {
+    "ipa": "/ˈwɪnə/",
+    "pos": "n. 名词",
+    "mean": "获胜者；赢家",
+    "en": "A winner is a person or thing that wins a game or race."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1110,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1125,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

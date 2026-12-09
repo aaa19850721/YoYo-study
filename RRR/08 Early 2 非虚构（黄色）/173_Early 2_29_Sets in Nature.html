@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,164 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"black":{"ipa":"/blæk/","pos":"adj. 形容词","mean":"黑色的"},"blue":{"ipa":"/bluː/","pos":"adj. 形容词","mean":"蓝色的"},"brown":{"ipa":"/braʊn/","pos":"adj. 形容词","mean":"棕色的；褐色的"},"feathers":{"ipa":"/ˈfeðə/","pos":"n. 名词","mean":"羽毛"},"flat":{"ipa":"/flæt/","pos":"adj. 形容词","mean":"平的；扁平的"},"flowers":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"grass":{"ipa":"/ɡrɑːs/","pos":"n. 名词","mean":"草；草地"},"leaves":{"ipa":"/liːv/","pos":"v. 动词","mean":"离开；留下"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"oval":{"ipa":"/ˈəʊvl/","pos":"adj. 形容词","mean":"椭圆形的"},"pretty":{"ipa":"/ˈprɪti/","pos":"adj. 形容词","mean":"漂亮的；好看的"},"red":{"ipa":"/red/","pos":"adj. 形容词","mean":"红色的"},"round":{"ipa":"/raʊnd/","pos":"adv. 副词","mean":"环绕；在周围"},"seeds":{"ipa":"/siːd/","pos":"n. 名词","mean":"种子"},"set":{"ipa":"/set/","pos":"n. 名词","mean":"一套；一组"},"sets":{"ipa":"/set/","pos":"n. 名词","mean":"一套；一组"},"shells":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"short":{"ipa":"/ʃɔːt/","pos":"adj. 形容词","mean":"短的；矮的"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"sticks":{"ipa":"/stɪk/","pos":"n. 名词","mean":"树枝；棍子"},"stones":{"ipa":"/stəʊn/","pos":"n. 名词","mean":"石头；（桃等的）核"},"white":{"ipa":"/waɪt/","pos":"adj. 形容词","mean":"白色的"},"yellow":{"ipa":"/ˈjeləʊ/","pos":"adj. 形容词","mean":"黄色的"}};
+const GLOSS={
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "black": {
+    "ipa": "/blæk/",
+    "pos": "adj. 形容词",
+    "mean": "黑色的",
+    "en": "If something is black, it is the colour of night."
+  },
+  "blue": {
+    "ipa": "/bluː/",
+    "pos": "adj. 形容词",
+    "mean": "蓝色的",
+    "en": "If something is blue, it is the colour of the sky."
+  },
+  "brown": {
+    "ipa": "/braʊn/",
+    "pos": "adj. 形容词",
+    "mean": "棕色的；褐色的",
+    "en": "If something is brown, it is the colour of wood."
+  },
+  "feathers": {
+    "ipa": "/ˈfeðə/",
+    "pos": "n. 名词",
+    "mean": "羽毛",
+    "en": "Feathers are the soft, light parts that cover a bird's body."
+  },
+  "flat": {
+    "ipa": "/flæt/",
+    "pos": "adj. 形容词",
+    "mean": "平的；扁平的",
+    "en": "If something is flat, it is level and has no bumps."
+  },
+  "flowers": {
+    "ipa": "/ˈflaʊə/",
+    "pos": "n. 名词",
+    "mean": "花",
+    "en": "Flowers means more than one flower."
+  },
+  "grass": {
+    "ipa": "/ɡrɑːs/",
+    "pos": "n. 名词",
+    "mean": "草；草地",
+    "en": "Grass is the green plant that covers the ground."
+  },
+  "leaves": {
+    "ipa": "/liːv/",
+    "pos": "v. 动词",
+    "mean": "离开；留下",
+    "en": "Leaves means goes away. It is also more than one leaf."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "oval": {
+    "ipa": "/ˈəʊvl/",
+    "pos": "adj. 形容词",
+    "mean": "椭圆形的",
+    "en": "If something is oval, it is shaped like an egg."
+  },
+  "pretty": {
+    "ipa": "/ˈprɪti/",
+    "pos": "adj. 形容词",
+    "mean": "漂亮的；好看的",
+    "en": "If something is pretty, it is nice to look at."
+  },
+  "red": {
+    "ipa": "/red/",
+    "pos": "adj. 形容词",
+    "mean": "红色的",
+    "en": "If something is red, it is the colour of blood."
+  },
+  "round": {
+    "ipa": "/raʊnd/",
+    "pos": "adv. 副词",
+    "mean": "环绕；在周围",
+    "en": "Round means in a circle or all around something."
+  },
+  "seeds": {
+    "ipa": "/siːd/",
+    "pos": "n. 名词",
+    "mean": "种子",
+    "en": "Seeds are the small parts of a plant that can grow into a new plant."
+  },
+  "set": {
+    "ipa": "/set/",
+    "pos": "n. 名词",
+    "mean": "一套；一组",
+    "en": "A set is a group of things that go together."
+  },
+  "sets": {
+    "ipa": "/set/",
+    "pos": "n. 名词",
+    "mean": "一套；一组",
+    "en": "Sets are groups of things that go together."
+  },
+  "shells": {
+    "ipa": "/ʃel/",
+    "pos": "n. 名词",
+    "mean": "贝壳；外壳",
+    "en": "Shells are the hard outer parts of sea animals."
+  },
+  "short": {
+    "ipa": "/ʃɔːt/",
+    "pos": "adj. 形容词",
+    "mean": "短的；矮的",
+    "en": "If something is short, it is not long or tall."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "sticks": {
+    "ipa": "/stɪk/",
+    "pos": "n. 名词",
+    "mean": "树枝；棍子",
+    "en": "Sticks means long thin pieces of wood."
+  },
+  "stones": {
+    "ipa": "/stəʊn/",
+    "pos": "n. 名词",
+    "mean": "石头；（桃等的）核",
+    "en": "Stones are small, hard pieces of rock."
+  },
+  "white": {
+    "ipa": "/waɪt/",
+    "pos": "adj. 形容词",
+    "mean": "白色的",
+    "en": "If something is white, it is the colour of snow."
+  },
+  "yellow": {
+    "ipa": "/ˈjeləʊ/",
+    "pos": "adj. 形容词",
+    "mean": "黄色的",
+    "en": "If something is yellow, it is the colour of the sun."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1056,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1071,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

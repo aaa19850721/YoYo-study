@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,224 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"lots of":{"ipa":"/lɒts/ /ɒv/","pos":"phr. 短语","mean":"许多"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"ankles":{"ipa":"/ˈæŋkl/","pos":"n. 名词","mean":"踝；脚踝"},"arms":{"ipa":"/ɑːm/","pos":"n. 名词","mean":"手臂；胳膊"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"body":{"ipa":"/ˈbɒdi/","pos":"n. 名词","mean":"身体；躯体"},"cheeks":{"ipa":"/tʃiːk/","pos":"n. 名词","mean":"脸颊；面颊"},"chin":{"ipa":"/tʃɪn/","pos":"n. 名词","mean":"下巴；颏"},"count":{"ipa":"/kaʊnt/","pos":"v. 动词","mean":"数；计算"},"ears":{"ipa":"/ɪə/","pos":"n. 名词","mean":"耳朵"},"elbows":{"ipa":"/ˈelbəʊ/","pos":"n. 名词","mean":"肘；肘部"},"eyebrows":{"ipa":"/ˈaɪbraʊ/","pos":"n. 名词","mean":"眉毛"},"eyelashes":{"ipa":"/ˈaɪlæʃ/","pos":"n. 名词","mean":"睫毛"},"eyes":{"ipa":"/aɪ/","pos":"n. 名词","mean":"眼睛"},"face":{"ipa":"/feɪs/","pos":"n. 名词","mean":"脸"},"fingers":{"ipa":"/ˈfɪŋɡə/","pos":"n. 名词","mean":"手指"},"hairs":{"ipa":"/heə/","pos":"n. 名词","mean":"头发"},"hands":{"ipa":"/hænd/","pos":"n. 名词","mean":"手"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"head":{"ipa":"/hed/","pos":"n. 名词","mean":"头"},"knees":{"ipa":"/niː/","pos":"n. 名词","mean":"膝；膝盖"},"legs":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿"},"lips":{"ipa":"/lɪp/","pos":"n. 名词","mean":"嘴唇"},"lots":{"ipa":"/lɒts/","pos":"det. 限定词","mean":"很多；大量"},"mouth":{"ipa":"/maʊθ/","pos":"n. 名词","mean":"嘴"},"neck":{"ipa":"/nek/","pos":"n. 名词","mean":"脖子；颈"},"nose":{"ipa":"/nəʊz/","pos":"n. 名词","mean":"鼻子"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"parts":{"ipa":"/pɑːt/","pos":"n. 名词","mean":"部分；部位"},"shoulders":{"ipa":"/ˈʃəʊldə/","pos":"n. 名词","mean":"肩膀"},"smile":{"ipa":"/smaɪl/","pos":"v. 动词","mean":"微笑"},"ten":{"ipa":"/ten/","pos":"num. 数词","mean":"十；十个"},"thumbs":{"ipa":"/θʌm/","pos":"n. 名词","mean":"拇指；大拇指"},"tongue":{"ipa":"/tʌŋ/","pos":"n. 名词","mean":"舌头"},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个"},"wrists":{"ipa":"/rɪst/","pos":"n. 名词","mean":"手腕；腕关节"}};
+const GLOSS={
+  "lots of": {
+    "ipa": "/lɒts/ /ɒv/",
+    "pos": "phr. 短语",
+    "mean": "许多",
+    "en": "Lots of means a very large number of things."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "ankles": {
+    "ipa": "/ˈæŋkl/",
+    "pos": "n. 名词",
+    "mean": "踝；脚踝",
+    "en": "Your ankles are the joints between your feet and legs."
+  },
+  "arms": {
+    "ipa": "/ɑːm/",
+    "pos": "n. 名词",
+    "mean": "手臂；胳膊",
+    "en": "Your arms are the parts of your body between your shoulders and hands."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "body": {
+    "ipa": "/ˈbɒdi/",
+    "pos": "n. 名词",
+    "mean": "身体；躯体",
+    "en": "Your body is all the parts of you, like your head, arms and legs."
+  },
+  "cheeks": {
+    "ipa": "/tʃiːk/",
+    "pos": "n. 名词",
+    "mean": "脸颊；面颊",
+    "en": "Your cheeks are the soft parts on the sides of your face."
+  },
+  "chin": {
+    "ipa": "/tʃɪn/",
+    "pos": "n. 名词",
+    "mean": "下巴；颏",
+    "en": "Your chin is the part of your face below your mouth."
+  },
+  "count": {
+    "ipa": "/kaʊnt/",
+    "pos": "v. 动词",
+    "mean": "数；计算",
+    "en": "To count is to say numbers in order to find how many."
+  },
+  "ears": {
+    "ipa": "/ɪə/",
+    "pos": "n. 名词",
+    "mean": "耳朵",
+    "en": "Ears is more than one ear."
+  },
+  "elbows": {
+    "ipa": "/ˈelbəʊ/",
+    "pos": "n. 名词",
+    "mean": "肘；肘部",
+    "en": "Your elbows are the joints in the middle of your arms."
+  },
+  "eyebrows": {
+    "ipa": "/ˈaɪbraʊ/",
+    "pos": "n. 名词",
+    "mean": "眉毛",
+    "en": "Your eyebrows are the lines of hair above your eyes."
+  },
+  "eyelashes": {
+    "ipa": "/ˈaɪlæʃ/",
+    "pos": "n. 名词",
+    "mean": "睫毛",
+    "en": "Your eyelashes are the fine hairs on the edges of your eyelids."
+  },
+  "eyes": {
+    "ipa": "/aɪ/",
+    "pos": "n. 名词",
+    "mean": "眼睛",
+    "en": "Eyes is more than one eye."
+  },
+  "face": {
+    "ipa": "/feɪs/",
+    "pos": "n. 名词",
+    "mean": "脸",
+    "en": "Your face is the front part of your head."
+  },
+  "fingers": {
+    "ipa": "/ˈfɪŋɡə/",
+    "pos": "n. 名词",
+    "mean": "手指",
+    "en": "Your fingers are the parts at the end of your hands."
+  },
+  "hairs": {
+    "ipa": "/heə/",
+    "pos": "n. 名词",
+    "mean": "头发",
+    "en": "Hairs are the fine threads that grow on your head and body."
+  },
+  "hands": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手",
+    "en": "Hands is more than one hand."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "head": {
+    "ipa": "/hed/",
+    "pos": "n. 名词",
+    "mean": "头",
+    "en": "Your head is the top part of your body."
+  },
+  "knees": {
+    "ipa": "/niː/",
+    "pos": "n. 名词",
+    "mean": "膝；膝盖",
+    "en": "Your knees are the joints in the middle of your legs."
+  },
+  "legs": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Legs is more than one leg."
+  },
+  "lips": {
+    "ipa": "/lɪp/",
+    "pos": "n. 名词",
+    "mean": "嘴唇",
+    "en": "Lips means more than one lip."
+  },
+  "lots": {
+    "ipa": "/lɒts/",
+    "pos": "det. 限定词",
+    "mean": "很多；大量",
+    "en": "Lots means a great many."
+  },
+  "mouth": {
+    "ipa": "/maʊθ/",
+    "pos": "n. 名词",
+    "mean": "嘴",
+    "en": "Your mouth is the part of your face you eat and talk with."
+  },
+  "neck": {
+    "ipa": "/nek/",
+    "pos": "n. 名词",
+    "mean": "脖子；颈",
+    "en": "Your neck is the part between your head and your body."
+  },
+  "nose": {
+    "ipa": "/nəʊz/",
+    "pos": "n. 名词",
+    "mean": "鼻子",
+    "en": "Your nose is the part of your face you smell with."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "parts": {
+    "ipa": "/pɑːt/",
+    "pos": "n. 名词",
+    "mean": "部分；部位",
+    "en": "Parts are pieces or sections of a whole thing."
+  },
+  "shoulders": {
+    "ipa": "/ˈʃəʊldə/",
+    "pos": "n. 名词",
+    "mean": "肩膀",
+    "en": "Your shoulders are the parts where your arms join your body."
+  },
+  "smile": {
+    "ipa": "/smaɪl/",
+    "pos": "v. 动词",
+    "mean": "微笑",
+    "en": "A smile is a happy look on your face."
+  },
+  "ten": {
+    "ipa": "/ten/",
+    "pos": "num. 数词",
+    "mean": "十；十个",
+    "en": "Ten is the number 10."
+  },
+  "thumbs": {
+    "ipa": "/θʌm/",
+    "pos": "n. 名词",
+    "mean": "拇指；大拇指",
+    "en": "Your thumbs are the short thick fingers on the side of your hands."
+  },
+  "tongue": {
+    "ipa": "/tʌŋ/",
+    "pos": "n. 名词",
+    "mean": "舌头",
+    "en": "Your tongue is the soft part inside your mouth that you taste with."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  },
+  "wrists": {
+    "ipa": "/rɪst/",
+    "pos": "n. 名词",
+    "mean": "手腕；腕关节",
+    "en": "Your wrists are the joints between your hands and arms."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1116,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1131,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

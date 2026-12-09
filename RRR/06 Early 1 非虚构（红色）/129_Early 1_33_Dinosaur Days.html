@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,128 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be like":{"ipa":"/biː/ /laɪk/","pos":"phr. v. 动词短语","mean":"像"},"beak":{"ipa":"/biːk/","pos":"n. 名词","mean":"（鸟的）喙；鸟嘴"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"claws":{"ipa":"/klɔː/","pos":"n. 名词","mean":"爪子"},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"dinosaur":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙"},"giraffe":{"ipa":"/dʒəˈrɑːf/","pos":"n. 名词","mean":"长颈鹿"},"horns":{"ipa":"/hɔːn/","pos":"n. 名词","mean":"角；号角"},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠"},"legs":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"lizard":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的"},"neck":{"ipa":"/nek/","pos":"n. 名词","mean":"脖子；颈"},"ostrich":{"ipa":"/ˈɒstrɪtʃ/","pos":"n. 名词","mean":"鸵鸟"},"rhino":{"ipa":"/ˈraɪnəʊ/","pos":"n. 名词","mean":"犀牛"},"roar":{"ipa":"/rɔː/","pos":"v. 动词","mean":"吼叫；咆哮"},"spikes":{"ipa":"/spaɪk/","pos":"n. 名词","mean":"尖刺；尖状物"},"tail":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴"}};
+const GLOSS={
+  "be like": {
+    "ipa": "/biː/ /laɪk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "像",
+    "en": "If something is like another thing, it is similar to it."
+  },
+  "beak": {
+    "ipa": "/biːk/",
+    "pos": "n. 名词",
+    "mean": "（鸟的）喙；鸟嘴",
+    "en": "A beak is the hard mouth part of a bird."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "bird": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "A bird is an animal with wings and feathers that can fly."
+  },
+  "claws": {
+    "ipa": "/klɔː/",
+    "pos": "n. 名词",
+    "mean": "爪子",
+    "en": "Claws means more than one claw."
+  },
+  "crocodile": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "A crocodile is a big animal with sharp teeth that lives in water."
+  },
+  "dinosaur": {
+    "ipa": "/ˈdaɪnəsɔː(r)/",
+    "pos": "n. 名词",
+    "mean": "恐龙",
+    "en": "A dinosaur is a huge animal that lived on Earth long, long ago."
+  },
+  "giraffe": {
+    "ipa": "/dʒəˈrɑːf/",
+    "pos": "n. 名词",
+    "mean": "长颈鹿",
+    "en": "A giraffe is a tall animal with a very long neck."
+  },
+  "horns": {
+    "ipa": "/hɔːn/",
+    "pos": "n. 名词",
+    "mean": "角；号角",
+    "en": "Horns are hard, pointed parts on the head of an animal like a cow."
+  },
+  "kangaroo": {
+    "ipa": "/ˌkæŋɡəˈruː/",
+    "pos": "n. 名词",
+    "mean": "袋鼠",
+    "en": "A kangaroo is a large Australian animal that jumps and carries its young in a pouch."
+  },
+  "legs": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Legs is more than one leg."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "lizard": {
+    "ipa": "/ˈlɪzəd/",
+    "pos": "n. 名词",
+    "mean": "蜥蜴",
+    "en": "A lizard is a small animal with a long tail and short legs."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "neck": {
+    "ipa": "/nek/",
+    "pos": "n. 名词",
+    "mean": "脖子；颈",
+    "en": "Your neck is the part between your head and your body."
+  },
+  "ostrich": {
+    "ipa": "/ˈɒstrɪtʃ/",
+    "pos": "n. 名词",
+    "mean": "鸵鸟",
+    "en": "An ostrich is a large African bird with long legs that cannot fly."
+  },
+  "rhino": {
+    "ipa": "/ˈraɪnəʊ/",
+    "pos": "n. 名词",
+    "mean": "犀牛",
+    "en": "A rhino is a large grey animal with a horn on its nose."
+  },
+  "roar": {
+    "ipa": "/rɔː/",
+    "pos": "v. 动词",
+    "mean": "吼叫；咆哮",
+    "en": "To roar is to make a loud, deep sound like a lion."
+  },
+  "spikes": {
+    "ipa": "/spaɪk/",
+    "pos": "n. 名词",
+    "mean": "尖刺；尖状物",
+    "en": "Spikes are sharp pointed parts that stick out."
+  },
+  "tail": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴",
+    "en": "A tail is the part at the back of an animal."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1020,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1035,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

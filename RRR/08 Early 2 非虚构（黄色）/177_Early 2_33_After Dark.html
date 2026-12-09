@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,206 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"come out of":{"ipa":"/kʌm/ /aʊt/ /ɒv/","pos":"phr. v. 动词短语","mean":"从……出来"},"at night":{"ipa":"/ət/ /naɪt/","pos":"phr. 介词短语","mean":"在晚上"},"come out":{"ipa":"/kʌm/ /aʊt/","pos":"phr. v. 动词短语","mean":"出来；出现"},"look for":{"ipa":"/lʊk/ /fɔː(r)/","pos":"phr. v. 动词短语","mean":"寻找"},"look for food":{"ipa":"/lʊk/ /fɔː(r)/ /fuːd/","pos":"phr. v. 动词短语","mean":"寻找食物"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"bats":{"ipa":"/bæt/","pos":"n. 名词","mean":"蝙蝠；球棒"},"catch":{"ipa":"/kætʃ/","pos":"v. 动词","mean":"接住；抓住"},"caves":{"ipa":"/keɪv/","pos":"n. 名词","mean":"山洞；洞穴"},"come":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"crocodiles":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"drink":{"ipa":"/drɪŋk/","pos":"v. 动词","mean":"喝；饮"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"hedgehogs":{"ipa":"/ˈhedʒhɒg/","pos":"n. 名词","mean":"刺猬"},"holes":{"ipa":"/həʊl/","pos":"n. 名词","mean":"洞；孔"},"homes":{"ipa":"/həʊm/","pos":"n. 名词","mean":"家"},"hungry":{"ipa":"/ˈhʌŋɡri/","pos":"adj. 形容词","mean":"饥饿的"},"jungle":{"ipa":"/ˈdʒʌŋɡl/","pos":"n. 名词","mean":"丛林；密林"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"looking":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"night":{"ipa":"/naɪt/","pos":"n. 名词","mean":"夜晚"},"opossums":{"ipa":"/əˈpɒsəm/","pos":"n. 名词","mean":"负鼠（美洲一种有袋动物）"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"owls":{"ipa":"/aʊl/","pos":"n. 名词","mean":"猫头鹰"},"sleep":{"ipa":"/sliːp/","pos":"v. 动词","mean":"睡觉；入睡"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"tigers":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"trees":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
+const GLOSS={
+  "come out of": {
+    "ipa": "/kʌm/ /aʊt/ /ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "从……出来",
+    "en": "To come out of a place is to move from inside it to outside."
+  },
+  "at night": {
+    "ipa": "/ət/ /naɪt/",
+    "pos": "phr. 介词短语",
+    "mean": "在晚上",
+    "en": "At night means during the time when it is dark outside."
+  },
+  "come out": {
+    "ipa": "/kʌm/ /aʊt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "出来；出现",
+    "en": "To come out is to appear or move out from a place."
+  },
+  "look for": {
+    "ipa": "/lʊk/ /fɔː(r)/",
+    "pos": "phr. v. 动词短语",
+    "mean": "寻找",
+    "en": "To look for something is to try to find it."
+  },
+  "look for food": {
+    "ipa": "/lʊk/ /fɔː(r)/ /fuːd/",
+    "pos": "phr. v. 动词短语",
+    "mean": "寻找食物",
+    "en": "To look for food is to search for something to eat."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "bats": {
+    "ipa": "/bæt/",
+    "pos": "n. 名词",
+    "mean": "蝙蝠；球棒",
+    "en": "Bats are animals that fly at night. A bat is also a thing used to hit a ball."
+  },
+  "catch": {
+    "ipa": "/kætʃ/",
+    "pos": "v. 动词",
+    "mean": "接住；抓住",
+    "en": "To catch something is to take hold of it while it is moving."
+  },
+  "caves": {
+    "ipa": "/keɪv/",
+    "pos": "n. 名词",
+    "mean": "山洞；洞穴",
+    "en": "Caves are large holes or spaces inside a mountain or rock."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "crocodiles": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "Crocodiles are large animals with sharp teeth that live in water."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "drink": {
+    "ipa": "/drɪŋk/",
+    "pos": "v. 动词",
+    "mean": "喝；饮",
+    "en": "To drink is to take liquid into your mouth."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "hedgehogs": {
+    "ipa": "/ˈhedʒhɒg/",
+    "pos": "n. 名词",
+    "mean": "刺猬",
+    "en": "Hedgehogs are small animals with sharp spines on their backs."
+  },
+  "holes": {
+    "ipa": "/həʊl/",
+    "pos": "n. 名词",
+    "mean": "洞；孔",
+    "en": "Holes are empty spaces or openings in something."
+  },
+  "homes": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Homes are places where people live."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "jungle": {
+    "ipa": "/ˈdʒʌŋɡl/",
+    "pos": "n. 名词",
+    "mean": "丛林；密林",
+    "en": "A jungle is a hot forest with many tall trees and plants."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "looking": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "Looking is using your eyes to see something."
+  },
+  "night": {
+    "ipa": "/naɪt/",
+    "pos": "n. 名词",
+    "mean": "夜晚",
+    "en": "Night is the dark time when the sun is gone."
+  },
+  "opossums": {
+    "ipa": "/əˈpɒsəm/",
+    "pos": "n. 名词",
+    "mean": "负鼠（美洲一种有袋动物）",
+    "en": "Opossums are small animals that carry their young in a pouch."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "owls": {
+    "ipa": "/aʊl/",
+    "pos": "n. 名词",
+    "mean": "猫头鹰",
+    "en": "Owls are birds with big eyes that hunt at night."
+  },
+  "sleep": {
+    "ipa": "/sliːp/",
+    "pos": "v. 动词",
+    "mean": "睡觉；入睡",
+    "en": "To sleep is to close your eyes and rest at night."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "tigers": {
+    "ipa": "/ˈtaɪɡə/",
+    "pos": "n. 名词",
+    "mean": "老虎",
+    "en": "Tigers are large wild cats with orange fur and black stripes."
+  },
+  "trees": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "Trees means more than one tree."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1098,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1113,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

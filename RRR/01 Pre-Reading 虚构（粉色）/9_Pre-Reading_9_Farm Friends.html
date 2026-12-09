@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -899,7 +900,98 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"bees":{"ipa":"/biː/","pos":"v. 动词","mean":"是（动词 be）"},"bull":{"ipa":"/bʊl/","pos":"n. 名词","mean":"公牛"},"calf":{"ipa":"/kɑːf/","pos":"n. 名词","mean":"小牛；牛犊"},"cow":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"duck":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"farm":{"ipa":"/fɑːm/","pos":"n. 名词","mean":"农场；饲养场"},"farmer":{"ipa":"/ˈfɑːmə(r)/","pos":"n. 名词","mean":"农民；农场主"},"goat":{"ipa":"/ɡəʊt/","pos":"n. 名词","mean":"山羊"},"goose":{"ipa":"/ɡuːs/","pos":"n. 名词","mean":"鹅"},"hen":{"ipa":"/hen/","pos":"n. 名词","mean":"母鸡"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"pig":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪"},"pony":{"ipa":"/ˈpəʊni/","pos":"n. 名词","mean":"小马；矮种马"},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"}};
+const GLOSS={
+  "bees": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "Bees means more than one bee."
+  },
+  "bull": {
+    "ipa": "/bʊl/",
+    "pos": "n. 名词",
+    "mean": "公牛",
+    "en": "A bull is a male cow."
+  },
+  "calf": {
+    "ipa": "/kɑːf/",
+    "pos": "n. 名词",
+    "mean": "小牛；牛犊",
+    "en": "A calf is a young cow."
+  },
+  "cow": {
+    "ipa": "/kaʊ/",
+    "pos": "n. 名词",
+    "mean": "奶牛；母牛",
+    "en": "A cow is a big animal that gives milk."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "duck": {
+    "ipa": "/dʌk/",
+    "pos": "n. 名词",
+    "mean": "鸭子",
+    "en": "A duck is a bird that swims on water and says quack."
+  },
+  "farm": {
+    "ipa": "/fɑːm/",
+    "pos": "n. 名词",
+    "mean": "农场；饲养场",
+    "en": "A farm is land where people grow food and keep animals."
+  },
+  "farmer": {
+    "ipa": "/ˈfɑːmə(r)/",
+    "pos": "n. 名词",
+    "mean": "农民；农场主",
+    "en": "A farmer is a person who grows food or keeps animals on a farm."
+  },
+  "goat": {
+    "ipa": "/ɡəʊt/",
+    "pos": "n. 名词",
+    "mean": "山羊",
+    "en": "A goat is a farm animal with horns."
+  },
+  "goose": {
+    "ipa": "/ɡuːs/",
+    "pos": "n. 名词",
+    "mean": "鹅",
+    "en": "A goose is a big bird like a duck with a long neck."
+  },
+  "hen": {
+    "ipa": "/hen/",
+    "pos": "n. 名词",
+    "mean": "母鸡",
+    "en": "A hen is a female chicken. She lays eggs."
+  },
+  "horse": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "A horse is a big animal that people can ride."
+  },
+  "pig": {
+    "ipa": "/pɪɡ/",
+    "pos": "n. 名词",
+    "mean": "猪",
+    "en": "A pig is a farm animal with a round nose."
+  },
+  "pony": {
+    "ipa": "/ˈpəʊni/",
+    "pos": "n. 名词",
+    "mean": "小马；矮种马",
+    "en": "A pony is a small horse."
+  },
+  "rabbit": {
+    "ipa": "/ˈræbɪt/",
+    "pos": "n. 名词",
+    "mean": "兔子",
+    "en": "A rabbit is a small animal with long ears that hops."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -932,7 +1024,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-ls2]').forEach(b=>b.onclick=()=>{stopAudio();speak(SEGS[+b.dataset.ls2],b,b.closest('.seg-card').querySelector('.seg-en'));});
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>{
@@ -953,6 +1045,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

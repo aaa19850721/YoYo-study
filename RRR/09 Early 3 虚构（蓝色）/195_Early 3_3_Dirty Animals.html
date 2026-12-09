@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,158 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"like this":{"ipa":"/laɪk/ /ðɪs/","pos":"phr. 短语","mean":"像这样"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"cats":{"ipa":"/kæt/","pos":"n. 名词","mean":"猫"},"clean":{"ipa":"/kliːn/","pos":"v. 动词","mean":"打扫，清理"},"crocodiles":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"dirty":{"ipa":"/ˈdɜːti/","pos":"adj. 形容词","mean":"脏的"},"dogs":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"elephants":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"happy":{"ipa":"/ˈhæpi/","pos":"adj. 形容词","mean":"高兴的；幸福的"},"hate":{"ipa":"/heɪt/","pos":"v. 动词","mean":"讨厌；憎恨"},"horses":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"lick":{"ipa":"/lɪk/","pos":"v. 动词","mean":"舔"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"love":{"ipa":"/lʌv/","pos":"v. 动词","mean":"爱；喜爱"},"monkeys":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"mud":{"ipa":"/mʌd/","pos":"n. 名词","mean":"泥；泥浆"},"not":{"ipa":"/nɒt/","pos":"adv. 副词","mean":"不（表示否定）"},"pigs":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪"},"roll":{"ipa":"/rəʊl/","pos":"v. 动词","mean":"滚动"},"scratch":{"ipa":"/skrætʃ/","pos":"v. 动词","mean":"抓；挠"},"shake":{"ipa":"/ʃeɪk/","pos":"v. 动词","mean":"摇动，摇晃"},"squirt":{"ipa":"/skwɜːt/","pos":"v. 动词","mean":"喷；喷射"},"swim":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"}};
+const GLOSS={
+  "like this": {
+    "ipa": "/laɪk/ /ðɪs/",
+    "pos": "phr. 短语",
+    "mean": "像这样",
+    "en": "If you do something like this, you do it in this way."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "cats": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "Cats means more than one cat."
+  },
+  "clean": {
+    "ipa": "/kliːn/",
+    "pos": "v. 动词",
+    "mean": "打扫，清理",
+    "en": "To clean is to make something not dirty."
+  },
+  "crocodiles": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "Crocodiles are large animals with sharp teeth that live in water."
+  },
+  "dirty": {
+    "ipa": "/ˈdɜːti/",
+    "pos": "adj. 形容词",
+    "mean": "脏的",
+    "en": "If something is dirty, it is not clean."
+  },
+  "dogs": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "Dogs are animals that can bark and are often kept as pets."
+  },
+  "elephants": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "Elephants are very large animals with long trunks and big ears."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "hate": {
+    "ipa": "/heɪt/",
+    "pos": "v. 动词",
+    "mean": "讨厌；憎恨",
+    "en": "To hate is to dislike something very much."
+  },
+  "horses": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "Horses are large animals that can run fast and carry people."
+  },
+  "lick": {
+    "ipa": "/lɪk/",
+    "pos": "v. 动词",
+    "mean": "舔",
+    "en": "To lick is to touch something with your tongue."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "love": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱",
+    "en": "To love is to care about someone very much."
+  },
+  "monkeys": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "Monkeys are animals with long tails that can climb trees."
+  },
+  "mud": {
+    "ipa": "/mʌd/",
+    "pos": "n. 名词",
+    "mean": "泥；泥浆",
+    "en": "Mud is wet soft earth."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "pigs": {
+    "ipa": "/pɪɡ/",
+    "pos": "n. 名词",
+    "mean": "猪",
+    "en": "Pigs are farm animals with a round nose."
+  },
+  "roll": {
+    "ipa": "/rəʊl/",
+    "pos": "v. 动词",
+    "mean": "滚动",
+    "en": "To roll is to move by turning over and over."
+  },
+  "scratch": {
+    "ipa": "/skrætʃ/",
+    "pos": "v. 动词",
+    "mean": "抓；挠",
+    "en": "To scratch is to rub your nails on something, like an itch."
+  },
+  "shake": {
+    "ipa": "/ʃeɪk/",
+    "pos": "v. 动词",
+    "mean": "摇动，摇晃",
+    "en": "To shake is to move something up and down or side to side."
+  },
+  "squirt": {
+    "ipa": "/skwɜːt/",
+    "pos": "v. 动词",
+    "mean": "喷；喷射",
+    "en": "To squirt is to send out a thin stream of liquid suddenly."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1050,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1065,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

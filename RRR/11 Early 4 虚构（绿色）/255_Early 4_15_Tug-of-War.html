@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,296 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"in the middle of":{"ipa":"/ɪn/ /ðə/ /ˈmɪdl/ /ɒv/","pos":"phr. 介词短语","mean":"在……中间"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"animal":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"bull":{"ipa":"/bʊl/","pos":"n. 名词","mean":"公牛"},"cow":{"ipa":"/kaʊ/","pos":"n. 名词","mean":"奶牛；母牛"},"deer":{"ipa":"/dɪə/","pos":"n. 名词","mean":"鹿"},"duck":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"eagle":{"ipa":"/ˈiːɡl/","pos":"n. 名词","mean":"鹰"},"end":{"ipa":"/end/","pos":"n. 名词","mean":"末端，尽头；结束"},"farm":{"ipa":"/fɑːm/","pos":"n. 名词","mean":"农场；饲养场"},"goose":{"ipa":"/ɡuːs/","pos":"n. 名词","mean":"鹅"},"ground":{"ipa":"/ɡraʊnd/","pos":"n. 名词","mean":"地面；土地"},"hard":{"ipa":"/hɑːd/","pos":"adj. 形容词","mean":"硬的；困难的"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"hawk":{"ipa":"/hɔːk/","pos":"n. 名词","mean":"鹰，隼"},"hen":{"ipa":"/hen/","pos":"n. 名词","mean":"母鸡"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"knot":{"ipa":"/nɒt/","pos":"n. 名词","mean":"结；绳结"},"line":{"ipa":"/laɪn/","pos":"n. 名词","mean":"线，线条；一行"},"lines":{"ipa":"/laɪn/","pos":"n. 名词","mean":"线，线条；一行"},"lizard":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"middle":{"ipa":"/ˈmɪdl/","pos":"n. 名词","mean":"中间，中央"},"mouse":{"ipa":"/maʊs/","pos":"n. 名词","mean":"老鼠"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"owl":{"ipa":"/aʊl/","pos":"n. 名词","mean":"猫头鹰"},"pig":{"ipa":"/pɪɡ/","pos":"n. 名词","mean":"猪"},"pull":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖"},"pulled":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖"},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"},"rope":{"ipa":"/rəʊp/","pos":"n. 名词","mean":"绳子"},"same":{"ipa":"/seɪm/","pos":"adj. 形容词","mean":"相同的，一样的"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"sheep":{"ipa":"/ʃiːp/","pos":"n. 名词","mean":"绵羊"},"snake":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"strong":{"ipa":"/strɒŋ/","pos":"adj. 形容词","mean":"强壮的；坚固的"},"stronger":{"ipa":"/ˈstrɒŋgə/","pos":"adj. 形容词","mean":"更强的（strong 的比较级）"},"strongest":{"ipa":"/ˈstrɒŋgɪst/","pos":"adj. 形容词","mean":"最强的（strong 的最高级）"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"tug-of-war":{"ipa":"/ˌtʊɡ əv ˈwɔː(r)/","pos":"n. 名词","mean":"拔河（比赛）"},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"wild":{"ipa":"/waɪld/","pos":"adj. 形容词","mean":"野生的；野的"}};
+const GLOSS={
+  "in the middle of": {
+    "ipa": "/ɪn/ /ðə/ /ˈmɪdl/ /ɒv/",
+    "pos": "phr. 介词短语",
+    "mean": "在……中间",
+    "en": "In the middle of means at the centre of something."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "animal": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "An animal is a living thing that can move, like a dog or a bird."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "bear": {
+    "ipa": "/beə(r)/",
+    "pos": "n. 名词",
+    "mean": "熊",
+    "en": "A bear is a big wild animal with thick fur."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "bull": {
+    "ipa": "/bʊl/",
+    "pos": "n. 名词",
+    "mean": "公牛",
+    "en": "A bull is a male cow."
+  },
+  "cow": {
+    "ipa": "/kaʊ/",
+    "pos": "n. 名词",
+    "mean": "奶牛；母牛",
+    "en": "A cow is a big animal that gives milk."
+  },
+  "deer": {
+    "ipa": "/dɪə/",
+    "pos": "n. 名词",
+    "mean": "鹿",
+    "en": "A deer is a wild animal with long legs and antlers."
+  },
+  "duck": {
+    "ipa": "/dʌk/",
+    "pos": "n. 名词",
+    "mean": "鸭子",
+    "en": "A duck is a bird that swims on water and says quack."
+  },
+  "eagle": {
+    "ipa": "/ˈiːɡl/",
+    "pos": "n. 名词",
+    "mean": "鹰",
+    "en": "An eagle is a big bird with a curved beak that flies high."
+  },
+  "end": {
+    "ipa": "/end/",
+    "pos": "n. 名词",
+    "mean": "末端，尽头；结束",
+    "en": "The end is the last part of something."
+  },
+  "farm": {
+    "ipa": "/fɑːm/",
+    "pos": "n. 名词",
+    "mean": "农场；饲养场",
+    "en": "A farm is land where people grow food and keep animals."
+  },
+  "goose": {
+    "ipa": "/ɡuːs/",
+    "pos": "n. 名词",
+    "mean": "鹅",
+    "en": "A goose is a big bird like a duck with a long neck."
+  },
+  "ground": {
+    "ipa": "/ɡraʊnd/",
+    "pos": "n. 名词",
+    "mean": "地面；土地",
+    "en": "The ground is the hard earth under your feet."
+  },
+  "hard": {
+    "ipa": "/hɑːd/",
+    "pos": "adj. 形容词",
+    "mean": "硬的；困难的",
+    "en": "If something is hard, it is not soft or easy."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "hawk": {
+    "ipa": "/hɔːk/",
+    "pos": "n. 名词",
+    "mean": "鹰，隼",
+    "en": "A hawk is a bird that hunts small animals."
+  },
+  "hen": {
+    "ipa": "/hen/",
+    "pos": "n. 名词",
+    "mean": "母鸡",
+    "en": "A hen is a female chicken. She lays eggs."
+  },
+  "horse": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "A horse is a big animal that people can ride."
+  },
+  "knot": {
+    "ipa": "/nɒt/",
+    "pos": "n. 名词",
+    "mean": "结；绳结",
+    "en": "A knot is a place where string or rope is tied together."
+  },
+  "line": {
+    "ipa": "/laɪn/",
+    "pos": "n. 名词",
+    "mean": "线，线条；一行",
+    "en": "A line is a long, thin mark or a row of things."
+  },
+  "lines": {
+    "ipa": "/laɪn/",
+    "pos": "n. 名词",
+    "mean": "线，线条；一行",
+    "en": "Lines means more than one line."
+  },
+  "lizard": {
+    "ipa": "/ˈlɪzəd/",
+    "pos": "n. 名词",
+    "mean": "蜥蜴",
+    "en": "A lizard is a small animal with a long tail and short legs."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "middle": {
+    "ipa": "/ˈmɪdl/",
+    "pos": "n. 名词",
+    "mean": "中间，中央",
+    "en": "The middle is the centre point of something."
+  },
+  "mouse": {
+    "ipa": "/maʊs/",
+    "pos": "n. 名词",
+    "mean": "老鼠",
+    "en": "A mouse is a small animal with a long thin tail."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "owl": {
+    "ipa": "/aʊl/",
+    "pos": "n. 名词",
+    "mean": "猫头鹰",
+    "en": "An owl is a bird with big eyes that hunts at night."
+  },
+  "pig": {
+    "ipa": "/pɪɡ/",
+    "pos": "n. 名词",
+    "mean": "猪",
+    "en": "A pig is a farm animal with a round nose."
+  },
+  "pull": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖",
+    "en": "To pull is to move something toward you."
+  },
+  "pulled": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖",
+    "en": "Pulled is the past form of pull. If you pulled, you drew something toward you."
+  },
+  "rabbit": {
+    "ipa": "/ˈræbɪt/",
+    "pos": "n. 名词",
+    "mean": "兔子",
+    "en": "A rabbit is a small animal with long ears that hops."
+  },
+  "rope": {
+    "ipa": "/rəʊp/",
+    "pos": "n. 名词",
+    "mean": "绳子",
+    "en": "A rope is a thick cord you can tie or pull."
+  },
+  "same": {
+    "ipa": "/seɪm/",
+    "pos": "adj. 形容词",
+    "mean": "相同的，一样的",
+    "en": "If two things are the same, they are not different."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "sheep": {
+    "ipa": "/ʃiːp/",
+    "pos": "n. 名词",
+    "mean": "绵羊",
+    "en": "A sheep is a farm animal with thick white wool."
+  },
+  "snake": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "A snake is a long animal that slides on the ground."
+  },
+  "strong": {
+    "ipa": "/strɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "强壮的；坚固的",
+    "en": "If something is strong, it is powerful and hard to break."
+  },
+  "stronger": {
+    "ipa": "/ˈstrɒŋgə/",
+    "pos": "adj. 形容词",
+    "mean": "更强的（strong 的比较级）",
+    "en": "Stronger means more strong."
+  },
+  "strongest": {
+    "ipa": "/ˈstrɒŋgɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最强的（strong 的最高级）",
+    "en": "Strongest means having the most power or strength of all."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "tug-of-war": {
+    "ipa": "/ˌtʊɡ əv ˈwɔː(r)/",
+    "pos": "n. 名词",
+    "mean": "拔河（比赛）",
+    "en": "Tug-of-war is a game where two teams pull on opposite ends of a rope."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "wild": {
+    "ipa": "/waɪld/",
+    "pos": "adj. 形容词",
+    "mean": "野生的；野的",
+    "en": "If an animal is wild, it lives in nature and is not a pet."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1188,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1203,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

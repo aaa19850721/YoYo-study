@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,290 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"pull up":{"ipa":"/pʊl/ /ʌp/","pos":"phr. 短语","mean":"拔起"},"a lot of":{"ipa":"/ə/ /lɒt/ /ɒv/","pos":"phr. 名词短语","mean":"许多"},"air":{"ipa":"/eə/","pos":"n. 名词","mean":"空气；空中"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"bad":{"ipa":"/bæd/","pos":"adj. 形容词","mean":"坏的，不好的"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"bottom":{"ipa":"/ˈbɒtəm/","pos":"n. 名词","mean":"底部；海底"},"catch":{"ipa":"/kætʃ/","pos":"v. 动词","mean":"接住；抓住"},"changes":{"ipa":"/tʃeɪndʒ/","pos":"v. 动词","mean":"改变；变化"},"cycle":{"ipa":"/ˈsaɪkl/","pos":"n. 名词","mean":"循环；自行车"},"die":{"ipa":"/daɪ/","pos":"v. 动词","mean":"死亡；死去"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"feed":{"ipa":"/fiːd/","pos":"v. 动词","mean":"喂养；喂食"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"fishing":{"ipa":"/ˈfɪʃɪŋ/","pos":"n. 名词","mean":"钓鱼；捕鱼"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"give":{"ipa":"/ɡɪv/","pos":"v. 动词","mean":"给；送给"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"healthy":{"ipa":"/ˈhelθi/","pos":"adj. 形容词","mean":"健康的"},"helpful":{"ipa":"/ˈhelpfl/","pos":"adj. 形容词","mean":"有帮助的；有用的"},"keep":{"ipa":"/kiːp/","pos":"v. 动词","mean":"保持；保存"},"life":{"ipa":"/laɪf/","pos":"n. 名词","mean":"生命；生活"},"live":{"ipa":"/lɪv/","pos":"v. 动词","mean":"居住"},"lot":{"ipa":"/lɒt/","pos":"n. 名词","mean":"许多（a lot of）"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"much":{"ipa":"/mʌtʃ/","pos":"det. 限定词","mean":"许多；大量（修饰不可数名词）"},"need":{"ipa":"/niːd/","pos":"v. 动词","mean":"需要"},"nets":{"ipa":"/net/","pos":"n. 名词","mean":"网，网状物"},"not":{"ipa":"/nɒt/","pos":"adv. 副词","mean":"不（表示否定）"},"oceans":{"ipa":"/ˈəʊʃn/","pos":"n. 名词","mean":"大海；海洋"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"pull":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"save":{"ipa":"/seɪv/","pos":"v. 动词","mean":"拯救；节省"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"things":{"ipa":"/θɪŋ/","pos":"n. 名词","mean":"东西；事情"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"trouble":{"ipa":"/ˈtrʌbl/","pos":"n. 名词","mean":"麻烦；困难"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"use":{"ipa":"/juːz/","pos":"v. 动词","mean":"使用；利用"},"want":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
+const GLOSS={
+  "pull up": {
+    "ipa": "/pʊl/ /ʌp/",
+    "pos": "phr. 短语",
+    "mean": "拔起",
+    "en": "To pull up is to draw something upward."
+  },
+  "a lot of": {
+    "ipa": "/ə/ /lɒt/ /ɒv/",
+    "pos": "phr. 名词短语",
+    "mean": "许多",
+    "en": "A lot of means a very large number or amount."
+  },
+  "air": {
+    "ipa": "/eə/",
+    "pos": "n. 名词",
+    "mean": "空气；空中",
+    "en": "Air is what we breathe. It is all around us."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "bad": {
+    "ipa": "/bæd/",
+    "pos": "adj. 形容词",
+    "mean": "坏的，不好的",
+    "en": "If something is bad, it is not good."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "bottom": {
+    "ipa": "/ˈbɒtəm/",
+    "pos": "n. 名词",
+    "mean": "底部；海底",
+    "en": "The bottom is the lowest part of something."
+  },
+  "catch": {
+    "ipa": "/kætʃ/",
+    "pos": "v. 动词",
+    "mean": "接住；抓住",
+    "en": "To catch something is to take hold of it while it is moving."
+  },
+  "changes": {
+    "ipa": "/tʃeɪndʒ/",
+    "pos": "v. 动词",
+    "mean": "改变；变化",
+    "en": "Changes means makes something different. We say changes with he, she and it."
+  },
+  "cycle": {
+    "ipa": "/ˈsaɪkl/",
+    "pos": "n. 名词",
+    "mean": "循环；自行车",
+    "en": "A cycle is a series of events that repeat, or a short form of bicycle."
+  },
+  "die": {
+    "ipa": "/daɪ/",
+    "pos": "v. 动词",
+    "mean": "死亡；死去",
+    "en": "To die is to stop living."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "feed": {
+    "ipa": "/fiːd/",
+    "pos": "v. 动词",
+    "mean": "喂养；喂食",
+    "en": "To feed is to give food to someone or an animal."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "fishing": {
+    "ipa": "/ˈfɪʃɪŋ/",
+    "pos": "n. 名词",
+    "mean": "钓鱼；捕鱼",
+    "en": "Fishing is the activity of catching fish."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "give": {
+    "ipa": "/ɡɪv/",
+    "pos": "v. 动词",
+    "mean": "给；送给",
+    "en": "To give is to hand something to someone."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "healthy": {
+    "ipa": "/ˈhelθi/",
+    "pos": "adj. 形容词",
+    "mean": "健康的",
+    "en": "If you are healthy, you are well and not sick."
+  },
+  "helpful": {
+    "ipa": "/ˈhelpfl/",
+    "pos": "adj. 形容词",
+    "mean": "有帮助的；有用的",
+    "en": "If someone is helpful, they like to help others."
+  },
+  "keep": {
+    "ipa": "/kiːp/",
+    "pos": "v. 动词",
+    "mean": "保持；保存",
+    "en": "To keep is to hold on to something."
+  },
+  "life": {
+    "ipa": "/laɪf/",
+    "pos": "n. 名词",
+    "mean": "生命；生活",
+    "en": "Life is the time when a person or animal is alive."
+  },
+  "live": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "To live is to have your home in a place."
+  },
+  "lot": {
+    "ipa": "/lɒt/",
+    "pos": "n. 名词",
+    "mean": "许多（a lot of）",
+    "en": "A lot means a great many or a great deal."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "much": {
+    "ipa": "/mʌtʃ/",
+    "pos": "det. 限定词",
+    "mean": "许多；大量（修饰不可数名词）",
+    "en": "Much means a lot of something."
+  },
+  "need": {
+    "ipa": "/niːd/",
+    "pos": "v. 动词",
+    "mean": "需要",
+    "en": "To need is to must have something."
+  },
+  "nets": {
+    "ipa": "/net/",
+    "pos": "n. 名词",
+    "mean": "网，网状物",
+    "en": "Nets are pieces of mesh used to catch fish or balls."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "oceans": {
+    "ipa": "/ˈəʊʃn/",
+    "pos": "n. 名词",
+    "mean": "大海；海洋",
+    "en": "Oceans are the huge areas of salt water on Earth."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "pull": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖",
+    "en": "To pull is to move something toward you."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "save": {
+    "ipa": "/seɪv/",
+    "pos": "v. 动词",
+    "mean": "拯救；节省",
+    "en": "To save is to keep someone safe, or to keep something for later."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海；海洋",
+    "en": "The sea is a very big body of salt water."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "things": {
+    "ipa": "/θɪŋ/",
+    "pos": "n. 名词",
+    "mean": "东西；事情",
+    "en": "Things means more than one thing."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "trouble": {
+    "ipa": "/ˈtrʌbl/",
+    "pos": "n. 名词",
+    "mean": "麻烦；困难",
+    "en": "Trouble is a problem or difficulty."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "use": {
+    "ipa": "/juːz/",
+    "pos": "v. 动词",
+    "mean": "使用；利用",
+    "en": "To use is to do something with a thing for a purpose."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1182,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1197,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

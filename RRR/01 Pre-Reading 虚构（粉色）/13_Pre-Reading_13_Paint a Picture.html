@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -899,7 +900,62 @@ document.getElementById('listenAll').onclick=()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"come in":{"ipa":"/kʌm/ /ɪn/","pos":"phr. v. 动词短语","mean":"进来"},"door":{"ipa":"/dɔː(r)/","pos":"n. 名词","mean":"门"},"fence":{"ipa":"/fens/","pos":"n. 名词","mean":"栅栏；篱笆"},"gate":{"ipa":"/ɡeɪt/","pos":"n. 名词","mean":"大门"},"house":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子"},"path":{"ipa":"/pɑːθ/","pos":"n. 名词","mean":"小路；小径"},"roof":{"ipa":"/ruːf/","pos":"n. 名词","mean":"屋顶"},"tree":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"window":{"ipa":"/ˈwɪndəʊ/","pos":"n. 名词","mean":"窗户"}};
+const GLOSS={
+  "come in": {
+    "ipa": "/kʌm/ /ɪn/",
+    "pos": "phr. v. 动词短语",
+    "mean": "进来",
+    "en": "To come in is to enter a place."
+  },
+  "door": {
+    "ipa": "/dɔː(r)/",
+    "pos": "n. 名词",
+    "mean": "门",
+    "en": "A door is a thing you open to go in or out."
+  },
+  "fence": {
+    "ipa": "/fens/",
+    "pos": "n. 名词",
+    "mean": "栅栏；篱笆",
+    "en": "A fence is a wall of wood or wire around a piece of land."
+  },
+  "gate": {
+    "ipa": "/ɡeɪt/",
+    "pos": "n. 名词",
+    "mean": "大门",
+    "en": "A gate is a thing you open to go through a fence."
+  },
+  "house": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "A house is a building where people live."
+  },
+  "path": {
+    "ipa": "/pɑːθ/",
+    "pos": "n. 名词",
+    "mean": "小路；小径",
+    "en": "A path is a small road for people to walk on."
+  },
+  "roof": {
+    "ipa": "/ruːf/",
+    "pos": "n. 名词",
+    "mean": "屋顶",
+    "en": "The roof is the top cover of a house."
+  },
+  "tree": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "A tree is a plant with a trunk and leaves."
+  },
+  "window": {
+    "ipa": "/ˈwɪndəʊ/",
+    "pos": "n. 名词",
+    "mean": "窗户",
+    "en": "A window is a hole with glass in a wall."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -932,7 +988,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-ls2]').forEach(b=>b.onclick=()=>{stopAudio();speak(SEGS[+b.dataset.ls2],b,b.closest('.seg-card').querySelector('.seg-en'));});
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>{
@@ -953,6 +1009,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

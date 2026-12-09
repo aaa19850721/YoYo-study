@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,236 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"come up":{"ipa":"/kʌm/ /ʌp/","pos":"phr. v. 动词短语","mean":"上来"},"again":{"ipa":"/əˈɡen/","pos":"adv. 副词","mean":"再一次；又一次"},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"beach":{"ipa":"/biːtʃ/","pos":"n. 名词","mean":"海滩"},"camera":{"ipa":"/ˈkæmərə/","pos":"n. 名词","mean":"照相机，摄影机"},"canoe":{"ipa":"/kəˈnuː/","pos":"n. 名词","mean":"独木舟"},"come":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"goes":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"home":{"ipa":"/həʊm/","pos":"n. 名词","mean":"家"},"house":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子"},"joe":{"ipa":"/dʒəʊ/","pos":"n. 名词","mean":"乔（人名）"},"know":{"ipa":"/nəʊ/","pos":"v. 动词","mean":"知道；懂得"},"likes":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"newspaper":{"ipa":"/ˈnjuːzpeɪpə/","pos":"n. 名词","mean":"报纸"},"not":{"ipa":"/nɒt/","pos":"adv. 副词","mean":"不（表示否定）"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"picture":{"ipa":"/ˈpɪktʃə/","pos":"n. 名词","mean":"图画；照片"},"pictures":{"ipa":"/ˈpɪktʃə/","pos":"n. 名词","mean":"图画；照片"},"ranger":{"ipa":"/ˈreɪndʒə/","pos":"n. 名词","mean":"护林员，公园管理员"},"rangers":{"ipa":"/ˈreɪndʒə/","pos":"n. 名词","mean":"护林员，公园管理员"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"seal":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹"},"seals":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"sofa":{"ipa":"/ˈsəʊfə/","pos":"n. 名词","mean":"沙发"},"stairs":{"ipa":"/steə/","pos":"n. 名词","mean":"楼梯（的一级）；（复数）楼梯"},"swimming":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"takes":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"there":{"ipa":"/ðeə/","pos":"adv. 副词","mean":"那里；在那里（there be 表示有）"},"town":{"ipa":"/taʊn/","pos":"n. 名词","mean":"城镇"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"waiting":{"ipa":"/weɪt/","pos":"v. 动词","mean":"等待；等候"},"want":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要"}};
+const GLOSS={
+  "come up": {
+    "ipa": "/kʌm/ /ʌp/",
+    "pos": "phr. v. 动词短语",
+    "mean": "上来",
+    "en": "To come up is to move from a lower to a higher place."
+  },
+  "again": {
+    "ipa": "/əˈɡen/",
+    "pos": "adv. 副词",
+    "mean": "再一次；又一次",
+    "en": "Again means one more time."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "beach": {
+    "ipa": "/biːtʃ/",
+    "pos": "n. 名词",
+    "mean": "海滩",
+    "en": "A beach is the sandy land beside the sea."
+  },
+  "camera": {
+    "ipa": "/ˈkæmərə/",
+    "pos": "n. 名词",
+    "mean": "照相机，摄影机",
+    "en": "A camera is a thing you use to take photos."
+  },
+  "canoe": {
+    "ipa": "/kəˈnuː/",
+    "pos": "n. 名词",
+    "mean": "独木舟",
+    "en": "A canoe is a narrow boat that you paddle with a single paddle."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "goes": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "Goes means moves away. We say goes with he, she and it."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "house": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "A house is a building where people live."
+  },
+  "joe": {
+    "ipa": "/dʒəʊ/",
+    "pos": "n. 名词",
+    "mean": "乔（人名）",
+    "en": "Joe is a boy's name."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "likes": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "Likes means thinks something is nice. We say likes with he, she and it."
+  },
+  "newspaper": {
+    "ipa": "/ˈnjuːzpeɪpə/",
+    "pos": "n. 名词",
+    "mean": "报纸",
+    "en": "A newspaper is a printed paper with news and stories."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "picture": {
+    "ipa": "/ˈpɪktʃə/",
+    "pos": "n. 名词",
+    "mean": "图画；照片",
+    "en": "A picture is a drawing or a photo."
+  },
+  "pictures": {
+    "ipa": "/ˈpɪktʃə/",
+    "pos": "n. 名词",
+    "mean": "图画；照片",
+    "en": "Pictures means more than one picture."
+  },
+  "ranger": {
+    "ipa": "/ˈreɪndʒə/",
+    "pos": "n. 名词",
+    "mean": "护林员，公园管理员",
+    "en": "A ranger is a person who looks after a park or forest."
+  },
+  "rangers": {
+    "ipa": "/ˈreɪndʒə/",
+    "pos": "n. 名词",
+    "mean": "护林员，公园管理员",
+    "en": "Rangers are people who look after a park or forest."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海；海洋",
+    "en": "The sea is a very big body of salt water."
+  },
+  "seal": {
+    "ipa": "/siːl/",
+    "pos": "n. 名词",
+    "mean": "海豹",
+    "en": "A seal is an animal that lives in the sea and has flippers."
+  },
+  "seals": {
+    "ipa": "/siːl/",
+    "pos": "n. 名词",
+    "mean": "海豹",
+    "en": "Seals are animals that live in the sea and have flippers."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "sofa": {
+    "ipa": "/ˈsəʊfə/",
+    "pos": "n. 名词",
+    "mean": "沙发",
+    "en": "A sofa is a soft seat for several people."
+  },
+  "stairs": {
+    "ipa": "/steə/",
+    "pos": "n. 名词",
+    "mean": "楼梯（的一级）；（复数）楼梯",
+    "en": "Stairs are steps you go up and down inside a house."
+  },
+  "swimming": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "Swimming is moving through water by using your arms and legs."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "takes": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "Takes means holds and moves something away. We say takes with he, she and it."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "town": {
+    "ipa": "/taʊn/",
+    "pos": "n. 名词",
+    "mean": "城镇",
+    "en": "A town is a place smaller than a city where people live."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "waiting": {
+    "ipa": "/weɪt/",
+    "pos": "v. 动词",
+    "mean": "等待；等候",
+    "en": "Waiting is staying until something happens or arrives."
+  },
+  "want": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "To want is to wish for something."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1128,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1143,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

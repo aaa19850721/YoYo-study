@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,104 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be made of":{"ipa":"/biː/ /ɒv/","pos":"phr. v. 动词短语","mean":"由……制成"},"cold":{"ipa":"/kəʊld/","pos":"adj. 形容词","mean":"冷的；寒冷的"},"frost":{"ipa":"/frɒst/","pos":"n. 名词","mean":"霜"},"glacier":{"ipa":"/ˈɡleɪsiə(r)/","pos":"n. 名词","mean":"冰川"},"hail":{"ipa":"/heɪl/","pos":"n. 名词","mean":"冰雹"},"house":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子"},"ice":{"ipa":"/aɪs/","pos":"n. 名词","mean":"冰"},"iceberg":{"ipa":"/ˈaɪsbɜːɡ/","pos":"n. 名词","mean":"冰山"},"igloo":{"ipa":"/ˈɪɡluː/","pos":"n. 名词","mean":"冰屋"},"rain":{"ipa":"/reɪn/","pos":"n. 名词","mean":"雨；雨水"},"river":{"ipa":"/ˈrɪvə(r)/","pos":"n. 名词","mean":"河；江"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"snowman":{"ipa":"/ˈsnəʊmæn/","pos":"n. 名词","mean":"雪人"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"}};
+const GLOSS={
+  "be made of": {
+    "ipa": "/biː/ /ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "由……制成",
+    "en": "If something is made of a material, that material is what it is built from."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "frost": {
+    "ipa": "/frɒst/",
+    "pos": "n. 名词",
+    "mean": "霜",
+    "en": "Frost is a thin white layer of ice on the ground."
+  },
+  "glacier": {
+    "ipa": "/ˈɡleɪsiə(r)/",
+    "pos": "n. 名词",
+    "mean": "冰川",
+    "en": "A glacier is a huge mass of ice that moves slowly over land."
+  },
+  "hail": {
+    "ipa": "/heɪl/",
+    "pos": "n. 名词",
+    "mean": "冰雹",
+    "en": "Hail is small balls of ice that fall from the sky."
+  },
+  "house": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "A house is a building where people live."
+  },
+  "ice": {
+    "ipa": "/aɪs/",
+    "pos": "n. 名词",
+    "mean": "冰",
+    "en": "Ice is frozen water. It is cold and hard."
+  },
+  "iceberg": {
+    "ipa": "/ˈaɪsbɜːɡ/",
+    "pos": "n. 名词",
+    "mean": "冰山",
+    "en": "An iceberg is a huge piece of ice floating in the sea."
+  },
+  "igloo": {
+    "ipa": "/ˈɪɡluː/",
+    "pos": "n. 名词",
+    "mean": "冰屋",
+    "en": "An igloo is a house made of blocks of ice."
+  },
+  "rain": {
+    "ipa": "/reɪn/",
+    "pos": "n. 名词",
+    "mean": "雨；雨水",
+    "en": "Rain is water that falls from the clouds."
+  },
+  "river": {
+    "ipa": "/ˈrɪvə(r)/",
+    "pos": "n. 名词",
+    "mean": "河；江",
+    "en": "A river is a long line of water that flows to the sea."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "snowman": {
+    "ipa": "/ˈsnəʊmæn/",
+    "pos": "n. 名词",
+    "mean": "雪人",
+    "en": "A snowman is a figure made of snow that looks like a person."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +996,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1011,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

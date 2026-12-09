@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,158 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"cold":{"ipa":"/kəʊld/","pos":"adj. 形容词","mean":"冷的；寒冷的"},"drinks":{"ipa":"/drɪŋk/","pos":"v. 动词","mean":"喝；饮"},"friday":{"ipa":"/ˈfraɪdeɪ/","pos":"n. 名词","mean":"星期五"},"hats":{"ipa":"/hæt/","pos":"n. 名词","mean":"帽子"},"hot":{"ipa":"/hɒt/","pos":"adj. 形容词","mean":"热的；辣的"},"hungry":{"ipa":"/ˈhʌŋɡri/","pos":"adj. 形容词","mean":"饥饿的"},"jackets":{"ipa":"/ˈdʒækɪt/","pos":"n. 名词","mean":"夹克衫；短上衣"},"keys":{"ipa":"/kiː/","pos":"n. 名词","mean":"钥匙"},"locked":{"ipa":"/lɒk/","pos":"v. 动词","mean":"锁上；锁住"},"lost":{"ipa":"/lɒst/","pos":"adj. 形容词","mean":"迷路的；丢失的"},"lunch":{"ipa":"/lʌntʃ/","pos":"n. 名词","mean":"午餐"},"maps":{"ipa":"/mæp/","pos":"n. 名词","mean":"地图"},"monday":{"ipa":"/ˈmʌndeɪ/","pos":"n. 名词","mean":"星期一"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"saturday":{"ipa":"/ˈsætədeɪ/","pos":"n. 名词","mean":"星期六"},"shoes":{"ipa":"/ʃuː/","pos":"n. 名词","mean":"鞋，鞋子"},"sunday":{"ipa":"/ˈsʌndeɪ/","pos":"n. 名词","mean":"星期日"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"thirsty":{"ipa":"/ˈθɜːsti/","pos":"adj. 形容词","mean":"口渴的"},"thursday":{"ipa":"/ˈθɜːzdeɪ/","pos":"n. 名词","mean":"星期四"},"today":{"ipa":"/təˈdeɪ/","pos":"adv. 副词","mean":"今天"},"tuesday":{"ipa":"/ˈtjuːzdeɪ/","pos":"n. 名词","mean":"星期二"},"umbrellas":{"ipa":"/ʌmˈbrelə/","pos":"n. 名词","mean":"雨伞；伞"},"wednesday":{"ipa":"/ˈwenzdeɪ/","pos":"n. 名词","mean":"星期三"},"wet":{"ipa":"/wet/","pos":"adj. 形容词","mean":"湿的"}};
+const GLOSS={
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "drinks": {
+    "ipa": "/drɪŋk/",
+    "pos": "v. 动词",
+    "mean": "喝；饮",
+    "en": "Drinks are liquids that you can drink."
+  },
+  "friday": {
+    "ipa": "/ˈfraɪdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期五",
+    "en": "Friday is the day between Thursday and Saturday."
+  },
+  "hats": {
+    "ipa": "/hæt/",
+    "pos": "n. 名词",
+    "mean": "帽子",
+    "en": "Hats are things you wear on your head."
+  },
+  "hot": {
+    "ipa": "/hɒt/",
+    "pos": "adj. 形容词",
+    "mean": "热的；辣的",
+    "en": "If something is hot, it is very warm."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "jackets": {
+    "ipa": "/ˈdʒækɪt/",
+    "pos": "n. 名词",
+    "mean": "夹克衫；短上衣",
+    "en": "Jackets are short coats worn on the upper body."
+  },
+  "keys": {
+    "ipa": "/kiː/",
+    "pos": "n. 名词",
+    "mean": "钥匙",
+    "en": "Keys are small metal objects used to open locks."
+  },
+  "locked": {
+    "ipa": "/lɒk/",
+    "pos": "v. 动词",
+    "mean": "锁上；锁住",
+    "en": "Locked is the past form of lock. If something was locked, it was fastened with a key."
+  },
+  "lost": {
+    "ipa": "/lɒst/",
+    "pos": "adj. 形容词",
+    "mean": "迷路的；丢失的",
+    "en": "If something is lost, you cannot find it."
+  },
+  "lunch": {
+    "ipa": "/lʌntʃ/",
+    "pos": "n. 名词",
+    "mean": "午餐",
+    "en": "Lunch is the meal you eat in the middle of the day."
+  },
+  "maps": {
+    "ipa": "/mæp/",
+    "pos": "n. 名词",
+    "mean": "地图",
+    "en": "Maps are drawings of places that show where things are."
+  },
+  "monday": {
+    "ipa": "/ˈmʌndeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期一",
+    "en": "Monday is the day after Sunday."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "saturday": {
+    "ipa": "/ˈsætədeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期六",
+    "en": "Saturday is the day after Friday."
+  },
+  "shoes": {
+    "ipa": "/ʃuː/",
+    "pos": "n. 名词",
+    "mean": "鞋，鞋子",
+    "en": "Shoes are things you wear on your feet."
+  },
+  "sunday": {
+    "ipa": "/ˈsʌndeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期日",
+    "en": "Sunday is the first day of the week."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "thirsty": {
+    "ipa": "/ˈθɜːsti/",
+    "pos": "adj. 形容词",
+    "mean": "口渴的",
+    "en": "If you are thirsty, you want a drink."
+  },
+  "thursday": {
+    "ipa": "/ˈθɜːzdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期四",
+    "en": "Thursday is the day between Wednesday and Friday."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "tuesday": {
+    "ipa": "/ˈtjuːzdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期二",
+    "en": "Tuesday is the day after Monday."
+  },
+  "umbrellas": {
+    "ipa": "/ʌmˈbrelə/",
+    "pos": "n. 名词",
+    "mean": "雨伞；伞",
+    "en": "Umbrellas are things you hold over your head to keep off the rain."
+  },
+  "wednesday": {
+    "ipa": "/ˈwenzdeɪ/",
+    "pos": "n. 名词",
+    "mean": "星期三",
+    "en": "Wednesday is the day after Tuesday."
+  },
+  "wet": {
+    "ipa": "/wet/",
+    "pos": "adj. 形容词",
+    "mean": "湿的",
+    "en": "If something is wet, it has water on it."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1050,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1065,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

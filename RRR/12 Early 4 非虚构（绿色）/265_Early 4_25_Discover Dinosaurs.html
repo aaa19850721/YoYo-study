@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,458 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"as long as":{"ipa":"/æz/ /lɒŋ/ /æz/","pos":"phr. 短语","mean":"只要；和……一样长"},"be like":{"ipa":"/biː/ /laɪk/","pos":"phr. v. 动词短语","mean":"像"},"as big as":{"ipa":"/æz/ /bɪɡ/ /æz/","pos":"phr. 短语","mean":"和……一样大"},"fight off":{"ipa":"/faɪt/ /ɒf/","pos":"phr. 短语","mean":"击退"},"above":{"ipa":"/əˈbʌv/","pos":"adv. 副词","mean":"在……上方；在上面"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"babies":{"ipa":"/ˈbeɪbi/","pos":"n. 名词","mean":"婴儿；宝宝"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"biggest":{"ipa":"/ˈbɪɡɪst/","pos":"adj. 形容词","mean":"最大的"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"bit":{"ipa":"/bɪt/","pos":"n. 名词","mean":"一点儿，少量（a bit）"},"branches":{"ipa":"/brɑːntʃ/","pos":"n. 名词","mean":"树枝"},"claws":{"ipa":"/klɔː/","pos":"n. 名词","mean":"爪子"},"crocodiles":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"dinosaurs":{"ipa":"/ˈdaɪnəsɔː(r)/","pos":"n. 名词","mean":"恐龙"},"eggs":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋"},"elephants":{"ipa":"/ˈelɪfənt/","pos":"n. 名词","mean":"大象"},"enemies":{"ipa":"/ˈenəmi/","pos":"n. 名词","mean":"敌人，仇敌"},"fast":{"ipa":"/fɑːst/","pos":"adj. 形容词","mean":"快的；迅速的"},"fierce":{"ipa":"/fɪəs/","pos":"adj. 形容词","mean":"凶猛的；激烈的"},"fiercest":{"ipa":"/ˈfɪəsɪst/","pos":"adj. 形容词","mean":"最凶猛的（fierce 的最高级）"},"fight":{"ipa":"/faɪt/","pos":"v. 动词","mean":"打架；与……战斗"},"fins":{"ipa":"/fɪn/","pos":"n. 名词","mean":"鳍；鱼鳍"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"flying":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"four":{"ipa":"/fɔː/","pos":"num. 数词","mean":"四；四个"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"hatch":{"ipa":"/hætʃ/","pos":"v. 动词","mean":"孵出；孵化"},"heavy":{"ipa":"/ˈhevi/","pos":"adj. 形容词","mean":"重的"},"high":{"ipa":"/haɪ/","pos":"adj. 形容词","mean":"高的"},"hit":{"ipa":"/hɪt/","pos":"v. 动词","mean":"打；击打"},"horns":{"ipa":"/hɔːn/","pos":"n. 名词","mean":"角；号角"},"lakes":{"ipa":"/leɪk/","pos":"n. 名词","mean":"湖；湖泊"},"legs":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"living":{"ipa":"/lɪv/","pos":"v. 动词","mean":"居住"},"lizards":{"ipa":"/ˈlɪzəd/","pos":"n. 名词","mean":"蜥蜴"},"long":{"ipa":"/lɒŋ/","pos":"adj. 形容词","mean":"长的"},"longest":{"ipa":"/ˈlɒŋgɪst/","pos":"adj. 形容词","mean":"最长的（long 的最高级）"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"many":{"ipa":"/ˈmeni/","pos":"det. 限定词","mean":"许多"},"meat-eaters":{"ipa":"/ˈmiːt ˌiːtə/","pos":"n. 名词","mean":"食肉动物"},"necks":{"ipa":"/nek/","pos":"n. 名词","mean":"脖子；颈"},"now":{"ipa":"/naʊ/","pos":"adv. 副词","mean":"现在"},"off":{"ipa":"/ɒf/","pos":"adv. 副词","mean":"离开；起飞（lift off 起飞）"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"paddles":{"ipa":"/ˈpædl/","pos":"n. 名词","mean":"桨；船桨"},"planes":{"ipa":"/plæn/","pos":"v. 动词","mean":"计划；打算"},"plants":{"ipa":"/plɑːnt/","pos":"n. 名词","mean":"植物"},"reptiles":{"ipa":"/ˈreptaɪl/","pos":"n. 名词","mean":"爬行动物"},"row":{"ipa":"/rəʊ/","pos":"n. 名词","mean":"一排，一行"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"seven":{"ipa":"/ˈsevn/","pos":"num. 数词","mean":"七；七个"},"shapes":{"ipa":"/ʃeɪp/","pos":"n. 名词","mean":"形状"},"sharp":{"ipa":"/ʃɑːp/","pos":"adj. 形容词","mean":"锋利的；尖的"},"sizes":{"ipa":"/saɪz/","pos":"n. 名词","mean":"大小；尺寸"},"smallest":{"ipa":"/ˈsmɔːlɪst/","pos":"adj. 形容词","mean":"最小的"},"snakes":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"swim":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"swimmers":{"ipa":"/ˈswɪmə(r)/","pos":"n. 名词","mean":"游泳者；游泳的人"},"tail":{"ipa":"/teɪl/","pos":"n. 名词","mean":"尾巴"},"tall":{"ipa":"/tɔːl/","pos":"adj. 形容词","mean":"高的"},"tallest":{"ipa":"/ˈtɔːlɪst/","pos":"adj. 形容词","mean":"最高的"},"there":{"ipa":"/ðeə/","pos":"adv. 副词","mean":"那里；在那里（there be 表示有）"},"today":{"ipa":"/təˈdeɪ/","pos":"adv. 副词","mean":"今天"},"trees":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"turtles":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"walked":{"ipa":"/wɔːk/","pos":"v. 动词","mean":"走路；散步"},"world":{"ipa":"/wɜːld/","pos":"n. 名词","mean":"世界"}};
+const GLOSS={
+  "as long as": {
+    "ipa": "/æz/ /lɒŋ/ /æz/",
+    "pos": "phr. 短语",
+    "mean": "只要；和……一样长",
+    "en": "As long as means provided that, or the same length as."
+  },
+  "be like": {
+    "ipa": "/biː/ /laɪk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "像",
+    "en": "If something is like another thing, it is similar to it."
+  },
+  "as big as": {
+    "ipa": "/æz/ /bɪɡ/ /æz/",
+    "pos": "phr. 短语",
+    "mean": "和……一样大",
+    "en": "If something is as big as another, it is the same size."
+  },
+  "fight off": {
+    "ipa": "/faɪt/ /ɒf/",
+    "pos": "phr. 短语",
+    "mean": "击退",
+    "en": "To fight off is to drive away an attacker by fighting."
+  },
+  "above": {
+    "ipa": "/əˈbʌv/",
+    "pos": "adv. 副词",
+    "mean": "在……上方；在上面",
+    "en": "If something is above, it is higher up than another thing."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "babies": {
+    "ipa": "/ˈbeɪbi/",
+    "pos": "n. 名词",
+    "mean": "婴儿；宝宝",
+    "en": "Babies is more than one baby."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "biggest": {
+    "ipa": "/ˈbɪɡɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最大的",
+    "en": "Biggest means the most big."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "bit": {
+    "ipa": "/bɪt/",
+    "pos": "n. 名词",
+    "mean": "一点儿，少量（a bit）",
+    "en": "A bit means a small piece or a small amount."
+  },
+  "branches": {
+    "ipa": "/brɑːntʃ/",
+    "pos": "n. 名词",
+    "mean": "树枝",
+    "en": "Branches are the parts of a tree that grow out from the trunk."
+  },
+  "claws": {
+    "ipa": "/klɔː/",
+    "pos": "n. 名词",
+    "mean": "爪子",
+    "en": "Claws means more than one claw."
+  },
+  "crocodiles": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "Crocodiles are large animals with sharp teeth that live in water."
+  },
+  "dinosaurs": {
+    "ipa": "/ˈdaɪnəsɔː(r)/",
+    "pos": "n. 名词",
+    "mean": "恐龙",
+    "en": "Dinosaurs are huge animals that lived on Earth long ago."
+  },
+  "eggs": {
+    "ipa": "/eɡ/",
+    "pos": "n. 名词",
+    "mean": "蛋；鸡蛋",
+    "en": "Eggs are what hens lay. We can eat them."
+  },
+  "elephants": {
+    "ipa": "/ˈelɪfənt/",
+    "pos": "n. 名词",
+    "mean": "大象",
+    "en": "Elephants are very large animals with long trunks and big ears."
+  },
+  "enemies": {
+    "ipa": "/ˈenəmi/",
+    "pos": "n. 名词",
+    "mean": "敌人，仇敌",
+    "en": "Enemies are people or animals that want to harm you."
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "pos": "adj. 形容词",
+    "mean": "快的；迅速的",
+    "en": "If something is fast, it moves quickly."
+  },
+  "fierce": {
+    "ipa": "/fɪəs/",
+    "pos": "adj. 形容词",
+    "mean": "凶猛的；激烈的",
+    "en": "If an animal is fierce, it is wild and ready to attack."
+  },
+  "fiercest": {
+    "ipa": "/ˈfɪəsɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最凶猛的（fierce 的最高级）",
+    "en": "Fiercest means the most wild and ready to attack of all."
+  },
+  "fight": {
+    "ipa": "/faɪt/",
+    "pos": "v. 动词",
+    "mean": "打架；与……战斗",
+    "en": "To fight is to struggle against someone with force."
+  },
+  "fins": {
+    "ipa": "/fɪn/",
+    "pos": "n. 名词",
+    "mean": "鳍；鱼鳍",
+    "en": "Fins are the flat parts that help a fish swim."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "flying": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "Flying is moving through the air like a bird."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "four": {
+    "ipa": "/fɔː/",
+    "pos": "num. 数词",
+    "mean": "四；四个",
+    "en": "Four is the number 4."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "hatch": {
+    "ipa": "/hætʃ/",
+    "pos": "v. 动词",
+    "mean": "孵出；孵化",
+    "en": "To hatch is to break out of an egg."
+  },
+  "heavy": {
+    "ipa": "/ˈhevi/",
+    "pos": "adj. 形容词",
+    "mean": "重的",
+    "en": "If something is heavy, it is hard to lift."
+  },
+  "high": {
+    "ipa": "/haɪ/",
+    "pos": "adj. 形容词",
+    "mean": "高的",
+    "en": "If something is high, it is far up above the ground."
+  },
+  "hit": {
+    "ipa": "/hɪt/",
+    "pos": "v. 动词",
+    "mean": "打；击打",
+    "en": "To hit something is to knock it with your hand or an object."
+  },
+  "horns": {
+    "ipa": "/hɔːn/",
+    "pos": "n. 名词",
+    "mean": "角；号角",
+    "en": "Horns are hard, pointed parts on the head of an animal like a cow."
+  },
+  "lakes": {
+    "ipa": "/leɪk/",
+    "pos": "n. 名词",
+    "mean": "湖；湖泊",
+    "en": "Lakes are large areas of water surrounded by land."
+  },
+  "legs": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Legs is more than one leg."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "living": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "Living is having a home in a place, or being alive."
+  },
+  "lizards": {
+    "ipa": "/ˈlɪzəd/",
+    "pos": "n. 名词",
+    "mean": "蜥蜴",
+    "en": "Lizards are small animals with a long tail and short legs."
+  },
+  "long": {
+    "ipa": "/lɒŋ/",
+    "pos": "adj. 形容词",
+    "mean": "长的",
+    "en": "If something is long, it is not short."
+  },
+  "longest": {
+    "ipa": "/ˈlɒŋgɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最长的（long 的最高级）",
+    "en": "Longest means having the greatest length of all."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "many": {
+    "ipa": "/ˈmeni/",
+    "pos": "det. 限定词",
+    "mean": "许多",
+    "en": "Many means a large number of things."
+  },
+  "meat-eaters": {
+    "ipa": "/ˈmiːt ˌiːtə/",
+    "pos": "n. 名词",
+    "mean": "食肉动物",
+    "en": "Meat-eaters are animals that eat the flesh of other animals."
+  },
+  "necks": {
+    "ipa": "/nek/",
+    "pos": "n. 名词",
+    "mean": "脖子；颈",
+    "en": "Necks are the parts between your head and your body."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "paddles": {
+    "ipa": "/ˈpædl/",
+    "pos": "n. 名词",
+    "mean": "桨；船桨",
+    "en": "Paddles are flat blades used to move a boat through water."
+  },
+  "planes": {
+    "ipa": "/plæn/",
+    "pos": "v. 动词",
+    "mean": "计划；打算",
+    "en": "Planes are machines with wings that fly in the sky."
+  },
+  "plants": {
+    "ipa": "/plɑːnt/",
+    "pos": "n. 名词",
+    "mean": "植物",
+    "en": "Plants are living things that grow in soil and use sunlight."
+  },
+  "reptiles": {
+    "ipa": "/ˈreptaɪl/",
+    "pos": "n. 名词",
+    "mean": "爬行动物",
+    "en": "Reptiles are animals like snakes and lizards that have scales and lay eggs."
+  },
+  "row": {
+    "ipa": "/rəʊ/",
+    "pos": "n. 名词",
+    "mean": "一排，一行",
+    "en": "A row is a line of people or things side by side."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海；海洋",
+    "en": "The sea is a very big body of salt water."
+  },
+  "seven": {
+    "ipa": "/ˈsevn/",
+    "pos": "num. 数词",
+    "mean": "七；七个",
+    "en": "Seven is the number 7."
+  },
+  "shapes": {
+    "ipa": "/ʃeɪp/",
+    "pos": "n. 名词",
+    "mean": "形状",
+    "en": "Shapes are the outside forms of objects."
+  },
+  "sharp": {
+    "ipa": "/ʃɑːp/",
+    "pos": "adj. 形容词",
+    "mean": "锋利的；尖的",
+    "en": "If something is sharp, it has a fine edge or point that can cut."
+  },
+  "sizes": {
+    "ipa": "/saɪz/",
+    "pos": "n. 名词",
+    "mean": "大小；尺寸",
+    "en": "Sizes are how big or small things are."
+  },
+  "smallest": {
+    "ipa": "/ˈsmɔːlɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最小的",
+    "en": "Smallest means the least in size of all."
+  },
+  "snakes": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "Snakes means more than one snake."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "swimmers": {
+    "ipa": "/ˈswɪmə(r)/",
+    "pos": "n. 名词",
+    "mean": "游泳者；游泳的人",
+    "en": "Swimmers are people who swim."
+  },
+  "tail": {
+    "ipa": "/teɪl/",
+    "pos": "n. 名词",
+    "mean": "尾巴",
+    "en": "A tail is the part at the back of an animal."
+  },
+  "tall": {
+    "ipa": "/tɔːl/",
+    "pos": "adj. 形容词",
+    "mean": "高的",
+    "en": "If someone is tall, they are big from head to foot."
+  },
+  "tallest": {
+    "ipa": "/ˈtɔːlɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最高的",
+    "en": "Tallest means having the greatest height of all."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "trees": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "Trees means more than one tree."
+  },
+  "turtles": {
+    "ipa": "/ˈtɜːtl/",
+    "pos": "n. 名词",
+    "mean": "海龟；龟",
+    "en": "Turtles are animals with a hard shell that live in or near water."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "walked": {
+    "ipa": "/wɔːk/",
+    "pos": "v. 动词",
+    "mean": "走路；散步",
+    "en": "Walked is the past form of walk. If you walked, you moved on foot."
+  },
+  "world": {
+    "ipa": "/wɜːld/",
+    "pos": "n. 名词",
+    "mean": "世界",
+    "en": "The world is the earth and all the people and things on it."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1350,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1365,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

@@ -143,6 +143,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,55 +867,300 @@ document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak(
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
 const GLOSS={
-  'get out of the way':{ipa:'/ɡet aʊt ɒv ðə weɪ/',pos:'phr. v. 动词短语',mean:'让开；躲开'},
-  'at a crossing':{ipa:'/æt ə ˈkrɒsɪŋ/',pos:'phr. 介词短语',mean:'在十字路口'},
-  'tell the time':{ipa:'/tel ðə taɪm/',pos:'phr. v. 动词短语',mean:'报时'},
-  'at the door':{ipa:'/æt ðə dɔː/',pos:'phr. 介词短语',mean:'在门口'},
-  'get out of':{ipa:'/ɡet aʊt ɒv/',pos:'phr. v. 动词短语',mean:'从……出来；让开'},
-  'at school':{ipa:'/æt skuːl/',pos:'phr. 介词短语',mean:'在学校'},
-  'children':{ipa:'/ˈtʃɪldrən/',pos:'n. 名词',mean:'孩子们'},
-  'crossing':{ipa:'/ˈkrɒsɪŋ/',pos:'n. 名词',mean:'十字路口；道口'},
-  'visitors':{ipa:'/ˈvɪzɪtəz/',pos:'n. 名词',mean:'访客（复数）'},
-  'farmer':{ipa:'/ˈfɑːmə/',pos:'n. 名词',mean:'农民'},
-  'people':{ipa:'/ˈpiːpl/',pos:'n. 名词',mean:'人们'},
-  'school':{ipa:'/skuːl/',pos:'n. 名词',mean:'学校'},
-  'bells':{ipa:'/belz/',pos:'n. 名词',mean:'铃（复数）'},
-  'birds':{ipa:'/bɜːdz/',pos:'n. 名词',mean:'鸟（复数）'},
-  'clock':{ipa:'/klɒk/',pos:'n. 名词',mean:'钟'},
-  'house':{ipa:'/haʊs/',pos:'n. 名词',mean:'房子'},
-  'phone':{ipa:'/fəʊn/',pos:'n. 名词',mean:'电话'},
-  'rider':{ipa:'/ˈraɪdə/',pos:'n. 名词',mean:'骑车人'},
-  'rings':{ipa:'/rɪŋz/',pos:'v. 动词',mean:'（铃、钟）响（第三人称单数）'},
-  'tells':{ipa:'/telz/',pos:'v. 动词',mean:'告诉（第三人称单数）'},
-  'train':{ipa:'/treɪn/',pos:'n. 名词',mean:'火车'},
-  'bell':{ipa:'/bel/',pos:'n. 名词',mean:'铃；钟'},
-  'bike':{ipa:'/baɪk/',pos:'n. 名词',mean:'自行车'},
-  'door':{ipa:'/dɔː/',pos:'n. 名词',mean:'门'},
-  'find':{ipa:'/faɪnd/',pos:'v. 动词',mean:'找到；发现'},
-  'have':{ipa:'/hæv/',pos:'v. 动词',mean:'有；拥有'},
-  'neck':{ipa:'/nek/',pos:'n. 名词',mean:'脖子'},
-  'play':{ipa:'/pleɪ/',pos:'v. 动词',mean:'玩；玩耍'},
-  'ring':{ipa:'/rɪŋ/',pos:'v. 动词',mean:'（铃、钟）响；鸣响'},
-  'stop':{ipa:'/stɒp/',pos:'v. 动词',mean:'停；停止'},
-  'tell':{ipa:'/tel/',pos:'v. 动词',mean:'告诉；讲述'},
-  'time':{ipa:'/taɪm/',pos:'n. 名词',mean:'时间'},
-  'town':{ipa:'/taʊn/',pos:'n. 名词',mean:'城镇'},
-  'when':{ipa:'/wen/',pos:'adv. 副词',mean:'什么时候；当……时'},
-  'work':{ipa:'/wɜːk/',pos:'v. 动词',mean:'工作'},
-  'big':{ipa:'/bɪɡ/',pos:'adj. 形容词',mean:'大的'},
-  'can':{ipa:'/kæn/',pos:'v. 动词',mean:'能；会（情态动词）'},
-  'cat':{ipa:'/kæt/',pos:'n. 名词',mean:'猫'},
-  'cow':{ipa:'/kaʊ/',pos:'n. 名词',mean:'牛'},
-  'get':{ipa:'/ɡet/',pos:'v. 动词',mean:'得到；获得'},
-  'has':{ipa:'/hæz/',pos:'v. 动词',mean:'有（第三人称单数）'},
-  'his':{ipa:'/hɪz/',pos:'det. 限定词',mean:'他的'},
-  'its':{ipa:'/ɪts/',pos:'det. 限定词',mean:'它的'},
-  'say':{ipa:'/seɪ/',pos:'v. 动词',mean:'说；讲'},
-  'the':{ipa:'/ðə/',pos:'det. 限定词',mean:'这个；那个'},
-  'too':{ipa:'/tuː/',pos:'adv. 副词',mean:'也；太'},
-  'way':{ipa:'/weɪ/',pos:'n. 名词',mean:'路；方法'},
-  'so':{ipa:'/səʊ/',pos:'adv. 副词',mean:'所以；如此'},
-  'a':{ipa:'/ə/',pos:'det. 限定词',mean:'一个；某一'}
+  "get out of the way": {
+    "ipa": "/ɡet aʊt ɒv ðə weɪ/",
+    "pos": "phr. v. 动词短语",
+    "mean": "让开；躲开",
+    "en": "To get out of the way is to move aside so you do not block something."
+  },
+  "at a crossing": {
+    "ipa": "/æt ə ˈkrɒsɪŋ/",
+    "pos": "phr. 介词短语",
+    "mean": "在十字路口",
+    "en": "At a crossing means at a place where you can go across a road."
+  },
+  "tell the time": {
+    "ipa": "/tel ðə taɪm/",
+    "pos": "phr. v. 动词短语",
+    "mean": "报时",
+    "en": "To tell the time is to say what the clock shows."
+  },
+  "at the door": {
+    "ipa": "/æt ðə dɔː/",
+    "pos": "phr. 介词短语",
+    "mean": "在门口",
+    "en": "At the door means beside or near the door."
+  },
+  "get out of": {
+    "ipa": "/ɡet aʊt ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "从……出来；让开",
+    "en": "To get out of a place is to leave it."
+  },
+  "at school": {
+    "ipa": "/æt skuːl/",
+    "pos": "phr. 介词短语",
+    "mean": "在学校",
+    "en": "At school means in the building where you go to learn."
+  },
+  "children": {
+    "ipa": "/ˈtʃɪldrən/",
+    "pos": "n. 名词",
+    "mean": "孩子们",
+    "en": "Children is more than one child."
+  },
+  "crossing": {
+    "ipa": "/ˈkrɒsɪŋ/",
+    "pos": "n. 名词",
+    "mean": "十字路口；道口",
+    "en": "A crossing is a place where you can go across a road or river."
+  },
+  "visitors": {
+    "ipa": "/ˈvɪzɪtəz/",
+    "pos": "n. 名词",
+    "mean": "访客（复数）",
+    "en": "Visitors are people who come to see a place or someone."
+  },
+  "farmer": {
+    "ipa": "/ˈfɑːmə/",
+    "pos": "n. 名词",
+    "mean": "农民",
+    "en": "A farmer is a person who grows food or keeps animals on a farm."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们",
+    "en": "People is more than one person."
+  },
+  "school": {
+    "ipa": "/skuːl/",
+    "pos": "n. 名词",
+    "mean": "学校",
+    "en": "A school is a place where children go to learn."
+  },
+  "bells": {
+    "ipa": "/belz/",
+    "pos": "n. 名词",
+    "mean": "铃（复数）",
+    "en": "Bells are devices that ring with a clear sound."
+  },
+  "birds": {
+    "ipa": "/bɜːdz/",
+    "pos": "n. 名词",
+    "mean": "鸟（复数）",
+    "en": "Birds means more than one bird."
+  },
+  "clock": {
+    "ipa": "/klɒk/",
+    "pos": "n. 名词",
+    "mean": "钟",
+    "en": "A clock is a thing that tells the time."
+  },
+  "house": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "A house is a building where people live."
+  },
+  "phone": {
+    "ipa": "/fəʊn/",
+    "pos": "n. 名词",
+    "mean": "电话",
+    "en": "A phone is a thing you use to talk to someone far away."
+  },
+  "rider": {
+    "ipa": "/ˈraɪdə/",
+    "pos": "n. 名词",
+    "mean": "骑车人",
+    "en": "A rider is a person who rides a horse, bike or other vehicle."
+  },
+  "rings": {
+    "ipa": "/rɪŋz/",
+    "pos": "v. 动词",
+    "mean": "（铃、钟）响（第三人称单数）",
+    "en": "Rings means makes the sound of a bell. We say rings with he, she and it."
+  },
+  "tells": {
+    "ipa": "/telz/",
+    "pos": "v. 动词",
+    "mean": "告诉（第三人称单数）",
+    "en": "Tells means says words to someone. We say tells with he, she and it."
+  },
+  "train": {
+    "ipa": "/treɪn/",
+    "pos": "n. 名词",
+    "mean": "火车",
+    "en": "A train is a line of cars that moves on rails."
+  },
+  "bell": {
+    "ipa": "/bel/",
+    "pos": "n. 名词",
+    "mean": "铃；钟",
+    "en": "A bell is a device that rings with a clear sound."
+  },
+  "bike": {
+    "ipa": "/baɪk/",
+    "pos": "n. 名词",
+    "mean": "自行车",
+    "en": "A bike is a thing with two wheels that you ride."
+  },
+  "door": {
+    "ipa": "/dɔː/",
+    "pos": "n. 名词",
+    "mean": "门",
+    "en": "A door is a thing you open to go in or out."
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "pos": "v. 动词",
+    "mean": "找到；发现",
+    "en": "To find is to discover something you were looking for."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "neck": {
+    "ipa": "/nek/",
+    "pos": "n. 名词",
+    "mean": "脖子",
+    "en": "Your neck is the part between your head and your body."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "ring": {
+    "ipa": "/rɪŋ/",
+    "pos": "v. 动词",
+    "mean": "（铃、钟）响；鸣响",
+    "en": "To ring is to make the sound of a bell."
+  },
+  "stop": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停；停止",
+    "en": "To stop is to not do something any more."
+  },
+  "tell": {
+    "ipa": "/tel/",
+    "pos": "v. 动词",
+    "mean": "告诉；讲述",
+    "en": "To tell is to say something to someone."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "town": {
+    "ipa": "/taʊn/",
+    "pos": "n. 名词",
+    "mean": "城镇",
+    "en": "A town is a place smaller than a city where people live."
+  },
+  "when": {
+    "ipa": "/wen/",
+    "pos": "adv. 副词",
+    "mean": "什么时候；当……时",
+    "en": "When asks about the time of something."
+  },
+  "work": {
+    "ipa": "/wɜːk/",
+    "pos": "v. 动词",
+    "mean": "工作",
+    "en": "To work is to do a job."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "can": {
+    "ipa": "/kæn/",
+    "pos": "v. 动词",
+    "mean": "能；会（情态动词）",
+    "en": "Can means you are able to do something."
+  },
+  "cat": {
+    "ipa": "/kæt/",
+    "pos": "n. 名词",
+    "mean": "猫",
+    "en": "A cat is a small animal with soft fur. It says meow."
+  },
+  "cow": {
+    "ipa": "/kaʊ/",
+    "pos": "n. 名词",
+    "mean": "牛",
+    "en": "A cow is a big animal that gives milk."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；获得",
+    "en": "To get something is to receive it."
+  },
+  "has": {
+    "ipa": "/hæz/",
+    "pos": "v. 动词",
+    "mean": "有（第三人称单数）",
+    "en": "Has means owns or holds. We say has with he, she and it."
+  },
+  "his": {
+    "ipa": "/hɪz/",
+    "pos": "det. 限定词",
+    "mean": "他的",
+    "en": "His means it belongs to a boy."
+  },
+  "its": {
+    "ipa": "/ɪts/",
+    "pos": "det. 限定词",
+    "mean": "它的",
+    "en": "Its means it belongs to a thing or animal."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说；讲",
+    "en": "To say is to tell with words."
+  },
+  "the": {
+    "ipa": "/ðə/",
+    "pos": "det. 限定词",
+    "mean": "这个；那个",
+    "en": "The points to a thing you and I both know about."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "way": {
+    "ipa": "/weɪ/",
+    "pos": "n. 名词",
+    "mean": "路；方法",
+    "en": "A way is a route or a method of doing something."
+  },
+  "so": {
+    "ipa": "/səʊ/",
+    "pos": "adv. 副词",
+    "mean": "所以；如此",
+    "en": "So means very or in this way."
+  },
+  "a": {
+    "ipa": "/ə/",
+    "pos": "det. 限定词",
+    "mean": "一个；某一",
+    "en": "A means one thing, but not a special one."
+  }
 };
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
@@ -947,7 +1193,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 
@@ -963,6 +1209,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

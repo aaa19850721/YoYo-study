@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,206 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a lot of":{"ipa":"/ə/ /lɒt/ /ɒv/","pos":"phr. 名词短语","mean":"许多"},"come out of":{"ipa":"/kʌm/ /aʊt/ /ɒv/","pos":"phr. v. 动词短语","mean":"从……出来"},"come out":{"ipa":"/kʌm/ /aʊt/","pos":"phr. v. 动词短语","mean":"出来；出现"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"boy":{"ipa":"/bɔɪ/","pos":"n. 名词","mean":"男孩"},"come":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"hand":{"ipa":"/hænd/","pos":"n. 名词","mean":"手"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"hungry":{"ipa":"/ˈhʌŋɡri/","pos":"adj. 形容词","mean":"饥饿的"},"jar":{"ipa":"/dʒɑː/","pos":"n. 名词","mean":"罐子；广口瓶"},"let":{"ipa":"/let/","pos":"v. 动词","mean":"让；允许"},"lot":{"ipa":"/lɒt/","pos":"n. 名词","mean":"许多（a lot of）"},"many":{"ipa":"/ˈmeni/","pos":"det. 限定词","mean":"许多"},"mother":{"ipa":"/ˈmʌðə(r)/","pos":"n. 名词","mean":"妈妈；母亲"},"next":{"ipa":"/nekst/","pos":"adv. 副词","mean":"接下来；下一个"},"now":{"ipa":"/naʊ/","pos":"adv. 副词","mean":"现在"},"nuts":{"ipa":"/nʌt/","pos":"n. 名词","mean":"坚果"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"pulled":{"ipa":"/pʊl/","pos":"v. 动词","mean":"拉；拖"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"shouted":{"ipa":"/ʃaʊt/","pos":"v. 动词","mean":"喊；大声叫"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"stuck":{"ipa":"/stʌk/","pos":"adj. 形容词","mean":"卡住的；动不了的"},"table":{"ipa":"/ˈteɪbl/","pos":"n. 名词","mean":"桌子"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"time":{"ipa":"/taɪm/","pos":"n. 名词","mean":"时间；次"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"wanted":{"ipa":"/wɒnt/","pos":"v. 动词","mean":"想要"}};
+const GLOSS={
+  "a lot of": {
+    "ipa": "/ə/ /lɒt/ /ɒv/",
+    "pos": "phr. 名词短语",
+    "mean": "许多",
+    "en": "A lot of means a very large number or amount."
+  },
+  "come out of": {
+    "ipa": "/kʌm/ /aʊt/ /ɒv/",
+    "pos": "phr. v. 动词短语",
+    "mean": "从……出来",
+    "en": "To come out of a place is to move from inside it to outside."
+  },
+  "come out": {
+    "ipa": "/kʌm/ /aʊt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "出来；出现",
+    "en": "To come out is to appear or move out from a place."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "boy": {
+    "ipa": "/bɔɪ/",
+    "pos": "n. 名词",
+    "mean": "男孩",
+    "en": "A boy is a young male person."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "hand": {
+    "ipa": "/hænd/",
+    "pos": "n. 名词",
+    "mean": "手",
+    "en": "Your hand is the part of your body at the end of your arm."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "jar": {
+    "ipa": "/dʒɑː/",
+    "pos": "n. 名词",
+    "mean": "罐子；广口瓶",
+    "en": "A jar is a glass container with a lid."
+  },
+  "let": {
+    "ipa": "/let/",
+    "pos": "v. 动词",
+    "mean": "让；允许",
+    "en": "To let is to allow someone to do something."
+  },
+  "lot": {
+    "ipa": "/lɒt/",
+    "pos": "n. 名词",
+    "mean": "许多（a lot of）",
+    "en": "A lot means a great many or a great deal."
+  },
+  "many": {
+    "ipa": "/ˈmeni/",
+    "pos": "det. 限定词",
+    "mean": "许多",
+    "en": "Many means a large number of things."
+  },
+  "mother": {
+    "ipa": "/ˈmʌðə(r)/",
+    "pos": "n. 名词",
+    "mean": "妈妈；母亲",
+    "en": "Mother is another word for mum."
+  },
+  "next": {
+    "ipa": "/nekst/",
+    "pos": "adv. 副词",
+    "mean": "接下来；下一个",
+    "en": "Next means after this one."
+  },
+  "now": {
+    "ipa": "/naʊ/",
+    "pos": "adv. 副词",
+    "mean": "现在",
+    "en": "Now means at this time."
+  },
+  "nuts": {
+    "ipa": "/nʌt/",
+    "pos": "n. 名词",
+    "mean": "坚果",
+    "en": "Nuts are hard seeds with a shell that you can eat."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "pulled": {
+    "ipa": "/pʊl/",
+    "pos": "v. 动词",
+    "mean": "拉；拖",
+    "en": "Pulled is the past form of pull. If you pulled, you drew something toward you."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "shouted": {
+    "ipa": "/ʃaʊt/",
+    "pos": "v. 动词",
+    "mean": "喊；大声叫",
+    "en": "Shouted is the past form of shout. If you shouted, you called out loudly."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "stuck": {
+    "ipa": "/stʌk/",
+    "pos": "adj. 形容词",
+    "mean": "卡住的；动不了的",
+    "en": "If something is stuck, it cannot move."
+  },
+  "table": {
+    "ipa": "/ˈteɪbl/",
+    "pos": "n. 名词",
+    "mean": "桌子",
+    "en": "A table is a thing with a flat top and legs."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间；次",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "wanted": {
+    "ipa": "/wɒnt/",
+    "pos": "v. 动词",
+    "mean": "想要",
+    "en": "Wanted is the past of want. It means wished for something."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1098,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1113,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

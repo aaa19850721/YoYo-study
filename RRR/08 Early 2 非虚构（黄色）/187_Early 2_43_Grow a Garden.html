@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,182 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"go away":{"ipa":"/ɡəʊ/ /əˈweɪ/","pos":"phr. v. 动词短语","mean":"走开"},"take away":{"ipa":"/teɪk/ /əˈweɪ/","pos":"phr. v. 动词短语","mean":"拿走"},"away":{"ipa":"/əˈweɪ/","pos":"adv. 副词","mean":"离开；远离"},"basket":{"ipa":"/ˈbɑːskɪt/","pos":"n. 名词","mean":"篮子"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"dig":{"ipa":"/dɪɡ/","pos":"v. 动词","mean":"挖，掘"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"garden":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"grow":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"holes":{"ipa":"/həʊl/","pos":"n. 名词","mean":"洞；孔"},"hose":{"ipa":"/həʊz/","pos":"n. 名词","mean":"（浇花用的）软管；水管"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"makes":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"pick":{"ipa":"/pɪk/","pos":"v. 动词","mean":"采摘；挑选"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"scarecrow":{"ipa":"/ˈskeəkrəʊ/","pos":"n. 名词","mean":"稻草人"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"seeds":{"ipa":"/siːd/","pos":"n. 名词","mean":"种子"},"shine":{"ipa":"/ʃaɪn/","pos":"v. 动词","mean":"照耀；发光"},"spades":{"ipa":"/speɪd/","pos":"n. 名词","mean":"铲子；铁锹"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"take":{"ipa":"/teɪk/","pos":"v. 动词","mean":"拿；带去"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"vegetables":{"ipa":"/ˈvedʒtəbl/","pos":"n. 名词","mean":"蔬菜"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"},"weeds":{"ipa":"/wiːd/","pos":"n. 名词","mean":"杂草"},"wheelbarrow":{"ipa":"/ˈwiːlbærəʊ/","pos":"n. 名词","mean":"独轮手推车"}};
+const GLOSS={
+  "go away": {
+    "ipa": "/ɡəʊ/ /əˈweɪ/",
+    "pos": "phr. v. 动词短语",
+    "mean": "走开",
+    "en": "To go away is to leave a place."
+  },
+  "take away": {
+    "ipa": "/teɪk/ /əˈweɪ/",
+    "pos": "phr. v. 动词短语",
+    "mean": "拿走",
+    "en": "To take away is to remove something from a place."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "basket": {
+    "ipa": "/ˈbɑːskɪt/",
+    "pos": "n. 名词",
+    "mean": "篮子",
+    "en": "A basket is a thing made of strips that you use to carry things."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "dig": {
+    "ipa": "/dɪɡ/",
+    "pos": "v. 动词",
+    "mean": "挖，掘",
+    "en": "To dig is to make a hole in the ground."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "garden": {
+    "ipa": "/ˈɡɑːdn/",
+    "pos": "n. 名词",
+    "mean": "花园；菜园",
+    "en": "A garden is a place where flowers and plants grow."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "grow": {
+    "ipa": "/ɡrəʊ/",
+    "pos": "v. 动词",
+    "mean": "生长；种植",
+    "en": "To grow is to become bigger or taller over time."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "holes": {
+    "ipa": "/həʊl/",
+    "pos": "n. 名词",
+    "mean": "洞；孔",
+    "en": "Holes are empty spaces or openings in something."
+  },
+  "hose": {
+    "ipa": "/həʊz/",
+    "pos": "n. 名词",
+    "mean": "（浇花用的）软管；水管",
+    "en": "A hose is a long soft tube that water flows through."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "pick": {
+    "ipa": "/pɪk/",
+    "pos": "v. 动词",
+    "mean": "采摘；挑选",
+    "en": "To pick is to choose something or take it from a plant."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "scarecrow": {
+    "ipa": "/ˈskeəkrəʊ/",
+    "pos": "n. 名词",
+    "mean": "稻草人",
+    "en": "A scarecrow is a figure in a field used to frighten birds away."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "seeds": {
+    "ipa": "/siːd/",
+    "pos": "n. 名词",
+    "mean": "种子",
+    "en": "Seeds are the small parts of a plant that can grow into a new plant."
+  },
+  "shine": {
+    "ipa": "/ʃaɪn/",
+    "pos": "v. 动词",
+    "mean": "照耀；发光",
+    "en": "To shine is to give out bright light."
+  },
+  "spades": {
+    "ipa": "/speɪd/",
+    "pos": "n. 名词",
+    "mean": "铲子；铁锹",
+    "en": "Spades are tools with a flat blade used for digging."
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n. 名词",
+    "mean": "太阳",
+    "en": "The sun is the bright thing that gives us light and warmth in the day."
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "pos": "v. 动词",
+    "mean": "拿；带去",
+    "en": "To take is to hold something and move it away."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "vegetables": {
+    "ipa": "/ˈvedʒtəbl/",
+    "pos": "n. 名词",
+    "mean": "蔬菜",
+    "en": "Vegetables are plants like carrots and beans that we eat."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  },
+  "weeds": {
+    "ipa": "/wiːd/",
+    "pos": "n. 名词",
+    "mean": "杂草",
+    "en": "Weeds are unwanted plants that grow among flowers or crops."
+  },
+  "wheelbarrow": {
+    "ipa": "/ˈwiːlbærəʊ/",
+    "pos": "n. 名词",
+    "mean": "独轮手推车",
+    "en": "A wheelbarrow is a small cart with one wheel used to carry loads."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1074,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1089,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

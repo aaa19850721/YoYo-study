@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,242 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"books":{"ipa":"/bʊk/","pos":"n. 名词","mean":"书；书本"},"brother":{"ipa":"/ˈbrʌðə/","pos":"n. 名词","mean":"哥哥；弟弟"},"catch":{"ipa":"/kætʃ/","pos":"v. 动词","mean":"接住；抓住"},"cook":{"ipa":"/kʊk/","pos":"v. 动词","mean":"烹调；做饭"},"cooking":{"ipa":"/ˈkʊkɪŋ/","pos":"n. 名词","mean":"烹饪，做饭"},"dance":{"ipa":"/dɑːns/","pos":"v. 动词","mean":"跳舞"},"dancing":{"ipa":"/dɑːns/","pos":"v. 动词","mean":"跳舞"},"dress":{"ipa":"/dres/","pos":"n. 名词","mean":"连衣裙"},"father":{"ipa":"/ˈfɑːðə(r)/","pos":"n. 名词","mean":"爸爸；父亲"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"fishing":{"ipa":"/ˈfɪʃɪŋ/","pos":"n. 名词","mean":"钓鱼；捕鱼"},"flowers":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"games":{"ipa":"/ɡeɪm/","pos":"n. 名词","mean":"游戏；比赛"},"garden":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园"},"gardens":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"grandfather":{"ipa":"/ˈɡrænfɑːðə(r)/","pos":"n. 名词","mean":"祖父；外公；爷爷"},"grandmother":{"ipa":"/ˈɡrænmʌðə/","pos":"n. 名词","mean":"（外）祖母；奶奶/外婆"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"likes":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"looks":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"makes":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"model":{"ipa":"/ˈmɒdl/","pos":"n. 名词","mean":"模型；模范"},"mother":{"ipa":"/ˈmʌðə(r)/","pos":"n. 名词","mean":"妈妈；母亲"},"planes":{"ipa":"/plæn/","pos":"v. 动词","mean":"计划；打算"},"play":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"read":{"ipa":"/riːd/","pos":"v. 动词","mean":"阅读；读书"},"reads":{"ipa":"/riːd/","pos":"v. 动词","mean":"阅读；读书"},"rockets":{"ipa":"/ˈrɒkɪt/","pos":"n. 名词","mean":"火箭"},"rules":{"ipa":"/ruːl/","pos":"n. 名词","mean":"规则；规定"},"sister":{"ipa":"/ˈsɪstə/","pos":"n. 名词","mean":"姐姐；妹妹"},"sports":{"ipa":"/spɔːt/","pos":"n. 名词","mean":"体育运动"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"watch":{"ipa":"/wɒtʃ/","pos":"v. 动词","mean":"观看；注视"},"zoo":{"ipa":"/zuː/","pos":"n. 名词","mean":"动物园"}};
+const GLOSS={
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "books": {
+    "ipa": "/bʊk/",
+    "pos": "n. 名词",
+    "mean": "书；书本",
+    "en": "Books means more than one book."
+  },
+  "brother": {
+    "ipa": "/ˈbrʌðə/",
+    "pos": "n. 名词",
+    "mean": "哥哥；弟弟",
+    "en": "Your brother is a boy in your family."
+  },
+  "catch": {
+    "ipa": "/kætʃ/",
+    "pos": "v. 动词",
+    "mean": "接住；抓住",
+    "en": "To catch something is to take hold of it while it is moving."
+  },
+  "cook": {
+    "ipa": "/kʊk/",
+    "pos": "v. 动词",
+    "mean": "烹调；做饭",
+    "en": "To cook is to make food hot so it is ready to eat."
+  },
+  "cooking": {
+    "ipa": "/ˈkʊkɪŋ/",
+    "pos": "n. 名词",
+    "mean": "烹饪，做饭",
+    "en": "Cooking is the act of preparing and heating food."
+  },
+  "dance": {
+    "ipa": "/dɑːns/",
+    "pos": "v. 动词",
+    "mean": "跳舞",
+    "en": "To dance is to move your body to music."
+  },
+  "dancing": {
+    "ipa": "/dɑːns/",
+    "pos": "v. 动词",
+    "mean": "跳舞",
+    "en": "Dancing is the -ing form of dance. It means moving to music."
+  },
+  "dress": {
+    "ipa": "/dres/",
+    "pos": "n. 名词",
+    "mean": "连衣裙",
+    "en": "A dress is a piece of clothing a girl or woman wears."
+  },
+  "father": {
+    "ipa": "/ˈfɑːðə(r)/",
+    "pos": "n. 名词",
+    "mean": "爸爸；父亲",
+    "en": "Father is another word for dad."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "fishing": {
+    "ipa": "/ˈfɪʃɪŋ/",
+    "pos": "n. 名词",
+    "mean": "钓鱼；捕鱼",
+    "en": "Fishing is the activity of catching fish."
+  },
+  "flowers": {
+    "ipa": "/ˈflaʊə/",
+    "pos": "n. 名词",
+    "mean": "花",
+    "en": "Flowers means more than one flower."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "games": {
+    "ipa": "/ɡeɪm/",
+    "pos": "n. 名词",
+    "mean": "游戏；比赛",
+    "en": "Games means more than one game."
+  },
+  "garden": {
+    "ipa": "/ˈɡɑːdn/",
+    "pos": "n. 名词",
+    "mean": "花园；菜园",
+    "en": "A garden is a place where flowers and plants grow."
+  },
+  "gardens": {
+    "ipa": "/ˈɡɑːdn/",
+    "pos": "n. 名词",
+    "mean": "花园；菜园",
+    "en": "Gardens are pieces of land where people grow flowers and vegetables."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "grandfather": {
+    "ipa": "/ˈɡrænfɑːðə(r)/",
+    "pos": "n. 名词",
+    "mean": "祖父；外公；爷爷",
+    "en": "Your grandfather is the father of your mother or father."
+  },
+  "grandmother": {
+    "ipa": "/ˈɡrænmʌðə/",
+    "pos": "n. 名词",
+    "mean": "（外）祖母；奶奶/外婆",
+    "en": "Your grandmother is the mother of your mother or father."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "likes": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "Likes means thinks something is nice. We say likes with he, she and it."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "looks": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "model": {
+    "ipa": "/ˈmɒdl/",
+    "pos": "n. 名词",
+    "mean": "模型；模范",
+    "en": "A model is a small copy of a real thing, or a person who shows clothes."
+  },
+  "mother": {
+    "ipa": "/ˈmʌðə(r)/",
+    "pos": "n. 名词",
+    "mean": "妈妈；母亲",
+    "en": "Mother is another word for mum."
+  },
+  "planes": {
+    "ipa": "/plæn/",
+    "pos": "v. 动词",
+    "mean": "计划；打算",
+    "en": "Planes are machines with wings that fly in the sky."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "read": {
+    "ipa": "/riːd/",
+    "pos": "v. 动词",
+    "mean": "阅读；读书",
+    "en": "To read is to look at words and understand them."
+  },
+  "reads": {
+    "ipa": "/riːd/",
+    "pos": "v. 动词",
+    "mean": "阅读；读书",
+    "en": "Reads means looks at words and understands them. We say reads with he, she and it."
+  },
+  "rockets": {
+    "ipa": "/ˈrɒkɪt/",
+    "pos": "n. 名词",
+    "mean": "火箭",
+    "en": "Rockets are machines that fly very fast up into space."
+  },
+  "rules": {
+    "ipa": "/ruːl/",
+    "pos": "n. 名词",
+    "mean": "规则；规定",
+    "en": "Rules means more than one rule."
+  },
+  "sister": {
+    "ipa": "/ˈsɪstə/",
+    "pos": "n. 名词",
+    "mean": "姐姐；妹妹",
+    "en": "Your sister is a girl in your family."
+  },
+  "sports": {
+    "ipa": "/spɔːt/",
+    "pos": "n. 名词",
+    "mean": "体育运动",
+    "en": "Sports means more than one sport."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "watch": {
+    "ipa": "/wɒtʃ/",
+    "pos": "v. 动词",
+    "mean": "观看；注视",
+    "en": "To watch is to look at something for a while."
+  },
+  "zoo": {
+    "ipa": "/zuː/",
+    "pos": "n. 名词",
+    "mean": "动物园",
+    "en": "A zoo is a place where you can see wild animals."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1134,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1149,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

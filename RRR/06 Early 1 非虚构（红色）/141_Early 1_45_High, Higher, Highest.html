@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,182 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"deep":{"ipa":"/diːp/","pos":"adj. 形容词","mean":"深的"},"deeper":{"ipa":"/ˈdiːpə(r)/","pos":"adj. 形容词","mean":"更深的（deep 的比较级）"},"deepest":{"ipa":"/ˈdiːpɪst/","pos":"adj. 形容词","mean":"最深的（deep 的最高级）"},"dive":{"ipa":"/daɪv/","pos":"v. 动词","mean":"跳水；潜水；下潜"},"dog":{"ipa":"/dɒɡ/","pos":"n. 名词","mean":"狗"},"dolphin":{"ipa":"/ˈdɒlfɪn/","pos":"n. 名词","mean":"海豚"},"fast":{"ipa":"/fɑːst/","pos":"adj. 形容词","mean":"快的；迅速的"},"faster":{"ipa":"/ˈfɑːstə(r)/","pos":"adj. 形容词","mean":"更快的（fast 的比较级）"},"fastest":{"ipa":"/ˈfɑːstɪst/","pos":"adj. 形容词","mean":"最快的（fast 的最高级）"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"frog":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙"},"helicopter":{"ipa":"/ˈhelɪkɒptə/","pos":"n. 名词","mean":"直升机"},"high":{"ipa":"/haɪ/","pos":"adj. 形容词","mean":"高的"},"higher":{"ipa":"/ˈhaɪə(r)/","pos":"adj. 形容词","mean":"更高的（high 的比较级）"},"highest":{"ipa":"/ˈhaɪɪst/","pos":"adj. 形容词","mean":"最高的（high 的最高级）"},"jump":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"kangaroo":{"ipa":"/ˌkæŋɡəˈruː/","pos":"n. 名词","mean":"袋鼠"},"man":{"ipa":"/mæn/","pos":"n. 名词","mean":"男人；人"},"ostrich":{"ipa":"/ˈɒstrɪtʃ/","pos":"n. 名词","mean":"鸵鸟"},"plane":{"ipa":"/pleɪn/","pos":"n. 名词","mean":"飞机"},"rabbit":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"},"rocket":{"ipa":"/ˈrɒkɪt/","pos":"n. 名词","mean":"火箭"},"run":{"ipa":"/rʌn/","pos":"v. 动词","mean":"跑；奔跑"},"seal":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹"},"shark":{"ipa":"/ʃɑːk/","pos":"n. 名词","mean":"鲨鱼"},"submarine":{"ipa":"/ˌsʌbməˈriːn/","pos":"n. 名词","mean":"潜水艇"},"swim":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"whale":{"ipa":"/weɪl/","pos":"n. 名词","mean":"鲸"}};
+const GLOSS={
+  "deep": {
+    "ipa": "/diːp/",
+    "pos": "adj. 形容词",
+    "mean": "深的",
+    "en": "If something is deep, it goes far down from the top."
+  },
+  "deeper": {
+    "ipa": "/ˈdiːpə(r)/",
+    "pos": "adj. 形容词",
+    "mean": "更深的（deep 的比较级）",
+    "en": "Deeper means going further down than before."
+  },
+  "deepest": {
+    "ipa": "/ˈdiːpɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最深的（deep 的最高级）",
+    "en": "Deepest means going further down than anything else."
+  },
+  "dive": {
+    "ipa": "/daɪv/",
+    "pos": "v. 动词",
+    "mean": "跳水；潜水；下潜",
+    "en": "To dive is to jump head first into water."
+  },
+  "dog": {
+    "ipa": "/dɒɡ/",
+    "pos": "n. 名词",
+    "mean": "狗",
+    "en": "A dog is an animal that says woof and likes to run."
+  },
+  "dolphin": {
+    "ipa": "/ˈdɒlfɪn/",
+    "pos": "n. 名词",
+    "mean": "海豚",
+    "en": "A dolphin is a smart sea animal that jumps out of the water."
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "pos": "adj. 形容词",
+    "mean": "快的；迅速的",
+    "en": "If something is fast, it moves quickly."
+  },
+  "faster": {
+    "ipa": "/ˈfɑːstə(r)/",
+    "pos": "adj. 形容词",
+    "mean": "更快的（fast 的比较级）",
+    "en": "Faster means more quick."
+  },
+  "fastest": {
+    "ipa": "/ˈfɑːstɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最快的（fast 的最高级）",
+    "en": "Fastest means moving more quickly than anything else."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "frog": {
+    "ipa": "/frɒɡ/",
+    "pos": "n. 名词",
+    "mean": "青蛙",
+    "en": "A frog is a small green animal that jumps and says ribbit."
+  },
+  "helicopter": {
+    "ipa": "/ˈhelɪkɒptə/",
+    "pos": "n. 名词",
+    "mean": "直升机",
+    "en": "A helicopter is a flying machine with blades that spin on top."
+  },
+  "high": {
+    "ipa": "/haɪ/",
+    "pos": "adj. 形容词",
+    "mean": "高的",
+    "en": "If something is high, it is far up above the ground."
+  },
+  "higher": {
+    "ipa": "/ˈhaɪə(r)/",
+    "pos": "adj. 形容词",
+    "mean": "更高的（high 的比较级）",
+    "en": "Higher means further up than before."
+  },
+  "highest": {
+    "ipa": "/ˈhaɪɪst/",
+    "pos": "adj. 形容词",
+    "mean": "最高的（high 的最高级）",
+    "en": "Highest means reaching further up than anything else."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "kangaroo": {
+    "ipa": "/ˌkæŋɡəˈruː/",
+    "pos": "n. 名词",
+    "mean": "袋鼠",
+    "en": "A kangaroo is a large Australian animal that jumps and carries its young in a pouch."
+  },
+  "man": {
+    "ipa": "/mæn/",
+    "pos": "n. 名词",
+    "mean": "男人；人",
+    "en": "A man is a grown-up male person."
+  },
+  "ostrich": {
+    "ipa": "/ˈɒstrɪtʃ/",
+    "pos": "n. 名词",
+    "mean": "鸵鸟",
+    "en": "An ostrich is a large African bird with long legs that cannot fly."
+  },
+  "plane": {
+    "ipa": "/pleɪn/",
+    "pos": "n. 名词",
+    "mean": "飞机",
+    "en": "A plane is a vehicle with wings that flies in the sky."
+  },
+  "rabbit": {
+    "ipa": "/ˈræbɪt/",
+    "pos": "n. 名词",
+    "mean": "兔子",
+    "en": "A rabbit is a small animal with long ears that hops."
+  },
+  "rocket": {
+    "ipa": "/ˈrɒkɪt/",
+    "pos": "n. 名词",
+    "mean": "火箭",
+    "en": "A rocket is a machine that flies very fast up into space."
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "pos": "v. 动词",
+    "mean": "跑；奔跑",
+    "en": "To run is to move fast on foot."
+  },
+  "seal": {
+    "ipa": "/siːl/",
+    "pos": "n. 名词",
+    "mean": "海豹",
+    "en": "A seal is an animal that lives in the sea and has flippers."
+  },
+  "shark": {
+    "ipa": "/ʃɑːk/",
+    "pos": "n. 名词",
+    "mean": "鲨鱼",
+    "en": "A shark is a big sea fish with sharp teeth."
+  },
+  "submarine": {
+    "ipa": "/ˌsʌbməˈriːn/",
+    "pos": "n. 名词",
+    "mean": "潜水艇",
+    "en": "A submarine is a boat that can travel under water."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "whale": {
+    "ipa": "/weɪl/",
+    "pos": "n. 名词",
+    "mean": "鲸",
+    "en": "A whale is a very big animal that lives in the sea."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1074,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1089,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

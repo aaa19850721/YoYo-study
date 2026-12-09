@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,212 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"bats":{"ipa":"/bæt/","pos":"n. 名词","mean":"蝙蝠；球棒"},"bears":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"cave":{"ipa":"/keɪv/","pos":"n. 名词","mean":"山洞；洞穴"},"crocodiles":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"dolphins":{"ipa":"/ˈdɒlfɪn/","pos":"n. 名词","mean":"海豚"},"ducks":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"frogs":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙"},"hippos":{"ipa":"/ˈhɪpəʊ/","pos":"n. 名词","mean":"河马"},"home":{"ipa":"/həʊm/","pos":"n. 名词","mean":"家"},"ice":{"ipa":"/aɪs/","pos":"n. 名词","mean":"冰"},"jungle":{"ipa":"/ˈdʒʌŋɡl/","pos":"n. 名词","mean":"丛林；密林"},"live":{"ipa":"/lɪv/","pos":"v. 动词","mean":"居住"},"lives":{"ipa":"/lɪv/","pos":"v. 动词","mean":"居住"},"monkeys":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"opossums":{"ipa":"/əˈpɒsəm/","pos":"n. 名词","mean":"负鼠（美洲一种有袋动物）"},"penguins":{"ipa":"/ˈpeŋɡwɪn/","pos":"n. 名词","mean":"企鹅"},"polar":{"ipa":"/ˈpəʊlə(r)/","pos":"adj. 形容词","mean":"极地的；北极的"},"pond":{"ipa":"/pɒnd/","pos":"n. 名词","mean":"池塘"},"river":{"ipa":"/ˈrɪvə(r)/","pos":"n. 名词","mean":"河；江"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"seals":{"ipa":"/siːl/","pos":"n. 名词","mean":"海豹"},"snakes":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"spiders":{"ipa":"/ˈspaɪdə/","pos":"n. 名词","mean":"蜘蛛"},"squirrels":{"ipa":"/ˈskwɪrəl/","pos":"n. 名词","mean":"松鼠"},"swans":{"ipa":"/swɒn/","pos":"n. 名词","mean":"天鹅"},"there":{"ipa":"/ðeə/","pos":"adv. 副词","mean":"那里；在那里（there be 表示有）"},"tigers":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"trees":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"up":{"ipa":"/ʌp/","pos":"adv. 副词","mean":"向上；在上面"},"whales":{"ipa":"/weɪl/","pos":"n. 名词","mean":"鲸"}};
+const GLOSS={
+  "bats": {
+    "ipa": "/bæt/",
+    "pos": "n. 名词",
+    "mean": "蝙蝠；球棒",
+    "en": "Bats are animals that fly at night. A bat is also a thing used to hit a ball."
+  },
+  "bears": {
+    "ipa": "/beə(r)/",
+    "pos": "n. 名词",
+    "mean": "熊",
+    "en": "Bears are large, furry animals with sharp claws."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "cave": {
+    "ipa": "/keɪv/",
+    "pos": "n. 名词",
+    "mean": "山洞；洞穴",
+    "en": "A cave is a big hole in a hill or rock."
+  },
+  "crocodiles": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "Crocodiles are large animals with sharp teeth that live in water."
+  },
+  "dolphins": {
+    "ipa": "/ˈdɒlfɪn/",
+    "pos": "n. 名词",
+    "mean": "海豚",
+    "en": "Dolphins means more than one dolphin."
+  },
+  "ducks": {
+    "ipa": "/dʌk/",
+    "pos": "n. 名词",
+    "mean": "鸭子",
+    "en": "Ducks are birds that can swim and have flat beaks."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "frogs": {
+    "ipa": "/frɒɡ/",
+    "pos": "n. 名词",
+    "mean": "青蛙",
+    "en": "Frogs are small animals that jump and can swim."
+  },
+  "hippos": {
+    "ipa": "/ˈhɪpəʊ/",
+    "pos": "n. 名词",
+    "mean": "河马",
+    "en": "Hippos are large African animals that live in rivers."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "ice": {
+    "ipa": "/aɪs/",
+    "pos": "n. 名词",
+    "mean": "冰",
+    "en": "Ice is frozen water. It is cold and hard."
+  },
+  "jungle": {
+    "ipa": "/ˈdʒʌŋɡl/",
+    "pos": "n. 名词",
+    "mean": "丛林；密林",
+    "en": "A jungle is a hot forest with many tall trees and plants."
+  },
+  "live": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "To live is to have your home in a place."
+  },
+  "lives": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "Lives means has a home in a place. We say lives with he, she and it."
+  },
+  "monkeys": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "Monkeys are animals with long tails that can climb trees."
+  },
+  "opossums": {
+    "ipa": "/əˈpɒsəm/",
+    "pos": "n. 名词",
+    "mean": "负鼠（美洲一种有袋动物）",
+    "en": "Opossums are small animals that carry their young in a pouch."
+  },
+  "penguins": {
+    "ipa": "/ˈpeŋɡwɪn/",
+    "pos": "n. 名词",
+    "mean": "企鹅",
+    "en": "Penguins are black and white birds that can swim but cannot fly."
+  },
+  "polar": {
+    "ipa": "/ˈpəʊlə(r)/",
+    "pos": "adj. 形容词",
+    "mean": "极地的；北极的",
+    "en": "Polar means relating to the cold areas near the North or South Pole."
+  },
+  "pond": {
+    "ipa": "/pɒnd/",
+    "pos": "n. 名词",
+    "mean": "池塘",
+    "en": "A pond is a small pool of water."
+  },
+  "river": {
+    "ipa": "/ˈrɪvə(r)/",
+    "pos": "n. 名词",
+    "mean": "河；江",
+    "en": "A river is a long line of water that flows to the sea."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海；海洋",
+    "en": "The sea is a very big body of salt water."
+  },
+  "seals": {
+    "ipa": "/siːl/",
+    "pos": "n. 名词",
+    "mean": "海豹",
+    "en": "Seals are animals that live in the sea and have flippers."
+  },
+  "snakes": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "Snakes means more than one snake."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "spiders": {
+    "ipa": "/ˈspaɪdə/",
+    "pos": "n. 名词",
+    "mean": "蜘蛛",
+    "en": "Spiders are small animals with eight legs that spin webs."
+  },
+  "squirrels": {
+    "ipa": "/ˈskwɪrəl/",
+    "pos": "n. 名词",
+    "mean": "松鼠",
+    "en": "Squirrels means more than one squirrel."
+  },
+  "swans": {
+    "ipa": "/swɒn/",
+    "pos": "n. 名词",
+    "mean": "天鹅",
+    "en": "Swans are large white birds with long necks that swim."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "tigers": {
+    "ipa": "/ˈtaɪɡə/",
+    "pos": "n. 名词",
+    "mean": "老虎",
+    "en": "Tigers are large wild cats with orange fur and black stripes."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "trees": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "Trees means more than one tree."
+  },
+  "up": {
+    "ipa": "/ʌp/",
+    "pos": "adv. 副词",
+    "mean": "向上；在上面",
+    "en": "Up means toward a higher place."
+  },
+  "whales": {
+    "ipa": "/weɪl/",
+    "pos": "n. 名词",
+    "mean": "鲸",
+    "en": "Whales are large sea animals that breathe air and have no legs."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1104,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1119,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

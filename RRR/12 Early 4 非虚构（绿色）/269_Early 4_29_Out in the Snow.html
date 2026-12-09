@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,446 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"be like":{"ipa":"/biː/ /laɪk/","pos":"phr. v. 动词短语","mean":"像"},"have to":{"ipa":"/hæv/ /tuː/","pos":"phr. v. 动词短语","mean":"不得不"},"go out":{"ipa":"/ɡəʊ/ /aʊt/","pos":"phr. v. 动词短语","mean":"出去"},"away":{"ipa":"/əˈweɪ/","pos":"adv. 副词","mean":"离开；远离"},"bear":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"bears":{"ipa":"/beə(r)/","pos":"n. 名词","mean":"熊"},"beautiful":{"ipa":"/ˈbjuːtɪfl/","pos":"adj. 形容词","mean":"美丽的；漂亮的"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"build":{"ipa":"/bɪld/","pos":"v. 动词","mean":"建造；修建"},"cars":{"ipa":"/kɑː/","pos":"n. 名词","mean":"小汽车"},"clothes":{"ipa":"/kləʊðz/","pos":"n. 名词","mean":"衣服"},"clouds":{"ipa":"/klaʊd/","pos":"n. 名词","mean":"云"},"cold":{"ipa":"/kəʊld/","pos":"adj. 形容词","mean":"冷的；寒冷的"},"comes":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"days":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"down":{"ipa":"/daʊn/","pos":"adv. 副词","mean":"向下；在下面"},"fast":{"ipa":"/fɑːst/","pos":"adj. 形容词","mean":"快的；迅速的"},"frozen":{"ipa":"/ˈfrəʊzn/","pos":"adj. 形容词","mean":"结冰的，冰冻的（freeze 的过去分词）"},"fun":{"ipa":"/fʌn/","pos":"n. 名词","mean":"乐趣；有趣的事"},"fur":{"ipa":"/fɜː/","pos":"n. 名词","mean":"（动物的）软毛；皮毛"},"get":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"gets":{"ipa":"/ɡet/","pos":"v. 动词","mean":"得到；拿到"},"go":{"ipa":"/ɡəʊ/","pos":"v. 动词","mean":"去；走"},"grow":{"ipa":"/ɡrəʊ/","pos":"v. 动词","mean":"生长；种植"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"high":{"ipa":"/haɪ/","pos":"adj. 形容词","mean":"高的"},"hot":{"ipa":"/hɒt/","pos":"adj. 形容词","mean":"热的；辣的"},"ice":{"ipa":"/aɪs/","pos":"n. 名词","mean":"冰"},"jump":{"ipa":"/dʒʌmp/","pos":"v. 动词","mean":"跳；跳跃"},"keep":{"ipa":"/kiːp/","pos":"v. 动词","mean":"保持；保存"},"keeps":{"ipa":"/kiːp/","pos":"v. 动词","mean":"保持；保存"},"like":{"ipa":"/laɪk/","pos":"v. 动词","mean":"喜欢"},"live":{"ipa":"/lɪv/","pos":"v. 动词","mean":"居住"},"love":{"ipa":"/lʌv/","pos":"v. 动词","mean":"爱；喜爱"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"makes":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"melt":{"ipa":"/melt/","pos":"v. 动词","mean":"融化，熔化"},"monkeys":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"more":{"ipa":"/mɔː/","pos":"det. 限定词","mean":"更多的"},"out":{"ipa":"/aʊt/","pos":"adv. 副词","mean":"出去；在外；熄灭"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"place":{"ipa":"/pleɪs/","pos":"n. 名词","mean":"地方；地点"},"places":{"ipa":"/pleɪs/","pos":"n. 名词","mean":"地方；地点"},"play":{"ipa":"/pleɪ/","pos":"v. 动词","mean":"玩；玩耍"},"polar":{"ipa":"/ˈpəʊlə(r)/","pos":"adj. 形容词","mean":"极地的；北极的"},"rain":{"ipa":"/reɪn/","pos":"n. 名词","mean":"雨；雨水"},"ride":{"ipa":"/raɪd/","pos":"v. 动词","mean":"骑；乘"},"rides":{"ipa":"/raɪd/","pos":"v. 动词","mean":"骑；乘"},"roads":{"ipa":"/rəʊd/","pos":"n. 名词","mean":"路；道路"},"skis":{"ipa":"/skiː/","pos":"n. 名词","mean":"滑雪板；滑雪橇"},"snow":{"ipa":"/snəʊ/","pos":"n. 名词","mean":"雪"},"snowballs":{"ipa":"/ˈsnəʊbɔːl/","pos":"n. 名词","mean":"雪球"},"snowboard":{"ipa":"/ˈsnəʊbɔːd/","pos":"n. 名词","mean":"滑雪板；单板滑雪"},"snowflakes":{"ipa":"/ˈsnəʊfleɪk/","pos":"n. 名词","mean":"雪花"},"snowman":{"ipa":"/ˈsnəʊmæn/","pos":"n. 名词","mean":"雪人"},"snowstorm":{"ipa":"/ˈsnəʊstɔːm/","pos":"n. 名词","mean":"暴风雪"},"snowstorms":{"ipa":"/ˈsnəʊstɔːm/","pos":"n. 名词","mean":"暴风雪"},"soft":{"ipa":"/sɒft/","pos":"adj. 形容词","mean":"柔软的"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"sometimes":{"ipa":"/ˈsʌmtaɪmz/","pos":"adv. 副词","mean":"有时；间或"},"spring":{"ipa":"/sprɪŋ/","pos":"n. 名词","mean":"春天，春季；弹簧"},"stops":{"ipa":"/stɒp/","pos":"v. 动词","mean":"停止；停下"},"sun":{"ipa":"/sʌn/","pos":"n. 名词","mean":"太阳"},"there":{"ipa":"/ðeə/","pos":"adv. 副词","mean":"那里；在那里（there be 表示有）"},"throw":{"ipa":"/θrəʊ/","pos":"v. 动词","mean":"扔；投掷"},"time":{"ipa":"/taɪm/","pos":"n. 名词","mean":"时间；次"},"very":{"ipa":"/ˈveri/","pos":"adv. 副词","mean":"非常；很"},"warm":{"ipa":"/wɔːm/","pos":"adj. 形容词","mean":"温暖的；暖和的"},"warmer":{"ipa":"/ˈwɔːmə/","pos":"adj. 形容词","mean":"更暖和的（warm 的比较级）"},"water":{"ipa":"/ˈwɔːtə/","pos":"n. 名词","mean":"水"},"wear":{"ipa":"/weə/","pos":"v. 动词","mean":"穿；戴"},"white":{"ipa":"/waɪt/","pos":"adj. 形容词","mean":"白色的"},"winter":{"ipa":"/ˈwɪntə/","pos":"n. 名词","mean":"冬天，冬季"}};
+const GLOSS={
+  "be like": {
+    "ipa": "/biː/ /laɪk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "像",
+    "en": "If something is like another thing, it is similar to it."
+  },
+  "have to": {
+    "ipa": "/hæv/ /tuː/",
+    "pos": "phr. v. 动词短语",
+    "mean": "不得不",
+    "en": "Have to means you must do something."
+  },
+  "go out": {
+    "ipa": "/ɡəʊ/ /aʊt/",
+    "pos": "phr. v. 动词短语",
+    "mean": "出去",
+    "en": "To go out is to leave the place where you are."
+  },
+  "away": {
+    "ipa": "/əˈweɪ/",
+    "pos": "adv. 副词",
+    "mean": "离开；远离",
+    "en": "To be away is to be not here."
+  },
+  "bear": {
+    "ipa": "/beə(r)/",
+    "pos": "n. 名词",
+    "mean": "熊",
+    "en": "A bear is a big wild animal with thick fur."
+  },
+  "bears": {
+    "ipa": "/beə(r)/",
+    "pos": "n. 名词",
+    "mean": "熊",
+    "en": "Bears are large, furry animals with sharp claws."
+  },
+  "beautiful": {
+    "ipa": "/ˈbjuːtɪfl/",
+    "pos": "adj. 形容词",
+    "mean": "美丽的；漂亮的",
+    "en": "If something is beautiful, it is very pretty to look at."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "build": {
+    "ipa": "/bɪld/",
+    "pos": "v. 动词",
+    "mean": "建造；修建",
+    "en": "To build is to make something by putting parts together."
+  },
+  "cars": {
+    "ipa": "/kɑː/",
+    "pos": "n. 名词",
+    "mean": "小汽车",
+    "en": "Cars means more than one car."
+  },
+  "clothes": {
+    "ipa": "/kləʊðz/",
+    "pos": "n. 名词",
+    "mean": "衣服",
+    "en": "Clothes are things you wear, like shirts and trousers."
+  },
+  "clouds": {
+    "ipa": "/klaʊd/",
+    "pos": "n. 名词",
+    "mean": "云",
+    "en": "Clouds means more than one cloud."
+  },
+  "cold": {
+    "ipa": "/kəʊld/",
+    "pos": "adj. 形容词",
+    "mean": "冷的；寒冷的",
+    "en": "If something is cold, it is not warm or hot."
+  },
+  "comes": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "Comes means moves toward you. We say comes with he, she and it."
+  },
+  "days": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "Days means more than one day."
+  },
+  "down": {
+    "ipa": "/daʊn/",
+    "pos": "adv. 副词",
+    "mean": "向下；在下面",
+    "en": "Down means toward a lower place."
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "pos": "adj. 形容词",
+    "mean": "快的；迅速的",
+    "en": "If something is fast, it moves quickly."
+  },
+  "frozen": {
+    "ipa": "/ˈfrəʊzn/",
+    "pos": "adj. 形容词",
+    "mean": "结冰的，冰冻的（freeze 的过去分词）",
+    "en": "If something is frozen, it is so cold that it has turned to ice."
+  },
+  "fun": {
+    "ipa": "/fʌn/",
+    "pos": "n. 名词",
+    "mean": "乐趣；有趣的事",
+    "en": "Fun is something that makes you laugh and enjoy yourself."
+  },
+  "fur": {
+    "ipa": "/fɜː/",
+    "pos": "n. 名词",
+    "mean": "（动物的）软毛；皮毛",
+    "en": "Fur is the soft hair that covers an animal's body."
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "To get something is to receive it."
+  },
+  "gets": {
+    "ipa": "/ɡet/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "pos": "v. 动词",
+    "mean": "去；走",
+    "en": "To go is to move from one place to another."
+  },
+  "grow": {
+    "ipa": "/ɡrəʊ/",
+    "pos": "v. 动词",
+    "mean": "生长；种植",
+    "en": "To grow is to become bigger or taller over time."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "high": {
+    "ipa": "/haɪ/",
+    "pos": "adj. 形容词",
+    "mean": "高的",
+    "en": "If something is high, it is far up above the ground."
+  },
+  "hot": {
+    "ipa": "/hɒt/",
+    "pos": "adj. 形容词",
+    "mean": "热的；辣的",
+    "en": "If something is hot, it is very warm."
+  },
+  "ice": {
+    "ipa": "/aɪs/",
+    "pos": "n. 名词",
+    "mean": "冰",
+    "en": "Ice is frozen water. It is cold and hard."
+  },
+  "jump": {
+    "ipa": "/dʒʌmp/",
+    "pos": "v. 动词",
+    "mean": "跳；跳跃",
+    "en": "To jump is to push off the ground with your feet."
+  },
+  "keep": {
+    "ipa": "/kiːp/",
+    "pos": "v. 动词",
+    "mean": "保持；保存",
+    "en": "To keep is to hold on to something."
+  },
+  "keeps": {
+    "ipa": "/kiːp/",
+    "pos": "v. 动词",
+    "mean": "保持；保存",
+    "en": "Keeps means holds on to something. We say keeps with he, she and it."
+  },
+  "like": {
+    "ipa": "/laɪk/",
+    "pos": "v. 动词",
+    "mean": "喜欢",
+    "en": "To like is to think something is nice."
+  },
+  "live": {
+    "ipa": "/lɪv/",
+    "pos": "v. 动词",
+    "mean": "居住",
+    "en": "To live is to have your home in a place."
+  },
+  "love": {
+    "ipa": "/lʌv/",
+    "pos": "v. 动词",
+    "mean": "爱；喜爱",
+    "en": "To love is to care about someone very much."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "makes": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "Makes means creates something. We say makes with he, she and it."
+  },
+  "melt": {
+    "ipa": "/melt/",
+    "pos": "v. 动词",
+    "mean": "融化，熔化",
+    "en": "To melt is to change from solid to liquid by heating."
+  },
+  "monkeys": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "Monkeys are animals with long tails that can climb trees."
+  },
+  "more": {
+    "ipa": "/mɔː/",
+    "pos": "det. 限定词",
+    "mean": "更多的",
+    "en": "More means a bigger amount."
+  },
+  "out": {
+    "ipa": "/aʊt/",
+    "pos": "adv. 副词",
+    "mean": "出去；在外；熄灭",
+    "en": "Out means not inside something."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "place": {
+    "ipa": "/pleɪs/",
+    "pos": "n. 名词",
+    "mean": "地方；地点",
+    "en": "A place is a spot or area."
+  },
+  "places": {
+    "ipa": "/pleɪs/",
+    "pos": "n. 名词",
+    "mean": "地方；地点",
+    "en": "Places are locations or spots where things are."
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "pos": "v. 动词",
+    "mean": "玩；玩耍",
+    "en": "To play is to have fun with something."
+  },
+  "polar": {
+    "ipa": "/ˈpəʊlə(r)/",
+    "pos": "adj. 形容词",
+    "mean": "极地的；北极的",
+    "en": "Polar means relating to the cold areas near the North or South Pole."
+  },
+  "rain": {
+    "ipa": "/reɪn/",
+    "pos": "n. 名词",
+    "mean": "雨；雨水",
+    "en": "Rain is water that falls from the clouds."
+  },
+  "ride": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘",
+    "en": "To ride is to sit on a horse or bike as it moves."
+  },
+  "rides": {
+    "ipa": "/raɪd/",
+    "pos": "v. 动词",
+    "mean": "骑；乘",
+    "en": "Rides means sits on a horse or bike as it moves. We say rides with he, she and it."
+  },
+  "roads": {
+    "ipa": "/rəʊd/",
+    "pos": "n. 名词",
+    "mean": "路；道路",
+    "en": "Roads are flat paths where cars and people travel."
+  },
+  "skis": {
+    "ipa": "/skiː/",
+    "pos": "n. 名词",
+    "mean": "滑雪板；滑雪橇",
+    "en": "Skis are long, flat pieces that you attach to your feet to slide on snow."
+  },
+  "snow": {
+    "ipa": "/snəʊ/",
+    "pos": "n. 名词",
+    "mean": "雪",
+    "en": "Snow is white cold flakes that fall from the sky."
+  },
+  "snowballs": {
+    "ipa": "/ˈsnəʊbɔːl/",
+    "pos": "n. 名词",
+    "mean": "雪球",
+    "en": "Snowballs are balls made of packed snow."
+  },
+  "snowboard": {
+    "ipa": "/ˈsnəʊbɔːd/",
+    "pos": "n. 名词",
+    "mean": "滑雪板；单板滑雪",
+    "en": "A snowboard is a wide board you ride down a snowy slope."
+  },
+  "snowflakes": {
+    "ipa": "/ˈsnəʊfleɪk/",
+    "pos": "n. 名词",
+    "mean": "雪花",
+    "en": "Snowflakes are small pieces of snow that fall from the sky."
+  },
+  "snowman": {
+    "ipa": "/ˈsnəʊmæn/",
+    "pos": "n. 名词",
+    "mean": "雪人",
+    "en": "A snowman is a figure made of snow that looks like a person."
+  },
+  "snowstorm": {
+    "ipa": "/ˈsnəʊstɔːm/",
+    "pos": "n. 名词",
+    "mean": "暴风雪",
+    "en": "A snowstorm is a storm with a lot of falling snow."
+  },
+  "snowstorms": {
+    "ipa": "/ˈsnəʊstɔːm/",
+    "pos": "n. 名词",
+    "mean": "暴风雪",
+    "en": "Snowstorms are storms with a lot of falling snow."
+  },
+  "soft": {
+    "ipa": "/sɒft/",
+    "pos": "adj. 形容词",
+    "mean": "柔软的",
+    "en": "If something is soft, it is not hard."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "sometimes": {
+    "ipa": "/ˈsʌmtaɪmz/",
+    "pos": "adv. 副词",
+    "mean": "有时；间或",
+    "en": "Sometimes means on some occasions, but not always."
+  },
+  "spring": {
+    "ipa": "/sprɪŋ/",
+    "pos": "n. 名词",
+    "mean": "春天，春季；弹簧",
+    "en": "Spring is the season when flowers grow and weather gets warm."
+  },
+  "stops": {
+    "ipa": "/stɒp/",
+    "pos": "v. 动词",
+    "mean": "停止；停下",
+    "en": "Stops means ends or does not go on. We say stops with he, she and it."
+  },
+  "sun": {
+    "ipa": "/sʌn/",
+    "pos": "n. 名词",
+    "mean": "太阳",
+    "en": "The sun is the bright thing that gives us light and warmth in the day."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "throw": {
+    "ipa": "/θrəʊ/",
+    "pos": "v. 动词",
+    "mean": "扔；投掷",
+    "en": "To throw is to send something through the air with your hand."
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "pos": "n. 名词",
+    "mean": "时间；次",
+    "en": "Time is what we measure in hours and minutes."
+  },
+  "very": {
+    "ipa": "/ˈveri/",
+    "pos": "adv. 副词",
+    "mean": "非常；很",
+    "en": "Very means a lot or really."
+  },
+  "warm": {
+    "ipa": "/wɔːm/",
+    "pos": "adj. 形容词",
+    "mean": "温暖的；暖和的",
+    "en": "If something is warm, it is a little hot."
+  },
+  "warmer": {
+    "ipa": "/ˈwɔːmə/",
+    "pos": "adj. 形容词",
+    "mean": "更暖和的（warm 的比较级）",
+    "en": "Warmer means a little more warm than before."
+  },
+  "water": {
+    "ipa": "/ˈwɔːtə/",
+    "pos": "n. 名词",
+    "mean": "水",
+    "en": "Water is the clear drink we need every day."
+  },
+  "wear": {
+    "ipa": "/weə/",
+    "pos": "v. 动词",
+    "mean": "穿；戴",
+    "en": "To wear is to have clothes on your body."
+  },
+  "white": {
+    "ipa": "/waɪt/",
+    "pos": "adj. 形容词",
+    "mean": "白色的",
+    "en": "If something is white, it is the colour of snow."
+  },
+  "winter": {
+    "ipa": "/ˈwɪntə/",
+    "pos": "n. 名词",
+    "mean": "冬天，冬季",
+    "en": "Winter is the cold season of the year."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1338,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1353,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

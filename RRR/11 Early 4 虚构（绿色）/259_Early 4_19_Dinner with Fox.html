@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,248 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"come to":{"ipa":"/kʌm/ /tuː/","pos":"phr. v. 动词短语","mean":"来到"},"have dinner":{"ipa":"/hæv/ /ˈdɪnə/","pos":"phr. v. 动词短语","mean":"吃晚餐"},"come back":{"ipa":"/kʌm/ /bæk/","pos":"phr. v. 动词短语","mean":"回来"},"be hungry for":{"ipa":"/biː/ /ˈhʌŋɡri/ /fɔː(r)/","pos":"phr. v. 动词短语","mean":"渴望"},"again":{"ipa":"/əˈɡen/","pos":"adv. 副词","mean":"再一次；又一次"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"back":{"ipa":"/bæk/","pos":"n. 名词","mean":"背；背部"},"beak":{"ipa":"/biːk/","pos":"n. 名词","mean":"（鸟的）喙；鸟嘴"},"big":{"ipa":"/bɪɡ/","pos":"adj. 形容词","mean":"大的"},"come":{"ipa":"/kʌm/","pos":"v. 动词","mean":"来"},"day":{"ipa":"/deɪ/","pos":"n. 名词","mean":"天；日子"},"dinner":{"ipa":"/ˈdɪnə/","pos":"n. 名词","mean":"正餐，晚餐"},"eat":{"ipa":"/iːt/","pos":"v. 动词","mean":"吃"},"food":{"ipa":"/fuːd/","pos":"n. 名词","mean":"食物"},"fox":{"ipa":"/fɒks/","pos":"n. 名词","mean":"狐狸"},"friend":{"ipa":"/frend/","pos":"n. 名词","mean":"朋友"},"friends":{"ipa":"/frend/","pos":"n. 名词","mean":"朋友"},"good":{"ipa":"/ɡʊd/","pos":"adj. 形容词","mean":"好的"},"happy":{"ipa":"/ˈhæpi/","pos":"adj. 形容词","mean":"高兴的；幸福的"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"home":{"ipa":"/həʊm/","pos":"n. 名词","mean":"家"},"house":{"ipa":"/haʊs/","pos":"n. 名词","mean":"房子"},"hungry":{"ipa":"/ˈhʌŋɡri/","pos":"adj. 形容词","mean":"饥饿的"},"jug":{"ipa":"/dʒʌg/","pos":"n. 名词","mean":"壶，罐（带柄有嘴的容器）"},"jugs":{"ipa":"/dʒʌg/","pos":"n. 名词","mean":"壶，罐（带柄有嘴的容器）"},"next":{"ipa":"/nekst/","pos":"adv. 副词","mean":"接下来；下一个"},"not":{"ipa":"/nɒt/","pos":"adv. 副词","mean":"不（表示否定）"},"off":{"ipa":"/ɒf/","pos":"adv. 副词","mean":"离开；起飞（lift off 起飞）"},"plate":{"ipa":"/pleɪt/","pos":"n. 名词","mean":"盘子，碟子"},"plates":{"ipa":"/pleɪt/","pos":"n. 名词","mean":"盘子，碟子"},"put":{"ipa":"/pʊt/","pos":"v. 动词","mean":"放"},"say":{"ipa":"/seɪ/","pos":"v. 动词","mean":"说"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"soon":{"ipa":"/suːn/","pos":"adv. 副词","mean":"不久；很快"},"sorry":{"ipa":"/ˈsɒri/","pos":"adj. 形容词","mean":"抱歉的；难过的"},"soup":{"ipa":"/suːp/","pos":"n. 名词","mean":"汤"},"stork":{"ipa":"/stɔːk/","pos":"n. 名词","mean":"鹳（一种长腿大鸟）"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个"}};
+const GLOSS={
+  "come to": {
+    "ipa": "/kʌm/ /tuː/",
+    "pos": "phr. v. 动词短语",
+    "mean": "来到",
+    "en": "To come to a place is to arrive there."
+  },
+  "have dinner": {
+    "ipa": "/hæv/ /ˈdɪnə/",
+    "pos": "phr. v. 动词短语",
+    "mean": "吃晚餐",
+    "en": "To have dinner is to eat the main meal of the day."
+  },
+  "come back": {
+    "ipa": "/kʌm/ /bæk/",
+    "pos": "phr. v. 动词短语",
+    "mean": "回来",
+    "en": "To come back is to return to a place."
+  },
+  "be hungry for": {
+    "ipa": "/biː/ /ˈhʌŋɡri/ /fɔː(r)/",
+    "pos": "phr. v. 动词短语",
+    "mean": "渴望",
+    "en": "To be hungry for something is to want it very much."
+  },
+  "again": {
+    "ipa": "/əˈɡen/",
+    "pos": "adv. 副词",
+    "mean": "再一次；又一次",
+    "en": "Again means one more time."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "back": {
+    "ipa": "/bæk/",
+    "pos": "n. 名词",
+    "mean": "背；背部",
+    "en": "Back is the part of your body behind you."
+  },
+  "beak": {
+    "ipa": "/biːk/",
+    "pos": "n. 名词",
+    "mean": "（鸟的）喙；鸟嘴",
+    "en": "A beak is the hard mouth part of a bird."
+  },
+  "big": {
+    "ipa": "/bɪɡ/",
+    "pos": "adj. 形容词",
+    "mean": "大的",
+    "en": "If something is big, it is large in size."
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "pos": "v. 动词",
+    "mean": "来",
+    "en": "To come is to move toward you."
+  },
+  "day": {
+    "ipa": "/deɪ/",
+    "pos": "n. 名词",
+    "mean": "天；日子",
+    "en": "A day is one full day and night."
+  },
+  "dinner": {
+    "ipa": "/ˈdɪnə/",
+    "pos": "n. 名词",
+    "mean": "正餐，晚餐",
+    "en": "Dinner is the main meal of the day."
+  },
+  "eat": {
+    "ipa": "/iːt/",
+    "pos": "v. 动词",
+    "mean": "吃",
+    "en": "To eat is to put food in your mouth."
+  },
+  "food": {
+    "ipa": "/fuːd/",
+    "pos": "n. 名词",
+    "mean": "食物",
+    "en": "Food is what you eat to live and grow."
+  },
+  "fox": {
+    "ipa": "/fɒks/",
+    "pos": "n. 名词",
+    "mean": "狐狸",
+    "en": "A fox is a wild animal with red fur and a big tail."
+  },
+  "friend": {
+    "ipa": "/frend/",
+    "pos": "n. 名词",
+    "mean": "朋友",
+    "en": "A friend is someone you like and play with."
+  },
+  "friends": {
+    "ipa": "/frend/",
+    "pos": "n. 名词",
+    "mean": "朋友",
+    "en": "Friends means more than one friend."
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "pos": "adj. 形容词",
+    "mean": "好的",
+    "en": "If something is good, it is nice or right."
+  },
+  "happy": {
+    "ipa": "/ˈhæpi/",
+    "pos": "adj. 形容词",
+    "mean": "高兴的；幸福的",
+    "en": "If you are happy, you feel good and smile."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. 名词",
+    "mean": "家",
+    "en": "Home is the place where you live."
+  },
+  "house": {
+    "ipa": "/haʊs/",
+    "pos": "n. 名词",
+    "mean": "房子",
+    "en": "A house is a building where people live."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "jug": {
+    "ipa": "/dʒʌg/",
+    "pos": "n. 名词",
+    "mean": "壶，罐（带柄有嘴的容器）",
+    "en": "A jug is a container with a handle and a spout for pouring."
+  },
+  "jugs": {
+    "ipa": "/dʒʌg/",
+    "pos": "n. 名词",
+    "mean": "壶，罐（带柄有嘴的容器）",
+    "en": "Jugs are containers with a handle and a spout for pouring liquid."
+  },
+  "next": {
+    "ipa": "/nekst/",
+    "pos": "adv. 副词",
+    "mean": "接下来；下一个",
+    "en": "Next means after this one."
+  },
+  "not": {
+    "ipa": "/nɒt/",
+    "pos": "adv. 副词",
+    "mean": "不（表示否定）",
+    "en": "Not makes a sentence say no."
+  },
+  "off": {
+    "ipa": "/ɒf/",
+    "pos": "adv. 副词",
+    "mean": "离开；起飞（lift off 起飞）",
+    "en": "Off means away from a place or thing."
+  },
+  "plate": {
+    "ipa": "/pleɪt/",
+    "pos": "n. 名词",
+    "mean": "盘子，碟子",
+    "en": "A plate is a flat dish you put food on."
+  },
+  "plates": {
+    "ipa": "/pleɪt/",
+    "pos": "n. 名词",
+    "mean": "盘子，碟子",
+    "en": "Plates are flat dishes that you eat food from."
+  },
+  "put": {
+    "ipa": "/pʊt/",
+    "pos": "v. 动词",
+    "mean": "放",
+    "en": "To put is to place something somewhere."
+  },
+  "say": {
+    "ipa": "/seɪ/",
+    "pos": "v. 动词",
+    "mean": "说",
+    "en": "To say is to tell with words."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "soon": {
+    "ipa": "/suːn/",
+    "pos": "adv. 副词",
+    "mean": "不久；很快",
+    "en": "Soon means in a short time."
+  },
+  "sorry": {
+    "ipa": "/ˈsɒri/",
+    "pos": "adj. 形容词",
+    "mean": "抱歉的；难过的",
+    "en": "If you are sorry, you feel sad about something you did."
+  },
+  "soup": {
+    "ipa": "/suːp/",
+    "pos": "n. 名词",
+    "mean": "汤",
+    "en": "Soup is a hot liquid food made from meat or vegetables."
+  },
+  "stork": {
+    "ipa": "/stɔːk/",
+    "pos": "n. 名词",
+    "mean": "鹳（一种长腿大鸟）",
+    "en": "A stork is a large white bird with long legs and a long beak."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1140,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1155,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

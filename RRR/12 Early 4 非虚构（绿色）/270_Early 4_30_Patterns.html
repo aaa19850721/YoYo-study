@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,350 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"look at":{"ipa":"/lʊk/ /ət/","pos":"phr. v. 动词短语","mean":"看"},"listen to":{"ipa":"/ˈlɪsn/ /tuː/","pos":"phr. 短语","mean":"听"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"always":{"ipa":"/ˈɔːlweɪz/","pos":"adv. 副词","mean":"总是，一直"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"beach":{"ipa":"/biːtʃ/","pos":"n. 名词","mean":"海滩"},"calling":{"ipa":"/kɔːl/","pos":"v. 动词","mean":"把…叫做；称呼"},"clock":{"ipa":"/klɒk/","pos":"n. 名词","mean":"钟"},"colour":{"ipa":"/ˈkʌlə/","pos":"n. 名词","mean":"颜色，色彩"},"colours":{"ipa":"/ˈkʌlə/","pos":"n. 名词","mean":"颜色，色彩"},"counting":{"ipa":"/kaʊnt/","pos":"v. 动词","mean":"数；计算"},"drums":{"ipa":"/drʌm/","pos":"n. 名词","mean":"鼓"},"fingerprints":{"ipa":"/ˈfɪŋgəprɪnt/","pos":"n. 名词","mean":"指纹"},"fingers":{"ipa":"/ˈfɪŋɡə/","pos":"n. 名词","mean":"手指"},"flowers":{"ipa":"/ˈflaʊə/","pos":"n. 名词","mean":"花"},"garden":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园"},"gardens":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园"},"grass":{"ipa":"/ɡrɑːs/","pos":"n. 名词","mean":"草；草地"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"hear":{"ipa":"/hɪə/","pos":"v. 动词","mean":"听见"},"hide":{"ipa":"/haɪd/","pos":"v. 动词","mean":"躲藏，隐藏"},"insects":{"ipa":"/ˈɪnsekt/","pos":"n. 名词","mean":"昆虫"},"know":{"ipa":"/nəʊ/","pos":"v. 动词","mean":"知道；懂得"},"leaves":{"ipa":"/liːv/","pos":"v. 动词","mean":"离开；留下"},"line":{"ipa":"/laɪn/","pos":"n. 名词","mean":"线，线条；一行"},"listen":{"ipa":"/ˈlɪsn/","pos":"v. 动词","mean":"听"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"make":{"ipa":"/meɪk/","pos":"v. 动词","mean":"制作；做"},"numbers":{"ipa":"/ˈnʌmbə/","pos":"n. 名词","mean":"数字；号码"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"own":{"ipa":"/əʊn/","pos":"adj. 形容词","mean":"自己的"},"pattern":{"ipa":"/ˈpætn/","pos":"n. 名词","mean":"图案，花样；模式"},"patterns":{"ipa":"/ˈpætn/","pos":"n. 名词","mean":"图案，花样；模式"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"poem":{"ipa":"/ˈpəʊɪm/","pos":"n. 名词","mean":"诗，诗歌"},"rainbow":{"ipa":"/ˈreɪnbəʊ/","pos":"n. 名词","mean":"彩虹"},"rhyming":{"ipa":"/ˈraɪmɪŋ/","pos":"adj. 形容词","mean":"押韵的"},"same":{"ipa":"/seɪm/","pos":"adj. 形容词","mean":"相同的，一样的"},"see":{"ipa":"/siː/","pos":"v. 动词","mean":"看见"},"shape":{"ipa":"/ʃeɪp/","pos":"n. 名词","mean":"形状"},"shapes":{"ipa":"/ʃeɪp/","pos":"n. 名词","mean":"形状"},"shells":{"ipa":"/ʃel/","pos":"n. 名词","mean":"贝壳；外壳"},"sky":{"ipa":"/skaɪ/","pos":"n. 名词","mean":"天空"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"song":{"ipa":"/sɒŋ/","pos":"n. 名词","mean":"歌曲；歌"},"sounds":{"ipa":"/saʊnd/","pos":"n. 名词","mean":"声音，响声"},"spiders":{"ipa":"/ˈspaɪdə/","pos":"n. 名词","mean":"蜘蛛"},"story":{"ipa":"/ˈstɔːri/","pos":"n. 名词","mean":"故事"},"stripes":{"ipa":"/straɪp/","pos":"n. 名词","mean":"条纹"},"telephone":{"ipa":"/ˈtelɪfəʊn/","pos":"n. 名词","mean":"电话，电话机"},"there":{"ipa":"/ðeə/","pos":"adv. 副词","mean":"那里；在那里（there be 表示有）"},"tigers":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"trees":{"ipa":"/triː/","pos":"n. 名词","mean":"树"},"webs":{"ipa":"/web/","pos":"n. 名词","mean":"蜘蛛网；网"},"words":{"ipa":"/wɜːd/","pos":"n. 名词","mean":"单词，词"},"zebras":{"ipa":"/ˈzebrə/","pos":"n. 名词","mean":"斑马"}};
+const GLOSS={
+  "look at": {
+    "ipa": "/lʊk/ /ət/",
+    "pos": "phr. v. 动词短语",
+    "mean": "看",
+    "en": "To look at something is to use your eyes on it."
+  },
+  "listen to": {
+    "ipa": "/ˈlɪsn/ /tuː/",
+    "pos": "phr. 短语",
+    "mean": "听",
+    "en": "To listen to something is to pay attention to a sound."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "always": {
+    "ipa": "/ˈɔːlweɪz/",
+    "pos": "adv. 副词",
+    "mean": "总是，一直",
+    "en": "Always means every time."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "beach": {
+    "ipa": "/biːtʃ/",
+    "pos": "n. 名词",
+    "mean": "海滩",
+    "en": "A beach is the sandy land beside the sea."
+  },
+  "calling": {
+    "ipa": "/kɔːl/",
+    "pos": "v. 动词",
+    "mean": "把…叫做；称呼",
+    "en": "Calling is using a name for someone or shouting to them."
+  },
+  "clock": {
+    "ipa": "/klɒk/",
+    "pos": "n. 名词",
+    "mean": "钟",
+    "en": "A clock is a thing that tells the time."
+  },
+  "colour": {
+    "ipa": "/ˈkʌlə/",
+    "pos": "n. 名词",
+    "mean": "颜色，色彩",
+    "en": "Colour is how something looks, like red, blue or green."
+  },
+  "colours": {
+    "ipa": "/ˈkʌlə/",
+    "pos": "n. 名词",
+    "mean": "颜色，色彩",
+    "en": "Colours means more than one colour."
+  },
+  "counting": {
+    "ipa": "/kaʊnt/",
+    "pos": "v. 动词",
+    "mean": "数；计算",
+    "en": "Counting is saying numbers to find how many things there are."
+  },
+  "drums": {
+    "ipa": "/drʌm/",
+    "pos": "n. 名词",
+    "mean": "鼓",
+    "en": "Drums are instruments you beat to make a loud sound."
+  },
+  "fingerprints": {
+    "ipa": "/ˈfɪŋgəprɪnt/",
+    "pos": "n. 名词",
+    "mean": "指纹",
+    "en": "Fingerprints are the marks your fingers leave on surfaces."
+  },
+  "fingers": {
+    "ipa": "/ˈfɪŋɡə/",
+    "pos": "n. 名词",
+    "mean": "手指",
+    "en": "Your fingers are the parts at the end of your hands."
+  },
+  "flowers": {
+    "ipa": "/ˈflaʊə/",
+    "pos": "n. 名词",
+    "mean": "花",
+    "en": "Flowers means more than one flower."
+  },
+  "garden": {
+    "ipa": "/ˈɡɑːdn/",
+    "pos": "n. 名词",
+    "mean": "花园；菜园",
+    "en": "A garden is a place where flowers and plants grow."
+  },
+  "gardens": {
+    "ipa": "/ˈɡɑːdn/",
+    "pos": "n. 名词",
+    "mean": "花园；菜园",
+    "en": "Gardens are pieces of land where people grow flowers and vegetables."
+  },
+  "grass": {
+    "ipa": "/ɡrɑːs/",
+    "pos": "n. 名词",
+    "mean": "草；草地",
+    "en": "Grass is the green plant that covers the ground."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "hear": {
+    "ipa": "/hɪə/",
+    "pos": "v. 动词",
+    "mean": "听见",
+    "en": "To hear is to listen with your ears."
+  },
+  "hide": {
+    "ipa": "/haɪd/",
+    "pos": "v. 动词",
+    "mean": "躲藏，隐藏",
+    "en": "To hide is to put yourself where no one can see you."
+  },
+  "insects": {
+    "ipa": "/ˈɪnsekt/",
+    "pos": "n. 名词",
+    "mean": "昆虫",
+    "en": "Insects are small animals with six legs, like ants and bees."
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "pos": "v. 动词",
+    "mean": "知道；懂得",
+    "en": "To know is to have something in your mind."
+  },
+  "leaves": {
+    "ipa": "/liːv/",
+    "pos": "v. 动词",
+    "mean": "离开；留下",
+    "en": "Leaves means goes away. It is also more than one leaf."
+  },
+  "line": {
+    "ipa": "/laɪn/",
+    "pos": "n. 名词",
+    "mean": "线，线条；一行",
+    "en": "A line is a long, thin mark or a row of things."
+  },
+  "listen": {
+    "ipa": "/ˈlɪsn/",
+    "pos": "v. 动词",
+    "mean": "听",
+    "en": "To listen is to pay attention with your ears."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "pos": "v. 动词",
+    "mean": "制作；做",
+    "en": "To make is to create something."
+  },
+  "numbers": {
+    "ipa": "/ˈnʌmbə/",
+    "pos": "n. 名词",
+    "mean": "数字；号码",
+    "en": "Numbers are words or signs like one, two and three."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "own": {
+    "ipa": "/əʊn/",
+    "pos": "adj. 形容词",
+    "mean": "自己的",
+    "en": "If something is your own, it belongs only to you."
+  },
+  "pattern": {
+    "ipa": "/ˈpætn/",
+    "pos": "n. 名词",
+    "mean": "图案，花样；模式",
+    "en": "A pattern is a repeated design or shape."
+  },
+  "patterns": {
+    "ipa": "/ˈpætn/",
+    "pos": "n. 名词",
+    "mean": "图案，花样；模式",
+    "en": "Patterns are repeated designs or shapes."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "poem": {
+    "ipa": "/ˈpəʊɪm/",
+    "pos": "n. 名词",
+    "mean": "诗，诗歌",
+    "en": "A poem is a piece of writing with lines that often rhyme."
+  },
+  "rainbow": {
+    "ipa": "/ˈreɪnbəʊ/",
+    "pos": "n. 名词",
+    "mean": "彩虹",
+    "en": "A rainbow is the curved band of colours you see in the sky after rain."
+  },
+  "rhyming": {
+    "ipa": "/ˈraɪmɪŋ/",
+    "pos": "adj. 形容词",
+    "mean": "押韵的",
+    "en": "Rhyming means having the same ending sound, like cat and hat."
+  },
+  "same": {
+    "ipa": "/seɪm/",
+    "pos": "adj. 形容词",
+    "mean": "相同的，一样的",
+    "en": "If two things are the same, they are not different."
+  },
+  "see": {
+    "ipa": "/siː/",
+    "pos": "v. 动词",
+    "mean": "看见",
+    "en": "To see is to use your eyes."
+  },
+  "shape": {
+    "ipa": "/ʃeɪp/",
+    "pos": "n. 名词",
+    "mean": "形状",
+    "en": "A shape is the outside form of an object."
+  },
+  "shapes": {
+    "ipa": "/ʃeɪp/",
+    "pos": "n. 名词",
+    "mean": "形状",
+    "en": "Shapes are the outside forms of objects."
+  },
+  "shells": {
+    "ipa": "/ʃel/",
+    "pos": "n. 名词",
+    "mean": "贝壳；外壳",
+    "en": "Shells are the hard outer parts of sea animals."
+  },
+  "sky": {
+    "ipa": "/skaɪ/",
+    "pos": "n. 名词",
+    "mean": "天空",
+    "en": "The sky is the space above the earth where the clouds are."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "song": {
+    "ipa": "/sɒŋ/",
+    "pos": "n. 名词",
+    "mean": "歌曲；歌",
+    "en": "A song is music with words that you sing."
+  },
+  "sounds": {
+    "ipa": "/saʊnd/",
+    "pos": "n. 名词",
+    "mean": "声音，响声",
+    "en": "Sounds are noises that you can hear."
+  },
+  "spiders": {
+    "ipa": "/ˈspaɪdə/",
+    "pos": "n. 名词",
+    "mean": "蜘蛛",
+    "en": "Spiders are small animals with eight legs that spin webs."
+  },
+  "story": {
+    "ipa": "/ˈstɔːri/",
+    "pos": "n. 名词",
+    "mean": "故事",
+    "en": "A story is a set of events that someone tells or writes."
+  },
+  "stripes": {
+    "ipa": "/straɪp/",
+    "pos": "n. 名词",
+    "mean": "条纹",
+    "en": "Stripes are long, narrow lines of a different colour."
+  },
+  "telephone": {
+    "ipa": "/ˈtelɪfəʊn/",
+    "pos": "n. 名词",
+    "mean": "电话，电话机",
+    "en": "A telephone is a device used to talk to someone far away."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "tigers": {
+    "ipa": "/ˈtaɪɡə/",
+    "pos": "n. 名词",
+    "mean": "老虎",
+    "en": "Tigers are large wild cats with orange fur and black stripes."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "trees": {
+    "ipa": "/triː/",
+    "pos": "n. 名词",
+    "mean": "树",
+    "en": "Trees means more than one tree."
+  },
+  "webs": {
+    "ipa": "/web/",
+    "pos": "n. 名词",
+    "mean": "蜘蛛网；网",
+    "en": "Webs are the fine nets a spider makes to catch insects."
+  },
+  "words": {
+    "ipa": "/wɜːd/",
+    "pos": "n. 名词",
+    "mean": "单词，词",
+    "en": "Words means more than one word."
+  },
+  "zebras": {
+    "ipa": "/ˈzebrə/",
+    "pos": "n. 名词",
+    "mean": "斑马",
+    "en": "Zebras are animals like horses with black and white stripes."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1242,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1257,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,176 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"a bag of":{"ipa":"/ə/ /bæɡ/ /ɒv/","pos":"phr. 名词短语","mean":"一袋"},"a piece of":{"ipa":"/ə/ /piːs/ /ɒv/","pos":"phr. 名词短语","mean":"一片"},"asked":{"ipa":"/ɑːsk/","pos":"v. 动词","mean":"问；询问"},"bag":{"ipa":"/bæɡ/","pos":"n. 名词","mean":"包；书包"},"beth":{"ipa":"/beθ/","pos":"n. 名词","mean":"贝丝（人名）"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"bread":{"ipa":"/bred/","pos":"n. 名词","mean":"面包"},"ducks":{"ipa":"/dʌk/","pos":"n. 名词","mean":"鸭子"},"feed":{"ipa":"/fiːd/","pos":"v. 动词","mean":"喂养；喂食"},"five":{"ipa":"/faɪv/","pos":"num. 数词","mean":"五；五个"},"four":{"ipa":"/fɔː/","pos":"num. 数词","mean":"四；四个"},"grandpa":{"ipa":"/ˈɡrænpɑː/","pos":"n. 名词","mean":"爷爷；外公（口语）"},"hungry":{"ipa":"/ˈhʌŋɡri/","pos":"adj. 形容词","mean":"饥饿的"},"little":{"ipa":"/ˈlɪtl/","pos":"adj. 形容词","mean":"小的；幼小的"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"looked":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"mouse":{"ipa":"/maʊs/","pos":"n. 名词","mean":"老鼠"},"one":{"ipa":"/wʌn/","pos":"num. 数词","mean":"一；一个"},"piece":{"ipa":"/piːs/","pos":"n. 名词","mean":"片；块；张"},"pieces":{"ipa":"/piːs/","pos":"n. 名词","mean":"片；块；张"},"rabbits":{"ipa":"/ˈræbɪt/","pos":"n. 名词","mean":"兔子"},"six":{"ipa":"/sɪks/","pos":"num. 数词","mean":"六；六个"},"squirrels":{"ipa":"/ˈskwɪrəl/","pos":"n. 名词","mean":"松鼠"},"swans":{"ipa":"/swɒn/","pos":"n. 名词","mean":"天鹅"},"then":{"ipa":"/ðen/","pos":"adv. 副词","mean":"然后；那时"},"three":{"ipa":"/θriː/","pos":"num. 数词","mean":"三；三个"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个"}};
+const GLOSS={
+  "a bag of": {
+    "ipa": "/ə/ /bæɡ/ /ɒv/",
+    "pos": "phr. 名词短语",
+    "mean": "一袋",
+    "en": "A bag of means the amount that fits in a bag."
+  },
+  "a piece of": {
+    "ipa": "/ə/ /piːs/ /ɒv/",
+    "pos": "phr. 名词短语",
+    "mean": "一片",
+    "en": "A piece of means one part or portion of something."
+  },
+  "asked": {
+    "ipa": "/ɑːsk/",
+    "pos": "v. 动词",
+    "mean": "问；询问",
+    "en": "Asked means said a question before now."
+  },
+  "bag": {
+    "ipa": "/bæɡ/",
+    "pos": "n. 名词",
+    "mean": "包；书包",
+    "en": "A bag is a thing you use to carry things."
+  },
+  "beth": {
+    "ipa": "/beθ/",
+    "pos": "n. 名词",
+    "mean": "贝丝（人名）",
+    "en": "Beth is a girl's name."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "bread": {
+    "ipa": "/bred/",
+    "pos": "n. 名词",
+    "mean": "面包",
+    "en": "Bread is a food made from flour and water."
+  },
+  "ducks": {
+    "ipa": "/dʌk/",
+    "pos": "n. 名词",
+    "mean": "鸭子",
+    "en": "Ducks are birds that can swim and have flat beaks."
+  },
+  "feed": {
+    "ipa": "/fiːd/",
+    "pos": "v. 动词",
+    "mean": "喂养；喂食",
+    "en": "To feed is to give food to someone or an animal."
+  },
+  "five": {
+    "ipa": "/faɪv/",
+    "pos": "num. 数词",
+    "mean": "五；五个",
+    "en": "Five is the number 5."
+  },
+  "four": {
+    "ipa": "/fɔː/",
+    "pos": "num. 数词",
+    "mean": "四；四个",
+    "en": "Four is the number 4."
+  },
+  "grandpa": {
+    "ipa": "/ˈɡrænpɑː/",
+    "pos": "n. 名词",
+    "mean": "爷爷；外公（口语）",
+    "en": "Grandpa is another word for grandfather."
+  },
+  "hungry": {
+    "ipa": "/ˈhʌŋɡri/",
+    "pos": "adj. 形容词",
+    "mean": "饥饿的",
+    "en": "If you are hungry, you want to eat."
+  },
+  "little": {
+    "ipa": "/ˈlɪtl/",
+    "pos": "adj. 形容词",
+    "mean": "小的；幼小的",
+    "en": "If something is little, it is small."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "looked": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "Looked means used your eyes before now."
+  },
+  "mouse": {
+    "ipa": "/maʊs/",
+    "pos": "n. 名词",
+    "mean": "老鼠",
+    "en": "A mouse is a small animal with a long thin tail."
+  },
+  "one": {
+    "ipa": "/wʌn/",
+    "pos": "num. 数词",
+    "mean": "一；一个",
+    "en": "One is the number 1."
+  },
+  "piece": {
+    "ipa": "/piːs/",
+    "pos": "n. 名词",
+    "mean": "片；块；张",
+    "en": "A piece is a part or portion of something."
+  },
+  "pieces": {
+    "ipa": "/piːs/",
+    "pos": "n. 名词",
+    "mean": "片；块；张",
+    "en": "Pieces are parts or portions of something."
+  },
+  "rabbits": {
+    "ipa": "/ˈræbɪt/",
+    "pos": "n. 名词",
+    "mean": "兔子",
+    "en": "Rabbits are small furry animals with long ears that hop."
+  },
+  "six": {
+    "ipa": "/sɪks/",
+    "pos": "num. 数词",
+    "mean": "六；六个",
+    "en": "Six is the number 6."
+  },
+  "squirrels": {
+    "ipa": "/ˈskwɪrəl/",
+    "pos": "n. 名词",
+    "mean": "松鼠",
+    "en": "Squirrels means more than one squirrel."
+  },
+  "swans": {
+    "ipa": "/swɒn/",
+    "pos": "n. 名词",
+    "mean": "天鹅",
+    "en": "Swans are large white birds with long necks that swim."
+  },
+  "then": {
+    "ipa": "/ðen/",
+    "pos": "adv. 副词",
+    "mean": "然后；那时",
+    "en": "Then means after that."
+  },
+  "three": {
+    "ipa": "/θriː/",
+    "pos": "num. 数词",
+    "mean": "三；三个",
+    "en": "Three is the number 3."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1068,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1083,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

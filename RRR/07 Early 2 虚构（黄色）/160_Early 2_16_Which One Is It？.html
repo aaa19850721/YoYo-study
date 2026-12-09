@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,146 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"alligator":{"ipa":"/ˈælɪɡeɪtə/","pos":"n. 名词","mean":"短吻鳄"},"barn":{"ipa":"/bɑːn/","pos":"n. 名词","mean":"谷仓；牲口棚"},"bee":{"ipa":"/biː/","pos":"n. 名词","mean":"蜜蜂"},"crocodile":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"dolphin":{"ipa":"/ˈdɒlfɪn/","pos":"n. 名词","mean":"海豚"},"donkey":{"ipa":"/ˈdɒŋki/","pos":"n. 名词","mean":"驴"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"garden":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园"},"gorilla":{"ipa":"/ɡəˈrɪlə/","pos":"n. 名词","mean":"大猩猩"},"horse":{"ipa":"/hɔːs/","pos":"n. 名词","mean":"马"},"jungle":{"ipa":"/ˈdʒʌŋɡl/","pos":"n. 名词","mean":"丛林；密林"},"kitchen":{"ipa":"/ˈkɪtʃɪn/","pos":"n. 名词","mean":"厨房"},"lion":{"ipa":"/ˈlaɪən/","pos":"n. 名词","mean":"狮子"},"look":{"ipa":"/lʊk/","pos":"v. 动词","mean":"看"},"monkey":{"ipa":"/ˈmʌŋki/","pos":"n. 名词","mean":"猴子"},"mouse":{"ipa":"/maʊs/","pos":"n. 名词","mean":"老鼠"},"rat":{"ipa":"/ræt/","pos":"n. 名词","mean":"老鼠；大鼠"},"river":{"ipa":"/ˈrɪvə(r)/","pos":"n. 名词","mean":"河；江"},"roar":{"ipa":"/rɔː/","pos":"v. 动词","mean":"吼叫；咆哮"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"},"tiger":{"ipa":"/ˈtaɪɡə/","pos":"n. 名词","mean":"老虎"},"whale":{"ipa":"/weɪl/","pos":"n. 名词","mean":"鲸"},"zoo":{"ipa":"/zuː/","pos":"n. 名词","mean":"动物园"}};
+const GLOSS={
+  "alligator": {
+    "ipa": "/ˈælɪɡeɪtə/",
+    "pos": "n. 名词",
+    "mean": "短吻鳄",
+    "en": "An alligator is an animal like a crocodile with a wide snout that lives in water."
+  },
+  "barn": {
+    "ipa": "/bɑːn/",
+    "pos": "n. 名词",
+    "mean": "谷仓；牲口棚",
+    "en": "A barn is a big building on a farm for animals or hay."
+  },
+  "bee": {
+    "ipa": "/biː/",
+    "pos": "n. 名词",
+    "mean": "蜜蜂",
+    "en": "A bee is a small flying insect that makes honey."
+  },
+  "crocodile": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "A crocodile is a big animal with sharp teeth that lives in water."
+  },
+  "dolphin": {
+    "ipa": "/ˈdɒlfɪn/",
+    "pos": "n. 名词",
+    "mean": "海豚",
+    "en": "A dolphin is a smart sea animal that jumps out of the water."
+  },
+  "donkey": {
+    "ipa": "/ˈdɒŋki/",
+    "pos": "n. 名词",
+    "mean": "驴",
+    "en": "A donkey is an animal like a small horse with long ears."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "garden": {
+    "ipa": "/ˈɡɑːdn/",
+    "pos": "n. 名词",
+    "mean": "花园；菜园",
+    "en": "A garden is a place where flowers and plants grow."
+  },
+  "gorilla": {
+    "ipa": "/ɡəˈrɪlə/",
+    "pos": "n. 名词",
+    "mean": "大猩猩",
+    "en": "A gorilla is a large, strong ape that lives in Africa."
+  },
+  "horse": {
+    "ipa": "/hɔːs/",
+    "pos": "n. 名词",
+    "mean": "马",
+    "en": "A horse is a big animal that people can ride."
+  },
+  "jungle": {
+    "ipa": "/ˈdʒʌŋɡl/",
+    "pos": "n. 名词",
+    "mean": "丛林；密林",
+    "en": "A jungle is a hot forest with many tall trees and plants."
+  },
+  "kitchen": {
+    "ipa": "/ˈkɪtʃɪn/",
+    "pos": "n. 名词",
+    "mean": "厨房",
+    "en": "A kitchen is the room where you cook food."
+  },
+  "lion": {
+    "ipa": "/ˈlaɪən/",
+    "pos": "n. 名词",
+    "mean": "狮子",
+    "en": "A lion is a big wild cat with golden fur."
+  },
+  "look": {
+    "ipa": "/lʊk/",
+    "pos": "v. 动词",
+    "mean": "看",
+    "en": "To look is to use your eyes."
+  },
+  "monkey": {
+    "ipa": "/ˈmʌŋki/",
+    "pos": "n. 名词",
+    "mean": "猴子",
+    "en": "A monkey is an animal that climbs trees and likes bananas."
+  },
+  "mouse": {
+    "ipa": "/maʊs/",
+    "pos": "n. 名词",
+    "mean": "老鼠",
+    "en": "A mouse is a small animal with a long thin tail."
+  },
+  "rat": {
+    "ipa": "/ræt/",
+    "pos": "n. 名词",
+    "mean": "老鼠；大鼠",
+    "en": "A rat is an animal like a big mouse."
+  },
+  "river": {
+    "ipa": "/ˈrɪvə(r)/",
+    "pos": "n. 名词",
+    "mean": "河；江",
+    "en": "A river is a long line of water that flows to the sea."
+  },
+  "roar": {
+    "ipa": "/rɔː/",
+    "pos": "v. 动词",
+    "mean": "吼叫；咆哮",
+    "en": "To roar is to make a loud, deep sound like a lion."
+  },
+  "sea": {
+    "ipa": "/siː/",
+    "pos": "n. 名词",
+    "mean": "海；海洋",
+    "en": "The sea is a very big body of salt water."
+  },
+  "tiger": {
+    "ipa": "/ˈtaɪɡə/",
+    "pos": "n. 名词",
+    "mean": "老虎",
+    "en": "A tiger is a big wild cat with stripes."
+  },
+  "whale": {
+    "ipa": "/weɪl/",
+    "pos": "n. 名词",
+    "mean": "鲸",
+    "en": "A whale is a very big animal that lives in the sea."
+  },
+  "zoo": {
+    "ipa": "/zuː/",
+    "pos": "n. 名词",
+    "mean": "动物园",
+    "en": "A zoo is a place where you can see wild animals."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1038,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1053,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });

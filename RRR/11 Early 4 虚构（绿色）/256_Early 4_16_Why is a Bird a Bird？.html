@@ -142,6 +142,7 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .gc-ipa{font-size:13px;color:#3B6D11;font-weight:700}
 .gc-pos{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff;color:#3B6D11;font-weight:800}
 .gc-mean{font-size:14px;margin-top:8px;color:#173404;font-weight:800}
+.gc-en{font-size:12px;margin-top:8px;padding:7px 9px;background:#fff;border:1px solid #C0DD97;border-radius:8px;color:#3B6D11;line-height:1.45;font-style:italic}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -866,7 +867,260 @@ document.getElementById('listenAll').onclick=async()=>{
 document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
-const GLOSS={"lay eggs":{"ipa":"/leɪ/ /eɡ/","pos":"phr. 短语","mean":"下蛋"},"all":{"ipa":"/ɔːl/","pos":"det. 限定词","mean":"全部的，所有的"},"animals":{"ipa":"/ˈænɪml/","pos":"n. 名词","mean":"动物"},"ants":{"ipa":"/ænt/","pos":"n. 名词","mean":"蚂蚁"},"bats":{"ipa":"/bæt/","pos":"n. 名词","mean":"蝙蝠；球棒"},"beaks":{"ipa":"/biːk/","pos":"n. 名词","mean":"（鸟的）喙；鸟嘴"},"bees":{"ipa":"/biː/","pos":"v. 动词","mean":"是（动词 be）"},"bird":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"birds":{"ipa":"/bɜːd/","pos":"n. 名词","mean":"鸟"},"build":{"ipa":"/bɪld/","pos":"v. 动词","mean":"建造；修建"},"crocodiles":{"ipa":"/ˈkrɒkədaɪl/","pos":"n. 名词","mean":"鳄鱼"},"eggs":{"ipa":"/eɡ/","pos":"n. 名词","mean":"蛋；鸡蛋"},"feathers":{"ipa":"/ˈfeðə/","pos":"n. 名词","mean":"羽毛"},"fish":{"ipa":"/fɪʃ/","pos":"n. 名词","mean":"鱼"},"fly":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"flying":{"ipa":"/flaɪ/","pos":"v. 动词","mean":"飞；飞行"},"frogs":{"ipa":"/frɒɡ/","pos":"n. 名词","mean":"青蛙"},"fur":{"ipa":"/fɜː/","pos":"n. 名词","mean":"（动物的）软毛；皮毛"},"gorillas":{"ipa":"/ɡəˈrɪlə/","pos":"n. 名词","mean":"大猩猩"},"hair":{"ipa":"/heə/","pos":"n. 名词","mean":"头发"},"have":{"ipa":"/hæv/","pos":"v. 动词","mean":"有；拥有"},"lay":{"ipa":"/leɪ/","pos":"v. 动词","mean":"下（蛋）；放置"},"legs":{"ipa":"/leɡ/","pos":"n. 名词","mean":"腿"},"most":{"ipa":"/məʊst/","pos":"det. 限定词","mean":"最多的；大多数"},"nests":{"ipa":"/nest/","pos":"n. 名词","mean":"鸟窝；巢"},"octopus":{"ipa":"/ˈɒktəpəs/","pos":"n. 名词","mean":"章鱼"},"ostrich":{"ipa":"/ˈɒstrɪtʃ/","pos":"n. 名词","mean":"鸵鸟"},"other":{"ipa":"/ˈʌðə/","pos":"adj. 形容词","mean":"其他的；另外的"},"penguins":{"ipa":"/ˈpeŋɡwɪn/","pos":"n. 名词","mean":"企鹅"},"people":{"ipa":"/ˈpiːpl/","pos":"n. 名词","mean":"人们（person 的复数）"},"scales":{"ipa":"/skeɪl/","pos":"n. 名词","mean":"鳞片"},"snakes":{"ipa":"/sneɪk/","pos":"n. 名词","mean":"蛇"},"some":{"ipa":"/sʌm/","pos":"det. 限定词","mean":"一些"},"spiders":{"ipa":"/ˈspaɪdə/","pos":"n. 名词","mean":"蜘蛛"},"swim":{"ipa":"/swɪm/","pos":"v. 动词","mean":"游泳"},"there":{"ipa":"/ðeə/","pos":"adv. 副词","mean":"那里；在那里（there be 表示有）"},"too":{"ipa":"/tuː/","pos":"adv. 副词","mean":"也；太"},"tortoises":{"ipa":"/ˈtɔːtəs/","pos":"n. 名词","mean":"陆龟；乌龟"},"turtles":{"ipa":"/ˈtɜːtl/","pos":"n. 名词","mean":"海龟；龟"},"two":{"ipa":"/tuː/","pos":"num. 数词","mean":"二；两个"},"wasps":{"ipa":"/wɒsp/","pos":"n. 名词","mean":"黄蜂；马蜂"},"wings":{"ipa":"/wɪŋ/","pos":"n. 名词","mean":"翅膀；翼"}};
+const GLOSS={
+  "lay eggs": {
+    "ipa": "/leɪ/ /eɡ/",
+    "pos": "phr. 短语",
+    "mean": "下蛋",
+    "en": "To lay eggs is to produce eggs from the body."
+  },
+  "all": {
+    "ipa": "/ɔːl/",
+    "pos": "det. 限定词",
+    "mean": "全部的，所有的",
+    "en": "All means every one of them."
+  },
+  "animals": {
+    "ipa": "/ˈænɪml/",
+    "pos": "n. 名词",
+    "mean": "动物",
+    "en": "Animals means more than one animal."
+  },
+  "ants": {
+    "ipa": "/ænt/",
+    "pos": "n. 名词",
+    "mean": "蚂蚁",
+    "en": "Ants are tiny insects that live in groups and walk in lines."
+  },
+  "bats": {
+    "ipa": "/bæt/",
+    "pos": "n. 名词",
+    "mean": "蝙蝠；球棒",
+    "en": "Bats are animals that fly at night. A bat is also a thing used to hit a ball."
+  },
+  "beaks": {
+    "ipa": "/biːk/",
+    "pos": "n. 名词",
+    "mean": "（鸟的）喙；鸟嘴",
+    "en": "Beaks are the hard mouth parts of birds."
+  },
+  "bees": {
+    "ipa": "/biː/",
+    "pos": "v. 动词",
+    "mean": "是（动词 be）",
+    "en": "Bees means more than one bee."
+  },
+  "bird": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "A bird is an animal with wings and feathers that can fly."
+  },
+  "birds": {
+    "ipa": "/bɜːd/",
+    "pos": "n. 名词",
+    "mean": "鸟",
+    "en": "Birds means more than one bird."
+  },
+  "build": {
+    "ipa": "/bɪld/",
+    "pos": "v. 动词",
+    "mean": "建造；修建",
+    "en": "To build is to make something by putting parts together."
+  },
+  "crocodiles": {
+    "ipa": "/ˈkrɒkədaɪl/",
+    "pos": "n. 名词",
+    "mean": "鳄鱼",
+    "en": "Crocodiles are large animals with sharp teeth that live in water."
+  },
+  "eggs": {
+    "ipa": "/eɡ/",
+    "pos": "n. 名词",
+    "mean": "蛋；鸡蛋",
+    "en": "Eggs are what hens lay. We can eat them."
+  },
+  "feathers": {
+    "ipa": "/ˈfeðə/",
+    "pos": "n. 名词",
+    "mean": "羽毛",
+    "en": "Feathers are the soft, light parts that cover a bird's body."
+  },
+  "fish": {
+    "ipa": "/fɪʃ/",
+    "pos": "n. 名词",
+    "mean": "鱼",
+    "en": "A fish is an animal that lives in water and swims with fins."
+  },
+  "fly": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "To fly is to move through the air."
+  },
+  "flying": {
+    "ipa": "/flaɪ/",
+    "pos": "v. 动词",
+    "mean": "飞；飞行",
+    "en": "Flying is moving through the air like a bird."
+  },
+  "frogs": {
+    "ipa": "/frɒɡ/",
+    "pos": "n. 名词",
+    "mean": "青蛙",
+    "en": "Frogs are small animals that jump and can swim."
+  },
+  "fur": {
+    "ipa": "/fɜː/",
+    "pos": "n. 名词",
+    "mean": "（动物的）软毛；皮毛",
+    "en": "Fur is the soft hair that covers an animal's body."
+  },
+  "gorillas": {
+    "ipa": "/ɡəˈrɪlə/",
+    "pos": "n. 名词",
+    "mean": "大猩猩",
+    "en": "Gorillas are large, strong apes that live in Africa."
+  },
+  "hair": {
+    "ipa": "/heə/",
+    "pos": "n. 名词",
+    "mean": "头发",
+    "en": "Hair is the thin strands that grow on your head."
+  },
+  "have": {
+    "ipa": "/hæv/",
+    "pos": "v. 动词",
+    "mean": "有；拥有",
+    "en": "To have is to own something."
+  },
+  "lay": {
+    "ipa": "/leɪ/",
+    "pos": "v. 动词",
+    "mean": "下（蛋）；放置",
+    "en": "To lay is to put something down gently, or to produce an egg."
+  },
+  "legs": {
+    "ipa": "/leɡ/",
+    "pos": "n. 名词",
+    "mean": "腿",
+    "en": "Legs is more than one leg."
+  },
+  "most": {
+    "ipa": "/məʊst/",
+    "pos": "det. 限定词",
+    "mean": "最多的；大多数",
+    "en": "Most means the greatest number or amount."
+  },
+  "nests": {
+    "ipa": "/nest/",
+    "pos": "n. 名词",
+    "mean": "鸟窝；巢",
+    "en": "Nests are the homes that birds build with sticks and grass."
+  },
+  "octopus": {
+    "ipa": "/ˈɒktəpəs/",
+    "pos": "n. 名词",
+    "mean": "章鱼",
+    "en": "An octopus is a sea animal with eight arms."
+  },
+  "ostrich": {
+    "ipa": "/ˈɒstrɪtʃ/",
+    "pos": "n. 名词",
+    "mean": "鸵鸟",
+    "en": "An ostrich is a large African bird with long legs that cannot fly."
+  },
+  "other": {
+    "ipa": "/ˈʌðə/",
+    "pos": "adj. 形容词",
+    "mean": "其他的；另外的",
+    "en": "Other means a different person or thing."
+  },
+  "penguins": {
+    "ipa": "/ˈpeŋɡwɪn/",
+    "pos": "n. 名词",
+    "mean": "企鹅",
+    "en": "Penguins are black and white birds that can swim but cannot fly."
+  },
+  "people": {
+    "ipa": "/ˈpiːpl/",
+    "pos": "n. 名词",
+    "mean": "人们（person 的复数）",
+    "en": "People is more than one person."
+  },
+  "scales": {
+    "ipa": "/skeɪl/",
+    "pos": "n. 名词",
+    "mean": "鳞片",
+    "en": "Scales are the small flat parts that cover a fish's body."
+  },
+  "snakes": {
+    "ipa": "/sneɪk/",
+    "pos": "n. 名词",
+    "mean": "蛇",
+    "en": "Snakes means more than one snake."
+  },
+  "some": {
+    "ipa": "/sʌm/",
+    "pos": "det. 限定词",
+    "mean": "一些",
+    "en": "Some means a few or a little of something."
+  },
+  "spiders": {
+    "ipa": "/ˈspaɪdə/",
+    "pos": "n. 名词",
+    "mean": "蜘蛛",
+    "en": "Spiders are small animals with eight legs that spin webs."
+  },
+  "swim": {
+    "ipa": "/swɪm/",
+    "pos": "v. 动词",
+    "mean": "游泳",
+    "en": "To swim is to move through water."
+  },
+  "there": {
+    "ipa": "/ðeə/",
+    "pos": "adv. 副词",
+    "mean": "那里；在那里（there be 表示有）",
+    "en": "There means in that place."
+  },
+  "too": {
+    "ipa": "/tuː/",
+    "pos": "adv. 副词",
+    "mean": "也；太",
+    "en": "Too means also, or more than is good."
+  },
+  "tortoises": {
+    "ipa": "/ˈtɔːtəs/",
+    "pos": "n. 名词",
+    "mean": "陆龟；乌龟",
+    "en": "Tortoises are animals with a hard shell that live on land."
+  },
+  "turtles": {
+    "ipa": "/ˈtɜːtl/",
+    "pos": "n. 名词",
+    "mean": "海龟；龟",
+    "en": "Turtles are animals with a hard shell that live in or near water."
+  },
+  "two": {
+    "ipa": "/tuː/",
+    "pos": "num. 数词",
+    "mean": "二；两个",
+    "en": "Two is the number 2."
+  },
+  "wasps": {
+    "ipa": "/wɒsp/",
+    "pos": "n. 名词",
+    "mean": "黄蜂；马蜂",
+    "en": "Wasps are insects that can sting and often have yellow and black stripes."
+  },
+  "wings": {
+    "ipa": "/wɪŋ/",
+    "pos": "n. 名词",
+    "mean": "翅膀；翼",
+    "en": "Wings are the parts that birds and insects use to fly."
+  }
+};
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function markGloss(en){
   var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
@@ -898,7 +1152,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="gloss-card">
      <div class="gc-head"><span class="gc-term"></span><button type="button" class="gc-spk" aria-label="播放词条读音"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
-     <div class="gc-mean"></div>
+     <div class="gc-mean"></div><div class="gc-en"></div>
    </div></div>`).join('');
 document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
@@ -913,6 +1167,7 @@ document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
     card.querySelector('.gc-ipa').textContent=d.ipa;
     card.querySelector('.gc-pos').textContent=d.pos;
     card.querySelector('.gc-mean').textContent=d.mean;
+    var enEl=card.querySelector('.gc-en');if(d.en){enEl.textContent=d.en;enEl.style.display='';}else{enEl.textContent='';enEl.style.display='none';}
     card.style.display='block';
     placeGloss(el,card,host);
   });
