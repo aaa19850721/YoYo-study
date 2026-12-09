@@ -146,7 +146,10 @@ body.show-seg-cn .seg-card .seg-cn{display:block}
 .seg-pics img{width:42%;max-width:380px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .icon-btn{width:38px;height:38px;flex:none;border:none;border-radius:50%;background:var(--blue);color:#fff;font-size:12pt;cursor:pointer;box-shadow:var(--shadow)}
-.icon-btn.rec{background:var(--red)} .icon-btn.rec.on{animation:pulse 1s infinite;background:#b91c1c}
+.icon-btn.rec{background:var(--red)}
+.icon-btn.bookaudio{background:#0ea5e9}
+.icon-btn.bookaudio.playing{animation:pulse .8s infinite;background:#0284c7}
+ .icon-btn.rec.on{animation:pulse 1s infinite;background:#b91c1c}
 .icon-btn.play{background:var(--green)}
 .icon-btn.score{background:#8b5cf6}
 .icon-btn.score.listening{animation:pulse .8s infinite;background:#6d28d9}
@@ -839,7 +842,7 @@ function segTexts(){
 const SEGS=segTexts();
 function cnOf(i){return SENTS[i]?SENTS[i].cn:'';}
 
-/* ===== STEP1 盲听整本（8 段横滑） ===== */
+/* ===== STEP1 盲听整本（按段原书音频） ===== */
 let blind=true;
 const blindSw=document.getElementById('blindSw');blindSw.classList.add('on');
 blindSw.onclick=()=>{blind=!blind;blindSw.classList.toggle('on',blind);listenBlur();};
@@ -850,20 +853,50 @@ document.getElementById('listenTrack').innerHTML=SEGS.map((en,i)=>
    <div class="listen-text">${en}</div>
    <div class="seg-ctrl">
      <button class="icon-btn" title="听这一段" data-ls="${i}">🔊</button>
+     <button class="icon-btn bookaudio" title="播放本段原书音频" data-audio="${i}">🎵</button>
+     <audio class="seg-audio" src="audio_4/seg${String(i+1).padStart(2,'0')}.mp3" preload="none"></audio>
    </div></div>`).join('');
 function listenBlur(){
  document.querySelectorAll('#listenTrack .listen-text').forEach(el=>el.classList.toggle('blur',blind));
 }
 listenBlur();
-document.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.ls],b,b.closest('.seg-card').querySelector('.listen-text')));
+/* --- 原书音频：每段对应 segNN.mp3，与正文逐段对齐 --- */
+const segAudios=[...document.querySelectorAll('#listenTrack .seg-audio')];
+let curAudio=null;
+function stopAudio(){
+ segAudios.forEach(a=>{try{a.pause();a.currentTime=0;}catch(e){}});
+ document.querySelectorAll('[data-audio],[data-fan]').forEach(b=>b.classList.remove('playing'));
+ curAudio=null;
+}
+function playSeg(i,btn,onEnd){
+ stopSpeak();stopAudio();
+ const a=segAudios[i];if(!a)return;
+ curAudio=a;
+ if(btn)btn.classList.add('playing');
+ a.onended=()=>{if(btn)btn.classList.remove('playing');if(curAudio===a)curAudio=null;if(onEnd)onEnd();};
+ try{a.currentTime=0;}catch(e){}
+ a.play().catch(()=>{if(btn)btn.classList.remove('playing');setStatus('音频播放失败，请检查文件','err');});
+}
+document.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{stopAudio();speak(SEGS[+b.dataset.ls],b,b.closest('.seg-card').querySelector('.listen-text'));});
+document.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>{
+ const i=+b.dataset.audio;listeningAll=false;
+ if(curAudio===segAudios[i]){stopAudio();return;} /* 再点一次停止 */
+ playSeg(i,b);
+});
 let listeningAll=false;
 const listenGo=makeSlider('listenView','listenPrev','listenPos','listenNext',SEGS.length);
-document.getElementById('listenAll').onclick=async()=>{
- stopSpeak();listeningAll=true;
- for(let i=0;i<SEGS.length;i++){if(!listeningAll)break;listenGo(i);await speak(SEGS[i]);}
- listeningAll=false;
+/* 盲听整本：按顺序播放真实音频，每段播完自动滑到下一段 */
+document.getElementById('listenAll').onclick=()=>{
+ listeningAll=true;
+ let i=0;
+ (function next(){
+   if(!listeningAll||i>=SEGS.length){listeningAll=false;return;}
+   listenGo(i);
+   const btn=document.querySelector('[data-audio="'+i+'"]');
+   playSeg(i,btn,()=>{i++;next();});
+ })();
 };
-document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopSpeak();};
+document.getElementById('listenStop').onclick=()=>{listeningAll=false;stopAudio();stopSpeak();};
 
 /* ===== 第二步正文词条浮层：单词 / 固定搭配 ===== */
 const GLOSS={"cave":{"ipa":"/keɪv/","pos":"n. 名词","mean":"山洞；洞穴"},"garden":{"ipa":"/ˈɡɑːdn/","pos":"n. 名词","mean":"花园；菜园"},"hole":{"ipa":"/həʊl/","pos":"n. 名词","mean":"洞；孔"},"jungle":{"ipa":"/ˈdʒʌŋɡl/","pos":"n. 名词","mean":"丛林；密林"},"nest":{"ipa":"/nest/","pos":"n. 名词","mean":"鸟窝；巢"},"pond":{"ipa":"/pɒnd/","pos":"n. 名词","mean":"池塘"},"river":{"ipa":"/ˈrɪvə(r)/","pos":"n. 名词","mean":"河；江"},"sea":{"ipa":"/siː/","pos":"n. 名词","mean":"海；海洋"}};
@@ -891,7 +924,8 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
    <div class="seg-pics">${[2*i,2*i+1].filter(k=>k<PAGE_IMGS.length).map(k=>`<img src="${PAGE_IMGS[k]}" alt="第 ${k+1} 页配图">`).join('')}</div>
    <div class="seg-en">${markGloss(en)}</div>
    <div class="seg-ctrl">
-     <button class="icon-btn" title="听范读" data-fan="${i}">🔊</button>
+     <button class="icon-btn" title="听这一段(TTS)" data-ls2="${i}">🔊</button>
+     <button class="icon-btn bookaudio" title="播放本段原书音频" data-fan="${i}">🎵</button>
      <div class="seg-cn">${cnOf(i)}</div>
      <button type="button" class="seg-cn-toggle" aria-expanded="false" aria-controls="segTrack">👀 展示翻译</button>
    </div>
@@ -900,7 +934,13 @@ document.getElementById('segTrack').innerHTML=SEGS.map((en,i)=>
      <div class="gc-meta"><span class="gc-ipa"></span><span class="gc-pos"></span></div>
      <div class="gc-mean"></div>
    </div></div>`).join('');
-document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>speak(SEGS[+b.dataset.fan],b,b.closest('.seg-card').querySelector('.seg-en')));
+document.querySelectorAll('[data-ls2]').forEach(b=>b.onclick=()=>{stopAudio();speak(SEGS[+b.dataset.ls2],b,b.closest('.seg-card').querySelector('.seg-en'));});
+document.querySelectorAll('[data-fan]').forEach(b=>b.onclick=()=>{
+  listeningAll=false;
+  const i=+b.dataset.fan;
+  if(curAudio===segAudios[i]){stopAudio();return;}
+  playSeg(i,b);
+});
 /* 正文词条浮层：点单词/短语 -> 浅绿卡片；点空白/Esc 关闭 */
 function hideGlossCards(){document.querySelectorAll('#segTrack .gloss-card').forEach(c=>{c.style.display='none';});}
 document.querySelectorAll('#segTrack .gloss-tok').forEach(function(el){
