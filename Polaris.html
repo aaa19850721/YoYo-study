@@ -970,5 +970,160 @@
     document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape') closeModal(); });
   })();
   </script>
+
+<!-- ===== LOPBUNNY WIDGET START ===== -->
+<style>
+/* 垂耳兔互动挂件 —— 独立作用域，不影响原页面 */
+#lopbunny-widget{
+  position:fixed; right:18px; bottom:18px; z-index:9999;
+  width:150px; user-select:none; -webkit-user-select:none;
+  filter:drop-shadow(0 10px 12px rgba(90,64,150,.22));
+}
+#lopbunny-widget .lb-stage{position:relative;width:100%;aspect-ratio:869/936;cursor:pointer}
+#lopbunny-widget .lb-shadow{
+  position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  width:96px;height:16px;border-radius:50%;background:rgba(90,64,150,.18);
+  filter:blur(4px);z-index:0;animation:lbShadow 2.8s ease-in-out infinite;
+}
+@keyframes lbShadow{50%{transform:translateX(-50%) scale(.86);opacity:.55}}
+#lopbunny-widget .lb-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  z-index:2;transform-origin:50% 92%;will-change:transform;
+  animation:lbFloat 2.8s ease-in-out infinite;pointer-events:none;
+}
+@keyframes lbFloat{
+  0%,100%{transform:translateY(0) scale(1,1) rotate(-1deg)}
+  50%{transform:translateY(-6px) scale(1.015,.99) rotate(1deg)}
+}
+#lopbunny-widget .lb-bubble{
+  position:absolute;left:50%;top:-6px;transform:translate(-50%,6px) scale(.85);
+  background:#fff;border:2px solid #e6d9ff;border-radius:16px;
+  padding:8px 13px;font-size:13px;font-weight:800;color:#6b4fc4;
+  white-space:nowrap;box-shadow:0 8px 22px rgba(86,64,150,.18);
+  opacity:0;pointer-events:none;z-index:5;transition:.28s cubic-bezier(.2,.9,.3,1.3);
+}
+#lopbunny-widget .lb-bubble::after{
+  content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);
+  border:8px solid transparent;border-top-color:#fff;border-bottom:0;
+}
+#lopbunny-widget .lb-bubble.show{opacity:1;transform:translate(-50%,-10px) scale(1)}
+#lopbunny-widget .lb-tip{
+  position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);
+  font-size:11px;font-weight:700;color:#8a7fb0;background:rgba(255,255,255,.9);
+  border-radius:999px;padding:2px 10px;white-space:nowrap;z-index:5;
+  opacity:0;transition:opacity .2s;pointer-events:none;
+}
+#lopbunny-widget:hover .lb-tip{opacity:1}
+#lopbunny-widget .lb-particles{position:absolute;inset:-40px -30px;pointer-events:none;z-index:4;overflow:visible}
+#lopbunny-widget .lb-p{
+  position:absolute;font-size:20px;opacity:0;
+  animation:lbRise var(--d,1.3s) ease-out forwards;
+}
+@keyframes lbRise{
+  0%{transform:translate(0,0) scale(.5) rotate(0);opacity:0}
+  20%{opacity:1}
+  100%{transform:translate(var(--dx,0),-110px) scale(1.2) rotate(var(--rot,20deg));opacity:0}
+}
+#lopbunny-widget .lb-img.hop{animation:lbHop .62s cubic-bezier(.3,.85,.4,1)}
+@keyframes lbHop{
+  0%{transform:translateY(0) scale(1,1)}
+  14%{transform:translateY(6px) scale(1.12,.86)}
+  42%{transform:translateY(-72px) scale(.94,1.1)}
+  64%{transform:translateY(-58px) scale(1.02,.98)}
+  84%{transform:translateY(0) scale(1.06,.94)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+#lopbunny-widget .lb-img.wave{animation:lbWave .8s ease-in-out}
+@keyframes lbWave{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-7deg) translateY(-4px)}
+  60%{transform:rotate(7deg) translateY(-4px)}
+}
+@media(max-width:640px){
+  #lopbunny-widget{width:108px;right:10px;bottom:12px}
+  #lopbunny-widget .lb-bubble{font-size:11px;padding:6px 10px}
+  #lopbunny-widget .lb-tip{font-size:10px}
+  #lopbunny-widget .lb-p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  #lopbunny-widget .lb-img,#lopbunny-widget .lb-shadow{animation:none}
+}
+</style>
+<div id="lopbunny-widget" aria-label="互动小兔子">
+  <div class="lb-stage" id="lbStage" role="button" tabindex="0" aria-label="点一点垂耳兔">
+    <div class="lb-bubble" id="lbBubble">你好呀！</div>
+    <div class="lb-particles" id="lbParticles"></div>
+    <div class="lb-shadow"></div>
+    <img class="lb-img" src="assets/bunny_lop.png" alt="垂耳兔小助手" draggable="false">
+    <div class="lb-tip">点点我呀 ✨</div>
+  </div>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('lbStage');
+  if(!stage) return;
+  var img=stage.querySelector('.lb-img');
+  var bubble=document.getElementById('lbBubble');
+  var parts=document.getElementById('lbParticles');
+  var lines=[
+    '呦呦最棒啦！','读一本，飞更高！','今天也要闪闪发光呀 ✨',
+    '加油，小小的起飞！','读完记得给书本说谢谢哦～','哇，又进步啦！',
+    '垂耳兔陪你一起读！','一页一页，慢慢变强 💪','词语都记住了吗？'
+  ];
+  var emojis=['💗','⭐','✨','🌸','💜','🌟'];
+  var bubbleTimer=null, hopTimer=null;
+
+  function playAnim(cls,ms){
+    img.classList.remove('hop','wave');
+    void img.offsetWidth;
+    img.classList.add(cls);
+    clearTimeout(hopTimer);
+    hopTimer=setTimeout(function(){img.classList.remove(cls);},ms);
+  }
+  function spawnParticles(n){
+    for(var i=0;i<n;i++){
+      var p=document.createElement('div');
+      p.className='lb-p';
+      p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      p.style.left=(35+Math.random()*30)+'%';
+      p.style.top=(45+Math.random()*20)+'%';
+      p.style.setProperty('--dx',(Math.random()*70-35)+'px');
+      p.style.setProperty('--rot',(Math.random()*60-30)+'deg');
+      p.style.setProperty('--d',(1.0+Math.random()*.6)+'s');
+      parts.appendChild(p);
+      (function(el){setTimeout(function(){el.remove();},1800);})(p);
+    }
+  }
+  function interact(){
+    playAnim('hop',640);
+    spawnParticles(5);
+    bubble.textContent=lines[Math.floor(Math.random()*lines.length)];
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer=setTimeout(function(){bubble.classList.remove('show');},2200);
+  }
+  stage.addEventListener('click',interact);
+  stage.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();interact();}
+  });
+  // 双击彩蛋：连续挥手 + 更多粒子
+  stage.addEventListener('dblclick',function(e){
+    e.preventDefault();
+    playAnim('wave',820);
+    spawnParticles(9);
+    bubble.textContent='嘿嘿，最好啦！🎉';
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer=setTimeout(function(){bubble.classList.remove('show');},2400);
+  });
+  // 每隔一段时间主动打个招呼（不打扰：仅浮动，无气泡）
+  setInterval(function(){
+    if(document.hidden) return;
+    stage.querySelector('.lb-img').classList.add('wave');
+    setTimeout(function(){img.classList.remove('wave');},820);
+  },15000);
+})();
+</script>
+<!-- ===== LOPBUNNY WIDGET END ===== -->
 </body>
 </html>
