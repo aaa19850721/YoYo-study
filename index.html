@@ -1023,16 +1023,16 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
 </script>
 <!-- ===== LOPBUNNY WIDGET START ===== -->
 <style>
-/* 垂耳兔互动挂件 —— 独立作用域，不影响原页面 */
+/* 红熊猫互动挂件 —— 独立作用域，不影响原页面 */
 #lopbunny-widget{
   position:fixed; right:18px; bottom:18px; z-index:9999;
   width:150px; user-select:none; -webkit-user-select:none;
-  filter:drop-shadow(0 10px 12px rgba(90,64,150,.22));
+  filter:drop-shadow(0 10px 12px rgba(120,70,40,.22));
 }
-#lopbunny-widget .lb-stage{position:relative;width:100%;aspect-ratio:869/936;cursor:pointer}
+#lopbunny-widget .lb-stage{position:relative;width:100%;aspect-ratio:1/1;cursor:pointer}
 #lopbunny-widget .lb-shadow{
   position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
-  width:96px;height:16px;border-radius:50%;background:rgba(90,64,150,.18);
+  width:96px;height:16px;border-radius:50%;background:rgba(120,70,40,.18);
   filter:blur(4px);z-index:0;animation:lbShadow 2.8s ease-in-out infinite;
 }
 @keyframes lbShadow{50%{transform:translateX(-50%) scale(.86);opacity:.55}}
@@ -1047,9 +1047,9 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
 }
 #lopbunny-widget .lb-bubble{
   position:absolute;left:50%;top:-6px;transform:translate(-50%,6px) scale(.85);
-  background:#fff;border:2px solid #e6d9ff;border-radius:16px;
-  padding:8px 13px;font-size:13px;font-weight:800;color:#6b4fc4;
-  white-space:nowrap;box-shadow:0 8px 22px rgba(86,64,150,.18);
+  background:#fff;border:2px solid #ffdcc0;border-radius:16px;
+  padding:8px 13px;font-size:13px;font-weight:800;color:#b4542a;
+  white-space:nowrap;box-shadow:0 8px 22px rgba(160,90,50,.18);
   opacity:0;pointer-events:none;z-index:5;transition:.28s cubic-bezier(.2,.9,.3,1.3);
 }
 #lopbunny-widget .lb-bubble::after{
@@ -1059,7 +1059,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
 #lopbunny-widget .lb-bubble.show{opacity:1;transform:translate(-50%,-10px) scale(1)}
 #lopbunny-widget .lb-tip{
   position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);
-  font-size:11px;font-weight:700;color:#8a7fb0;background:rgba(255,255,255,.9);
+  font-size:11px;font-weight:700;color:#b98e72;background:rgba(255,255,255,.9);
   border-radius:999px;padding:2px 10px;white-space:nowrap;z-index:5;
   opacity:0;transition:opacity .2s;pointer-events:none;
 }
@@ -1099,12 +1099,12 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   #lopbunny-widget .lb-img,#lopbunny-widget .lb-shadow{animation:none}
 }
 </style>
-<div id="lopbunny-widget" aria-label="互动小兔子">
-  <div class="lb-stage" id="lbStage" role="button" tabindex="0" aria-label="点一点垂耳兔">
+<div id="lopbunny-widget" aria-label="互动小熊猫">
+  <div class="lb-stage" id="lbStage" role="button" tabindex="0" aria-label="点一点红熊猫">
     <div class="lb-bubble" id="lbBubble">你好呀！</div>
     <div class="lb-particles" id="lbParticles"></div>
     <div class="lb-shadow"></div>
-    <img class="lb-img" src="assets/bunny_lop.png" alt="垂耳兔小助手" draggable="false">
+    <img class="lb-img" src="assets/redpanda.png" alt="红熊猫小助手" draggable="false">
     <div class="lb-tip">点点我呀 ✨</div>
   </div>
 </div>
@@ -1118,9 +1118,9 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   var lines=[
     '呦呦最棒啦！','读一本，飞更高！','今天也要闪闪发光呀 ✨',
     '加油，小小的起飞！','读完记得给书本说谢谢哦～','哇，又进步啦！',
-    '垂耳兔陪你一起读！','一页一页，慢慢变强 💪','词语都记住了吗？'
+    '红熊猫陪你一起读！','一页一页，慢慢变强 💪','词语都记住了吗？'
   ];
-  var emojis=['💗','⭐','✨','🌸','💜','🌟'];
+  var emojis=['🍃','⭐','✨','🌰','💛','🌟'];
   var bubbleTimer=null, hopTimer=null;
 
   function playAnim(cls,ms){
