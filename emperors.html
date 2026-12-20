@@ -130,6 +130,29 @@
   .tnode b{font-family:var(--font-title);color:var(--cinnabar);font-size:13px;margin-right:8px}
   .tnode span{font-size:13.5px}
   .tnode.on{background:#fff}
+  /* 过渡简史页 */
+  .brief-tag{font-family:var(--font-body);font-size:10px;background:#e8dfcd;color:var(--ink-soft);padding:2px 7px;border-radius:8px;vertical-align:middle;font-weight:400}
+  .bridge-box{background:#f7f3ea;border:1px solid #e8dfcd;border-radius:12px;padding:20px 22px;margin:8px 0 22px}
+  .bridge-h{font-family:var(--font-title);font-size:16px;color:var(--cinnabar);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--gold)}
+  .brief{position:relative;padding:12px 16px 12px 20px;margin-bottom:10px;background:#fff;border-radius:8px;border-left:3px solid var(--gold)}
+  .brief:last-child{margin-bottom:0}
+  .brief-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .brief-top b{font-size:14.5px;color:var(--ink);font-family:var(--font-title)}
+  .brief-yr{font-size:11px;color:var(--cinnabar);background:#faf1ef;padding:2px 8px;border-radius:8px}
+  .brief p{margin:6px 0 0;font-size:13.5px;line-height:1.85;color:var(--ink-soft)}
+  /* 名臣板块 */
+  .ministers{background:#f7f3ea;border:1px solid #e8dfcd;border-radius:12px;padding:18px 20px;margin:24px 0}
+  .min-t{font-family:var(--font-title);font-size:16px;color:var(--cinnabar);margin:0 0 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .min-t small{font-family:var(--font-body);font-size:11px;color:var(--ink-soft);font-weight:400}
+  .min-grid{display:flex;flex-wrap:wrap;gap:9px}
+  .min-card{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 14px 6px 6px;cursor:pointer;transition:.18s;text-align:left}
+  .min-card:hover{border-color:var(--cinnabar);transform:translateY(-1px)}
+  .min-card.on{border-color:var(--cinnabar);background:#fff6f4;box-shadow:0 2px 8px rgba(157,59,50,.12)}
+  .min-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-title);font-size:15px;flex:none}
+  .min-info{display:flex;flex-direction:column;line-height:1.25}
+  .min-info b{font-size:13.5px;color:var(--ink)}
+  .min-info small{font-size:10.5px;color:var(--ink-soft)}
+  .min-detail{margin-top:14px;padding:13px 16px;background:#fff;border-radius:8px;font-size:13.5px;line-height:1.85;min-height:52px;border-left:3px solid var(--gold)}
   .pager{display:flex;justify-content:space-between;gap:14px;margin-top:22px}
   .pager a{flex:1;background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:13px;transition:.2s}
   .pager a:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
@@ -178,6 +201,49 @@ const $ = s => document.querySelector(s);
 const main = $('#main');
 const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
+/* 合并扩展数据：新增皇帝按 dyn 字段归位到对应朝代；名臣挂到皇帝对象上 */
+(function merge(){
+  if(typeof EXTRA_DYNASTIES!=='undefined'){
+    const ids = new Set(DYNASTIES.map(d=>d.id));
+    EXTRA_DYNASTIES.filter(d=>!ids.has(d.id)).forEach(d=>DYNASTIES.push(d));
+  }
+  // 朝代按起始年份排序（新朝会自动落到西汉与东汉之间）
+  function dynYear(d){
+    const m = String(d.years||'').match(/前?\d+/);
+    if(!m) return 99999;
+    return m[0][0]==='前' ? -parseInt(m[0].slice(1)) : parseInt(m[0]);
+  }
+  DYNASTIES.sort((a,b)=>dynYear(a)-dynYear(b));
+  if(typeof EXTRA_EMPERORS!=='undefined'){
+    const byId = Object.fromEntries(DYNASTIES.map(d=>[d.id,d]));
+    Object.values(EXTRA_EMPERORS).flat().forEach(e=>{
+      const d = byId[e.dyn]; if(d && !d.emperors.some(x=>x.id===e.id)) d.emperors.push(e);
+    });
+  }
+  // 过渡简史页：按 after 字段插到指定皇帝后面
+  if(typeof BRIDGES!=='undefined'){
+    const byId = Object.fromEntries(DYNASTIES.map(d=>[d.id,d]));
+    BRIDGES.forEach(b=>{
+      const d = byId[b.dyn]; if(!d || d.emperors.some(x=>x.id===b.id)) return;
+      const i = d.emperors.findIndex(x=>x.id===b.after);
+      if(i>=0) d.emperors.splice(i+1,0,b); else d.emperors.push(b);
+    });
+  }
+  // 按在位起始年份排序（桥页跟随其前一位，继承排序键）
+  function yearNum(e){
+    const m = String(e.years||'').match(/前?\d+/);
+    if(!m) return 99999;
+    return m[0][0]==='前' ? -parseInt(m[0].slice(1)) : parseInt(m[0]);
+  }
+  DYNASTIES.forEach(d=>{
+    d.emperors.forEach((e,i)=>{ if(e.bridge && i>0) e._sort = (d.emperors[i-1]._sort ?? yearNum(d.emperors[i-1]))+0.5; else e._sort = yearNum(e); });
+    d.emperors.sort((a,b)=>a._sort-b._sort);
+  });
+  if(typeof MINISTERS!=='undefined'){
+    DYNASTIES.forEach(d=>d.emperors.forEach(e=>{ e.ministers = MINISTERS[e.id]||[]; }));
+  }
+})();
+
 function allEmperors(){ return DYNASTIES.flatMap(d => d.emperors.map(e => ({...e, dynasty:d}))); }
 
 function renderNav(activeId){
@@ -216,7 +282,7 @@ function dynasty(id){
     <div class="emp-grid">${d.emperors.map(e=>`
       <a class="emp-card" href="#/emperor/${e.id}">
         <div class="emp-av" style="background:${d.color}">${e.name[0]}</div>
-        <div><h4>${e.name}</h4><div class="rn">${e.realName||''}</div><div class="yr">${e.years||''}</div><div class="lk">读故事 →</div></div>
+        <div><h4>${e.name}${e.bridge?' <span class="brief-tag">简史</span>':''}</h4><div class="rn">${e.realName||''}</div><div class="yr">${e.years||''}</div><div class="lk">${e.bridge?'读简史 →':'读故事 →'}</div></div>
       </a>`).join('')}</div>`;
 }
 
@@ -248,6 +314,7 @@ function figHTML(f){
   return '';
 }
 
+let MIN_CACHE = [];
 function emperor(id){
   const all = allEmperors();
   const e = all.find(x=>x.id===id);
@@ -257,6 +324,10 @@ function emperor(id){
   const idx = list.findIndex(x=>x.id===id);
   const prev = idx>0 ? list[idx-1] : (DYNASTIES[DYNASTIES.indexOf(e.dynasty)-1]?.emperors.slice(-1)[0]);
   const next = idx<list.length-1 ? list[idx+1] : (DYNASTIES[DYNASTIES.indexOf(e.dynasty)+1]?.emperors[0]);
+  const bridgeBody = (e.bridge&&e.briefs)?`<div class="bridge-box">
+    <div class="bridge-h">这一时期的君主与大事</div>
+    ${e.briefs.map(b=>`<div class="brief"><div class="brief-top"><b>${esc(b.name)}</b>${b.years?`<span class="brief-yr">${esc(b.years)}</span>`:''}</div><p>${esc(b.desc)}</p></div>`).join('')}
+  </div>`:'';
   const body = (e.sections||[]).map(s=>`
     <h3>${esc(s.h)}</h3>
     ${(s.p||[]).map(p=>`<p>${p}</p>`).join('')}
@@ -274,7 +345,17 @@ function emperor(id){
         ${e.lead?`<div class="lead">${e.lead}</div>`:''}
       </div>
       <div class="art-body">
-        ${body || '<p class="empty">这位皇帝的故事正在整理中，很快就好。先去看看别的吧。</p>'}
+        ${bridgeBody || body || '<p class="empty">这位皇帝的故事正在整理中，很快就好。先去看看别的吧。</p>'}
+        ${(()=>{MIN_CACHE=(e.ministers||[]).map(m=>m.story); return '';})()}
+        ${(!e.bridge && e.ministers&&e.ministers.length)?`<div class="ministers">
+          <h3 class="min-t">👥 他身边的大臣 <small>点一点，看看他们的故事</small></h3>
+          <div class="min-grid">${e.ministers.map((m,i)=>`<button class="min-card ${i===0?'on':''}" data-min="${i}">
+            <span class="min-av" style="background:${e.dynasty.color}">${esc(m.name[0])}</span>
+            <span class="min-info"><b>${esc(m.name)}</b><small>${esc(m.role||'')}</small></span>
+          </button>`).join('')}</div>
+          <div class="min-detail">${e.ministers[0].story}</div>
+          <div class="fig-hint">👆 点击上面的名字，看看这位大臣的故事</div>
+        </div>`:''}
         ${e.note?`<div class="note"><b>讲述小注：</b>${e.note}</div>`:''}
       </div>
     </article>
@@ -307,8 +388,16 @@ function route(){
   if(a==='emperor') return emperor(b);
   notFound();
 }
-// 互动示意图：事件委托
+// 事件委托：名臣卡片 + 互动示意图
 main.addEventListener('click', e=>{
+  // 名臣卡片切换
+  const minCard = e.target.closest('[data-min]');
+  if(minCard){
+    const box = minCard.closest('.ministers');
+    box.querySelectorAll('.min-card').forEach(b=>b.classList.toggle('on', b===minCard));
+    box.querySelector('.min-detail').textContent = MIN_CACHE[minCard.dataset.min]||'';
+    return;
+  }
   const fig = e.target.closest('.fig');
   if(!fig) return;
   const bar = e.target.closest('[data-bar]');
