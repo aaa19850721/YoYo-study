@@ -100,6 +100,20 @@
   .note b{color:var(--ink)}
   .gold{color:var(--cinnabar);font-weight:600}
 
+  /* 中小学诗词古文卡片 */
+  .poems-box{margin:34px 0 4px;border-top:2px solid var(--line);padding-top:10px}
+  .poems-h{font-family:var(--font-title);font-size:19px;letter-spacing:1px;color:var(--cinnabar);margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+  .poems-h small{font-family:var(--font-body);font-size:12px;color:var(--ink-soft);font-weight:400;letter-spacing:0}
+  .poem-card{background:linear-gradient(180deg,#fffdf7,#fbf6ea);border:1px solid #e6dcc4;border-radius:12px;padding:18px 22px;margin:18px 0;box-shadow:0 2px 10px rgba(176,141,63,.07)}
+  .poem-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:10px}
+  .poem-grade{background:var(--cinnabar);color:#fff;font-size:11.5px;padding:3px 10px;border-radius:20px;letter-spacing:.5px;white-space:nowrap}
+  .poem-title{font-family:var(--font-title);font-size:18px;color:var(--ink);font-weight:600}
+  .poem-author{font-size:12.5px;color:var(--gold)}
+  .poem-lines{font-family:var(--font-title);font-size:16.5px;line-height:2;color:#5a3a1a;background:#fdf6e8;border-left:3px solid var(--gold);padding:10px 16px;border-radius:0 8px 8px 0;margin:10px 0;white-space:pre-line}
+  .poem-row{font-size:14px;margin:9px 0;line-height:1.85}
+  .poem-row b{color:var(--cinnabar);font-weight:600}
+  .poem-row .lb{display:inline-block;background:#f0e7d3;color:#6b4a1f;font-size:11px;padding:1px 8px;border-radius:5px;margin-right:8px;font-weight:600}
+
   /* 互动示意图 */
   .fig{background:#fbf8f1;border:1px solid #e8dfcd;border-radius:12px;padding:18px 20px;margin:22px 0}
   .fig-t{font-family:var(--font-title);font-size:15px;color:var(--cinnabar);margin-bottom:14px;display:flex;align-items:center;gap:8px}
@@ -288,6 +302,10 @@ const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
   if(typeof EPISODES!=='undefined'){
     DYNASTIES.forEach(d=>d.emperors.forEach(e=>{ if(EPISODES[e.id]) e.episodes = EPISODES[e.id]; }));
   }
+  // 中小学诗词古文：挂到对应君主（POEMS 表里有的才启用）
+  if(typeof POEMS!=='undefined'){
+    DYNASTIES.forEach(d=>d.emperors.forEach(e=>{ e.poems = POEMS[e.id]||[]; }));
+  }
 })();
 
 function allEmperors(){ return DYNASTIES.flatMap(d => d.emperors.map(e => ({...e, dynasty:d}))); }
@@ -408,6 +426,21 @@ function episodeBody(ep){
     ${sections}
     <div class="day-outro"><b>今天的结尾：</b>${ep.close}</div>`;
 }
+// 渲染中小学诗词古文卡片区
+function poemsHTML(list){
+  if(!list || !list.length) return '';
+  const cards = list.map(p=>`<div class="poem-card">
+    <div class="poem-top">
+      <span class="poem-grade">${esc(p.grade)}</span>
+      <span class="poem-title">${esc(p.title)}</span>
+      <span class="poem-author">${esc(p.author)}</span>
+    </div>
+    <div class="poem-lines">${esc(p.lines)}</div>
+    ${p.explain?`<div class="poem-row"><span class="lb">意思</span>${p.explain}</div>`:''}
+    ${p.bg?`<div class="poem-row"><span class="lb">背景</span>${p.bg}</div>`:''}
+  </div>`).join('');
+  return `<div class="poems-box"><div class="poems-h">📜 故事里的诗词古文 <small>中小学课本会学到，读故事时顺便认识一下</small></div>${cards}</div>`;
+}
 function emperor(id, day){
   const all = allEmperors();
   const e = all.find(x=>x.id===id);
@@ -453,6 +486,7 @@ function emperor(id, day){
       <div class="art-body">
         ${dayUI}
         ${dayBody || bridgeBody || body || '<p class="empty">这位皇帝的故事正在整理中，很快就好。先去看看别的吧。</p>'}
+        ${poemsHTML(e.poems)}
         ${(()=>{MIN_CACHE=(e.ministers||[]).map(m=>m.story); return '';})()}
         ${(!e.bridge && e.ministers&&e.ministers.length)?`<div class="ministers">
           <h3 class="min-t">👥 他身边的大臣 <small>点一点，看看他们的故事</small></h3>
