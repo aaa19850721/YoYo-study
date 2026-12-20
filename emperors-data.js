@@ -2044,3 +2044,50 @@ const BRIDGES = [
 }
 ];
 
+
+/* ============================================================
+   历史地图素材（来源：观沧海 ditushu.com，静态历史示意图）
+   - 地图为历史疆域/事件示意，非现代国界图，仅供学习参考
+   - 图片均为站内截取的缩略图；优先采用有明确 CC 授权的地图
+   - 每张均标注原图标题、作者/授权与来源
+   ============================================================ */
+const MAPS = {
+  'xia':[{img:'xia.jpg',title:'先秦地图',author:'观沧海用户',license:'未标注授权',desc:'夏商时期的中国，标注了主要部族与地名，帮孩子建立早期中国的空间感。'}],
+  'western-zhou':[{img:'zhou.jpg',title:'西周分封图',author:'观沧海用户',license:'未标注授权',desc:'西周把土地分封给亲属和功臣，这张图能看到一个个诸侯国的位置。'}],
+  'spring-autumn':[{img:'chunqiu.jpg',title:'春秋战国地图',author:'观沧海用户',license:'未标注授权',desc:'春秋初期诸侯林立，后来战国七雄并立，中国从分裂走向统一。'}],
+  'qin':[
+    {img:'qin.jpg',title:'秦地图',author:'观沧海用户',license:'未标注授权',desc:'秦朝统一后的疆域，北击匈奴、南征百越，奠定了统一中国的基本格局。'},
+    {img:'qin-qi.jpg',title:'秦末起义形势图',author:'观沧海用户',license:'未标注授权',desc:'陈胜吴广起义后，各地反秦力量风起云涌，地图标出了起义的形势。'}
+  ],
+  'western-han':[
+    {img:'western-han.jpg',title:'西汉地图',author:'观沧海用户',license:'未标注授权',desc:'西汉强盛时的疆域，西域都护府设立后，中原与西域连成一片。'},
+    {img:'bai-deng.jpg',title:'白登之围',author:'观沧海用户',license:'未标注授权',desc:'刘邦曾被匈奴围困在白登山，这张图还原了当时的战场位置。'},
+    {img:'silk-road-han.jpg',title:'汉代丝绸之路',author:'观沧海用户',license:'未标注授权',desc:'张骞出使西域后，丝绸之路把中国与中亚、西亚连接起来。'}
+  ],
+  'eastern-han':[{img:'donghan.jpg',title:'东汉行政区划',author:'王一凡',license:'CC BY-NC',desc:'东汉把全国分为十三州刺史部，这是当时的行政区划示意图。'}],
+  'three-kingdoms':[
+    {img:'sanguo.jpg',title:'三国',author:'观沧海用户',license:'未标注授权',desc:'魏、蜀、吴三国鼎立，地图标出了各自的势力范围。'},
+    {img:'sanguo-city.jpg',title:'三国战略城镇与通道图',author:'观沧海用户',license:'未标注授权',desc:'三国时期的战略要地与通道，帮孩子理解为什么某些城池如此重要。'}
+  ],
+  'jin':[
+    {img:'jin-west.jpg',title:'西晋全图',author:'观沧海用户',license:'未标注授权',desc:'西晋短暂统一全国，地图显示了一统时的疆域。'},
+    {img:'jin-east.jpg',title:'东晋、前秦地图（382年）',author:'观沧海用户',license:'未标注授权',desc:'淝水之战前的形势：东晋在南方，前秦统一了北方。'}
+  ],
+  'sui':[{img:'sui.jpg',title:'隋朝地图',author:'观沧海用户',license:'未标注授权',desc:'隋朝重新统一南北，开凿大运河，把南北连了起来。'}],
+  'tang':[
+    {img:'tang.jpg',title:'唐代地图疆域叠加',author:'观沧海用户',license:'未标注授权',desc:'唐朝疆域辽阔，是当时世界上最强大的帝国之一。'},
+    {img:'an-shi.jpg',title:'安史之乱人口迁移图',author:'观沧海用户',license:'未标注授权',desc:'安史之乱改变了唐朝，图上标出了战乱引发的人口大迁移。'},
+    {img:'silk-road-tang.jpg',title:'唐代丝绸之路',author:'观沧海用户',license:'未标注授权',desc:'唐代是丝绸之路最繁荣的时期，商队往来不绝。'}
+  ],
+  'song':[
+    {img:'song-north.jpg',title:'北宋疆域全图',author:'观沧海用户',license:'未标注授权',desc:'北宋与辽、西夏并立，这张图能看到三个政权的位置关系。'},
+    {img:'song-south.jpg',title:'南宋地图',author:'观沧海用户',license:'未标注授权',desc:'南宋退守江南，与金、蒙古对峙。'}
+  ],
+  'yuan':[{img:'yuan.jpg',title:'大元与世界',author:'观沧海用户',license:'未标注授权',desc:'元朝疆域横跨欧亚，这张图把它放在世界地图上，格局一目了然。'}],
+  'ming':[
+    {img:'ming.jpg',title:'明朝地图',author:'观沧海用户',license:'未标注授权',desc:'明朝的疆域与周边政权，是理解郑和下西洋的背景图。'},
+    {img:'zhenghe.jpg',title:'郑和下西洋地图',author:'酸芥末、曹江、布哈林',license:'CC BY',desc:'郑和七下西洋的航线，参考郭沫若《中国史稿地图集》与谭其骧《中国历史地图集》绘制。'},
+    {img:'ming-wall.jpg',title:'明长城及其所依凭山险线地图',author:'观沧海用户',license:'CC0',desc:'明长城的走向，配合山川险要，是明代防御体系的骨架。'}
+  ],
+  'qing':[{img:'qing.jpg',title:'清朝地图',author:'观沧海用户',license:'未标注授权',desc:'清朝鼎盛时期的疆域，奠定了现代中国版图的基础。'}]
+};

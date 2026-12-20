@@ -153,6 +153,28 @@
   .min-info b{font-size:13.5px;color:var(--ink)}
   .min-info small{font-size:10.5px;color:var(--ink-soft)}
   .min-detail{margin-top:14px;padding:13px 16px;background:#fff;border-radius:8px;font-size:13.5px;line-height:1.85;min-height:52px;border-left:3px solid var(--gold)}
+  /* 历史地图 */
+  .map-sec{margin:22px 0 6px}
+  .map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .map-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column}
+  .map-card:hover{border-color:var(--cinnabar);transform:translateY(-2px);box-shadow:0 6px 18px rgba(90,60,40,.10)}
+  .map-thumb{position:relative;background:#eef2f0;aspect-ratio:16/9;overflow:hidden}
+  .map-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .map-zoom{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:20px;padding:3px 9px}
+  .map-body{padding:11px 13px 13px}
+  .map-body h4{font-size:14px;margin:0 0 4px}
+  .map-body p{font-size:12px;color:var(--ink-soft);margin:0;line-height:1.6}
+  .map-meta{margin-top:8px;font-size:10px;color:#9a8f80}
+  .map-meta .lic{background:#eef3ee;color:#4a7a52;border-radius:4px;padding:1px 5px;margin-left:5px}
+  .map-disclaimer{font-size:11px;color:#9a8f80;margin-top:12px;line-height:1.6}
+  .lightbox{position:fixed;inset:0;background:rgba(20,16,12,.86);z-index:99;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  .lightbox.on{display:flex}
+  .lightbox-inner{background:var(--paper);border-radius:14px;padding:16px;max-width:980px;width:100%;max-height:92vh;overflow:auto;cursor:default}
+  .lightbox img{width:100%;border-radius:8px;display:block;background:#fff}
+  .lightbox h3{font-size:17px;margin:12px 0 6px}
+  .lightbox p{font-size:13px;color:var(--ink-soft);line-height:1.7;margin:0 0 6px}
+  .lightbox .src{font-size:11px;color:#9a8f80;margin-top:8px}
+  .lightbox .close{float:right;background:var(--cinnabar);color:#fff;border:0;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:17px;line-height:1}
   .pager{display:flex;justify-content:space-between;gap:14px;margin-top:22px}
   .pager a{flex:1;background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:13px;transition:.2s}
   .pager a:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
@@ -283,7 +305,42 @@ function dynasty(id){
       <a class="emp-card" href="#/emperor/${e.id}">
         <div class="emp-av" style="background:${d.color}">${e.name[0]}</div>
         <div><h4>${e.name}${e.bridge?' <span class="brief-tag">简史</span>':''}</h4><div class="rn">${e.realName||''}</div><div class="yr">${e.years||''}</div><div class="lk">${e.bridge?'读简史 →':'读故事 →'}</div></div>
-      </a>`).join('')}</div>`;
+      </a>`).join('')}</div>
+    ${mapSection(d.id)}`;
+}
+
+function mapSection(dynId){
+  const ms = (typeof MAPS!=='undefined' && MAPS[dynId]) || [];
+  if(!ms.length) return '';
+  return `<div class="map-sec">
+    <h3 class="sec-t">🗺️ 这一朝的疆域与大事</h3>
+    <div class="map-grid">${ms.map((m,i)=>`<div class="map-card" data-map="${dynId}:${i}">
+      <div class="map-thumb"><img src="maps/${m.img}" alt="${esc(m.title)}" loading="lazy"><span class="map-zoom">🔍 点开看大图</span></div>
+      <div class="map-body"><h4>${esc(m.title)}</h4><p>${esc(m.desc)}</p>
+        <div class="map-meta">来源：观沧海 · ${esc(m.author)}<span class="lic">${esc(m.license)}</span></div></div>
+    </div>`).join('')}</div>
+    <div class="map-disclaimer">说明：以上为历史疆域与事件的示意图，不是现代国界图，仅供学习参考；图片截取自「观沧海」地图共享知识网（ditushu.com），版权归原作者所有。</div>
+  </div>`;
+}
+
+function openMap(key){
+  const [dynId,idx] = key.split(':');
+  const m = MAPS[dynId] && MAPS[dynId][+idx];
+  if(!m) return;
+  let lb = $('#lightbox');
+  if(!lb){
+    lb = document.createElement('div'); lb.id='lightbox'; lb.className='lightbox';
+    document.body.appendChild(lb);
+    lb.addEventListener('click',e=>{ if(e.target===lb || e.target.closest('.close')) lb.classList.remove('on'); });
+  }
+  lb.innerHTML = `<div class="lightbox-inner">
+    <button class="close" aria-label="关闭">×</button>
+    <img src="maps/${m.img}" alt="${esc(m.title)}">
+    <h3>${esc(m.title)}</h3>
+    <p>${esc(m.desc)}</p>
+    <div class="src">来源：观沧海（ditushu.com） · 作者：${esc(m.author)} · 授权：${esc(m.license)}<br>历史示意图，非现代国界图，仅供学习参考。版权归原作者所有。</div>
+  </div>`;
+  lb.classList.add('on');
 }
 
 function figHTML(f){
@@ -390,6 +447,9 @@ function route(){
 }
 // 事件委托：名臣卡片 + 互动示意图
 main.addEventListener('click', e=>{
+  // 历史地图放大
+  const mapCard = e.target.closest('[data-map]');
+  if(mapCard){ openMap(mapCard.dataset.map); return; }
   // 名臣卡片切换
   const minCard = e.target.closest('[data-min]');
   if(minCard){
