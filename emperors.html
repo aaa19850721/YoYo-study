@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>呦呦的帝王故事馆 · 中国历代皇帝</title>
+<style>
+  :root{
+    --paper:#f6f1e7; --paper2:#fffdf8; --ink:#2e2924; --ink-soft:#6b6258;
+    --cinnabar:#9d3b32; --cinnabar-d:#7d2c26; --gold:#b08d3f; --line:#e4dccb;
+    --shadow:0 6px 22px rgba(80,60,30,.10); --radius:14px;
+    --font-title:"Songti SC","STSong","SimSun",serif;
+    --font-body:"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.9;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+
+  /* 顶部 */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hd{max-width:1200px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px}
+  .logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .seal{width:42px;height:42px;background:var(--cinnabar);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:13px;line-height:1.1;text-align:center;box-shadow:0 3px 8px rgba(157,59,50,.3)}
+  .logo h1{font-family:var(--font-title);font-size:20px;letter-spacing:2px}
+  .logo p{font-size:11px;color:var(--ink-soft);letter-spacing:3px}
+  .search{margin-left:auto;position:relative}
+  .search input{width:220px;padding:9px 14px 9px 36px;border:1px solid var(--line);border-radius:20px;background:var(--paper2);font-size:13px;outline:none;transition:.2s}
+  .search input:focus{border-color:var(--cinnabar);width:260px}
+  .search span{position:absolute;left:13px;top:9px;color:var(--ink-soft);font-size:14px}
+
+  /* 布局 */
+  .wrap{max-width:1200px;margin:0 auto;padding:26px 22px 60px;display:grid;grid-template-columns:200px 1fr;gap:30px}
+  nav.side{position:sticky;top:88px;align-self:start}
+  .side-t{font-size:12px;color:var(--ink-soft);letter-spacing:3px;margin-bottom:12px;padding-left:8px}
+  .dyn-link{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;font-size:14px;color:var(--ink-soft);transition:.15s;margin-bottom:2px}
+  .dyn-link:hover{background:#efe7d8;color:var(--ink)}
+  .dyn-link.on{background:var(--cinnabar);color:#fff;font-weight:600}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .dyn-link .num{margin-left:auto;font-size:11px;opacity:.7}
+  main{min-height:70vh}
+
+  /* 首页 */
+  .hero{background:linear-gradient(135deg,#fffdf8,#f3ead9);border:1px solid var(--line);border-radius:var(--radius);padding:38px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+  .hero:before{content:"史";position:absolute;right:26px;top:-30px;font-family:var(--font-title);font-size:200px;color:rgba(157,59,50,.05);line-height:1}
+  .hero h2{font-family:var(--font-title);font-size:32px;letter-spacing:3px;margin-bottom:10px;position:relative}
+  .hero p{color:var(--ink-soft);font-size:15px;max-width:620px;position:relative}
+  .stats{display:flex;gap:28px;margin-top:24px;position:relative}
+  .stat b{font-family:var(--font-title);font-size:28px;color:var(--cinnabar)}
+  .stat span{font-size:12px;color:var(--ink-soft);margin-left:6px}
+
+  .sec-t{font-family:var(--font-title);font-size:18px;letter-spacing:2px;margin:0 0 16px;padding-left:12px;border-left:4px solid var(--cinnabar)}
+
+  .dyn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .dyn-card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:.2s;position:relative;overflow:hidden}
+  .dyn-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(80,60,30,.16)}
+  .dyn-card .bar{position:absolute;left:0;top:0;bottom:0;width:5px}
+  .dyn-card h3{font-family:var(--font-title);font-size:21px;margin-bottom:4px}
+  .dyn-card .yr{font-size:12px;color:var(--gold);margin-bottom:10px}
+  .dyn-card .ds{font-size:13px;color:var(--ink-soft);min-height:48px}
+  .faces{display:flex;margin-top:14px;align-items:center}
+  .face{width:30px;height:30px;border-radius:50%;background:#efe7d8;border:2px solid var(--paper2);display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:13px;color:var(--cinnabar);margin-left:-6px}
+  .face:first-child{margin-left:0}
+  .faces small{margin-left:10px;color:var(--ink-soft);font-size:12px}
+
+  /* 朝代页 / 皇帝列表 */
+  .crumb{font-size:12px;color:var(--ink-soft);margin-bottom:16px}
+  .crumb a:hover{color:var(--cinnabar)}
+  .dyn-head{border-radius:var(--radius);padding:28px 32px;margin-bottom:26px;color:#fff;position:relative;overflow:hidden}
+  .dyn-head h2{font-family:var(--font-title);font-size:34px;letter-spacing:4px}
+  .dyn-head p{opacity:.9;font-size:14px;margin-top:6px}
+  .emp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .emp-card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:.2s;display:flex;gap:14px}
+  .emp-card:hover{transform:translateY(-3px);border-color:var(--cinnabar)}
+  .emp-av{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:22px;color:#fff}
+  .emp-card h4{font-family:var(--font-title);font-size:17px;margin-bottom:2px}
+  .emp-card .rn{font-size:12px;color:var(--ink-soft)}
+  .emp-card .yr{font-size:11px;color:var(--gold);margin-top:6px}
+  .emp-card .lk{font-size:11px;color:var(--cinnabar);margin-top:6px;display:inline-block}
+
+  /* 故事页 */
+  .article{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .art-top{padding:36px 44px 30px;border-bottom:1px solid var(--line);position:relative}
+  .art-top .dyn-tag{display:inline-block;font-size:12px;color:#fff;padding:3px 12px;border-radius:12px;margin-bottom:14px}
+  .art-top h2{font-family:var(--font-title);font-size:38px;letter-spacing:3px;margin-bottom:6px}
+  .art-top .sub{font-size:14px;color:var(--ink-soft)}
+  .art-top .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12px;color:var(--cinnabar);border:1px solid #e6c9c4;background:#fdf5f3;padding:3px 11px;border-radius:12px}
+  .lead{font-family:var(--font-title);font-size:17px;color:var(--ink);background:#f9f4e9;border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin-top:20px}
+  .art-body{padding:34px 44px 44px;font-size:15.5px}
+  .art-body h3{font-family:var(--font-title);font-size:21px;letter-spacing:1px;margin:34px 0 14px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .art-body h3:first-child{margin-top:0}
+  .art-body p{margin-bottom:15px;text-align:justify}
+  .quote{background:#fdf6ec;border:1px solid #ecdcbf;border-radius:10px;padding:16px 20px;margin:20px 0;font-family:var(--font-title);font-size:16px;color:#6b4a1f}
+  .quote .tr{display:block;font-family:var(--font-body);font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+  .think{background:#eef4f0;border:1px solid #d3e2d8;border-radius:10px;padding:14px 20px;margin:20px 0;font-size:14px;color:#315743}
+  .think b{color:#1f6b43}
+  .note{background:#f2f0ec;border-radius:10px;padding:16px 20px;margin:26px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.8}
+  .note b{color:var(--ink)}
+  .gold{color:var(--cinnabar);font-weight:600}
+
+  /* 互动示意图 */
+  .fig{background:#fbf8f1;border:1px solid #e8dfcd;border-radius:12px;padding:18px 20px;margin:22px 0}
+  .fig-t{font-family:var(--font-title);font-size:15px;color:var(--cinnabar);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .fig-t small{font-family:var(--font-body);font-size:11px;color:var(--ink-soft);font-weight:400}
+  .fig-hint{font-size:11px;color:var(--ink-soft);margin-top:10px;text-align:center}
+  /* 对比条 */
+  .bars{display:flex;flex-direction:column;gap:12px}
+  .bar-row{display:grid;grid-template-columns:90px 1fr 76px;align-items:center;gap:10px;cursor:pointer}
+  .bar-lab{font-size:13px;text-align:right;color:var(--ink-soft)}
+  .bar-track{background:#ece4d5;border-radius:20px;height:26px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:20px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px}
+  .bar-val{font-family:var(--font-title);font-size:14px;color:var(--ink)}
+  .bar-note{font-size:13px;margin-top:12px;padding:10px 14px;background:#fff;border-radius:8px;border-left:3px solid var(--gold);min-height:42px}
+  /* 步骤图 */
+  .steps{display:flex;flex-wrap:wrap;gap:8px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:13px;color:var(--ink);transition:.18s;text-align:left}
+  .step small{display:block;font-size:11px;color:var(--ink-soft);margin-top:2px}
+  .step:hover{border-color:var(--cinnabar)}
+  .step.on{background:var(--cinnabar);color:#fff;border-color:var(--cinnabar)}
+  .step.on small{color:#f3d9d5}
+  .step-detail{margin-top:12px;padding:12px 16px;background:#fff;border-radius:8px;font-size:13.5px;min-height:48px;border-left:3px solid var(--cinnabar)}
+  /* 时间轴 */
+  .tline{position:relative;padding-left:22px}
+  .tline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tnode{position:relative;display:block;width:100%;text-align:left;background:none;border:none;padding:7px 10px 7px 16px;border-radius:8px;transition:.18s}
+  .tnode:before{content:"";position:absolute;left:-19px;top:14px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--gold);transition:.18s}
+  .tnode:hover{background:#f3ecdd}
+  .tnode.on:before{background:var(--cinnabar);border-color:var(--cinnabar)}
+  .tnode b{font-family:var(--font-title);color:var(--cinnabar);font-size:13px;margin-right:8px}
+  .tnode span{font-size:13.5px}
+  .tnode.on{background:#fff}
+  .pager{display:flex;justify-content:space-between;gap:14px;margin-top:22px}
+  .pager a{flex:1;background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:13px;transition:.2s}
+  .pager a:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+  .pager .r{text-align:right}
+  .pager small{display:block;color:var(--ink-soft);font-size:11px;margin-bottom:3px}
+  .empty{padding:60px;text-align:center;color:var(--ink-soft)}
+
+  footer{text-align:center;color:var(--ink-soft);font-size:12px;padding:30px;border-top:1px solid var(--line)}
+
+  @media(max-width:820px){
+    .wrap{grid-template-columns:1fr;padding:18px 14px 40px;gap:18px}
+    nav.side{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+    .side-t{display:none}
+    .dyn-link{white-space:nowrap;padding:7px 12px}
+    .dyn-link .num{display:none}
+    .hd{padding:12px 14px}
+    .logo h1{font-size:16px}.logo p{display:none}
+    .search input{width:130px}.search input:focus{width:170px}
+    .hero{padding:26px 22px}.hero h2{font-size:25px}
+    .art-top,.art-body{padding:24px 20px}
+    .art-top h2{font-size:30px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="logo" href="#/">
+      <div class="seal">帝王<br>故事</div>
+      <div><h1>呦呦的帝王故事馆</h1><p>中国历代皇帝 · 讲给孩子听</p></div>
+    </a>
+    <div class="search"><span>🔍</span><input id="q" placeholder="搜皇帝、朝代、关键词…"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="side" id="side"><div class="side-t">朝 代 导 航</div><div id="dynNav"></div></nav>
+  <main id="main"></main>
+</div>
+
+<footer>为呦呦而作 · 故事依据《史记》《汉书》等正史，争议处已作说明 · 数据可继续扩充</footer>
+
+<script src="emperors-data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const main = $('#main');
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function allEmperors(){ return DYNASTIES.flatMap(d => d.emperors.map(e => ({...e, dynasty:d}))); }
+
+function renderNav(activeId){
+  $('#dynNav').innerHTML = `<a class="dyn-link ${activeId?'':'on'}" href="#/"><span class="dot" style="background:var(--cinnabar)"></span>全部朝代<span class="num">${allEmperors().length}</span></a>` +
+    DYNASTIES.map(d=>`<a class="dyn-link ${activeId===d.id?'on':''}" href="#/dynasty/${d.id}"><span class="dot" style="background:${d.color}"></span>${d.name}<span class="num">${d.emperors.length}</span></a>`).join('');
+}
+
+function home(){
+  renderNav(null);
+  const total = allEmperors().length;
+  const done = allEmperors().filter(e=>e.sections && e.sections.length).length;
+  main.innerHTML = `
+    <div class="hero">
+      <h2>五千年里，一个个活过的人</h2>
+      <p>从秦始皇到溥仪，皇帝不只是龙袍和皇冠。他们也是孩子、是兄弟、是会犯错也会努力的人。点开一个朝代，选一位皇帝，听听他的一生。</p>
+      <div class="stats"><div class="stat"><b>${DYNASTIES.length}</b><span>个朝代</span></div><div class="stat"><b>${total}</b><span>位皇帝</span></div><div class="stat"><b>${done}</b><span>篇故事</span></div></div>
+    </div>
+    <h3 class="sec-t">按朝代探索</h3>
+    <div class="dyn-grid">${DYNASTIES.map(d=>`
+      <a class="dyn-card" href="#/dynasty/${d.id}">
+        <div class="bar" style="background:${d.color}"></div>
+        <h3>${d.name}</h3><div class="yr">${d.years}</div>
+        <div class="ds">${d.desc}</div>
+        <div class="faces">${d.emperors.slice(0,4).map(e=>`<div class="face" style="color:${d.color}">${e.name[0]}</div>`).join('')}<small>${d.emperors.length} 位皇帝 →</small></div>
+      </a>`).join('')}</div>`;
+}
+
+function dynasty(id){
+  const d = DYNASTIES.find(x=>x.id===id);
+  if(!d) return notFound();
+  renderNav(id);
+  main.innerHTML = `
+    <div class="crumb"><a href="#/">首页</a> / ${d.name}</div>
+    <div class="dyn-head" style="background:linear-gradient(135deg,${d.color},${d.color}cc)"><h2>${d.name}</h2><p>${d.years} · ${d.desc}</p></div>
+    <h3 class="sec-t">这一朝的皇帝</h3>
+    <div class="emp-grid">${d.emperors.map(e=>`
+      <a class="emp-card" href="#/emperor/${e.id}">
+        <div class="emp-av" style="background:${d.color}">${e.name[0]}</div>
+        <div><h4>${e.name}</h4><div class="rn">${e.realName||''}</div><div class="yr">${e.years||''}</div><div class="lk">读故事 →</div></div>
+      </a>`).join('')}</div>`;
+}
+
+function figHTML(f){
+  if(!f) return '';
+  if(f.type==='bars'){
+    const max = Math.max(...f.items.map(i=>i.value));
+    return `<div class="fig" data-fig="${esc(f.title)}">
+      <div class="fig-t">📊 ${esc(f.title)} <small>示意图 · 点一点看说明</small></div>
+      <div class="bars">${f.items.map((it,i)=>`<div class="bar-row" data-bar="${i}">
+        <div class="bar-lab">${esc(it.label)}</div>
+        <div class="bar-track"><div class="bar-fill" style="background:${it.color||'var(--cinnabar)'}" data-w="${Math.max(6,it.value/max*100)}">${esc(it.valueText||it.value)}</div></div>
+        <div class="bar-val">${esc(it.valueText||it.value)}</div></div>`).join('')}</div>
+      <div class="bar-note">${f.items[0].note||''}</div>
+      <div class="fig-hint">👆 点击任意一条，看看它背后的故事</div></div>`;
+  }
+  if(f.type==='steps'){
+    return `<div class="fig" data-fig="${esc(f.title)}">
+      <div class="fig-t">🗺️ ${esc(f.title)} <small>示意图 · 点击每一步</small></div>
+      <div class="steps">${f.items.map((it,i)=>`<button class="step ${i===0?'on':''}" data-step="${i}">${esc(it.label)}${it.sub?`<small>${esc(it.sub)}</small>`:''}</button>`).join('')}</div>
+      <div class="step-detail">${f.items[0].detail||''}</div></div>`;
+  }
+  if(f.type==='timeline'){
+    return `<div class="fig" data-fig="${esc(f.title)}">
+      <div class="fig-t">📜 ${esc(f.title)} <small>时间轴 · 点击每一年</small></div>
+      <div class="tline">${f.items.map((it,i)=>`<button class="tnode ${i===0?'on':''}" data-tnode="${i}"><b>${esc(it.year)}</b><span>${esc(it.label)}</span></button>`).join('')}</div>
+      <div class="step-detail">${f.items[0].detail||''}</div></div>`;
+  }
+  return '';
+}
+
+function emperor(id){
+  const all = allEmperors();
+  const e = all.find(x=>x.id===id);
+  if(!e) return notFound();
+  renderNav(e.dynasty.id);
+  const list = e.dynasty.emperors;
+  const idx = list.findIndex(x=>x.id===id);
+  const prev = idx>0 ? list[idx-1] : (DYNASTIES[DYNASTIES.indexOf(e.dynasty)-1]?.emperors.slice(-1)[0]);
+  const next = idx<list.length-1 ? list[idx+1] : (DYNASTIES[DYNASTIES.indexOf(e.dynasty)+1]?.emperors[0]);
+  const body = (e.sections||[]).map(s=>`
+    <h3>${esc(s.h)}</h3>
+    ${(s.p||[]).map(p=>`<p>${p}</p>`).join('')}
+    ${s.quote?`<div class="quote">${s.quote.q}${s.quote.tr?`<span class="tr">${s.quote.tr}</span>`:''}</div>`:''}
+    ${figHTML(s.fig)}
+    ${s.think?`<div class="think"><b>想一想：</b>${s.think}</div>`:''}`).join('');
+  main.innerHTML = `
+    <div class="crumb"><a href="#/">首页</a> / <a href="#/dynasty/${e.dynasty.id}">${e.dynasty.name}</a> / ${e.name}</div>
+    <article class="article">
+      <div class="art-top">
+        <span class="dyn-tag" style="background:${e.dynasty.color}">${e.dynasty.name}</span>
+        <h2>${e.name}</h2>
+        <div class="sub">${e.realName||''}${e.realName&&e.years?' · ':''}${e.years||''}</div>
+        <div class="tags">${(e.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        ${e.lead?`<div class="lead">${e.lead}</div>`:''}
+      </div>
+      <div class="art-body">
+        ${body || '<p class="empty">这位皇帝的故事正在整理中，很快就好。先去看看别的吧。</p>'}
+        ${e.note?`<div class="note"><b>讲述小注：</b>${e.note}</div>`:''}
+      </div>
+    </article>
+    <div class="pager">
+      ${prev?`<a href="#/emperor/${prev.id}"><small>← 上一位</small>${prev.name}</a>`:'<span></span>'}
+      ${next?`<a class="r" href="#/emperor/${next.id}"><small>下一位 →</small>${next.name}</a>`:'<span></span>'}
+    </div>`;
+}
+
+function search(kw){
+  kw = kw.trim().toLowerCase();
+  if(!kw) return home();
+  const rs = allEmperors().filter(e =>
+    [e.name,e.realName,e.years,e.dynasty.name,e.lead,...(e.tags||[])].join(' ').toLowerCase().includes(kw));
+  renderNav(null);
+  main.innerHTML = `<div class="crumb"><a href="#/">首页</a> / 搜索“${esc(kw)}”</div>
+    <h3 class="sec-t">找到 ${rs.length} 位</h3>
+    ${rs.length?`<div class="emp-grid">${rs.map(e=>`<a class="emp-card" href="#/emperor/${e.id}"><div class="emp-av" style="background:${e.dynasty.color}">${e.name[0]}</div><div><h4>${e.name}</h4><div class="rn">${e.dynasty.name} · ${e.realName||''}</div><div class="yr">${e.years||''}</div><div class="lk">读故事 →</div></div></a>`).join('')}</div>`:'<div class="empty">没有找到，换个词试试。</div>'}`;
+}
+
+function notFound(){ renderNav(null); main.innerHTML='<div class="empty">没有这一页，回首页看看吧。</div>'; }
+
+function route(){
+  const hash = location.hash.slice(2);
+  const q = $('#q').value;
+  if(q.trim()){ search(q); return; }
+  if(!hash) return home();
+  const [a,b] = hash.split('/');
+  if(a==='dynasty') return dynasty(b);
+  if(a==='emperor') return emperor(b);
+  notFound();
+}
+// 互动示意图：事件委托
+main.addEventListener('click', e=>{
+  const fig = e.target.closest('.fig');
+  if(!fig) return;
+  const bar = e.target.closest('[data-bar]');
+  const step = e.target.closest('[data-step]');
+  const tnode = e.target.closest('[data-tnode]');
+  if(bar){
+    fig.querySelectorAll('.bar-row').forEach(r=>r.style.opacity = r===bar?'1':'.55');
+    fig.querySelector('.bar-note').innerHTML = FIG_CACHE[fig.dataset.fig].items[+bar.dataset.bar].note||'';
+  } else if(step){
+    fig.querySelectorAll('.step').forEach(b=>b.classList.toggle('on', b===step));
+    fig.querySelector('.step-detail').innerHTML = FIG_CACHE[fig.dataset.fig].items[+step.dataset.step].detail||'';
+  } else if(tnode){
+    fig.querySelectorAll('.tnode').forEach(b=>b.classList.toggle('on', b===tnode));
+    fig.querySelector('.step-detail').innerHTML = FIG_CACHE[fig.dataset.fig].items[+tnode.dataset.tnode].detail||'';
+  }
+});
+// 缓存图示数据供交互读取
+let FIG_CACHE = {};
+function collectFigs(){
+  FIG_CACHE = {};
+  allEmperors().forEach(e=>(e.sections||[]).forEach(s=>{ if(s.fig) FIG_CACHE[s.fig.title]=s.fig; }));
+}
+// 条形进入视口时播放动画
+function animateBars(){
+  document.querySelectorAll('.bar-fill').forEach(b=>{ requestAnimationFrame(()=>{ b.style.width = b.dataset.w+'%'; }); });
+}
+window.addEventListener('hashchange',()=>{ $('#q').value=''; route(); setTimeout(animateBars,60); });
+$('#q').addEventListener('input',route);
+collectFigs();
+route();
+setTimeout(animateBars,60);
+</script>
+</body>
+</html>
