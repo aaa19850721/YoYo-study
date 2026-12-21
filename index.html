@@ -1095,8 +1095,51 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   #lopbunny-widget .lb-tip{font-size:10px}
   #lopbunny-widget .lb-p{font-size:16px}
 }
+/* ---- 成长系统：等级 / 配饰叠加 / 住所 / 叹号 / 庆祝 ---- */
+#lopbunny-widget .lb-lv{
+  position:absolute;left:0;top:0;z-index:6;min-width:30px;height:20px;padding:0 7px;
+  border-radius:10px;background:#b4542a;color:#fff;border:2px solid #fff;
+  font-size:11px;font-weight:800;line-height:16px;text-align:center;
+  box-shadow:0 2px 8px rgba(160,90,50,.3);
+}
+#lopbunny-widget .lb-accs{position:absolute;inset:0;z-index:4;pointer-events:none}
+#lopbunny-widget .lb-acc{position:absolute;line-height:1}
+#lopbunny-widget .lb-acc[data-slot="head"]{left:50%;top:3%;transform:translateX(-50%)}
+#lopbunny-widget .lb-acc[data-slot="face"]{left:50%;top:29%;transform:translateX(-50%)}
+#lopbunny-widget .lb-acc[data-slot="neck"]{left:50%;top:45%;transform:translateX(-50%)}
+#lopbunny-widget .lb-acc[data-slot="body"]{left:50%;top:57%;transform:translateX(-50%)}
+#lopbunny-widget .lb-acc[data-slot="hand"]{left:16%;top:60%}
+#lopbunny-widget .lb-acc[data-slot="feet"]{left:50%;top:85%;transform:translateX(-50%)}
+#lopbunny-widget .lb-acc[data-slot="scene"]{left:50%;bottom:2%;transform:translateX(-50%)}
+#lopbunny-widget .lb-acc-i{
+  display:inline-block;font-size:22px;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));
+  animation:lbAccIn .6s cubic-bezier(.2,1.5,.4,1) both;
+}
+@keyframes lbAccIn{
+  0%{transform:scale(0) rotate(-30deg);opacity:0}
+  65%{transform:scale(1.3) rotate(10deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+#lopbunny-widget .lb-home{
+  position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);z-index:6;
+  font-size:10px;font-weight:700;color:#8a5a35;background:rgba(255,255,255,.94);
+  border:1px solid #ffdcc0;border-radius:999px;padding:1px 8px;white-space:nowrap;
+}
+#lopbunny-widget .lb-info{
+  position:absolute;right:-6px;bottom:14px;z-index:7;width:22px;height:22px;
+  border-radius:50%;background:#ffce3a;color:#7a4a20;border:2px solid #fff;
+  font-size:14px;font-weight:900;line-height:18px;text-align:center;cursor:pointer;
+  box-shadow:0 2px 8px rgba(160,90,50,.3);transition:transform .18s;
+}
+#lopbunny-widget .lb-info:hover{transform:scale(1.16)}
+#lopbunny-widget .lb-bubble.multi{white-space:normal;max-width:190px;text-align:center;line-height:1.5}
+@media(max-width:640px){
+  #lopbunny-widget .lb-acc-i{font-size:18px}
+  #lopbunny-widget .lb-home{font-size:9px;bottom:-10px}
+}
 @media (prefers-reduced-motion:reduce){
-  #lopbunny-widget .lb-img,#lopbunny-widget .lb-shadow{animation:none}
+  #lopbunny-widget .lb-img,#lopbunny-widget .lb-shadow,#lopbunny-widget .lb-acc-i{animation:none}
 }
 </style>
 <div id="lopbunny-widget" aria-label="互动小熊猫">
@@ -1104,7 +1147,11 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     <div class="lb-bubble" id="lbBubble">你好呀！</div>
     <div class="lb-particles" id="lbParticles"></div>
     <div class="lb-shadow"></div>
+    <div class="lb-accs" id="lbAccs"></div>
     <img class="lb-img" src="assets/redpanda.png" alt="红熊猫小助手" draggable="false">
+    <div class="lb-lv" id="lbLv">Lv.1</div>
+    <div class="lb-home" id="lbHome">🌳 树洞</div>
+    <button class="lb-info" id="lbInfo" aria-label="查看离下一级还差多少积分" title="查看离下一级还差多少积分">!</button>
     <div class="lb-tip">点点我呀 ✨</div>
   </div>
 </div>
@@ -1115,6 +1162,10 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   var img=stage.querySelector('.lb-img');
   var bubble=document.getElementById('lbBubble');
   var parts=document.getElementById('lbParticles');
+  var accs=document.getElementById('lbAccs');
+  var lvEl=document.getElementById('lbLv');
+  var homeEl=document.getElementById('lbHome');
+  var infoBtn=document.getElementById('lbInfo');
   var lines=[
     '呦呦最棒啦！','读一本，飞更高！','今天也要闪闪发光呀 ✨',
     '加油，小小的起飞！','读完记得给书本说谢谢哦～','哇，又进步啦！',
@@ -1122,6 +1173,109 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   ];
   var emojis=['🍃','⭐','✨','🌰','💛','🌟'];
   var bubbleTimer=null, hopTimer=null;
+
+  /* ===== 成长积分系统 ===== */
+  var DONE_KEY='rocket_book_done_v1';
+  /* 升到 Lv(n) 所需的累计积分；索引=等级-1 */
+  var CUM=[0,180,360,550,750,950,1150,1360,1580,1800,2020,2250,2490,2730,2970,3220,3480,3740,4000,4270,4550,4830,5110,5400,5700,6000,6300,6600,6900,7200];
+  /* 每个槽位只显示已解锁的最高一件（同类升级替换，不同槽位叠加共存） */
+  var SLOTS=['head','face','neck','body','hand','feet','scene'];
+  var GEAR=[
+    {lv:2,slot:'neck',icon:'🧣',name:'红色小围巾'},
+    {lv:3,slot:'head',icon:'🍃',name:'竹叶发夹'},
+    {lv:4,slot:'scene',icon:'🏠',name:'竹叶小窝'},
+    {lv:5,slot:'body',icon:'🎒',name:'小书包'},
+    {lv:6,slot:'face',icon:'👓',name:'圆框眼镜'},
+    {lv:7,slot:'scene',icon:'🛏️',name:'竹编小摇篮'},
+    {lv:8,slot:'feet',icon:'👢',name:'黄色小雨靴'},
+    {lv:9,slot:'hand',icon:'🏮',name:'小竹灯笼'},
+    {lv:10,slot:'scene',icon:'🎐',name:'彩色风铃'},
+    {lv:11,slot:'scene',icon:'🏡',name:'竹林小院'},
+    {lv:12,slot:'head',icon:'⛑️',name:'探险帽'},
+    {lv:13,slot:'scene',icon:'📚',name:'小书架'},
+    {lv:14,slot:'neck',icon:'🎀',name:'蓝色蝴蝶结'},
+    {lv:15,slot:'scene',icon:'🚲',name:'小竹单车'},
+    {lv:16,slot:'body',icon:'⭐',name:'星星胸针'},
+    {lv:17,slot:'scene',icon:'🏘️',name:'竹林别墅'},
+    {lv:18,slot:'hand',icon:'🎵',name:'魔法竹笛'},
+    {lv:19,slot:'head',icon:'👑',name:'银色小皇冠'},
+    {lv:20,slot:'body',icon:'🧥',name:'英雄披风'},
+    {lv:21,slot:'scene',icon:'🏰',name:'竹林城堡'},
+    {lv:22,slot:'head',icon:'👑',name:'金色皇冠'},
+    {lv:23,slot:'neck',icon:'💎',name:'宝石项链'},
+    {lv:24,slot:'body',icon:'🚀',name:'火箭背包'},
+    {lv:25,slot:'scene',icon:'🎡',name:'熊猫乐园'},
+    {lv:26,slot:'hand',icon:'🪄',name:'魔法权杖'},
+    {lv:27,slot:'head',icon:'🌈',name:'彩虹翅膀'},
+    {lv:28,slot:'scene',icon:'🪑',name:'熊猫王座'},
+    {lv:29,slot:'head',icon:'✨',name:'星光加冕'},
+    {lv:30,slot:'body',icon:'🏆',name:'传奇金牌'}
+  ];
+  var HOME_NAMES={2:'🌳 树洞',4:'🏠 竹叶小窝',7:'🛏️ 竹编小摇篮',10:'🎐 彩色风铃',11:'🏡 竹林小院',13:'📚 小书架',15:'🚲 小竹单车',17:'🏘️ 竹林别墅',21:'🏰 竹林城堡',25:'🎡 熊猫乐园',28:'🪑 熊猫王座'};
+
+  function calcPoints(){
+    var map={};
+    try{map=JSON.parse(localStorage.getItem(DONE_KEY)||'{}')||{};}catch(e){}
+    var p=0;
+    for(var n in map){
+      var r=map[n]||{};
+      if(r[1])p+=10;   // 新学
+      if(r[2])p+=5;    // 复习2
+      if(r[3])p+=5;    // 复习3
+      if(r[4])p+=5;    // 复习4
+    }
+    return p;
+  }
+  function levelOf(p){
+    var lv=1;
+    for(var i=1;i<CUM.length;i++){ if(p>=CUM[i])lv=i+1; }
+    return lv;
+  }
+  function bestGear(lv){
+    var b={};
+    for(var i=0;i<GEAR.length;i++){
+      var g=GEAR[i];
+      if(g.lv<=lv && (!b[g.slot] || g.lv>b[g.slot].lv)) b[g.slot]=g;
+    }
+    return b;
+  }
+  function renderGrowth(lv){
+    lvEl.textContent='Lv.'+lv;
+    var b=bestGear(lv);
+    accs.innerHTML='';
+    for(var s=0;s<SLOTS.length;s++){
+      var g=b[SLOTS[s]];
+      if(!g) continue;
+      var d=document.createElement('div');
+      d.className='lb-acc';
+      d.setAttribute('data-slot',g.slot);
+      var span=document.createElement('span');
+      span.className='lb-acc-i';
+      span.textContent=g.icon;
+      span.title='Lv'+g.lv+' · '+g.name;
+      d.appendChild(span);
+      accs.appendChild(d);
+    }
+    var home='🌳 树洞';
+    for(var k in HOME_NAMES){ if(lv>=Number(k)) home=HOME_NAMES[k]; }
+    homeEl.textContent=home;
+  }
+  function say(text,ms){
+    bubble.classList.add('multi');
+    bubble.textContent=text;
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer=setTimeout(function(){
+      bubble.classList.remove('show');
+      setTimeout(function(){bubble.classList.remove('multi');},300);
+    },ms||2400);
+  }
+  function showRemain(){
+    var p=calcPoints(), lv=levelOf(p);
+    if(lv>=30){ say('🏆 恭喜满级！传奇熊猫之王（'+p+' 分）',3000); }
+    else{ say('还差 '+(CUM[lv]-p)+' 分升到 Lv.'+(lv+1)+'\n当前 '+p+' 分 · 共需 '+CUM[lv]+' 分',3000); }
+    playAnim('wave',820);
+  }
 
   function playAnim(cls,ms){
     img.classList.remove('hop','wave');
@@ -1147,6 +1301,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   function interact(){
     playAnim('hop',640);
     spawnParticles(5);
+    bubble.classList.remove('multi');
     bubble.textContent=lines[Math.floor(Math.random()*lines.length)];
     bubble.classList.add('show');
     clearTimeout(bubbleTimer);
@@ -1154,13 +1309,19 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   }
   stage.addEventListener('click',interact);
   stage.addEventListener('keydown',function(e){
+    if(e.target===infoBtn) return;
     if(e.key==='Enter'||e.key===' '){e.preventDefault();interact();}
+  });
+  infoBtn.addEventListener('click',function(e){ e.stopPropagation(); showRemain(); });
+  infoBtn.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); showRemain(); }
   });
   // 双击彩蛋：连续挥手 + 更多粒子
   stage.addEventListener('dblclick',function(e){
     e.preventDefault();
     playAnim('wave',820);
     spawnParticles(9);
+    bubble.classList.remove('multi');
     bubble.textContent='嘿嘿，最好啦！🎉';
     bubble.classList.add('show');
     clearTimeout(bubbleTimer);
@@ -1172,6 +1333,38 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     stage.querySelector('.lb-img').classList.add('wave');
     setTimeout(function(){img.classList.remove('wave');},820);
   },15000);
+
+  /* ===== 初始化 & 跨页同步 ===== */
+  var curLv=levelOf(calcPoints());
+  renderGrowth(curLv);
+  // 监听排班表在其它标签页勾选完成（同源 localStorage 事件）
+  window.addEventListener('storage',function(e){
+    if(e.key!==DONE_KEY) return;
+    var newLv=levelOf(calcPoints());
+    if(newLv===curLv) return;
+    if(newLv>curLv){
+      var gained=null;
+      for(var i=0;i<GEAR.length;i++){ if(GEAR[i].lv>curLv && GEAR[i].lv<=newLv) gained=GEAR[i]; }
+      playAnim('hop',640);
+      spawnParticles(16);
+      say('🎉 升级啦！Lv.'+newLv+(gained?'\n解锁 '+gained.icon+' '+gained.name:''),3600);
+    }else{
+      say('现在是 Lv.'+newLv+'，继续加油！',2600);
+    }
+    renderGrowth(newLv);
+    curLv=newLv;
+  });
+  // 同标签页轮询兜底（排班表常在同一页内通过 hash 切换等场景）
+  setInterval(function(){
+    var newLv=levelOf(calcPoints());
+    if(newLv!==curLv){
+      if(newLv>curLv){
+        playAnim('hop',640); spawnParticles(16);
+        say('🎉 升级啦！Lv.'+newLv,3600);
+      }
+      renderGrowth(newLv); curLv=newLv;
+    }
+  },4000);
 })();
 </script>
 <!-- ===== LOPBUNNY WIDGET END ===== -->
