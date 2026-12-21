@@ -67,6 +67,8 @@ header{text-align:center;padding:12px 8px 14px}
 .seg-card .seg-t{font-size:12pt;font-weight:800;color:var(--purple);margin-bottom:8px}
 .seg-pics{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .seg-pics img{width:100%;max-width:520px;height:auto;border-radius:8px;box-shadow:var(--shadow);border:2px solid #fff}
+.seg-bub{font-size:13pt;color:#0369a1;font-weight:700;text-align:center;line-height:1.5;margin-top:2px;padding:4px 8px;background:#f0f9ff;border-radius:8px}
+.seg-bub .bub-lbl{display:inline-block;font-size:10pt;color:#64748b;font-weight:600;margin-right:6px}
 .seg-en{font-size:22px;font-weight:900;line-height:1.7;text-align:center;margin:4px 0 2px}
 .seg-cn{font-size:12pt;color:var(--muted);font-weight:600;text-align:center;line-height:1.5;margin-top:8px}
 .seg-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center;align-items:center}
@@ -222,6 +224,7 @@ const SEG_IMGS=["pages/p05.webp", "pages/p06.webp", "pages/p07.webp", "pages/p08
 const SEG_IMGS_CLEAN=["pages_clean/p05.webp", "pages_clean/p06.webp", "pages_clean/p07.webp", "pages_clean/p08.webp", "pages_clean/p09.webp", "pages_clean/p10.webp", "pages_clean/p11.webp", "pages_clean/p12.webp", "pages_clean/p13.webp", "pages_clean/p14.webp", "pages_clean/p15.webp", "pages_clean/p16.webp"];
 const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.mp3", "audio/p09.mp3", "audio/p10.mp3", "audio/p11.mp3", "audio/p12.mp3", "audio/p13.mp3", "audio/p14.mp3", "audio/p15.mp3", "audio/p16.mp3"];
 const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+const SEG_BUBBLES=["", "", "", "Soon he is thirsty", "", "", "Soon he is hungry", "", "", "Yes.", "You're real!", ""];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
   "together": {
@@ -739,6 +742,7 @@ document.getElementById('segTrack').innerHTML=SEGS.map(function(en,i){
   return '<div class="seg-card"><div class="seg-t">第 '+(i+1)+' 句 · 连贯朗读</div>'+
     '<div class="seg-pics"><img src="'+(SEG_IMGS[i]||'')+'" alt="第 '+(i+1)+' 句配图" loading="lazy"></div>'+
     '<div class="seg-en">'+markGloss(en)+'</div>'+
+    (SEG_BUBBLES[i]?'<div class="seg-bub"><span class="bub-lbl">💬 气泡：</span>'+escHtml(SEG_BUBBLES[i])+'</div>':'')+
     '<div class="seg-ctrl">'+
       '<button type="button" class="icon-btn bookaudio" title="听范读（原书音频）" data-fan="'+i+'">'+(hasBook?'🎵':'🔊')+'</button>'+
       (hasBook?'<span class="audio-tag book">原书音频</span>':'<span class="audio-tag">在线发音</span>')+
