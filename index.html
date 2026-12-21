@@ -1229,7 +1229,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   var DONE_KEY='rocket_book_done_v1';
   var WEAR_KEY='rocket_panda_wear_v1';  // 当前穿戴：{slot: lv}
   /* 升到 Lv(n) 所需的累计积分；索引=等级-1 */
-  var CUM=[0,180,360,550,750,950,1150,1360,1580,1800,2020,2250,2490,2730,2970,3220,3480,3740,4000,4270,4550,4830,5110,5400,5700,6000,6300,6600,6900,7200];
+  var CUM=[0,70,142,215,291,368,447,528,610,695,781,869,959,1050,1143,1239,1336,1434,1535,1637,1741,1847,1955,2064,2176,2289,2403,2520,2639,2759,2881,3005,3130,3258,3387,3518,3651,3785,3922,4060,4200,4342,4485,4630,4778,4927,5077,5230,5384,5540,5698,5858,6019,6183,6348,6515,6683,6854,7026,7200];
   /* 每个槽位只显示已解锁的最高一件（同类升级替换，不同槽位叠加共存） */
   var SLOTS=['head','face','neck','body','hand','feet','scene'];
   var GEAR=[
@@ -1238,32 +1238,62 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     {lv:4,slot:'scene',icon:'🏠',name:'竹叶小窝'},
     {lv:5,slot:'body',icon:'🎒',name:'小书包'},
     {lv:6,slot:'face',icon:'👓',name:'圆框眼镜'},
-    {lv:7,slot:'scene',icon:'🛏️',name:'竹编小摇篮'},
-    {lv:8,slot:'feet',icon:'👢',name:'黄色小雨靴'},
-    {lv:9,slot:'hand',icon:'🏮',name:'小竹灯笼'},
-    {lv:10,slot:'scene',icon:'🎐',name:'彩色风铃'},
-    {lv:11,slot:'scene',icon:'🏡',name:'竹林小院'},
-    {lv:12,slot:'head',icon:'⛑️',name:'探险帽'},
-    {lv:13,slot:'scene',icon:'📚',name:'小书架'},
-    {lv:14,slot:'neck',icon:'🎀',name:'蓝色蝴蝶结'},
-    {lv:15,slot:'scene',icon:'🚲',name:'小竹单车'},
-    {lv:16,slot:'body',icon:'⭐',name:'星星胸针'},
-    {lv:17,slot:'scene',icon:'🏘️',name:'竹林别墅'},
-    {lv:18,slot:'hand',icon:'🎵',name:'魔法竹笛'},
-    {lv:19,slot:'head',icon:'👑',name:'银色小皇冠'},
-    {lv:20,slot:'body',icon:'🧥',name:'英雄披风'},
-    {lv:21,slot:'scene',icon:'🏰',name:'竹林城堡'},
-    {lv:22,slot:'head',icon:'👑',name:'金色皇冠'},
-    {lv:23,slot:'neck',icon:'💎',name:'宝石项链'},
-    {lv:24,slot:'body',icon:'🚀',name:'火箭背包'},
-    {lv:25,slot:'scene',icon:'🎡',name:'熊猫乐园'},
-    {lv:26,slot:'hand',icon:'🪄',name:'魔法权杖'},
-    {lv:27,slot:'head',icon:'🌈',name:'彩虹翅膀'},
-    {lv:28,slot:'scene',icon:'🪑',name:'熊猫王座'},
-    {lv:29,slot:'head',icon:'✨',name:'星光加冕'},
-    {lv:30,slot:'body',icon:'🏆',name:'传奇金牌'}
+    {lv:7,slot:'feet',icon:'👢',name:'黄色小雨靴'},
+    {lv:8,slot:'hand',icon:'🏮',name:'小竹灯笼'},
+    {lv:9,slot:'scene',icon:'🛏️',name:'竹编小摇篮'},
+    {lv:10,slot:'neck',icon:'🎀',name:'蓝色蝴蝶结'},
+    {lv:11,slot:'body',icon:'⭐',name:'星星胸针'},
+    {lv:12,slot:'scene',icon:'🎐',name:'彩色风铃'},
+    {lv:13,slot:'head',icon:'🎩',name:'小礼帽'},
+    {lv:14,slot:'hand',icon:'🎈',name:'红气球'},
+    {lv:15,slot:'scene',icon:'🏡',name:'竹林小院'},
+    {lv:16,slot:'neck',icon:'🔔',name:'小铃铛'},
+    {lv:17,slot:'body',icon:'🧥',name:'小披风'},
+    {lv:18,slot:'feet',icon:'🧦',name:'条纹袜'},
+    {lv:19,slot:'scene',icon:'📚',name:'小书架'},
+    {lv:20,slot:'head',icon:'🎧',name:'小耳机'},
+    {lv:21,slot:'body',icon:'🚲',name:'小竹单车'},
+    {lv:22,slot:'scene',icon:'🌳',name:'竹林小径'},
+    {lv:23,slot:'hand',icon:'🎵',name:'魔法竹笛'},
+    {lv:24,slot:'face',icon:'🕶️',name:'酷墨镜'},
+    {lv:25,slot:'body',icon:'🛡️',name:'小盾牌'},
+    {lv:26,slot:'scene',icon:'🏘️',name:'竹林别墅'},
+    {lv:27,slot:'head',icon:'👑',name:'银色小皇冠'},
+    {lv:28,slot:'neck',icon:'💎',name:'宝石项链'},
+    {lv:29,slot:'hand',icon:'🪄',name:'魔法权杖'},
+    {lv:30,slot:'feet',icon:'🥾',name:'探险靴'},
+    {lv:31,slot:'body',icon:'🧙',name:'魔法袍'},
+    {lv:32,slot:'scene',icon:'🎪',name:'竹林游乐场'},
+    {lv:33,slot:'head',icon:'🎓',name:'博士帽'},
+    {lv:34,slot:'neck',icon:'🏅',name:'勇敢奖章'},
+    {lv:35,slot:'hand',icon:'🎸',name:'小吉他'},
+    {lv:36,slot:'body',icon:'🦸',name:'英雄披风'},
+    {lv:37,slot:'scene',icon:'🏰',name:'竹林城堡'},
+    {lv:38,slot:'head',icon:'🌈',name:'彩虹发卡'},
+    {lv:39,slot:'face',icon:'🔮',name:'魔法眼镜'},
+    {lv:40,slot:'neck',icon:'🧿',name:'护身符'},
+    {lv:41,slot:'body',icon:'🚀',name:'火箭背包'},
+    {lv:42,slot:'scene',icon:'🌌',name:'星空小屋'},
+    {lv:43,slot:'head',icon:'👑',name:'金色皇冠'},
+    {lv:44,slot:'hand',icon:'🗡️',name:'光之剑'},
+    {lv:45,slot:'feet',icon:'👟',name:'风火轮鞋'},
+    {lv:46,slot:'scene',icon:'🏯',name:'云顶天宫'},
+    {lv:47,slot:'neck',icon:'💠',name:'星辰项链'},
+    {lv:48,slot:'body',icon:'🐉',name:'龙纹战甲'},
+    {lv:49,slot:'head',icon:'✨',name:'星光加冕'},
+    {lv:50,slot:'hand',icon:'🔮',name:'水晶球'},
+    {lv:51,slot:'scene',icon:'🎡',name:'熊猫乐园'},
+    {lv:52,slot:'body',icon:'🦅',name:'雄鹰之翼'},
+    {lv:53,slot:'feet',icon:'🌟',name:'星尘靴'},
+    {lv:54,slot:'neck',icon:'🏆',name:'传奇金牌'},
+    {lv:55,slot:'head',icon:'💫',name:'流光王冠'},
+    {lv:56,slot:'scene',icon:'🪑',name:'熊猫王座'},
+    {lv:57,slot:'hand',icon:'🌠',name:'星辉权杖'},
+    {lv:58,slot:'body',icon:'👑',name:'荣耀铠甲'},
+    {lv:59,slot:'face',icon:'⭐',name:'星辰眼镜'},
+    {lv:60,slot:'scene',icon:'🌈',name:'彩虹天宫'}
   ];
-  var HOME_NAMES={2:'🌳 树洞',4:'🏠 竹叶小窝',7:'🛏️ 竹编小摇篮',10:'🎐 彩色风铃',11:'🏡 竹林小院',13:'📚 小书架',15:'🚲 小竹单车',17:'🏘️ 竹林别墅',21:'🏰 竹林城堡',25:'🎡 熊猫乐园',28:'🪑 熊猫王座'};
+  var HOME_NAMES={4:'🏠 竹叶小窝',9:'🛏️ 竹编小摇篮',12:'🎐 彩色风铃',15:'🏡 竹林小院',19:'📚 小书架',22:'🌳 竹林小径',26:'🏘️ 竹林别墅',32:'🎪 竹林游乐场',37:'🏰 竹林城堡',42:'🌌 星空小屋',46:'🏯 云顶天宫',51:'🎡 熊猫乐园',56:'🪑 熊猫王座',60:'🌈 彩虹天宫'};
 
   function calcPoints(){
     var map={};
@@ -1372,7 +1402,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   }
   function showRemain(){
     var p=calcPoints(), lv=levelOf(p);
-    if(lv>=30){ say('🏆 恭喜满级！传奇熊猫之王（'+p+' 分）',3000); }
+    if(lv>=60){ say('🏆 恭喜满级！传奇熊猫之王（'+p+' 分）',3000); }
     else{ say('还差 '+(CUM[lv]-p)+' 分升到 Lv.'+(lv+1)+'\n当前 '+p+' 分 · 共需 '+CUM[lv]+' 分',3000); }
     playAnim('wave',820);
   }
