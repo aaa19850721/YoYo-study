@@ -1134,9 +1134,56 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
 }
 #lopbunny-widget .lb-info:hover{transform:scale(1.16)}
 #lopbunny-widget .lb-bubble.multi{white-space:normal;max-width:190px;text-align:center;line-height:1.5}
+/* 饰品架开关 + 面板 */
+#lopbunny-widget .lb-wardrobe-btn{
+  position:absolute;right:0;top:0;z-index:8;width:24px;height:20px;
+  border-radius:10px;background:#fff;border:2px solid #fff;
+  font-size:12px;line-height:16px;text-align:center;cursor:pointer;
+  box-shadow:0 2px 8px rgba(160,90,50,.3);transition:transform .18s;
+}
+#lopbunny-widget .lb-wardrobe-btn:hover{transform:scale(1.12)}
+#lopbunny-widget .lb-wardrobe{
+  position:absolute;right:calc(100% + 8px);bottom:0;z-index:10;
+  width:280px;max-height:430px;overflow:auto;display:none;
+  background:rgba(255,255,255,.985);border:2px solid #ffdcc0;border-radius:16px;
+  padding:10px 12px 12px;box-shadow:0 12px 32px rgba(120,70,40,.28);
+  cursor:default;
+}
+#lopbunny-widget .lb-wardrobe.open{display:block}
+#lopbunny-widget .lb-wardrobe h4{
+  margin:0 0 8px;font-size:13px;font-weight:800;color:#b4542a;
+  display:flex;align-items:center;justify-content:space-between;
+}
+#lopbunny-widget .lb-wardrobe h4 span{font-size:10px;font-weight:600;color:#a08065}
+#lopbunny-widget .lb-wardrobe .lbw-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+#lopbunny-widget .lb-wardrobe .lbw-label{
+  flex:0 0 30px;font-size:10px;font-weight:700;color:#a08065;text-align:right;
+}
+#lopbunny-widget .lb-wardrobe .lbw-items{display:flex;flex-wrap:wrap;gap:4px}
+#lopbunny-widget .lb-wardrobe .lbw-item{
+  width:30px;height:30px;border-radius:8px;border:1.5px solid #ffe6d2;
+  background:#fff8f2;display:flex;align-items:center;justify-content:center;
+  font-size:17px;cursor:pointer;transition:.15s;position:relative;
+}
+#lopbunny-widget .lb-wardrobe .lbw-item:hover{border-color:#ff9d55;transform:translateY(-2px)}
+#lopbunny-widget .lb-wardrobe .lbw-item.worn{
+  border:2px solid #ff7a2f;background:#fff0e2;box-shadow:0 0 0 2px rgba(255,122,47,.18);
+}
+#lopbunny-widget .lb-wardrobe .lbw-item.locked{
+  filter:grayscale(1);opacity:.42;cursor:not-allowed;background:#f2f2f2;
+}
+#lopbunny-widget .lb-wardrobe .lbw-item.locked::after{
+  content:'🔒';position:absolute;font-size:10px;filter:grayscale(0);opacity:.9;
+}
+#lopbunny-widget .lb-wardrobe .lbw-foot{
+  margin-top:8px;padding-top:7px;border-top:1px dashed #ffdcc0;
+  font-size:10px;color:#a08065;text-align:center;line-height:1.5;
+}
 @media(max-width:640px){
   #lopbunny-widget .lb-acc-i{font-size:18px}
   #lopbunny-widget .lb-home{font-size:9px;bottom:-10px}
+  #lopbunny-widget .lb-wardrobe{width:230px;right:calc(100% + 4px);max-height:360px}
+  #lopbunny-widget .lb-wardrobe .lbw-item{width:26px;height:26px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
   #lopbunny-widget .lb-img,#lopbunny-widget .lb-shadow,#lopbunny-widget .lb-acc-i{animation:none}
@@ -1151,7 +1198,9 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     <img class="lb-img" src="assets/redpanda.png" alt="红熊猫小助手" draggable="false">
     <div class="lb-lv" id="lbLv">Lv.1</div>
     <div class="lb-home" id="lbHome">🌳 树洞</div>
+    <button class="lb-wardrobe-btn" id="lbWardrobeBtn" aria-label="打开饰品架" title="饰品架 · 点击换装">🎽</button>
     <button class="lb-info" id="lbInfo" aria-label="查看离下一级还差多少积分" title="查看离下一级还差多少积分">!</button>
+    <div class="lb-wardrobe" id="lbWardrobe" aria-label="饰品架"></div>
     <div class="lb-tip">点点我呀 ✨</div>
   </div>
 </div>
@@ -1166,6 +1215,8 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   var lvEl=document.getElementById('lbLv');
   var homeEl=document.getElementById('lbHome');
   var infoBtn=document.getElementById('lbInfo');
+  var wardrobeBtn=document.getElementById('lbWardrobeBtn');
+  var wardrobe=document.getElementById('lbWardrobe');
   var lines=[
     '呦呦最棒啦！','读一本，飞更高！','今天也要闪闪发光呀 ✨',
     '加油，小小的起飞！','读完记得给书本说谢谢哦～','哇，又进步啦！',
@@ -1176,6 +1227,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
 
   /* ===== 成长积分系统 ===== */
   var DONE_KEY='rocket_book_done_v1';
+  var WEAR_KEY='rocket_panda_wear_v1';  // 当前穿戴：{slot: lv}
   /* 升到 Lv(n) 所需的累计积分；索引=等级-1 */
   var CUM=[0,180,360,550,750,950,1150,1360,1580,1800,2020,2250,2490,2730,2970,3220,3480,3740,4000,4270,4550,4830,5110,5400,5700,6000,6300,6600,6900,7200];
   /* 每个槽位只显示已解锁的最高一件（同类升级替换，不同槽位叠加共存） */
@@ -1231,6 +1283,9 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     for(var i=1;i<CUM.length;i++){ if(p>=CUM[i])lv=i+1; }
     return lv;
   }
+  function readWear(){
+    try{ return JSON.parse(localStorage.getItem(WEAR_KEY)||'{}')||{}; }catch(e){ return {}; }
+  }
   function bestGear(lv){
     var b={};
     for(var i=0;i<GEAR.length;i++){
@@ -1239,12 +1294,26 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     }
     return b;
   }
+  // 当前穿戴：优先用户选择，未选/已失效则用该槽位最高级
+  function wornGear(lv){
+    var wear=readWear(), best=bestGear(lv), w={};
+    for(var s=0;s<SLOTS.length;s++){
+      var slot=SLOTS[s], chosen=wear[slot];
+      if(chosen!=null){
+        for(var i=0;i<GEAR.length;i++){
+          if(GEAR[i].lv===chosen && GEAR[i].slot===slot && chosen<=lv){ w[slot]=GEAR[i]; break; }
+        }
+      }
+      if(!w[slot] && best[slot]) w[slot]=best[slot];
+    }
+    return w;
+  }
   function renderGrowth(lv){
     lvEl.textContent='Lv.'+lv;
-    var b=bestGear(lv);
+    var w=wornGear(lv);
     accs.innerHTML='';
     for(var s=0;s<SLOTS.length;s++){
-      var g=b[SLOTS[s]];
+      var g=w[SLOTS[s]];
       if(!g) continue;
       var d=document.createElement('div');
       d.className='lb-acc';
@@ -1252,13 +1321,44 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
       var span=document.createElement('span');
       span.className='lb-acc-i';
       span.textContent=g.icon;
-      span.title='Lv'+g.lv+' · '+g.name;
+      span.title='Lv'+g.lv+' · '+g.name+'（点 🎽 换装）';
       d.appendChild(span);
       accs.appendChild(d);
     }
-    var home='🌳 树洞';
-    for(var k in HOME_NAMES){ if(lv>=Number(k)) home=HOME_NAMES[k]; }
-    homeEl.textContent=home;
+    var sceneG=w['scene'];
+    homeEl.textContent=sceneG ? sceneG.name : '🌳 树洞';
+    renderWardrobe(lv);
+  }
+  // 饰品架：按槽位分组陈列全部配饰，已解锁可点击换装，未解锁灰显锁定
+  var SLOT_LABEL={head:'头饰',face:'脸部',neck:'颈部',body:'身体',hand:'手持',feet:'脚部',scene:'住所'};
+  function renderWardrobe(lv){
+    var w=wornGear(lv);
+    var html='<h4>🎽 我的饰品架 <span>点一下就换上</span></h4>';
+    for(var s=0;s<SLOTS.length;s++){
+      var slot=SLOTS[s];
+      html+='<div class="lbw-row"><div class="lbw-label">'+SLOT_LABEL[slot]+'</div><div class="lbw-items">';
+      for(var i=0;i<GEAR.length;i++){
+        var g=GEAR[i];
+        if(g.slot!==slot) continue;
+        var unlocked=g.lv<=lv;
+        var worn=w[slot] && w[slot].lv===g.lv;
+        var cls='lbw-item'+(worn?' worn':'')+(unlocked?'':' locked');
+        var tip=unlocked ? ('Lv'+g.lv+' · '+g.name+(worn?'（穿戴中）':' · 点击换上')) : ('Lv'+g.lv+' 解锁 · '+g.name);
+        html+='<div class="'+cls+'" data-lv="'+g.lv+'" data-slot="'+g.slot+'" title="'+tip+'">'+g.icon+'</div>';
+      }
+      html+='</div></div>';
+    }
+    html+='<div class="lbw-foot">灰色锁紧的还差等级；点亮后点它即可换上<br>换装会记住，刷新不丢 · 再点 🎽 收起</div>';
+    wardrobe.innerHTML=html;
+  }
+  function wearAt(g){
+    var wear=readWear();
+    wear[g.slot]=g.lv;
+    try{ localStorage.setItem(WEAR_KEY,JSON.stringify(wear)); }catch(e){}
+    renderGrowth(curLv);
+    playAnim('wave',820);
+    spawnParticles(6);
+    say('✨ 换上了 '+g.icon+' '+g.name,2000);
   }
   function say(text,ms){
     bubble.classList.add('multi');
@@ -1301,6 +1401,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   function interact(){
     playAnim('hop',640);
     spawnParticles(5);
+    wardrobe.classList.remove('open');
     bubble.classList.remove('multi');
     bubble.textContent=lines[Math.floor(Math.random()*lines.length)];
     bubble.classList.add('show');
@@ -1315,6 +1416,25 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   infoBtn.addEventListener('click',function(e){ e.stopPropagation(); showRemain(); });
   infoBtn.addEventListener('keydown',function(e){
     if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); showRemain(); }
+  });
+  // 饰品架开关
+  wardrobeBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    wardrobe.classList.toggle('open');
+    if(wardrobe.classList.contains('open')) renderGrowth(curLv);
+  });
+  wardrobeBtn.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); wardrobeBtn.click(); }
+  });
+  // 点击饰品换装
+  wardrobe.addEventListener('click',function(e){
+    e.stopPropagation();
+    var item=e.target.closest('.lbw-item');
+    if(!item || item.classList.contains('locked')) return;
+    var lv=Number(item.getAttribute('data-lv')), slot=item.getAttribute('data-slot');
+    for(var i=0;i<GEAR.length;i++){
+      if(GEAR[i].lv===lv && GEAR[i].slot===slot){ wearAt(GEAR[i]); break; }
+    }
   });
   // 双击彩蛋：连续挥手 + 更多粒子
   stage.addEventListener('dblclick',function(e){
