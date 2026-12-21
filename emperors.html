@@ -346,7 +346,7 @@ function dynasty(id){
     <div class="emp-grid">${d.emperors.map(e=>`
       <a class="emp-card" href="#/emperor/${e.id}">
         <div class="emp-av" style="background:${d.color}">${e.name[0]}</div>
-        <div><h4>${e.name}${e.bridge?' <span class="brief-tag">简史</span>':''}</h4><div class="rn">${e.realName||''}</div><div class="yr">${e.years||''}</div><div class="lk">${e.bridge?'读简史 →':'读故事 →'}</div></div>
+        <div><h4>${e.name}${e.personPage?' <span class="brief-tag">人物</span>':(e.bridge?' <span class="brief-tag">简史</span>':'')}</h4><div class="rn">${e.realName||''}</div><div class="yr">${e.years||''}</div><div class="lk">${e.personPage?'读故事 →':(e.bridge?'读简史 →':'读故事 →')}</div></div>
       </a>`).join('')}</div>
     ${mapSection(d.id)}`;
 }
