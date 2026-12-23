@@ -1179,11 +1179,56 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   margin-top:8px;padding-top:7px;border-top:1px dashed #ffdcc0;
   font-size:10px;color:#a08065;text-align:center;line-height:1.5;
 }
+/* 年级徽章 + 毕业纪念册 */
+#lopbunny-widget .lb-grade{
+  position:absolute;left:0;top:24px;z-index:7;max-width:96px;
+  border-radius:10px;background:#fff;border:1.5px solid #ffdcc0;
+  padding:1px 6px;font-size:9px;font-weight:800;color:#a06030;
+  line-height:14px;white-space:nowrap;cursor:pointer;
+  box-shadow:0 2px 6px rgba(160,90,50,.16);transition:transform .18s;
+}
+#lopbunny-widget .lb-grade:hover{transform:scale(1.08)}
+#lopbunny-widget .lb-grade.done{background:#ffce3a;border-color:#fff;color:#7a4a20}
+#lopbunny-widget .lb-grades{
+  position:absolute;right:calc(100% + 8px);bottom:0;z-index:10;
+  width:300px;max-height:440px;overflow:auto;display:none;
+  background:rgba(255,255,255,.985);border:2px solid #ffdcc0;border-radius:16px;
+  padding:10px 12px 12px;box-shadow:0 12px 32px rgba(120,70,40,.28);cursor:default;
+}
+#lopbunny-widget .lb-grades.open{display:block}
+#lopbunny-widget .lb-grades h4{
+  margin:0 0 8px;font-size:13px;font-weight:800;color:#b4542a;
+  display:flex;align-items:center;justify-content:space-between;
+}
+#lopbunny-widget .lb-grades h4 span{font-size:10px;font-weight:600;color:#a08065}
+#lopbunny-widget .lbg-ceremony{
+  background:#fff4df;border:1.5px solid #ffce3a;border-radius:12px;
+  padding:8px 10px;margin-bottom:8px;text-align:center;
+  font-size:12px;font-weight:800;color:#9c4a1a;line-height:1.5;
+  white-space:pre-line;animation:lbGradePop .5s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes lbGradePop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+#lopbunny-widget .lbg-row{
+  border-radius:10px;padding:6px 8px;margin-bottom:5px;
+  border:1px solid #ffe6d2;background:#fff8f2;
+}
+#lopbunny-widget .lbg-row.locked{background:#f6f6f6;border-color:#e8e8e8;opacity:.65}
+#lopbunny-widget .lbg-row.just{background:#fff0d0;border:1.5px solid #ff9d55}
+#lopbunny-widget .lbg-head{font-size:11px;font-weight:800;color:#b4542a}
+#lopbunny-widget .lbg-row.locked .lbg-head{color:#8c8c8c}
+#lopbunny-widget .lbg-msg{font-size:10px;color:#8a5a35;line-height:1.45;margin-top:2px;white-space:pre-line}
+#lopbunny-widget .lbg-row.locked .lbg-msg{color:#999}
+#lopbunny-widget .lbg-foot{
+  margin-top:6px;padding-top:6px;border-top:1px dashed #ffdcc0;
+  font-size:10px;color:#a08065;text-align:center;line-height:1.5;
+}
 @media(max-width:640px){
   #lopbunny-widget .lb-acc-i{font-size:18px}
   #lopbunny-widget .lb-home{font-size:9px;bottom:-10px}
+  #lopbunny-widget .lb-grade{font-size:8px;max-width:84px}
   #lopbunny-widget .lb-wardrobe{width:230px;right:calc(100% + 4px);max-height:360px}
   #lopbunny-widget .lb-wardrobe .lbw-item{width:26px;height:26px;font-size:15px}
+  #lopbunny-widget .lb-grades{width:250px;right:calc(100% + 4px);max-height:380px}
 }
 @media (prefers-reduced-motion:reduce){
   #lopbunny-widget .lb-img,#lopbunny-widget .lb-shadow,#lopbunny-widget .lb-acc-i{animation:none}
@@ -1197,10 +1242,12 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     <div class="lb-accs" id="lbAccs"></div>
     <img class="lb-img" src="assets/redpanda.png" alt="红熊猫小助手" draggable="false">
     <div class="lb-lv" id="lbLv">Lv.1</div>
+    <button class="lb-grade" id="lbGrade" aria-label="查看年级结业纪念册" title="点击查看年级结业纪念册">🎓 一年级</button>
     <div class="lb-home" id="lbHome">🌳 树洞</div>
     <button class="lb-wardrobe-btn" id="lbWardrobeBtn" aria-label="打开饰品架" title="饰品架 · 点击换装">🎽</button>
     <button class="lb-info" id="lbInfo" aria-label="查看离下一级还差多少积分" title="查看离下一级还差多少积分">!</button>
     <div class="lb-wardrobe" id="lbWardrobe" aria-label="饰品架"></div>
+    <div class="lb-grades" id="lbGrades" aria-label="毕业纪念册"></div>
     <div class="lb-tip">点点我呀 ✨</div>
   </div>
 </div>
@@ -1217,6 +1264,8 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   var infoBtn=document.getElementById('lbInfo');
   var wardrobeBtn=document.getElementById('lbWardrobeBtn');
   var wardrobe=document.getElementById('lbWardrobe');
+  var gradeBtn=document.getElementById('lbGrade');
+  var gradesPanel=document.getElementById('lbGrades');
   var lines=[
     '呦呦最棒啦！','读一本，飞更高！','今天也要闪闪发光呀 ✨',
     '加油，小小的起飞！','读完记得给书本说谢谢哦～','哇，又进步啦！',
@@ -1294,6 +1343,21 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     {lv:60,slot:'scene',icon:'🌈',name:'彩虹天宫'}
   ];
   var HOME_NAMES={4:'🏠 竹叶小窝',9:'🛏️ 竹编小摇篮',12:'🎐 彩色风铃',15:'🏡 竹林小院',19:'📚 小书架',22:'🌳 竹林小径',26:'🏘️ 竹林别墅',32:'🎪 竹林游乐场',37:'🏰 竹林城堡',42:'🌌 星空小屋',46:'🏯 云顶天宫',51:'🎡 熊猫乐园',56:'🪑 熊猫王座',60:'🌈 彩虹天宫'};
+  /* 每 10 级为一个小学年级结业，Lv60 为六年级毕业；msg 为给孩子看的祝贺语 */
+  var GRADES=[
+    {lv:10,short:'一年级',title:'🎓 小学一年级结业',icon:'🎀',
+     msg:'🎀 小学一年级结业啦！\n呦呦已经读完好多好多绘本，\n戴上蓝色蝴蝶结，开心升入二年级吧！'},
+    {lv:20,short:'二年级',title:'🎧 小学二年级结业',icon:'🎧',
+     msg:'🎧 小学二年级结业啦！\n每一本绘本都变成了你的本领，\n戴上小耳机，去听三年级的新故事吧！'},
+    {lv:30,short:'三年级',title:'🥾 小学三年级结业',icon:'🥾',
+     msg:'🥾 小学三年级结业啦！\n穿好探险靴，背着小书包，\n去四年级发现更精彩的世界吧！'},
+    {lv:40,short:'四年级',title:'🧿 小学四年级结业',icon:'🧿',
+     msg:'🧿 小学四年级结业啦！\n你读过的绘本叠起来比竹子还高，\n带着护身符，五年级继续闪闪发光！'},
+    {lv:50,short:'五年级',title:'🔮 小学五年级结业',icon:'🔮',
+     msg:'🔮 小学五年级结业啦！\n只剩最后一年就小学毕业咯，\n水晶球里已经映出彩虹天宫啦！'},
+    {lv:60,short:'六年级',title:'🏆 小学六年级毕业',icon:'🏆',
+     msg:'🏆 小学六年级毕业啦！\n六年阅读一路通关，\n呦呦是了不起的传奇熊猫之王！'}
+  ];
 
   function calcPoints(){
     var map={};
@@ -1358,6 +1422,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     var sceneG=w['scene'];
     homeEl.textContent=sceneG ? sceneG.name : '🌳 树洞';
     renderWardrobe(lv);
+    renderGrades(lv);
   }
   // 饰品架：按槽位分组陈列全部配饰，已解锁可点击换装，未解锁灰显锁定
   var SLOT_LABEL={head:'头饰',face:'脸部',neck:'颈部',body:'身体',hand:'手持',feet:'脚部',scene:'住所'};
@@ -1380,6 +1445,32 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     }
     html+='<div class="lbw-foot">灰色锁紧的还差等级；点亮后点它即可换上<br>换装会记住，刷新不丢 · 再点 🎽 收起</div>';
     wardrobe.innerHTML=html;
+  }
+  /* 年级结业：每 10 级对应小学一个年级，Lv60 小学毕业 */
+  function gradeOf(lv){ return Math.min(6,Math.ceil(lv/10)); }
+  function renderGrades(lv,justLv){
+    var cur=GRADES[gradeOf(lv)-1];
+    var done=(lv>=10 && lv%10===0);
+    gradeBtn.textContent=(done?'🏆 ':'🎓 ')+cur.short+(done?(lv===60?'毕业':'结业'):'');
+    gradeBtn.classList.toggle('done',done);
+    gradeBtn.title=done ? (cur.title+' · 点击查看纪念册') : ('小学'+cur.short+'在读 · 升到 Lv.'+cur.lv+' 结业');
+    var p=calcPoints();
+    var html='<h4>🎓 我的毕业纪念册 <span>每 10 级结业一个年级</span></h4>';
+    if(justLv){ html+='<div class="lbg-ceremony">'+GRADES[justLv/10-1].msg+'</div>'; }
+    for(var i=0;i<GRADES.length;i++){
+      var g=GRADES[i], unlocked=lv>=g.lv;
+      html+='<div class="lbg-row'+(unlocked?'':' locked')+(justLv===g.lv?' just':'')+'">';
+      html+='<div class="lbg-head">'+(unlocked?g.title:'🔒 小学'+g.short)+(unlocked?' · Lv.'+g.lv:'')+'</div>';
+      html+='<div class="lbg-msg">'+(unlocked?g.msg:('还差 '+(g.lv-lv)+' 级 · 再攒 '+(CUM[g.lv-1]-p)+' 分解锁'))+'</div></div>';
+    }
+    html+='<div class="lbg-foot">已结业 '+Math.floor(lv/10)+' / 6 个年级 · 点年级徽章随时回看</div>';
+    gradesPanel.innerHTML=html;
+  }
+  function showGraduation(g){
+    wardrobe.classList.remove('open');
+    gradesPanel.classList.add('open');
+    renderGrades(curLv,g.lv);
+    say('🎓 '+(g.lv===60?'小学毕业啦！':g.short+'结业啦！'),4000);
   }
   function wearAt(g){
     var wear=readWear();
@@ -1432,6 +1523,7 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     playAnim('hop',640);
     spawnParticles(5);
     wardrobe.classList.remove('open');
+    gradesPanel.classList.remove('open');
     bubble.classList.remove('multi');
     bubble.textContent=lines[Math.floor(Math.random()*lines.length)];
     bubble.classList.add('show');
@@ -1450,12 +1542,24 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   // 饰品架开关
   wardrobeBtn.addEventListener('click',function(e){
     e.stopPropagation();
+    gradesPanel.classList.remove('open');
     wardrobe.classList.toggle('open');
     if(wardrobe.classList.contains('open')) renderGrowth(curLv);
   });
   wardrobeBtn.addEventListener('keydown',function(e){
     if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); wardrobeBtn.click(); }
   });
+  // 年级徽章 / 毕业纪念册
+  gradeBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    wardrobe.classList.remove('open');
+    gradesPanel.classList.toggle('open');
+    if(gradesPanel.classList.contains('open')) renderGrowth(curLv);
+  });
+  gradeBtn.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); gradeBtn.click(); }
+  });
+  gradesPanel.addEventListener('click',function(e){ e.stopPropagation(); });
   // 点击饰品换装
   wardrobe.addEventListener('click',function(e){
     e.stopPropagation();
@@ -1485,6 +1589,17 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
   },15000);
 
   /* ===== 初始化 & 跨页同步 ===== */
+  function onLevelUp(newLv,oldLv,withGear){
+    playAnim('hop',640);
+    var gained=null, grad=null;
+    for(var i=0;i<GEAR.length;i++){ if(GEAR[i].lv>oldLv && GEAR[i].lv<=newLv) gained=GEAR[i]; }
+    for(var j=0;j<GRADES.length;j++){ if(GRADES[j].lv>oldLv && GRADES[j].lv<=newLv) grad=GRADES[j]; }
+    renderGrowth(newLv);
+    curLv=newLv;
+    if(grad){ spawnParticles(26); showGraduation(grad); return; }
+    spawnParticles(16);
+    say('🎉 升级啦！Lv.'+newLv+(withGear&&gained?'\n解锁 '+gained.icon+' '+gained.name:''),3600);
+  }
   var curLv=levelOf(calcPoints());
   renderGrowth(curLv);
   // 监听排班表在其它标签页勾选完成（同源 localStorage 事件）
@@ -1493,26 +1608,19 @@ function polarisHref(p){ return String(p).split('/').map(encodeURIComponent).joi
     var newLv=levelOf(calcPoints());
     if(newLv===curLv) return;
     if(newLv>curLv){
-      var gained=null;
-      for(var i=0;i<GEAR.length;i++){ if(GEAR[i].lv>curLv && GEAR[i].lv<=newLv) gained=GEAR[i]; }
-      playAnim('hop',640);
-      spawnParticles(16);
-      say('🎉 升级啦！Lv.'+newLv+(gained?'\n解锁 '+gained.icon+' '+gained.name:''),3600);
+      onLevelUp(newLv,curLv,true);
     }else{
       say('现在是 Lv.'+newLv+'，继续加油！',2600);
+      renderGrowth(newLv);
+      curLv=newLv;
     }
-    renderGrowth(newLv);
-    curLv=newLv;
   });
   // 同标签页轮询兜底（排班表常在同一页内通过 hash 切换等场景）
   setInterval(function(){
     var newLv=levelOf(calcPoints());
     if(newLv!==curLv){
-      if(newLv>curLv){
-        playAnim('hop',640); spawnParticles(16);
-        say('🎉 升级啦！Lv.'+newLv,3600);
-      }
-      renderGrowth(newLv); curLv=newLv;
+      if(newLv>curLv) onLevelUp(newLv,curLv,false);
+      else { renderGrowth(newLv); curLv=newLv; }
     }
   },4000);
 })();
