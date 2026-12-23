@@ -219,12 +219,12 @@ header{text-align:center;padding:12px 8px 14px}
 const POLARIS_KEY="Polaris/Polaris_Phonics/PP_level3_magic e/10  The Joke/The Joke.html";
 const TITLE="The Joke";
 const PAGES=["pages/p01.webp", "pages/p02.webp", "pages/p03.webp", "pages/p04.webp", "pages/p05.webp", "pages/p06.webp", "pages/p07.webp", "pages/p08.webp", "pages/p09.webp", "pages/p10.webp", "pages/p11.webp", "pages/p12.webp", "pages/p13.webp", "pages/p14.webp", "pages/p15.webp", "pages/p16.webp", "pages/p17.webp"];
-const SEGS=["Jobe likes to play jokes.", "He plays jokes on Mum.", "He plays jokes on Dad.", "He plays jokes on the cat.", "I hope I get α joke book.", "He goes into the kitchen. But no one is home.", "Jobe finds a note. But it is in code.", "What does the note say.", "It says,\"Jobe,look in the garden!\""];
-const SEG_IMGS=["pages/p05.webp", "pages/p06.webp", "pages/p07.webp", "pages/p08.webp", "pages/p09.webp", "pages/p10.webp", "pages/p11.webp", "pages/p13.webp", "pages/p14.webp"];
-const SEG_IMGS_CLEAN=["pages_clean/p05.webp", "pages_clean/p06.webp", "pages_clean/p07.webp", "pages_clean/p08.webp", "pages_clean/p09.webp", "pages_clean/p10.webp", "pages_clean/p11.webp", "pages_clean/p13.webp", "pages_clean/p14.webp"];
-const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.mp3", "audio/p09.mp3", "audio/p10.mp3", "audio/p11.mp3", "audio/p13.mp3", "audio/p14.mp3"];
-const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0];
-const SEG_BUBBLES=["", "Ha, ha! A bit of hose!", "Ha, ha! A fake nose!", "Ha, ha! A rope!", "Today is Jobe's birthday.", "Mum?...Dad?", "What does it say? / JOBEX", "", "BIRTHDAY HAPPYB"];
+const SEGS=["Jobe likes to play jokes.", "He plays jokes on Mum.", "He plays jokes on Dad.", "He plays jokes on the cat.", "Today is Jobe's birthday.", "He goes into the kitchen. But no one is home.", "Jobe finds a note. But it is in code.", "Jobe gets the book. He looks and looks.", "What does the note say?", "It says,\"Jobe, look in the garden!\""];
+const SEG_IMGS=["pages/p05.webp", "pages/p06.webp", "pages/p07.webp", "pages/p08.webp", "pages/p09.webp", "pages/p10.webp", "pages/p11.webp", "pages/p12.webp", "pages/p13.webp", "pages/p14.webp"];
+const SEG_IMGS_CLEAN=["pages_clean/p05.webp", "pages_clean/p06.webp", "pages_clean/p07.webp", "pages_clean/p08.webp", "pages_clean/p09.webp", "pages_clean/p10.webp", "pages_clean/p11.webp", "pages_clean/p12.webp", "pages_clean/p13.webp", "pages_clean/p14.webp"];
+const SEG_AUDIO=["audio/p05.mp3", "audio/p06.mp3", "audio/p07.mp3", "audio/p08.mp3", "audio/p09.mp3", "audio/p10.mp3", "audio/p11.mp3", "audio/p12.mp3", "audio/p13.mp3", "audio/p14.mp3"];
+const SEG_SILENT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+const SEG_BUBBLES=["", "Ha, ha! A bit of hose!", "Ha, ha! A fake nose!", "Ha, ha! A rope!", "I hope I get a joke book!", "Mum?...Dad?", "What does it say?", "", "", "HAPPY BIRTHDAY JOBE!"];
 const AUDIO_SRC="audio/audio.mp3";
 const GLOSS={
   "kitchen": {
@@ -466,6 +466,36 @@ const GLOSS={
     "pos": "det. 冠词",
     "mean": "一个（不定冠词）",
     "en": "A means one thing, but not a special one."
+  },
+  "today": {
+    "ipa": "/təˈdeɪ/",
+    "pos": "adv. 副词",
+    "mean": "今天",
+    "en": "Today is this day."
+  },
+  "gets": {
+    "ipa": "/ɡets/",
+    "pos": "v. 动词",
+    "mean": "得到；拿到（get 的第三人称单数）",
+    "en": "Gets means receives. We say gets with he, she or it."
+  },
+  "looks": {
+    "ipa": "/lʊks/",
+    "pos": "v. 动词",
+    "mean": "看；看起来（look 的第三人称单数）",
+    "en": "Looks means uses your eyes. We say looks with he, she and it."
+  },
+  "and": {
+    "ipa": "/ænd/",
+    "pos": "conj. 连词",
+    "mean": "和；并且（连词）",
+    "en": "And joins two things together."
+  },
+  "birthday": {
+    "ipa": "/ˈbɜːθdeɪ/",
+    "pos": "n. 名词",
+    "mean": "生日",
+    "en": "Your birthday is the day you were born."
   }
 };
 
